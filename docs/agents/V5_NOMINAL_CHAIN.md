@@ -8,7 +8,7 @@ mass–cos θp toy fit for σ(α_γ). It supersedes the v3 "active path" wording
 which stop at v3/v4. Older notes remain valid for their own named scenarios.
 
 EOS root below: `/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs` (`$EOSOUT`).
-**Many v5 files are untracked in git** (marked †); see "Open issues".
+Files marked † were untracked until the 2026-11-11 snapshot commit; they are now in git.
 
 ## Version lineage of Stage 1
 
@@ -109,8 +109,8 @@ In the 4.7–6.5 GeV fit range: S 334,330; Zbb 591,238; Zcc 24,747; Zss 45,465; 
 
 ## Sensitivity — mass × cos θp toy fit
 
-Code: externally supplied RooFit macro `rootfit_mh/Lb2LGamma (1).C` + `dGoverdctPSigPdf (1).cxx/.h`† (LHCb origin,
-unmodified except nData/nToys/seed), driven by `rootfit_mh/studies/`† (README there has the full recipe).
+Code: RooFit macro `rootfit_mh/Lb2LGamma.C` + `dGoverdctPSigPdf.cxx/.h` supplied by Marie-Hélène (renamed from
+their "(1)" download names; unmodified except nData/nToys/seed in work copies), driven by `rootfit_mh/studies/`† (README there has the full recipe).
 Model: 2D unbinned, signal DSCB × (1 − α_γ α_Λ cos θp)·ε_Legendre4(PHSP); single combinatorial
 exponential × poly4 (shape from score > 0.9); Λη feed-down only in `toys_with_feeddown.py`.
 
@@ -127,6 +127,15 @@ python derive_feeddown_template.py && python toys_with_feeddown.py --toys 128 --
 σ(α_γ) = **0.0042** at α_γ = 0.82 (64 toys, pull width 1.06 ± 0.09); 0.0040–0.0044 over α_γ ∈ [0,1];
 σ√k ≈ 0.0042 scaling with dataset fraction k; ignoring Λη biases α_γ by −0.050, floating f_η gives 0.0044.
 
+## Rerunning and checking
+
+- Recompute the final yields from the frozen EOS Stage 2 outputs (matches the published numbers exactly):
+  `env -u PYTHONPATH -u PYTHONHOME myenv/bin/python scripts/fccstudy.py config/studies/lbgamma_v5_production.yaml yields --workers 32`
+- Whole chain on 1k-event samples: `config/studies/lbgamma_v5_smoke.yaml` (`plan`, `stage0|stage1|stage2 local -j N`, `yields`),
+  verified 2026-11-11 (~2 min Stage 0, ~6 min Stage 1, ~1.5 min Stage 2 on 40 cores).
+- New modes / samples: `docs/agents/DECAY_STUDY_WORKFLOW.md`, skill `fcc-decay-study`.
+- Not yet re-run: the 64 σ(α_γ) toys (outputs lost from `/tmp`); retraining the BDT.
+
 ## Open issues found during the reconstruction
 
 - **Reproducibility:** toy outputs, training Parquet assembly, table cache and the original model dir were in node-local
@@ -137,7 +146,7 @@ python derive_feeddown_template.py && python toys_with_feeddown.py --toys 128 --
   `.dec` files use 0.642 — check which value the closure test (0.850 vs expected 0.852) assumes.
 - **Generation:** `Lb2LambdaGamma.dec` (PHSP) redefines the global Λ→pπ without an alias. Also `card_IDEA.tcl` fixes
   `RandomSeed 123`, so all chunks share the Delphes seed.
-- **Stale docs:** `STUDY_INDEX.md` ("no v5 jobs submitted"), `howto/stage1_v5_flavour_tagging.md`, the v5 deck line
+- **Stale docs:** `howto/stage1_v5_flavour_tagging.md` ("does not submit jobs"), the v5 deck line
   401 ("Zbb complete, 1200 chunks"), `config/lb_bdt_features_v5_flavtag.json` (26 cols ≠ 27 trained).
 
 ## Photon-energy-resolution scenarios (next step)

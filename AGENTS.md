@@ -36,6 +36,13 @@ selection, detector card, or interpretation.
 The stage gates, current choices, historical questions, and extension contracts
 are detailed in `docs/ANALYSIS_WORKFLOW.md`.
 
+The current nominal chain is v5: `docs/agents/V5_NOMINAL_CHAIN.md`. Run
+studies with `scripts/fccstudy.py` and a study YAML in `config/studies/`
+(skill `skills/fcc-decay-study/SKILL.md`); batch work goes through
+`tools/lxplus_htcondor` (skills `lxplus-htcondor`, `fccanalysis-batch`);
+sensitivity toys follow `skills/fcc-sensitivity-study/SKILL.md`. After
+changing shared code, `config/studies/lbgamma_v5_production.yaml yields`
+must still reproduce the published v5 yields.
 For a request to study a new decay, follow
 `docs/agents/DECAY_STUDY_WORKFLOW.md` from the named generator scenario through
 the Stage 1 and offline handoffs. Use the repository skills

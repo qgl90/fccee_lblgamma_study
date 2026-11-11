@@ -1,8 +1,29 @@
 # Study and artifact index
 
-This index distinguishes the active v3 path from historical studies. Detailed
-commands remain in the linked stage guides; counts below are snapshot counts,
-not final physics yields.
+## Current nominal result: v5 (2026-10-06/07)
+
+The active chain is **v5**; see [V5_NOMINAL_CHAIN.md](V5_NOMINAL_CHAIN.md) for
+inputs, outputs, yields, the σ(α_γ) = 0.0042 toy result and open issues, and
+[DECAY_STUDY_WORKFLOW.md](DECAY_STUDY_WORKFLOW.md) /
+`skills/fcc-decay-study` for rerunning or adding a mode with
+`scripts/fccstudy.py`. Regression: `config/studies/lbgamma_v5_production.yaml`
+(`yields` reproduces the published numbers); smoke test:
+`config/studies/lbgamma_v5_smoke.yaml` (all stages, 1k events per sample,
+verified 2026-11-11).
+
+| Stage | v5 output (EOS `/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/`) |
+|---|---|
+| 0 | `stage0_v5_forced_modes_1m_20261006/chunks/` (4 modes × 1M) |
+| 1 forced | `stage1_v5_forced_modes_1m_20261006/` (400/400) |
+| 1 inclusive | `{zbb,zcc,zss}_full_condor/stage1_v5_flavtag_20261006/` (Zbb 1163/1200, Zcc/Zss 1200/1200) |
+| 2 | `stage2_v5_bdt0p4_20261007/` (7 samples + frozen `model/`) |
+| yields | `presentations/v5_analysis_strategy_20261007/fom_scan_20261007.json` |
+| fit | `rootfit_mh/studies/fccee_v5_shapes/out_score0p99684_dscb_bkgangle0p9_alpha0p82/` |
+
+## Historical v3/v4 entries (superseded by v5; kept for provenance)
+
+The remainder of this index describes the v3 and v4 campaigns. Their notes
+and howtos now live under `docs/archive/` and `howto/archive/`.
 
 Current photon-pointing handoff: [2026-10-05 checkpoint](../archive/v4/PHOTON_POINTING_CHECKPOINT_2026-10-05.md)
 records the geometry derivation, six-point emulation, existing-tuple joins,

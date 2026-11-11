@@ -10,6 +10,9 @@ contracts and review gates. The local working rules are in [`AGENTS.md`](AGENTS.
 
 | Task | Entry point | Guide |
 |---|---|---|
+| **Study a decay mode through the nominal v5 chain (generation → yields)** | `scripts/fccstudy.py`, `config/studies/*.yaml` | [`docs/agents/DECAY_STUDY_WORKFLOW.md`](docs/agents/DECAY_STUDY_WORKFLOW.md), [`docs/agents/V5_NOMINAL_CHAIN.md`](docs/agents/V5_NOMINAL_CHAIN.md) |
+| Run batch jobs on lxplus HTCondor (project-independent) | `tools/lxplus_htcondor/lxhtc.py` | [`tools/lxplus_htcondor/README.md`](tools/lxplus_htcondor/README.md) |
+| α_γ sensitivity toys | `rootfit_mh/studies/` | [`rootfit_mh/studies/fccee_v5_shapes/README.md`](rootfit_mh/studies/fccee_v5_shapes/README.md) |
 | Generate forced Λb samples | `Snakefile`, `scripts/produce_chunk.sh` | [`README_GEN.md`](README_GEN.md) |
 | End-to-end generation, reconstruction, and offline analysis tutorial | [`tutorial/README.md`](tutorial/README.md) | Shell commands and output inspection |
 | Reconstruct and preselect Λb candidates | `scripts/run_reco_preselection.sh`, `analysis/studies/lb2lambda_gamma_reco.py` | [`studies/reconstruction/README.md`](studies/reconstruction/README.md) |
@@ -22,7 +25,7 @@ contracts and review gates. The local working rules are in [`AGENTS.md`](AGENTS.
 
 Generated and derived data live under ignored `outputs/`, cached central input
 files under ignored `work/`, and build products under ignored `external/`.
-The current **v3** reconstruction scenario uses
+The current nominal chain is **v5** (see the study index). The **v3** reconstruction scenario, on which v5 builds, uses
 `config/lb_reco_preselection_15mev_45_65_3d.json` and
 `config/lb_observables.json`. It applies the fitted Λ⁰ ±15 MeV window,
 4.5–6.5 GeV Λγ mass range, configured 3D vertex/displacement cuts, and
