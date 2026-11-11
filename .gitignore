@@ -26,3 +26,31 @@ __pycache__/
 !config/stage1_v5_weighted_comparison.json
 *.yaml.bak
 *.cmd.bak
+
+# --- added 2026-11-11 (v5 cleanup) ---
+# credentials / AFS / ROOT scratch
+rquaglia.cc
+krb5cc*
+.__afs*
+AutoDict_*
+*~
+# Condor sandboxes and generated job cards
+/job_*_chunk_*/
+/condor/
+# LaTeX build products
+*.aux
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.synctex.gz
+# large numeric caches and toy outputs
+*.npy
+rootfit_mh/studies/output/
+presentations/v5_sensitivity_talk_20261007/*.pdf
+# JSON that is configuration or frozen study input (blanket *.json above)
+!config/*.json
+!docs/data/**/*.json
+!presentations/**/*.json
+!rootfit_mh/studies/fccee_v5_shapes/out_*/**/*.json

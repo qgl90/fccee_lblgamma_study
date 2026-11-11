@@ -1,0 +1,57 @@
+[
+ {
+  "k": 0.25,
+  "dir": "/tmp/rquaglia/fccee_lblgamma_study/toys_v5_alpha0p82_20261007/lambda3_arm_narrow_nscale0p25",
+  "toys": 64,
+  "sigma": 0.00835102165787676,
+  "rms": 0.008033072618112046,
+  "rms_err": 0.0007156429880964386,
+  "pull_width": 0.9609874157740481,
+  "mean_fit": 0.819526379603723,
+  "generated": 0.82
+ },
+ {
+  "k": 0.5,
+  "dir": "/tmp/rquaglia/fccee_lblgamma_study/toys_v5_alpha0p82_20261007/lambda3_arm_narrow_nscale0p5",
+  "toys": 64,
+  "sigma": 0.005902195331097416,
+  "rms": 0.005952646926932407,
+  "rms_err": 0.0005303039367860439,
+  "pull_width": 1.0088168453920836,
+  "mean_fit": 0.8203943745174984,
+  "generated": 0.82
+ },
+ {
+  "k": 1.0,
+  "dir": "/tmp/rquaglia/fccee_lblgamma_study/toys_v5_alpha0p82_20261007/dscb_lambda3_arm_narrow",
+  "toys": 64,
+  "sigma": 0.004174942643190644,
+  "rms": 0.004430036577544691,
+  "rms_err": 0.0003946590258106867,
+  "pull_width": 1.061520416068433,
+  "mean_fit": 0.8202369713393813,
+  "generated": 0.82
+ },
+ {
+  "k": 1.5,
+  "dir": "/tmp/rquaglia/fccee_lblgamma_study/toys_v5_alpha0p82_20261007/lambda3_arm_narrow_nscale1p5",
+  "toys": 64,
+  "sigma": 0.0034089998615691106,
+  "rms": 0.0033565592580561522,
+  "rms_err": 0.000299026065286911,
+  "pull_width": 0.984565991728008,
+  "mean_fit": 0.8202196313836029,
+  "generated": 0.82
+ },
+ {
+  "k": 2.0,
+  "dir": "/tmp/rquaglia/fccee_lblgamma_study/toys_v5_alpha0p82_20261007/lambda3_arm_narrow_nscale2",
+  "toys": 64,
+  "sigma": 0.0029522780813825422,
+  "rms": 0.0033199097449918115,
+  "rms_err": 0.00029576106716122386,
+  "pull_width": 1.1246490724303215,
+  "mean_fit": 0.8201510931883962,
+  "generated": 0.82
+ }
+]

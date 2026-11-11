@@ -1,0 +1,22 @@
+# v5 Stage 2: one job per Stage-1 ROOT file; BDT score attached, events with a
+# candidate above the cut kept. Make the queue first:
+#   python3 scripts/make_v5_stage2_queue.py
+# then, from lxplus in the repository root:  condor_submit scripts/condor_v5_stage2.sub
+REPO_DIR = /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study
+
+universe = vanilla
+initialdir = $(REPO_DIR)
+executable = /usr/bin/bash
+arguments = $(REPO_DIR)/scripts/condor_v5_stage2_worker.sh $(sample_dir) $(label) $(input_path) $(output_path)
+request_cpus = 1
+request_memory = 2500 MB
+request_disk = 2 GB
+should_transfer_files = NO
+getenv = True
++JobFlavour = "microcentury"
++AccountingGroup = "group_u_FCC.local_gen"
+output = $(REPO_DIR)/outputs/logs/condor/v5_stage2/$(sample_dir)_$(Cluster)_$(Process).out
+error = $(REPO_DIR)/outputs/logs/condor/v5_stage2/$(sample_dir)_$(Cluster)_$(Process).err
+log = $(REPO_DIR)/outputs/logs/condor/v5_stage2/stage2.log
+max_retries = 2
+queue sample_dir, label, input_path, output_path from work/condor/v5_stage2_bdt0p4.queue

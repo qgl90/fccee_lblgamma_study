@@ -1,0 +1,130 @@
+{
+  "stage2_dir": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007",
+  "score_cut": 0.4,
+  "event_efficiency_definitions": {
+    "stage1": "Stage-1 eventsSelected / eventsProcessed",
+    "stage2": "Stage-2 events_out / Stage-1 eventsSelected",
+    "cumulative": "Stage-2 events_out / eventsProcessed"
+  },
+  "samples": {
+    "signal_physics": {
+      "files": 100,
+      "counts": {
+        "eventsProcessed": 1000000,
+        "eventsSelected": 560132,
+        "events_in": 560132,
+        "events_out": 556382,
+        "candidates_in": 594048,
+        "candidates_pass": 576557,
+        "truth_candidates_in": 549975,
+        "truth_candidates_pass": 548148
+      },
+      "stage1_event_efficiency": 0.560132,
+      "stage2_event_retention": 0.9933051495004749,
+      "cumulative_event_efficiency": 0.556382,
+      "stage2_candidate_retention": 0.9705562513466925
+    },
+    "signal_phsp": {
+      "files": 100,
+      "counts": {
+        "eventsProcessed": 1000000,
+        "eventsSelected": 556881,
+        "events_in": 556881,
+        "events_out": 553127,
+        "candidates_in": 590859,
+        "candidates_pass": 573551,
+        "truth_candidates_in": 546771,
+        "truth_candidates_pass": 544912
+      },
+      "stage1_event_efficiency": 0.556881,
+      "stage2_event_retention": 0.9932588829570411,
+      "cumulative_event_efficiency": 0.553127,
+      "stage2_candidate_retention": 0.9707070553211511
+    },
+    "lambda_eta": {
+      "files": 100,
+      "counts": {
+        "eventsProcessed": 1000000,
+        "eventsSelected": 406381,
+        "events_in": 406381,
+        "events_out": 397202,
+        "candidates_in": 432401,
+        "candidates_pass": 410215,
+        "truth_candidates_in": 0,
+        "truth_candidates_pass": 0
+      },
+      "stage1_event_efficiency": 0.406381,
+      "stage2_event_retention": 0.9774128219577195,
+      "cumulative_event_efficiency": 0.397202,
+      "stage2_candidate_retention": 0.9486911454876377
+    },
+    "lambda_pi0": {
+      "files": 100,
+      "counts": {
+        "eventsProcessed": 1000000,
+        "eventsSelected": 433280,
+        "events_in": 433280,
+        "events_out": 422202,
+        "candidates_in": 460331,
+        "candidates_pass": 434698,
+        "truth_candidates_in": 0,
+        "truth_candidates_pass": 0
+      },
+      "stage1_event_efficiency": 0.43328,
+      "stage2_event_retention": 0.9744322378138848,
+      "cumulative_event_efficiency": 0.422202,
+      "stage2_candidate_retention": 0.944316155114472
+    },
+    "zbb": {
+      "files": 1163,
+      "counts": {
+        "eventsProcessed": 423938637,
+        "eventsSelected": 1276067,
+        "events_in": 1276067,
+        "events_out": 17923,
+        "candidates_in": 1490455,
+        "candidates_pass": 18531,
+        "truth_candidates_in": 708,
+        "truth_candidates_pass": 706
+      },
+      "stage1_event_efficiency": 0.0030100276045374936,
+      "stage2_event_retention": 0.014045500745650502,
+      "cumulative_event_efficiency": 4.227734496395996e-05,
+      "stage2_candidate_retention": 0.012433116061873722
+    },
+    "zcc": {
+      "files": 1200,
+      "counts": {
+        "eventsProcessed": 499786495,
+        "eventsSelected": 1977210,
+        "events_in": 1977210,
+        "events_out": 9099,
+        "candidates_in": 2273103,
+        "candidates_pass": 9237,
+        "truth_candidates_in": 2,
+        "truth_candidates_pass": 1
+      },
+      "stage1_event_efficiency": 0.003956109298231438,
+      "stage2_event_retention": 0.004601939095998908,
+      "cumulative_event_efficiency": 1.8205774047576055e-05,
+      "stage2_candidate_retention": 0.004063608204291667
+    },
+    "zss": {
+      "files": 1200,
+      "counts": {
+        "eventsProcessed": 499842440,
+        "eventsSelected": 2289985,
+        "events_in": 2289985,
+        "events_out": 6869,
+        "candidates_in": 2664534,
+        "candidates_pass": 6983,
+        "truth_candidates_in": 4,
+        "truth_candidates_pass": 3
+      },
+      "stage1_event_efficiency": 0.004581413695083595,
+      "stage2_event_retention": 0.002999582966700655,
+      "cumulative_event_efficiency": 1.374233048318186e-05,
+      "stage2_candidate_retention": 0.002620720921557015
+    }
+  }
+}

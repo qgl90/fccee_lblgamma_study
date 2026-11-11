@@ -1,0 +1,16 @@
+{
+  "N_Z": 6000000000000.0,
+  "f_Lambdab_per_b": 0.10,
+  "branching_fractions": {
+    "Zbb": 0.15,
+    "Zcc": 0.1203,
+    "Zss": 0.156,
+    "Lb_to_Lambda_gamma": 7.1e-6,
+    "Lambda_to_p_pi": 0.639
+  },
+  "Z_branching_sources": {
+    "Zcc": "PDG 2025 Z-boson listing: B(Z to ccbar)=(12.03 +/- 0.21)%",
+    "Zss": "PDG 2025 Z-boson listing gives (ddbar+ssbar+bbbar)/3=(15.6 +/- 0.4)%; using it for ssbar assumes equal down-type fractions, not a direct strange-only measurement",
+    "url": "https://pdg.lbl.gov/2025/listings/rpp2025-list-z-boson.pdf"
+  }
+}

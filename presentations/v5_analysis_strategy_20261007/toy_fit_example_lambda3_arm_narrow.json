@@ -1,0 +1,42 @@
+{
+ "toy_dir": "/tmp/rquaglia/fccee_lblgamma_study/toys_v5_20261007/gaussian_lambda3_arm_narrow",
+ "fit_status": 0,
+ "fitted": {
+  "alphaG": [
+   0.9977428603604123,
+   0.0040421066512715265
+  ],
+  "fSig": [
+   0.33503662589314076,
+   0.0006188067842645695
+  ],
+  "CombSlopenCombBkg": [
+   -0.0014831997988298973,
+   3.017282342982451e-06
+  ]
+ },
+ "macro_fit_same_toy": {
+  "fSig": [
+   0.335029,
+   0.000618785
+  ],
+  "alphaG": [
+   0.99781,
+   0.00404182
+  ],
+  "CombSlopenCombBkg": [
+   -0.0014832,
+   3.01726e-06
+  ]
+ },
+ "generated": {
+  "alphaG": 1.0,
+  "fSig": 0.33575,
+  "CombSlopenCombBkg": -0.00147722
+ },
+ "n_events": 995780,
+ "window_fractions": {
+  "signal": 0.9856236933183774,
+  "combinatorial": 0.19324588584236488
+ }
+}

@@ -1,0 +1,1459 @@
+% Lb -> Lambda gamma at FCC-ee: v5 analysis and alpha_gamma sensitivity.
+% Generated values come from make_talk.py (double-at markers); do not edit talk.tex by hand.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{booktabs,graphicx,amsmath,array,url,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+% Style of the 29 Sep 2026 review deck (archive/2026-09-29_v3_review/main.tex).
+\definecolor{deepblue}{RGB}{19,47,80}
+\definecolor{accent}{RGB}{0,135,125}
+\colorlet{navy}{deepblue}\colorlet{teal}{accent}\definecolor{orange}{HTML}{D97931}
+\setbeamercolor{structure}{fg=deepblue}
+\setbeamercolor{frametitle}{fg=deepblue}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{block title}{fg=white,bg=deepblue}\setbeamercolor{block body}{bg=deepblue!5}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\graphicspath{{figures/}{../v5_analysis_strategy_20261007/figures/}}
+\newcommand{\Lb}{\Lambda_b^0}
+\newcommand{\tinyref}[1]{\vfill\par{\tiny\color{gray}#1}}
+% Figure with a labelled placeholder if the file is not there yet.
+\newcommand{\fig}[3][]{\IfFileExists{figures/#2}{\includegraphics[width=\linewidth,height=#3\textheight,keepaspectratio]{#2}}{%
+  \IfFileExists{../v5_analysis_strategy_20261007/figures/#2}{\includegraphics[width=\linewidth,height=#3\textheight,keepaspectratio]{#2}}{%
+  \fbox{\parbox[c][#3\textheight][c]{0.92\linewidth}{\centering\scriptsize\textbf{placeholder}\\\texttt{\detokenize{#2}}\\#1}}}}}
+
+\title[$\Lb\to\Lambda\gamma$ at FCC-ee]{$\Lb\to\Lambda\gamma$ at FCC-ee: selection and $\alpha_\gamma$ sensitivity}
+\subtitle{v5 analysis, IDEA Delphes, Tera-$Z$}
+\author{R.~Quagliani}
+\date{7 October 2026}
+
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+%=================================================================
+\begin{frame}{The message in one slide}
+\begin{block}{What was done}
+Full chain on FCC-ee IDEA simulation: geometric acceptance $\to$ reconstruction (Stage 1) $\to$ 27-feature BDT with Weaver flavour tagging $\to$ working point optimised on $S/\sqrt{S+B}$ $\to$ baseline selection $\to$ shapes and yields for the LHCb-style $m$--$\cos\theta_p$ fit $\to$ toys.
+\end{block}
+\begin{block}{Result (statistical only)}
+Baseline: score $>0.99684$, $|\Delta m(p\pi)|\leq3$ MeV, narrow Armenteros $K^0_S$ veto.\\
+Expected signal in 5.4--5.9 GeV: $3.3\times10^{5}$ ($\varepsilon=40.2\%$ per produced decay), $S/\sqrt{S+B}=491$.\\
+\textbf{Toys at the LHCb value $\alpha_\gamma=0.82$: $\sigma(\alpha_\gamma)=0.0042$ (0.5\% relative); 0.0043 with background angle and signal mass/width also floating.}
+\end{block}
+\begin{alertblock}{Caveats}
+Statistical precision with fixed shapes; no systematics; $\Lambda\eta$ feed-down and $\Lb\to\Sigma^0\gamma$ not modelled separately; background tails rest on few MC candidates.
+\end{alertblock}
+\end{frame}
+
+%=================================================================
+\section{Setup}
+\begin{frame}{Physics goal and observable}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}\small
+\begin{itemize}
+  \item $b\to s\gamma$ in a baryon: the $\Lambda$ is self-analysing, so the photon helicity enters
+  \[\frac{d\Gamma}{d\cos\theta_p}\propto(1-\alpha_\gamma\,\alpha_\Lambda\cos\theta_p),\]
+  $\theta_p$: proton vs.\ $-\vec p_{\Lb}$ in the $\Lambda$ rest frame (LHCb convention).
+  \item Measured by LHCb with a simultaneous $m(p\pi\gamma)$--$\cos\theta_p$ fit; the same fit code (M.-H.\ Schune) is used here, unchanged.
+  \item FCC-ee: $6\times10^{12}$ $Z$, boosted $b$ hadrons, but a neutral photon and a long-lived $\Lambda$.
+\end{itemize}
+\end{column}
+\begin{column}{0.41\textwidth}
+\begin{block}{References}
+\scriptsize
+LHCb, photon polarisation in $\Lb\to\Lambda\gamma$, PRD 105 (2022) L051104, \url{https://arxiv.org/abs/2111.10194}\\[2pt]
+LHCb, $\Lb\to\Lambda\eta$ evidence, \url{https://arxiv.org/abs/1505.03295}\\[2pt]
+FCC-ee jet flavour tagging (Weaver/ParticleNet), \url{https://arxiv.org/abs/2202.03285}\\[2pt]
+PDG 2025 $Z$ listing, \url{https://pdg.lbl.gov/2025/listings/rpp2025-list-z-boson.pdf}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Assumptions: normalisation, branching fractions, samples}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\begin{tabular}{@{}l l@{}}
+\toprule
+$N_Z$ & $6\times10^{12}$\\
+$\mathcal{B}(Z\to b\bar b)$, $c\bar c$, $s\bar s$ & 0.15, 0.1203, 0.156\\
+$f(b\to\Lb)$ & 0.10\\
+$\mathcal{B}(\Lb\to\Lambda\gamma)$ & $7.1\times10^{-6}$\\
+$\mathcal{B}(\Lambda\to p\pi)$ & 0.639\\
+$\mathcal{B}(\Lb\to\Lambda\eta)$, $\Lambda\pi^0$ & $9.3\times10^{-6}$ (LHCb), $1.58\times10^{-8}$ (theory)\\
+$\mathcal{B}(\eta,\pi^0\to\gamma\gamma)$ & 0.3936, 0.988\\
+$\alpha_\Lambda$ in the fit & 0.754 (fixed)\\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+Produced signal: $N_Z\mathcal{B}_{bb}\,2f\,\mathcal{B}\mathcal{B}_{p\pi}\approx8.2\times10^5$ decays. $\mathcal{B}(Z\to s\bar s)$ = down-type average; no $Z\to u\bar u/d\bar d$ sample.
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{@{}l l@{}}
+\toprule
+Sample & use\\
+\midrule
+HELAMP $\Lb\to\Lambda\gamma$, $10^6$ & signal, BDT training, shapes\\
+PHSP $\Lb\to\Lambda\gamma$, $10^6$ & $\cos\theta_p$ acceptance\\
+HELAMP $\Lambda\eta$, $\Lambda\pi^0$, $10^6$ each & feed-down\\
+Winter2023 IDEA $Z\to b\bar b$ & $4.2\times10^8$ events\\
+Winter2023 IDEA $Z\to c\bar c$, $s\bar s$ & $5.0\times10^8$ each\\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+Forced-decay samples: one forced $\Lb$ per event; yields come from the BRs above, never from sample sizes. Detector: Delphes IDEA card (unchanged).
+\end{column}
+\end{columns}
+\tinyref{config/stage1\_v5\_weighted\_comparison.json, config/v3\_pseudoscalar\_branching\_scenarios.json, config/lbgamma\_v5\_forced\_modes\_1m\_campaign.yaml.}
+\end{frame}
+
+\begin{frame}{Analysis chain}
+\centering
+\begin{tikzpicture}[node distance=0.3cm and 0.22cm,box/.style={draw=navy,rounded corners,fill=navy!6,align=center,minimum height=1.2cm,text width=1.85cm,font=\scriptsize},hot/.style={box,fill=orange!18,draw=orange},arr/.style={-{Stealth[length=2mm]},thick,navy}]
+\node[box](g){Generation\\Pythia8+EvtGen};\node[box,right=of g](d){Delphes\\IDEA};
+\node[hot,right=of d](s1){Stage 1\\candidates, FT};\node[hot,right=of s1](s2){Stage 2\\BDT $>0.4$};
+\node[hot,right=of s2](o){Working point\\+ $\Lambda$, Arm.\ cuts};\node[box,right=of o](t){Shapes, yields\\$\to$ toys};
+\foreach \a/\b in {g/d,d/s1,s1/s2,s2/o,o/t}\draw[arr](\a)--(\b);
+\end{tikzpicture}
+
+\vspace{0.4cm}
+\begin{itemize}\small
+  \item Candidates built from reconstructed objects only; truth used only as a label.
+  \item BDT score chosen on validation events and quoted on independent test events.
+  \item Every yield: expected candidates for $N_Z=6\times10^{12}$, Stage 1 and Stage 2 efficiencies folded in.
+\end{itemize}
+\end{frame}
+
+%=================================================================
+\section{Acceptance and reconstruction}
+\begin{frame}{Geometric acceptance of the decay (generator level)}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}\small
+On 10{,}000 generated HELAMP decays, IDEA card definitions:
+\vspace{3pt}
+
+\centering
+\begin{tabular}{@{}l r@{}}
+\toprule
+Requirement (cumulative) & fraction\\
+\midrule
+$p$, $\pi$: $p_T\geq0.1$ GeV, $|\eta|\leq2.56$ & 96.9\%\\
++ $\gamma$: $E\geq2$ GeV, $|\eta|\leq3$ & 90.2\%\\
++ $\Lambda$ decays inside the drift chamber & \textbf{76.6\%}\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.46\textwidth}\small
+\begin{itemize}
+  \item The $\Lambda$ flies far: median transverse decay radius 0.46 m; 84.0\% decay inside $R\leq2.02$ m, $|z|\leq2.125$ m.
+  \item This is the geometric ceiling; reconstruction and selection follow.
+\end{itemize}
+\end{column}
+\end{columns}
+\tinyref{studies/reconstruction/geometric\_acceptance\_v5.py (Stage 0 chunk 0).}
+\end{frame}
+
+\begin{frame}{Photon energy and resolution (signal, baseline selection)}
+\centering\fig{signal_photon_energy_resolution.png}{0.62}
+\raggedright\scriptsize
+\begin{itemize}
+  \item The selected signal photon has $E_\gamma\approx2$--40 GeV (IDEA photon container threshold 2 GeV).
+  \item Its energy resolution follows the IDEA card ECAL term $\sigma_E=\sqrt{(0.005E)^2+(0.03\sqrt E)^2+0.002^2}$ (\texttt{cards/card\_IDEA.tcl}, ECalResolutionFormula, $|\eta|\le3$) in every bin, from 1.8\% at 3 GeV to 0.7\% at 35 GeV, with no bias.
+\end{itemize}
+\tinyref{Truth-matched HELAMP candidates, 20 Stage 2 files; Gaussian core per true-energy bin. plot\_v5\_signal\_photon\_response.py.}
+\end{frame}
+
+\begin{frame}{Stage 1 reconstruction}
+\small
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{enumerate}
+  \item PV fit; photon from the IDEA photon container; $\geq1$ track of each charge.
+  \item $\Lambda\to p\pi$: non-PV tracks, $d_0/\sigma\geq3$, two-track vertex $\chi^2\leq9$, $L_{xyz}\geq0.3$ mm, $L/\sigma\geq2$; both mass hypotheses, closest to $m_\Lambda$; $|\Delta m|\leq12.5$ MeV.
+  \item $\Lb$: $\Lambda$ + every photon, $4.5\leq m\leq6.5$ GeV, same thrust hemisphere; event kept if a candidate has $E(\Lb)\geq10.5$ GeV.
+  \item Stored per candidate: isolation, $Z$ closure, Armenteros, $\gamma\gamma$ pairs; Weaver scores of the two event jets.
+\end{enumerate}
+\end{column}
+\begin{column}{0.41\textwidth}
+\begin{block}{Signal efficiency (per generated decay)}
+\scriptsize
+both tracks 79.0\% $\to$ photon 73.7\% $\to$ valid SV 69.1\% $\to$ SV $\chi^2\leq9$ 56.1\% $\to$ $\Lambda$ window 55.2\% $\to$ \textbf{final 54.4\%}
+\end{block}
+\scriptsize Two dominant losses: $\Lambda$ decaying beyond the tracker, and the SV $\chi^2$ cut (81.3\% conditional), which grows with decay distance.
+\end{column}
+\end{columns}
+\tinyref{10k-event truth-gated cutflow; it reproduces the production Stage 1 event by event. Details and loss plots: backup.}
+\end{frame}
+
+\begin{frame}{Where the signal is lost}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}\centering\fig{v5_signal_losses_vs_lambda_decay_distance.png}{0.72}\end{column}
+\begin{column}{0.43\textwidth}\small
+\begin{itemize}
+  \item Below 0.3 m almost everything that is reconstructed survives the vertex quality cut.
+  \item Between 0.3 and 2 m the SV $\chi^2\leq9$ cut costs $\approx30\%$ of valid vertices.
+  \item Beyond 2 m the tracks are lost.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+%=================================================================
+\section{BDT}
+\begin{frame}{BDT inputs and what drives the separation}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}\scriptsize
+27 inputs: kinematics ($E$, $\eta$ of $\Lb$, $\gamma$; $|\vec p_\Lambda|$), displacement ($d_0$ significances, flight), thrust, $Z$ closure ($\Delta E$, $|\Delta\vec p|$), $\Delta R=0.2$ isolation around $\gamma$ and $\Lambda$, Weaver B/C/S/Q/G scores of the candidate's jet and the other jet. Mass, $\cos\theta_p$ and truth are \emph{not} inputs.
+\vspace{3pt}
+
+\centering
+\begin{tabular}{@{}l r r@{}}
+\toprule
+Top features & gain & 1D AUC\\
+\midrule
+\texttt{lb\_energy} & 39.4\% & 0.97\\
+\texttt{deltaP} & 13.4\% & 0.95\\
+\texttt{iso\_R02\_all\_energy\_over\_gamma\_E} & 8.6\% & 0.89\\
+\texttt{ft\_B\_other} & 8.2\% & 0.86\\
+\texttt{ft\_S\_associated} & 7.7\% & 0.77\\
+\texttt{deltaE} & 4.5\% & 0.92\\
+\texttt{lambda0\_iso\_R02\_charged\_energy\_over\_lambda\_E} & 4.4\% & 0.64\\
+\texttt{ft\_B\_associated} & 3.2\% & 0.58\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.46\textwidth}\centering
+\fig{feat_lb_energy.png}{0.33}\\
+\fig{feat_iso_R02_all_energy_over_gamma_E.png}{0.33}
+\end{column}
+\end{columns}
+\tinyref{All 27 distributions, correlations: backup.}
+\end{frame}
+
+\begin{frame}{BDT training}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}\scriptsize
+\begin{itemize}
+  \item Signal: truth-matched HELAMP; background: non-matched Zbb+Zcc+Zss.
+  \item Each sample weighted to $N_Z\mathcal{B}$; classes equalised in the loss, the physical Zbb:Zcc:Zss mixture kept.
+  \item Event-level split 30/35/35 (train/validation/test).
+  \item XGBoost, depth 3, $\leq900$ trees (cap reached), learning rate 0.04.
+\end{itemize}
+\vspace{3pt}
+\centering
+\begin{tabular}{@{}l r@{}}
+\toprule
+Weighted test AUC & 0.99976\\
+vs.\ Zbb / Zcc / Zss & 0.99931 / 0.99991 / 0.99994\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.5\textwidth}\centering\fig{roc_test_logx.png}{0.68}\end{column}
+\end{columns}
+\tinyref{Train and test AUC agree to $4\times10^{-5}$. Zbb is the hardest background.}
+\end{frame}
+
+%=================================================================
+\section{Working point and baseline}
+\begin{frame}{Post-BDT stage and optimisation method}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}\scriptsize
+\textbf{Stage 2} (all 3963 files): score attached to every candidate, events with a candidate above 0.4 kept, all branches and efficiency counters preserved.
+\vspace{3pt}
+
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Sample & generated & Stage 1 & Stage 2 & total\\
+\midrule
+HELAMP $\Lambda\gamma$ & 1{,}000{,}000 & 56.01\% & 99.33\% & 55.638\%\\
+PHSP $\Lambda\gamma$ & 1{,}000{,}000 & 55.69\% & 99.33\% & 55.313\%\\
+$\Lambda\eta$ & 1{,}000{,}000 & 40.64\% & 97.74\% & 39.720\%\\
+$\Lambda\pi^0$ & 1{,}000{,}000 & 43.33\% & 97.44\% & 42.220\%\\
+$Z\to b\bar b$ & 423{,}938{,}637 & 0.30\% & 1.40\% & 0.004\%\\
+$Z\to c\bar c$ & 499{,}786{,}495 & 0.40\% & 0.46\% & 0.002\%\\
+$Z\to s\bar s$ & 499{,}842{,}440 & 0.46\% & 0.30\% & 0.001\%\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{block}{Optimisation}
+\scriptsize
+Maximise $S/\sqrt{S+B_{bb}+B_{cc}+B_{ss}}$ in 5.4--5.9 GeV.
+Score chosen on validation, quoted on test.
+A species with $<3$ MC candidates left is held at $3\times$ weight (95\% CL upper limit for zero).
+Scanned for four selections: $\Lambda$ window $\pm12.5$ or $\pm3$ MeV, with no, narrow or broad Armenteros veto.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Score scan and chosen cut}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}\centering\fig{fom_lambda3_arm_narrow_scan.png}{0.74}\end{column}
+\begin{column}{0.46\textwidth}\small
+\begin{itemize}
+  \item Broad maximum at score $\approx0.997$ for every selection: \textbf{score $>0.99684$}.
+  \item Zcc and Zss reach their 3-event floor: the light flavours are upper limits.
+  \item Validation and test agree within $\approx7\%$.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Additional cuts: $\Lambda$ mass window and Armenteros $K^0_S$ veto}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}\centering\fig{arm_plane.png}{0.5}\end{column}
+\begin{column}{0.38\textwidth}\scriptsize
+\begin{itemize}
+  \item Post-BDT signal $\Lambda$ resolution: 95\% within 2 MeV; $\pm3$ MeV keeps 96.7\% of signal, 46.5\% of Zbb.
+  \item $K^0_S\to\pi\pi$ under the $p\pi$ hypothesis crosses the $\Lambda$ arc near $|\alpha|\approx0.7$, $q_T\approx0.1$ GeV: no mass cut can remove it.
+  \item Narrow box: 12\% signal cost, removes nearly all $K^0_S$ pairs. Broad box: 27\% cost, lower FoM.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Baseline cutflow (test partition, 5.4--5.9 GeV)}
+\centering\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c@{}}
+\toprule
+Step & $S$ & Zbb (raw) & Zcc (raw) & Zss (raw) & $\Lambda\eta$ & $\Lambda\pi^0$ & FoM\\
+\midrule
+Stage 2 (score $>0.4$), $E(\Lb)\geq10.5$ GeV & $4.4\times10^{5}$ & $9.3\times10^{6}$ (1529) & $3.4\times10^{6}$ (834) & $3.0\times10^{6}$ (559) & $3.4\times10^{4}$ & 246 & 109\\
++ score $>0.99684$ & $3.9\times10^{5}$ & $1.3\times10^{6}$ (216) & $2.1\times10^{4}$ (5) & $1.6\times10^{4}$ (1) & $2.8\times10^{4}$ & 210 & 293\\
++ $|\Delta m(p\pi)|\leq3$ MeV & $3.7\times10^{5}$ & $3.7\times10^{5}$ (61) & $2.1\times10^{4}$ (5) & $1.6\times10^{4}$ (1) & $2.7\times10^{4}$ & 205 & 423\\
++ narrow Armenteros veto & $3.3\times10^{5}$ & $9.1\times10^{4}$ (15) & $1.2\times10^{4}$ (3) & $1.6\times10^{4}$ (1) & $2.3\times10^{4}$ & 179 & 491\\
+\quad + $\pi^0$ veto (option) & $3.2\times10^{5}$ & $7.9\times10^{4}$ (13) & $1.2\times10^{4}$ (3) & $1.6\times10^{4}$ (1) & $2.2\times10^{4}$ & 116 & 489\\
+\quad + $\eta$ veto (option) & $2.6\times10^{5}$ & $6.7\times10^{4}$ (11) & $1.2\times10^{4}$ (3) & $1.6\times10^{4}$ (1) & $3.8\times10^{3}$ & 100 & 439\\
+\textit{alt.: broad Armenteros} & $2.7\times10^{5}$ & $6.7\times10^{4}$ (11) & $1.2\times10^{4}$ (3) & $1.6\times10^{4}$ (1) & $1.8\times10^{4}$ & 150 & 450\\
+\bottomrule
+\end{tabular}}
+
+\vspace{0.3cm}\raggedright\small
+\textbf{Baseline} = score $>0.99684$ + $\pm3$ MeV + narrow Armenteros: FoM 491, $\Lambda\eta$ feed-down $2.3\times10^{4}$ ($\approx7\%$ of $S$). The $\pi^0$/$\eta$ vetoes are options, discussed at the end.
+\tinyref{Expected candidates for $N_Z=6\times10^{12}$; raw test MC counts in brackets; floor = 3 raw candidates.}
+\end{frame}
+
+\begin{frame}{Expected $m(p\pi\gamma)$ at the baseline}
+\centering\fig{fom_lambda3_arm_narrow_mass_with_feeddown.png}{0.72}
+\tinyref{Stacked expected candidates, test partition scaled to $N_Z$. Each background spike is one MC candidate ($\approx4$--$6\times10^3$ expected).}
+\end{frame}
+
+\begin{frame}{Impact of the selection on the PHSP $\cos\theta_p$ acceptance}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}\centering\fig{toy_acceptance_by_stage.png}{0.72}\end{column}
+\begin{column}{0.46\textwidth}\scriptsize
+\begin{tabular}{@{}l r r@{}}
+\toprule
+Stage & $\varepsilon$/decay & max/min\\
+\midrule
+Stage 1 (offline region) & 54.7\% & 1.13\\
++ score > 0.4 & 54.5\% & 1.13\\
++ score > 0.99684 & 48.0\% & 1.13\\
++ $|\Delta m(p\pi)|\leq3$ MeV & 46.4\% & 1.12\\
++ narrow Armenteros veto & 40.1\% & 1.51\\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+PHSP generation is flat ($\chi^2/{\rm ndf}=0.91$). Stage 1, BDT and $\Lambda$ window keep the acceptance flat; \textbf{the Armenteros veto sculpts it}, because Armenteros $\alpha$ is tied to the decay angle.
+\end{column}
+\end{columns}
+\tinyref{True $\cos\theta_p$, truth-matched PHSP. Stage 1/Stage 2 acceptance: backup.}
+\end{frame}
+
+%=================================================================
+\section{Toys and sensitivity}
+\begin{frame}{The fit for $\alpha_\gamma$}
+\small
+Unbinned maximum-likelihood fit in $4.7\leq m(p\pi\gamma)\leq6.5$ GeV, $-1\leq\cos\theta_p\leq1$ (\texttt{rootfit\_mh} macro, unchanged):
+\[
+\mathcal{P}=f_{\rm sig}\;{\rm Sig}(m)\,(1-\alpha_\gamma\,\alpha_\Lambda\cos\theta_p)\,\varepsilon(\cos\theta_p)\;+\;(1-f_{\rm sig})\;e^{k\,m}\;{\rm P}_4(\cos\theta_p)
+\]
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Free parameters}
+\scriptsize (A) $\alpha_\gamma$, $f_{\rm sig}$, combinatorial slope $k$.\\
+(B) also the combinatorial $\cos\theta_p$ coefficients and the signal mass and width.
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Fixed from the FCC-ee prediction}
+\scriptsize Acceptance $\varepsilon$ ($c_1..c_4$, from PHSP MC); DSCB tail parameters; $\alpha_\Lambda=0.754$; in (A) also the comb.\ angle and signal mass/width.
+\end{block}
+\end{column}
+\end{columns}
+\tinyref{$\varepsilon$: 4th-order Legendre series, integrated analytically by the PDF class dGoverdctPSigPdf.}
+\end{frame}
+
+\begin{frame}{How the toy inputs are built from the predicted dataset}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth} >{\raggedright\arraybackslash}p{0.47\linewidth} >{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+Ingredient & Built from (baseline selection) & Value / check\\
+\midrule
+Signal mass & double-sided Crystal Ball fit to selected HELAMP signal (validation+test) & $\mu=5619$, core $\sigma=81.6$ MeV, $\alpha_{L,R}=1.44,1.45$\\
+Acceptance $\varepsilon$ & Legendre-4 fit to selected PHSP signal, reconstructed $\cos\theta_p$ & $c_i=-0.248, +0.256, +0.099, -0.046$\\
+Comb.\ mass & exponential fit to weighted Zbb+Zcc+Zss at the \textbf{final} score (224 MC) & $k=-1.48$ /GeV\\
+Comb.\ $\cos\theta_p$ & 4th-order polynomial, weighted background at score $>0.9$ (2438 MC), \textbf{full} mass range & matches final cut: $\chi^2$ 6.6/9 (Zbb 8.1/9)\\
+Yields & expected $S$, $B$ in 4.7--6.5 GeV & $S=$\,$3.3\times10^{5}$, $B=$\,$6.6\times10^{5}$\\
+$f_{\rm sig}$, nData & $S/(S+B)$, $S+B$ & 0.336, 995{,}780\\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{itemize}
+  \item \textbf{Closure}: HELAMP signal fitted with this acceptance gives $\alpha_\gamma=0.8503\pm0.0036$, matching the generator-level value (next slide).
+  \item Why a looser score for the angle only: the angular shape does not change with the score, the mass slope does (backup).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Validation of the acceptance model: generator vs.\ reconstruction}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}\scriptsize
+\textbf{Generator level}, before any reconstruction: helicity angle of all 1{,}000{,}036 generated HELAMP decays, fitted with the same PDF and a \emph{flat} acceptance:
+\[\alpha_\gamma^{\rm gen}=0.8502\pm0.0020\]
+($\Lb$ 0.8522, $\bar\Lb$ 0.8483; PHSP: $-0.0025\pm0.0023$). Expected $0.642/0.754=0.8515$ (generator $\alpha_\Lambda$ vs.\ fit $\alpha_\Lambda$, $|\alpha_\gamma|=1$).
+\vspace{3pt}
+
+\textbf{Reconstruction}: selected HELAMP signal, PHSP Legendre acceptance fixed:
+\vspace{2pt}
+
+\centering\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+Selection & $\alpha_\gamma^{\rm reco}$ & reco $-$ gen & in $\sigma$\\
+\midrule
+baseline ($\pm12.5$ MeV) & $0.8486\pm0.0034$ & $-0.0016$ & $-0.41\sigma$\\
+$\Lambda^0\pm3$ MeV & $0.8504\pm0.0034$ & $+0.0002$ & $+0.06\sigma$\\
+\textbf{baseline: $\pm3$ MeV + narrow Arm.} & $0.8503\pm0.0036$ & $+0.0002$ & $+0.04\sigma$\\
+$\pm3$ MeV + broad Arm. & $0.8508\pm0.0038$ & $+0.0006$ & $+0.15\sigma$\\
+baseline + $\pi^0$ veto & $0.8501\pm0.0036$ & $-0.0001$ & $-0.01\sigma$\\
+baseline + $\pi^0$ + $\eta$ veto & $0.8497\pm0.0040$ & $-0.0004$ & $-0.09\sigma$\\
+\bottomrule
+\end{tabular}}
+\end{column}
+\begin{column}{0.48\textwidth}\centering\fig{closure_generator_vs_reco.png}{0.6}
+\scriptsize\raggedright The PHSP acceptance recovers the generator value in every selection, including the Armenteros veto that sculpts the acceptance: \textbf{closure at the $10^{-3}$ level}.
+\end{column}
+\end{columns}
+\tinyref{Reco events are a subset of the generated ones: the quoted significance (errors added in quadrature) is conservative. generator\_level\_closure.py.}
+\end{frame}
+
+\begin{frame}{Does the Armenteros sculpting cost sensitivity?}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}\scriptsize
+\textbf{Information per signal event} (Fisher, signal only, $\alpha_\gamma=1$):
+\vspace{2pt}
+
+\centering\begin{tabular}{@{}l c c c@{}}
+\toprule
+Acceptance & max/min & $\sigma(\alpha_\gamma)\sqrt{N}$ & vs.\ flat\\
+\midrule
+flat & 1.00 & 1.818 & 1.000\\
+after $\Lambda^0\pm3$ MeV & 1.14 & 1.807 & 0.994\\
++ narrow Armenteros & 1.47 & 1.764 & 0.970\\
++ broad Armenteros & 2.36 & 1.717 & 0.945\\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}\raggedright
+The veto removes events near $\cos\theta_p\approx0$ and keeps relatively more at $|\cos\theta_p|\to1$, where the slope carries most information: each remaining event is worth \emph{more}.
+\end{column}
+\begin{column}{0.5\textwidth}\scriptsize
+\textbf{Controlled toys}: baseline yields, purity and background fixed, only the signal acceptance changed (64 toys each):
+\vspace{2pt}
+
+\centering\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l c c@{}}
+\toprule
+Toys & mean $\sigma(\alpha_\gamma)$ & vs.\ nominal\\
+\midrule
+nominal: narrow-Armenteros (sculpted) acceptance & 0.00403 & +0.0\%\\
+same yields, acceptance before Armenteros & 0.00414 & +2.5\%\\
+same yields, flat acceptance & 0.00416 & +3.1\%\\
+full $\Lambda^0\pm3$ MeV scenario (more $S$, more $B$) & 0.00432 & +7.2\%\\
+\bottomrule
+\end{tabular}}
+
+\vspace{4pt}\raggedright
+\textbf{The sculpting improves the precision by $\approx3\%$}; the rest of the gain from the veto ($\approx4\%$) is purity, net of its 12\% signal loss.
+\end{column}
+\end{columns}
+\tinyref{Gaussian-signal toys at $\alpha_\gamma^{\rm gen}=1$. Fisher information computed from the fitted Legendre acceptances.}
+\end{frame}
+
+\begin{frame}{Toy generation and execution}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}\scriptsize
+\begin{enumerate}
+  \item Generate nData $=S+B$ events (fixed, no Poisson) from the model with $\alpha_\gamma=0.82$ (LHCb, arXiv:2111.10194) and the derived parameters; scan $\alpha_\gamma=0$, 0.5, 1.
+  \item Fit the same model, starting from $\alpha_\gamma=0.1$, $0.8f_{\rm sig}$, $0.5k$.
+  \item 64 toys per scenario (32 parallel jobs $\times$ 2, independent seeds); macro unchanged apart from nData, nToys, seed.
+  \item Precision = mean fitted error; checked against the RMS and the pulls.
+\end{enumerate}
+\textbf{Not in the model}: $\Lambda\eta$/$\Lambda\pi^0$ ($9.2\times10^{4}$ events; added as a component later in the talk), separate $\Lb\to\Sigma^0\gamma$ component, systematics.
+\end{column}
+\begin{column}{0.48\textwidth}\centering\fig{toy_vs_expectation.png}{0.5}
+\tiny One generated toy (points) on the MC expectation it represents. The toy signal slope is $0.82\times0.754=0.618$, slightly shallower than the HELAMP MC ($0.642$).
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{One toy fit (baseline)}
+\centering\fig{toy_fit_example.png}{0.72}
+\tinyref{Toy generated at $\alpha_\gamma=0.82$ (DSCB signal); curves are the macro's own fit of this toy, $\hat\alpha_\gamma=0.8264\pm0.0042$.}
+\end{frame}
+
+\begin{frame}{Sensitivity at the LHCb value $\alpha_\gamma=0.82$}
+\scriptsize
+Baseline selection, DSCB signal, 64 toys per line; $\alpha_\gamma^{\rm gen}$ from LHCb: $0.82^{+0.17+0.04}_{-0.26-0.13}$ (\url{https://arxiv.org/abs/2111.10194}).
+\vspace{3pt}
+
+\centering\resizebox{0.95\linewidth}{!}{%
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+Fit configuration & $\alpha_\gamma^{\rm gen}$ & $\langle\hat\alpha_\gamma\rangle$ & $\sigma(\alpha_\gamma)$ & $\sigma/\alpha_\gamma$ & pull mean / width & toys\\
+\midrule
+\textbf{(A) $\alpha_\gamma$, $f_{\rm sig}$, $k$ free} & 0.82 & 0.8202 & 0.0042 & 0.51\% & $+0.06\pm0.13$ / $1.06\pm0.09$ & 64\\
+(B) + comb.\ angle, signal $\mu$, $\sigma$ free & 0.82 & 0.8204 & 0.0043 & 0.52\% & $+0.08\pm0.14$ / $1.10\pm0.10$ & 64\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Scan of the generated value (configuration A)}}\\
+(A) & 0.00 & -0.0004 & 0.0044 & -- & $-0.09\pm0.12$ / $0.98\pm0.09$ & 64\\
+(A) & 0.50 & 0.4997 & 0.0043 & 0.87\% & $-0.06\pm0.12$ / $0.95\pm0.08$ & 64\\
+(A) & 0.82 & 0.8202 & 0.0042 & 0.51\% & $+0.06\pm0.13$ / $1.06\pm0.09$ & 64\\
+(A) & 1.00 & 1.0004 & 0.0040 & 0.40\% & $+0.10\pm0.12$ / $0.99\pm0.09$ & 64\\
+\bottomrule
+\end{tabular}}
+
+\vspace{4pt}\raggedright\small
+\begin{itemize}
+  \item Floating the background angle and the signal mass and width (B) changes $\sigma(\alpha_\gamma)$ from 0.0042 to 0.0043 (+2\%).
+  \item The scan shows how $\sigma(\alpha_\gamma)$ depends on the generated value; the information comes from the $\cos\theta_p$ slope $\alpha_\gamma\alpha_\Lambda$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Cross-check: precision per selection scenario ($\alpha_\gamma^{\rm gen}=1$, Gaussian signal)}
+\centering\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c c@{}}
+\toprule
+Selection & $S$ & $B$ & $f_{\rm sig}$ & $\sigma(\alpha_\gamma)$ & $\sigma/\alpha_\gamma$ & pull mean & pull width & toys\\
+\midrule
+baseline ($\pm12.5$ MeV) & $3.9\times10^{5}$ & $2.9\times10^{6}$ & 0.119 & 0.0056 & 0.56\% & $+0.02\pm0.15$ & $1.20\pm0.11$ & 64\\
+$\Lambda^0\pm3$ MeV & $3.8\times10^{5}$ & $1.2\times10^{6}$ & 0.240 & 0.0043 & 0.43\% & $-0.09\pm0.11$ & $0.86\pm0.08$ & 64\\
+\textbf{baseline: $\pm3$ MeV + narrow Arm.} & $3.3\times10^{5}$ & $6.6\times10^{5}$ & 0.336 & 0.0040 & 0.40\% & $-0.03\pm0.14$ & $1.08\pm0.10$ & 64\\
+$\pm3$ MeV + broad Arm. & $2.8\times10^{5}$ & $5.4\times10^{5}$ & 0.342 & 0.0043 & 0.43\% & $+0.05\pm0.11$ & $0.90\pm0.08$ & 64\\
+baseline + $\pi^0$ veto & $3.3\times10^{5}$ & $5.9\times10^{5}$ & 0.356 & 0.0040 & 0.40\% & $+0.23\pm0.12$ & $0.98\pm0.09$ & 64\\
+baseline + $\pi^0$ + $\eta$ veto & $2.7\times10^{5}$ & $4.3\times10^{5}$ & 0.384 & 0.0043 & 0.43\% & $+0.19\pm0.13$ & $1.02\pm0.09$ & 64\\
+\bottomrule
+\end{tabular}}
+
+\vspace{0.3cm}\raggedright\small
+\begin{itemize}
+  \item \textbf{Baseline: $\sigma(\alpha_\gamma)=0.0040$ (0.4\%)}, unbiased; DSCB signal instead of Gaussian: 0.0040.
+  \item The precision depends only weakly on the selection: the fit separates the background with the mass. The choice of selection will be driven by systematics.
+\end{itemize}
+\tinyref{$S$, $B$ in 4.7--6.5 GeV; Gaussian signal model; statistical only.}
+\end{frame}
+
+%=================================================================
+\begin{frame}{Precision vs.\ dataset size}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}\centering\fig{sigma_vs_dataset_size.png}{0.7}\end{column}
+\begin{column}{0.42\textwidth}\scriptsize
+Toys (configuration A, $\alpha_\gamma=0.82$) with $n_{\rm data}=k\,(S+B)$ at fixed purity, i.e.\ equivalent to scaling $N_Z$.
+\vspace{4pt}
+
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}c c c c c c@{}}
+\toprule
+$k$ & $N_Z$ [$10^{12}$] & $\sigma(\alpha_\gamma)$ & rel. & $\sigma\sqrt{k}$ & pull w.\\
+\midrule
+0.25 & 1.5 & 0.0084 & 1.02\% & 0.00418 & 0.96\\
+0.5 & 3 & 0.0059 & 0.72\% & 0.00417 & 1.01\\
+1 & 6 & 0.0042 & 0.51\% & 0.00417 & 1.06\\
+1.5 & 9 & 0.0034 & 0.42\% & 0.00418 & 0.98\\
+2 & 12 & 0.0030 & 0.36\% & 0.00418 & 1.12\\
+\bottomrule
+\end{tabular}}
+\vspace{4pt}
+
+$\sigma\sqrt{k}=0.00417--0.00418$: the precision scales as $1/\sqrt{N_Z}$ over the whole range, so the result is statistics-limited and free of fit instabilities down to a quarter of Tera-$Z$.
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{$\Lambda_b\to\Lambda\eta$ feed-down in the fit}
+\begin{frame}{$\Lb\to\Lambda\eta(\gamma\gamma)$ lineshape after the baseline selection}
+\centering\fig{feeddown_lambda_eta_shapes.png}{0.5}
+\raggedright\scriptsize
+\begin{itemize}
+  \item Forced $\Lambda\eta$ sample (never seen by the BDT): 216\,549 selected candidates in 4.7--6.5 GeV; expected $9.1\times10^{4}$ ($\mathcal B=9.3\times10^{-6}$, LHCb 2015), $2.3\times10^{4}$ in 5.4--5.9 GeV.
+  \item One $\eta$ photon taken as the signal photon: a continuum ending at a smeared kinematic edge near 5.55 GeV, below the signal peak; $\cos\theta_p$ rises towards $+1$.
+  \item $m$ and $\cos\theta_p$ are uncorrelated (corr.\ -0.0003, mean $\cos\theta_p$ constant across mass slices): factorised model, DSCB + flat in $m$ ($\chi^2/{\rm ndf}=1.35$) $\times$ 4th-order polynomial in $\cos\theta_p$ ($\chi^2/{\rm ndf}=2.07$). The mass shape is taken at the final BDT cut (it is flatter at low mass at score $>0.9$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Impact of $\Lambda\eta$ on $\alpha_\gamma$ (baseline toys)}
+\centering\fig{feeddown_model_components.png}{0.36}
+\vspace{2pt}
+
+\resizebox{0.98\linewidth}{!}{%
+\begin{tabular}{@{}l l c c c c c c@{}}
+\toprule
+Generated & Fitted & nData & $\langle\hat\alpha_\gamma\rangle$ & bias & $\sigma(\alpha_\gamma)$ & pull mean / width & status 0\\
+\midrule
+no $\Lambda\eta$ & no $\Lambda\eta$ & 995\,780 & 0.8206 & $+0.0006\pm0.0004$ & 0.0042 & $+0.14$ / $0.97$ & 128/128\\
+with $\Lambda\eta$ & no $\Lambda\eta$ & 1\,086\,953 & 0.7697 & $-0.0503\pm0.0004$ & 0.0042 & $-11.87$ / $0.93$ & 128/128\\
+with $\Lambda\eta$ & $\Lambda\eta$\, $f_\eta$ free & 1\,086\,953 & 0.8197 & $-0.0003\pm0.0004$ & 0.0044 & $-0.06$ / $0.95$ & 128/128\\
+with $\Lambda\eta$ & $\Lambda\eta$\, $f_\eta$ fixed & 1\,086\,953 & 0.8203 & $+0.0003\pm0.0003$ & 0.0043 & $+0.08$ / $0.85$ & 128/128\\
+$\Lambda\eta$ from 2D MC histogram & $\Lambda\eta$ parametric\, $f_\eta$ free & 1\,086\,953 & 0.8199 & $-0.0001\pm0.0004$ & 0.0044 & $-0.03$ / $1.05$ & 128/128\\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+
+\raggedright\scriptsize
+Leaving $\Lambda\eta$ out of the fit biases $\alpha_\gamma$ by $-0.050$ (-12$\sigma$): its $\cos\theta_p$ slope has the opposite sign to the signal's. With the feed-down as a third component (shape fixed, $f_\eta$ free) the bias is removed at a precision cost of +5\%. Standalone PyROOT driver with the macro's PDFs (\texttt{toys\_with\_feeddown.py}); the first line validates it against the macro toys. $\Lambda\pi^0$ (441 expected) is negligible.
+\end{frame}
+
+\section{Vetoes and residual background}
+\begin{frame}{$\pi^0$ and $\eta$ vetoes on the predicted dataset}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}\centering\fig{veto_variables.png}{0.5}\end{column}
+\begin{column}{0.4\textwidth}\scriptsize
+\begin{itemize}
+  \item Photon paired with every other photon in its hemisphere; veto if $|m_{\gamma\gamma}-m_{\pi^0}|\leq20$ MeV or $|m_{\gamma\gamma}-m_\eta|\leq50$ MeV.
+  \item $\pi^0$ veto: $-2.6\%$ signal, little background gain, FoM unchanged.
+  \item $\eta$ veto: removes $\Lambda\eta$ ($\div6$) for $-18\%$ signal.
+  \item Toy precision unchanged with either (table above).
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Residual background at the baseline}
+\centering\scriptsize
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+& \multicolumn{2}{c}{baseline} & \multicolumn{2}{c}{+ $\pi^0$ veto} & \multicolumn{2}{c}{+ $\pi^0$ + $\eta$ veto}\\
+Category (truth label) & window exp.\ (raw) & fit range raw & window exp.\ (raw) & fit range raw & window exp.\ (raw) & fit range raw\\
+\midrule
+$\Lb\to\Sigma^{0(*)}(\to\Lambda\gamma)\gamma$ & $9.1\times10^{3}$ (3) & 101 & $9.1\times10^{3}$ (3) & 98 & 0 (0) & 68\\
+other partial $\Lb$ decays & $6.1\times10^{3}$ (2) & 10 & $6.1\times10^{3}$ (2) & 10 & $6.1\times10^{3}$ (2) & 8\\
+$\gamma$ from $\pi^0$ & $2.4\times10^{4}$ (8) & 39 & $1.8\times10^{4}$ (6) & 21 & $1.5\times10^{4}$ (5) & 12\\
+$\gamma$ from $\eta$ & 0 (0) & 5 & 0 (0) & 5 & 0 (0) & 2\\
+$K^0_S\to\pi\pi$ pair & $1.5\times10^{4}$ (5) & 8 & $1.5\times10^{4}$ (5) & 8 & $1.2\times10^{4}$ (4) & 6\\
+genuine $\Lambda$ + other $\gamma$ & $3.9\times10^{4}$ (15) & 60 & $3.6\times10^{4}$ (14) & 57 & $3.4\times10^{4}$ (13) & 49\\
+other / unmatched & 0 (0) & 1 & 0 (0) & 1 & 0 (0) & 1\\
+\bottomrule
+\end{tabular}}
+
+\vspace{0.3cm}\raggedright\small
+\begin{itemize}
+  \item Of 224 raw candidates in the fit range, 101 are $\Lb\to\Sigma^0(\to\Lambda\gamma)\gamma$ with the soft photon lost: a partially reconstructed \emph{physics} background below the peak, currently absorbed by the exponential.
+  \item In the window: a few $\pi^0$ photons, genuine $\Lambda$ with an unrelated photon, a few $K^0_S$ pairs.
+\end{itemize}
+\tinyref{Zbb+Zcc+Zss non-matched, validation+test scaled to $N_Z$. residual\_background\_v5.py.}
+\end{frame}
+
+%=================================================================
+\begin{frame}{Conclusions}
+\small
+\begin{itemize}
+  \item \textbf{Acceptance}: 76.6\% geometric; final selection $\approx40\%$ per produced decay. Long $\Lambda$ flight and vertex quality dominate the losses.
+  \item \textbf{Isolation} ($\Delta R=0.2$ around $\gamma$ and $\Lambda$): 14\% of the BDT gain; photon isolation alone has 1D AUC 0.89: it separates isolated signal photons from photons inside jets.
+  \item \textbf{Weaver flavour tagging}: 25\% of the gain (other-jet B, 1D AUC 0.86). After the BDT, Zcc and Zss are at the MC floor while Zbb remains (it also has a $b$ opposite jet); in v3, without FT, Zss dominated the peak.
+  \item $E(\Lb)$ (39\%) and $Z$ closure (18\%) carry the rest.
+  \item \textbf{Outcome}: at the LHCb value $\alpha_\gamma=0.82$, $\sigma(\alpha_\gamma)=0.0042$ (0.5\%) statistical, 0.0043 with floating background angle and signal shape; nearly independent of the tightening choices.
+  \item \textbf{Statistics}: $\sigma(\alpha_\gamma)\propto1/\sqrt{N_Z}$ from $N_Z/4$ to $2N_Z$.
+  \item \textbf{$\Lambda\eta$ feed-down}: must be in the fit (bias $-0.050$ (-12$\sigma$) if ignored); as a fixed-shape component it costs +5\% in precision.
+  \item \textbf{Next}: model $\Lb\to\Sigma^0\gamma$ explicitly; a better signal mass model; systematics on the fixed shapes (acceptance, background); Poisson nData; more background MC for the tails.
+\end{itemize}
+\end{frame}
+
+%=================================================================
+\appendix
+\section{Backup}
+\begin{frame}\centering\Huge Backup\end{frame}
+
+\begin{frame}{Backup: Stage 1/Stage 2 event efficiencies}
+\centering\fig{stage1_stage2_event_efficiency.png}{0.72}
+\end{frame}
+
+\begin{frame}{Backup: Stage 1/Stage 2 signal and PHSP acceptance }
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\centering\fig{signal_gamma_efficiency_stage1_stage2.png}{0.65}\end{column}
+\begin{column}{0.49\textwidth}\centering\fig{phsp_costhetap_stage1_stage2_acceptance.png}{0.65}\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: signal cutflow (10k events)}
+\centering\fig{v5_signal_loss_audit.png}{0.75}
+\end{frame}
+
+\begin{frame}{Backup: BDT inputs (1/3)}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}\fig{feat_gamma_energy.png}{0.36}\\\fig{feat_lambda_p.png}{0.36}\end{column}
+\begin{column}{0.32\textwidth}\fig{feat_deltaE.png}{0.36}\\\fig{feat_deltaP.png}{0.36}\end{column}
+\begin{column}{0.32\textwidth}\fig{feat_lambda_flight_xyz.png}{0.36}\\\fig{feat_pion_d0sig.png}{0.36}\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: BDT inputs (2/3), isolation}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\fig{feat_iso_R02_all_n.png}{0.36}\\\fig{feat_lambda0_iso_R02_charged_energy_over_lambda_E.png}{0.36}\end{column}
+\begin{column}{0.49\textwidth}\fig{feat_lambda0_iso_R02_charged_n.png}{0.36}\\\fig{feat_iso_R02_all_energy_over_gamma_E.png}{0.36}\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: BDT inputs (3/3), flavour tagging}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}\fig{feat_ft_B_other.png}{0.36}\\\fig{feat_ft_B_associated.png}{0.36}\end{column}
+\begin{column}{0.32\textwidth}\fig{feat_ft_S_associated.png}{0.36}\\\fig{feat_ft_S_other.png}{0.36}\end{column}
+\begin{column}{0.32\textwidth}\fig{feat_ft_C_other.png}{0.36}\\\fig{feat_ft_C_associated.png}{0.36}\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: correlations and score distribution}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}\fig{correlation_signal_weighted.png}{0.6}\end{column}
+\begin{column}{0.32\textwidth}\fig{correlation_background_mixture_weighted.png}{0.6}\end{column}
+\begin{column}{0.32\textwidth}\fig{score_test_expected.png}{0.6}\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: scan with the Stage 1 $\Lambda$ window, and $\cos\theta_p$ in the signal window}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\fig{fom_baseline_scan.png}{0.7}\end{column}
+\begin{column}{0.49\textwidth}\fig{fom_lambda3_arm_narrow_costhetap_with_feeddown.png}{0.7}\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: generator-level fits (HELAMP and PHSP, flat acceptance)}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\fig{closure_generator_physics.png}{0.6}\end{column}
+\begin{column}{0.49\textwidth}\fig{closure_generator_phsp.png}{0.6}\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: acceptance fit, closure, signal mass}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}\fig{toy_acceptance_fit.png}{0.5}\end{column}
+\begin{column}{0.32\textwidth}\fig{toy_closure.png}{0.5}\end{column}
+\begin{column}{0.32\textwidth}\fig{toy_signal_mass_dscb.png}{0.5}\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: limitation of the signal mass model}
+\small
+\begin{itemize}
+  \item The DSCB describes the selected HELAMP peak only approximately ($\chi^2/{\rm ndf}\approx40$ over 180 bins, structured pulls; $n_{L,R}$ at the limit of 100): the tails fall faster than a power law and the core is not Gaussian.
+  \item In the toys the same PDF generates and fits, so $\sigma(\alpha_\gamma)$ is barely affected (at $\alpha_\gamma=1$ the Gaussian and DSCB toys both give $\sigma(\alpha_\gamma)=0.0040$).
+  \item Before a fit to data: a better signal model (e.g.\ sum of Gaussians, or DSCB + Gaussian), and the mis-modelling bias from generating with the MC shape and fitting with the parametric one.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: background mass slope depends on the BDT score}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}\fig{toy_bkg_vs_score.png}{0.6}\end{column}
+\begin{column}{0.36\textwidth}\scriptsize
+\begin{tabular}{@{}l r r@{}}
+\toprule
+Score & MC & slope [/GeV]\\
+\midrule
+$>0.5$ & 9826 & $-0.00\pm0.02$\\
+$>0.9$ & 2438 & $-0.09\pm0.04$\\
+$>0.99$ & 494 & $-0.73\pm0.09$\\
+$>0.99684$ & 224 & $-1.48\pm0.15$\\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+
+The mass shape is taken at the final score only.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: background $\cos\theta_p$ shape checks}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\fig{toy_poly4_vs_background.png}{0.55}\end{column}
+\begin{column}{0.49\textwidth}\fig{toy_bkg_angle_by_region.png}{0.55}\end{column}
+\end{columns}
+\tinyref{Left: the toy polynomial against the background at each working point. Right: sidebands vs.\ window agree (factorisation).}
+\end{frame}
+
+\begin{frame}{Backup: toy pulls (baseline) and Armenteros vs.\ decay angle}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}\fig{toy_pulls.png}{0.45}\end{column}
+\begin{column}{0.38\textwidth}\fig{toy_alpha_vs_costhetap.png}{0.45}\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: the other selection options}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}\fig{fom_baseline_mass_zqq_only.png}{0.45}\end{column}
+\begin{column}{0.32\textwidth}\fig{fom_lambda3_mass_zqq_only.png}{0.45}\end{column}
+\begin{column}{0.32\textwidth}\fig{fom_lambda3_arm_broad_mass_zqq_only.png}{0.45}\end{column}
+\end{columns}
+\tinyref{Expected $m(p\pi\gamma)$ at score $>0.99684$: $\pm12.5$ MeV; $\pm3$ MeV; $\pm3$ MeV + broad Armenteros.}
+\end{frame}
+%=================================================================
+\section{Figure gallery}
+\begin{frame}\centering\Huge Figure gallery\\[6pt]\normalsize all figures in the talk style, from \texttt{plots/fig\_*.py --gallery}\end{frame}
+\begin{frame}{Gallery (BDT): BDT feature importance}
+\centering\fig{gal_bdt_importance.png}{0.74}
+\tinyref{XGBoost gain importance of the 27 inputs of the frozen v5 model (model\_complete/feature\_importance.csv), grouped by type.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT overtraining check}
+\centering\fig{gal_bdt_overtraining.png}{0.74}
+\tinyref{Frozen-model score of truth-matched signal and weighted Zbb+Zcc+Zss for the training (30\%) and test (35\%) event partitions, each class unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT score per background flavour}
+\centering\fig{gal_bdt_score_per_flavour.png}{0.74}
+\tinyref{Test-partition score of signal, Zbb, Zcc and Zss Stage 1 candidates, physically weighted and unit-normalised per sample.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): Candidate efficiency vs. BDT cut}
+\centering\fig{gal_bdt_efficiency_vs_cut.png}{0.74}
+\tinyref{Weighted candidate efficiency of score > cut on the test partition for signal and each background flavour; the chosen cut is marked.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $E_\gamma$ [GeV]}
+\centering\fig{gal_feat_gamma_energy.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $E_\gamma$ [GeV]}
+\centering\fig{gal_featflav_gamma_energy.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $\eta_\gamma$}
+\centering\fig{gal_feat_gamma_eta.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $\eta_\gamma$}
+\centering\fig{gal_featflav_gamma_eta.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $E(\Lambda_b)$ [GeV]}
+\centering\fig{gal_feat_lb_energy.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $E(\Lambda_b)$ [GeV]}
+\centering\fig{gal_featflav_lb_energy.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $\eta(\Lambda_b)$}
+\centering\fig{gal_feat_lb_eta.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $\eta(\Lambda_b)$}
+\centering\fig{gal_featflav_lb_eta.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $d_0(\pi)/\sigma_{d_0}$}
+\centering\fig{gal_feat_pion_d0sig.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $d_0(\pi)/\sigma_{d_0}$}
+\centering\fig{gal_featflav_pion_d0sig.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $d_0(p)/\sigma_{d_0}$}
+\centering\fig{gal_feat_proton_d0sig.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $d_0(p)/\sigma_{d_0}$}
+\centering\fig{gal_featflav_proton_d0sig.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: signed $d_0(\Lambda)/\sigma_{d_0}$}
+\centering\fig{gal_feat_lambda_d0sig_signed.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: signed $d_0(\Lambda)/\sigma_{d_0}$}
+\centering\fig{gal_featflav_lambda_d0sig_signed.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $\Lambda$ flight distance PV$\to$SV [mm]}
+\centering\fig{gal_feat_lambda_flight_xyz.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $\Lambda$ flight distance PV$\to$SV [mm]}
+\centering\fig{gal_featflav_lambda_flight_xyz.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $|\vec p(\Lambda)|$ [GeV]}
+\centering\fig{gal_feat_lambda_p.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $|\vec p(\Lambda)|$ [GeV]}
+\centering\fig{gal_featflav_lambda_p.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Candidate-hemisphere $\Delta E$ [GeV]}
+\centering\fig{gal_feat_deltaE.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Candidate-hemisphere $\Delta E$ [GeV]}
+\centering\fig{gal_featflav_deltaE.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Candidate-hemisphere $|\Delta\vec p|$ [GeV]}
+\centering\fig{gal_feat_deltaP.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Candidate-hemisphere $|\Delta\vec p|$ [GeV]}
+\centering\fig{gal_featflav_deltaP.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $\cos\angle(\Lambda,\ \mathrm{thrust})$}
+\centering\fig{gal_feat_lambda_thrust_cos.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $\cos\angle(\Lambda,\ \mathrm{thrust})$}
+\centering\fig{gal_featflav_lambda_thrust_cos.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $\cos\angle(\gamma,\ \mathrm{thrust})$}
+\centering\fig{gal_feat_gamma_thrust_cos.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $\cos\angle(\gamma,\ \mathrm{thrust})$}
+\centering\fig{gal_featflav_gamma_thrust_cos.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Photon isolation: $\sum E$ in $\Delta R<0.2$ / $E_\gamma$}
+\centering\fig{gal_feat_iso_R02_all_energy_over_gamma_E.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Photon isolation: $\sum E$ in $\Delta R<0.2$ / $E_\gamma$}
+\centering\fig{gal_featflav_iso_R02_all_energy_over_gamma_E.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Photon isolation: particles in $\Delta R<0.2$}
+\centering\fig{gal_feat_iso_R02_all_n.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Photon isolation: particles in $\Delta R<0.2$}
+\centering\fig{gal_featflav_iso_R02_all_n.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $\Lambda$ isolation: charged $\sum E$ in $\Delta R<0.2$ / $E_\Lambda$}
+\centering\fig{gal_feat_lambda0_iso_R02_charged_energy_over_lambda_E.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $\Lambda$ isolation: charged $\sum E$ in $\Delta R<0.2$ / $E_\Lambda$}
+\centering\fig{gal_featflav_lambda0_iso_R02_charged_energy_over_lambda_E.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: $\Lambda$ isolation: charged particles in $\Delta R<0.2$}
+\centering\fig{gal_feat_lambda0_iso_R02_charged_n.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: $\Lambda$ isolation: charged particles in $\Delta R<0.2$}
+\centering\fig{gal_featflav_lambda0_iso_R02_charged_n.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Flavour-tag b score, candidate jet}
+\centering\fig{gal_feat_ft_B_associated.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Flavour-tag b score, candidate jet}
+\centering\fig{gal_featflav_ft_B_associated.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Flavour-tag b score, max. other jet}
+\centering\fig{gal_feat_ft_B_other.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Flavour-tag b score, max. other jet}
+\centering\fig{gal_featflav_ft_B_other.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Flavour-tag c score, candidate jet}
+\centering\fig{gal_feat_ft_C_associated.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Flavour-tag c score, candidate jet}
+\centering\fig{gal_featflav_ft_C_associated.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Flavour-tag c score, max. other jet}
+\centering\fig{gal_feat_ft_C_other.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Flavour-tag c score, max. other jet}
+\centering\fig{gal_featflav_ft_C_other.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Flavour-tag s score, candidate jet}
+\centering\fig{gal_feat_ft_S_associated.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Flavour-tag s score, candidate jet}
+\centering\fig{gal_featflav_ft_S_associated.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Flavour-tag s score, max. other jet}
+\centering\fig{gal_feat_ft_S_other.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Flavour-tag s score, max. other jet}
+\centering\fig{gal_featflav_ft_S_other.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Flavour-tag q score, candidate jet}
+\centering\fig{gal_feat_ft_Q_associated.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Flavour-tag q score, candidate jet}
+\centering\fig{gal_featflav_ft_Q_associated.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Flavour-tag q score, max. other jet}
+\centering\fig{gal_feat_ft_Q_other.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Flavour-tag q score, max. other jet}
+\centering\fig{gal_featflav_ft_Q_other.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Flavour-tag g score, candidate jet}
+\centering\fig{gal_feat_ft_G_associated.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Flavour-tag g score, candidate jet}
+\centering\fig{gal_featflav_ft_G_associated.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input: Flavour-tag g score, max. other jet}
+\centering\fig{gal_feat_ft_G_other.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (BDT): BDT input per flavour: Flavour-tag g score, max. other jet}
+\centering\fig{gal_featflav_ft_G_other.png}{0.74}
+\tinyref{Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Score scan: baseline}
+\centering\fig{gal_sel_baseline_scan.png}{0.74}
+\tinyref{FoM and expected yields in $5.4<m(p\pi\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\Delta m(p\pi)|\leq12.5$ MeV); validation chooses, test quotes; $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down: baseline}
+\centering\fig{gal_sel_baseline_mass_feeddown.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. $\Lambda\eta$/$\Lambda\pi^0$ feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq12.5$ MeV); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down (log): baseline}
+\centering\fig{gal_sel_baseline_mass_feeddown_log.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq12.5$ MeV); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass, $Z\to q\bar q$ only: baseline}
+\centering\fig{gal_sel_baseline_mass_zqq.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq12.5$ MeV); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): $\cos\theta_p$ in the window: baseline}
+\centering\fig{gal_sel_baseline_costhetap_feeddown.png}{0.74}
+\tinyref{reconstructed $\cos\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq12.5$ MeV); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Score scan: lambda3}
+\centering\fig{gal_sel_lambda3_scan.png}{0.74}
+\tinyref{FoM and expected yields in $5.4<m(p\pi\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\Delta m(p\pi)|\leq3$ MeV); validation chooses, test quotes; $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down: lambda3}
+\centering\fig{gal_sel_lambda3_mass_feeddown.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. $\Lambda\eta$/$\Lambda\pi^0$ feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down (log): lambda3}
+\centering\fig{gal_sel_lambda3_mass_feeddown_log.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass, $Z\to q\bar q$ only: lambda3}
+\centering\fig{gal_sel_lambda3_mass_zqq.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): $\cos\theta_p$ in the window: lambda3}
+\centering\fig{gal_sel_lambda3_costhetap_feeddown.png}{0.74}
+\tinyref{reconstructed $\cos\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Score scan: lambda3\_arm\_narrow}
+\centering\fig{gal_sel_lambda3_arm_narrow_scan.png}{0.74}
+\tinyref{FoM and expected yields in $5.4<m(p\pi\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$ veto); validation chooses, test quotes; $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down: lambda3\_arm\_narrow}
+\centering\fig{gal_sel_lambda3_arm_narrow_mass_feeddown.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. $\Lambda\eta$/$\Lambda\pi^0$ feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down (log): lambda3\_arm\_narrow}
+\centering\fig{gal_sel_lambda3_arm_narrow_mass_feeddown_log.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass, $Z\to q\bar q$ only: lambda3\_arm\_narrow}
+\centering\fig{gal_sel_lambda3_arm_narrow_mass_zqq.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): $\cos\theta_p$ in the window: lambda3\_arm\_narrow}
+\centering\fig{gal_sel_lambda3_arm_narrow_costhetap_feeddown.png}{0.74}
+\tinyref{reconstructed $\cos\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Score scan: lambda3\_arm\_broad}
+\centering\fig{gal_sel_lambda3_arm_broad_scan.png}{0.74}
+\tinyref{FoM and expected yields in $5.4<m(p\pi\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\Delta m(p\pi)|\leq3$ MeV, broad $K^0_S$ veto); validation chooses, test quotes; $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down: lambda3\_arm\_broad}
+\centering\fig{gal_sel_lambda3_arm_broad_mass_feeddown.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. $\Lambda\eta$/$\Lambda\pi^0$ feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, broad $K^0_S$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down (log): lambda3\_arm\_broad}
+\centering\fig{gal_sel_lambda3_arm_broad_mass_feeddown_log.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, broad $K^0_S$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass, $Z\to q\bar q$ only: lambda3\_arm\_broad}
+\centering\fig{gal_sel_lambda3_arm_broad_mass_zqq.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, broad $K^0_S$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): $\cos\theta_p$ in the window: lambda3\_arm\_broad}
+\centering\fig{gal_sel_lambda3_arm_broad_costhetap_feeddown.png}{0.74}
+\tinyref{reconstructed $\cos\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, broad $K^0_S$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Score scan: lambda3\_arm\_narrow\_pi0}
+\centering\fig{gal_sel_lambda3_arm_narrow_pi0_scan.png}{0.74}
+\tinyref{FoM and expected yields in $5.4<m(p\pi\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$ veto, $\pi^0$ veto); validation chooses, test quotes; $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down: lambda3\_arm\_narrow\_pi0}
+\centering\fig{gal_sel_lambda3_arm_narrow_pi0_mass_feeddown.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. $\Lambda\eta$/$\Lambda\pi^0$ feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$ veto, $\pi^0$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down (log): lambda3\_arm\_narrow\_pi0}
+\centering\fig{gal_sel_lambda3_arm_narrow_pi0_mass_feeddown_log.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$ veto, $\pi^0$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass, $Z\to q\bar q$ only: lambda3\_arm\_narrow\_pi0}
+\centering\fig{gal_sel_lambda3_arm_narrow_pi0_mass_zqq.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$ veto, $\pi^0$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): $\cos\theta_p$ in the window: lambda3\_arm\_narrow\_pi0}
+\centering\fig{gal_sel_lambda3_arm_narrow_pi0_costhetap_feeddown.png}{0.74}
+\tinyref{reconstructed $\cos\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$ veto, $\pi^0$ veto); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Score scan: lambda3\_arm\_narrow\_pi0eta}
+\centering\fig{gal_sel_lambda3_arm_narrow_pi0eta_scan.png}{0.74}
+\tinyref{FoM and expected yields in $5.4<m(p\pi\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$, $\pi^0$ and $\eta$ vetoes); validation chooses, test quotes; $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down: lambda3\_arm\_narrow\_pi0eta}
+\centering\fig{gal_sel_lambda3_arm_narrow_pi0eta_mass_feeddown.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. $\Lambda\eta$/$\Lambda\pi^0$ feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$, $\pi^0$ and $\eta$ vetoes); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass with feed-down (log): lambda3\_arm\_narrow\_pi0eta}
+\centering\fig{gal_sel_lambda3_arm_narrow_pi0eta_mass_feeddown_log.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$, $\pi^0$ and $\eta$ vetoes); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Mass, $Z\to q\bar q$ only: lambda3\_arm\_narrow\_pi0eta}
+\centering\fig{gal_sel_lambda3_arm_narrow_pi0eta_mass_zqq.png}{0.74}
+\tinyref{$m(p\pi\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$, $\pi^0$ and $\eta$ vetoes); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): $\cos\theta_p$ in the window: lambda3\_arm\_narrow\_pi0eta}
+\centering\fig{gal_sel_lambda3_arm_narrow_pi0eta_costhetap_feeddown.png}{0.74}
+\tinyref{reconstructed $\cos\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\Delta m(p\pi)|\leq3$ MeV, narrow $K^0_S$, $\pi^0$ and $\eta$ vetoes); trained samples from the test partition, $N_Z=6\times10^{12}$.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): $\Lambda$ mass after the BDT}
+\centering\fig{gal_sel_lambda_mass.png}{0.74}
+\tinyref{Vertex-fitted $m(p\pi)-m_\Lambda$ at score > 0.99684 within the Stage 1 $\pm12.5$ MeV window: signal, $\Lambda\pi^0$, $\Lambda\eta$ and Zqq background (score > 0.9); unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Armenteros plane: signal}
+\centering\fig{gal_sel_arm_signal.png}{0.74}
+\tinyref{Armenteros $\alpha$--$q_T$ of $\Lambda_b\to\Lambda\gamma$ truth-matched at score > 0.99684, $|\Delta m(p\pi)|\leq3$ MeV, before any $K^0_S$ veto; MC counts.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Armenteros plane: zbb}
+\centering\fig{gal_sel_arm_zbb.png}{0.74}
+\tinyref{Armenteros $\alpha$--$q_T$ of $Z\to b\bar b$ non-matched at score > 0.9, $|\Delta m(p\pi)|\leq3$ MeV, before any $K^0_S$ veto; MC counts.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Armenteros plane: lambda\_eta}
+\centering\fig{gal_sel_arm_lambda_eta.png}{0.74}
+\tinyref{Armenteros $\alpha$--$q_T$ of $\Lambda_b\to\Lambda\eta$ (all selected) at score > 0.99684, $|\Delta m(p\pi)|\leq3$ MeV, before any $K^0_S$ veto; MC counts.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): pi0 veto variable (log)}
+\centering\fig{gal_sel_veto_pi0_log.png}{0.74}
+\tinyref{Closest same-hemisphere photon-pair mass to $m_{\pi^0}$ for signal, $\Lambda\pi^0$, $\Lambda\eta$ (score > 0.99684) and Zqq background (score > 0.9), narrow $K^0_S$ veto applied; fraction of candidates, candidates without partner counted in the pass fraction.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): eta veto variable (log)}
+\centering\fig{gal_sel_veto_eta_log.png}{0.74}
+\tinyref{Closest same-hemisphere photon-pair mass to $m_\eta$ for signal, $\Lambda\pi^0$, $\Lambda\eta$ (score > 0.99684) and Zqq background (score > 0.9), narrow $K^0_S$ veto applied; fraction of candidates, candidates without partner counted in the pass fraction.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Photon-partner multiplicity}
+\centering\fig{gal_sel_n_partners.png}{0.74}
+\tinyref{Number of same-hemisphere photon partners of the signal photon, baseline selection (background at score > 0.9); unit-normalised.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Residual background composition}
+\centering\fig{gal_sel_residual_categories.png}{0.74}
+\tinyref{Truth categories of the non-matched Zbb/Zcc/Zss candidates at the baseline (validation + test, 224 MC), expected yields for $N_Z=6\times10^{12}$; numbers are MC counts.}
+\end{frame}
+
+\begin{frame}{Gallery (selection): Residual background: photon and $\Lambda$ parents}
+\centering\fig{gal_sel_residual_parents.png}{0.74}
+\tinyref{PDG parent of the chosen photon and of the $p\pi^-$ pair for the 224 non-matched baseline background MC candidates (validation + test, 4.7--6.5 GeV); MC counts.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: a082\_A}
+\centering\fig{gal_toy_set_a082_A.png}{0.74}
+\tinyref{64 toys (DSCB, alpha\_gen 0.82, lambda3\_arm\_narrow): $\sigma$($\alpha\gamma$) = 0.0042, pull width 1.06 $\pm$ 0.09; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: a082\_B}
+\centering\fig{gal_toy_set_a082_B.png}{0.74}
+\tinyref{64 toys (DSCB, alpha\_gen 0.82, lambda3\_arm\_narrow\_floatshapes): $\sigma$($\alpha\gamma$) = 0.0043, pull width 1.10 $\pm$ 0.10; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: agen0p0}
+\centering\fig{gal_toy_set_agen0p0.png}{0.74}
+\tinyref{64 toys (alphagen 0p0): $\sigma$($\alpha\gamma$) = 0.0044, pull width 0.98 $\pm$ 0.09; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: agen0p5}
+\centering\fig{gal_toy_set_agen0p5.png}{0.74}
+\tinyref{64 toys (alphagen 0p5): $\sigma$($\alpha\gamma$) = 0.0043, pull width 0.95 $\pm$ 0.08; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: agen1p0}
+\centering\fig{gal_toy_set_agen1p0.png}{0.74}
+\tinyref{64 toys (alphagen 1p0): $\sigma$($\alpha\gamma$) = 0.0040, pull width 0.99 $\pm$ 0.09; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: nscale0p25}
+\centering\fig{gal_toy_set_nscale0p25.png}{0.74}
+\tinyref{64 toys (nscale 0p25): $\sigma$($\alpha\gamma$) = 0.0084, pull width 0.96 $\pm$ 0.09; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: nscale0p5}
+\centering\fig{gal_toy_set_nscale0p5.png}{0.74}
+\tinyref{64 toys (nscale 0p5): $\sigma$($\alpha\gamma$) = 0.0059, pull width 1.01 $\pm$ 0.09; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: nscale1p5}
+\centering\fig{gal_toy_set_nscale1p5.png}{0.74}
+\tinyref{64 toys (nscale 1p5): $\sigma$($\alpha\gamma$) = 0.0034, pull width 0.98 $\pm$ 0.09; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: nscale2}
+\centering\fig{gal_toy_set_nscale2.png}{0.74}
+\tinyref{64 toys (nscale 2): $\sigma$($\alpha\gamma$) = 0.0030, pull width 1.12 $\pm$ 0.10; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: gauss\_baseline}
+\centering\fig{gal_toy_set_gauss_baseline.png}{0.74}
+\tinyref{64 toys (gaussian, baseline): $\sigma$($\alpha\gamma$) = 0.0056, pull width 1.20 $\pm$ 0.11; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: gauss\_lambda3}
+\centering\fig{gal_toy_set_gauss_lambda3.png}{0.74}
+\tinyref{64 toys (gaussian, lambda3): $\sigma$($\alpha\gamma$) = 0.0043, pull width 0.86 $\pm$ 0.08; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: gauss\_lambda3\_arm\_narrow}
+\centering\fig{gal_toy_set_gauss_lambda3_arm_narrow.png}{0.74}
+\tinyref{64 toys (Gaussian signal, $\Lambda\pm$3 MeV + narrow Armenteros): $\sigma$($\alpha\gamma$) = 0.0040, pull width 1.08 $\pm$ 0.10; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: gauss\_lambda3\_arm\_broad}
+\centering\fig{gal_toy_set_gauss_lambda3_arm_broad.png}{0.74}
+\tinyref{64 toys (gaussian, lambda3\_arm\_broad): $\sigma$($\alpha\gamma$) = 0.0043, pull width 0.90 $\pm$ 0.08; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: gauss\_lambda3\_arm\_narrow\_pi0}
+\centering\fig{gal_toy_set_gauss_lambda3_arm_narrow_pi0.png}{0.74}
+\tinyref{64 toys (gaussian, lambda3\_arm\_narrow\_pi0): $\sigma$($\alpha\gamma$) = 0.0040, pull width 0.98 $\pm$ 0.09; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: gauss\_lambda3\_arm\_narrow\_pi0eta}
+\centering\fig{gal_toy_set_gauss_lambda3_arm_narrow_pi0eta.png}{0.74}
+\tinyref{64 toys (gaussian, lambda3\_arm\_narrow\_pi0eta): $\sigma$($\alpha\gamma$) = 0.0043, pull width 1.02 $\pm$ 0.09; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: gauss\_accflat}
+\centering\fig{gal_toy_set_gauss_accflat.png}{0.74}
+\tinyref{64 toys (lambda3\_arm\_narrow\_accflat): $\sigma$($\alpha\gamma$) = 0.0042, pull width 1.22 $\pm$ 0.11; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: gauss\_acclambda3}
+\centering\fig{gal_toy_set_gauss_acclambda3.png}{0.74}
+\tinyref{64 toys (lambda3\_arm\_narrow\_acclambda3): $\sigma$($\alpha\gamma$) = 0.0041, pull width 1.00 $\pm$ 0.09; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Toys: dscb\_a1}
+\centering\fig{gal_toy_set_dscb_a1.png}{0.74}
+\tinyref{64 toys (dscb, lambda3\_arm\_narrow): $\sigma$($\alpha\gamma$) = 0.0040, pull width 0.99 $\pm$ 0.09; slope pulls from the macro tree.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): $\sigma$($\alpha\gamma$) for every toy configuration}
+\centering\fig{gal_toy_sigma_by_scenario.png}{0.74}
+\tinyref{Mean fit error (filled) and RMS of fitted values (open) for the selection scenarios (Gaussian, $\alpha\gamma$ = 1), the acceptance variants and the DSCB configurations.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): Precision and bias vs generated $\alpha\gamma$}
+\centering\fig{gal_toy_sigma_vs_alphagen.png}{0.74}
+\tinyref{$\sigma$($\alpha\gamma$) falls from 0.0044 at $\alpha\gamma$ = 0 to 0.0040 at $\alpha\gamma$ = 1; no bias at any generated value.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): $\Lambda\eta$ feed-down toys: fitted $\alpha\gamma$ and pulls}
+\centering\fig{gal_toy_feeddown_alpha.png}{0.74}
+\tinyref{Ignoring $\Lambda\eta$ shifts $\alpha\gamma$ by -0.0503; with the $\Lambda\eta$ component (free, fixed, or generated from the 2D MC histogram) the pulls are unbiased.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): $\Lambda\eta$ feed-down toys: fitted $\Lambda\eta$ fraction}
+\centering\fig{gal_toy_feeddown_feta.png}{0.74}
+\tinyref{f\_$\eta$ is recovered without bias (pull +0.05 / 0.96); its fitted-value correlation with $\alpha\gamma$ is +0.18.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): PHSP acceptance: baseline}
+\centering\fig{gal_toy_acc_baseline.png}{0.74}
+\tinyref{Legendre-4 acceptance fit to selected PHSP reconstructed cos $\theta$p (479,851 candidates), scenario baseline.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): HELAMP closure: baseline}
+\centering\fig{gal_toy_closure_baseline.png}{0.74}
+\tinyref{HELAMP signal fitted with that acceptance: $\alpha\gamma$ = 0.8486 $\pm$ 0.0034 (expected 0.852), scenario baseline.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): PHSP acceptance: lambda3}
+\centering\fig{gal_toy_acc_lambda3.png}{0.74}
+\tinyref{Legendre-4 acceptance fit to selected PHSP reconstructed cos $\theta$p (463,643 candidates), scenario lambda3.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): HELAMP closure: lambda3}
+\centering\fig{gal_toy_closure_lambda3.png}{0.74}
+\tinyref{HELAMP signal fitted with that acceptance: $\alpha\gamma$ = 0.8504 $\pm$ 0.0034 (expected 0.852), scenario lambda3.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): PHSP acceptance: lambda3\_arm\_narrow}
+\centering\fig{gal_toy_acc_lambda3_arm_narrow.png}{0.74}
+\tinyref{Legendre-4 acceptance fit to selected PHSP reconstructed cos $\theta$p (401,317 candidates), scenario lambda3\_arm\_narrow.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): HELAMP closure: lambda3\_arm\_narrow}
+\centering\fig{gal_toy_closure_lambda3_arm_narrow.png}{0.74}
+\tinyref{HELAMP signal fitted with that acceptance: $\alpha\gamma$ = 0.8503 $\pm$ 0.0036 (expected 0.852), scenario lambda3\_arm\_narrow.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): PHSP acceptance: lambda3\_arm\_broad}
+\centering\fig{gal_toy_acc_lambda3_arm_broad.png}{0.74}
+\tinyref{Legendre-4 acceptance fit to selected PHSP reconstructed cos $\theta$p (326,360 candidates), scenario lambda3\_arm\_broad.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): HELAMP closure: lambda3\_arm\_broad}
+\centering\fig{gal_toy_closure_lambda3_arm_broad.png}{0.74}
+\tinyref{HELAMP signal fitted with that acceptance: $\alpha\gamma$ = 0.8508 $\pm$ 0.0038 (expected 0.852), scenario lambda3\_arm\_broad.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): PHSP acceptance: lambda3\_arm\_narrow\_pi0}
+\centering\fig{gal_toy_acc_lambda3_arm_narrow_pi0.png}{0.74}
+\tinyref{Legendre-4 acceptance fit to selected PHSP reconstructed cos $\theta$p (390,943 candidates), scenario lambda3\_arm\_narrow\_pi0.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): HELAMP closure: lambda3\_arm\_narrow\_pi0}
+\centering\fig{gal_toy_closure_lambda3_arm_narrow_pi0.png}{0.74}
+\tinyref{HELAMP signal fitted with that acceptance: $\alpha\gamma$ = 0.8501 $\pm$ 0.0036 (expected 0.852), scenario lambda3\_arm\_narrow\_pi0.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): PHSP acceptance: lambda3\_arm\_narrow\_pi0eta}
+\centering\fig{gal_toy_acc_lambda3_arm_narrow_pi0eta.png}{0.74}
+\tinyref{Legendre-4 acceptance fit to selected PHSP reconstructed cos $\theta$p (320,366 candidates), scenario lambda3\_arm\_narrow\_pi0eta.}
+\end{frame}
+
+\begin{frame}{Gallery (toys and fit): HELAMP closure: lambda3\_arm\_narrow\_pi0eta}
+\centering\fig{gal_toy_closure_lambda3_arm_narrow_pi0eta.png}{0.74}
+\tinyref{HELAMP signal fitted with that acceptance: $\alpha\gamma$ = 0.8497 $\pm$ 0.0040 (expected 0.852), scenario lambda3\_arm\_narrow\_pi0eta.}
+\end{frame}
+
+\end{document}

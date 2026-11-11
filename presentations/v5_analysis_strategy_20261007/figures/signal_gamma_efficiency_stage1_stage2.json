@@ -1,0 +1,38 @@
+{
+  "definition": "Event-level efficiency: eventsSelected / eventsProcessed at Stage 1; cumulative Stage 2: events_out / eventsProcessed. The eta and pi0 samples are forced feed-down controls.",
+  "score_cut": 0.4,
+  "samples": {
+    "signal_physics": {
+      "generated_events": 1000000,
+      "stage1_selected_events": 560132,
+      "stage2_output_events": 556382,
+      "stage1_event_efficiency": 0.560132,
+      "stage2_conditional_event_efficiency": 0.9933051495004749,
+      "stage2_cumulative_event_efficiency": 0.556382
+    },
+    "signal_phsp": {
+      "generated_events": 1000000,
+      "stage1_selected_events": 556881,
+      "stage2_output_events": 553127,
+      "stage1_event_efficiency": 0.556881,
+      "stage2_conditional_event_efficiency": 0.9932588829570411,
+      "stage2_cumulative_event_efficiency": 0.553127
+    },
+    "lambda_eta": {
+      "generated_events": 1000000,
+      "stage1_selected_events": 406381,
+      "stage2_output_events": 397202,
+      "stage1_event_efficiency": 0.406381,
+      "stage2_conditional_event_efficiency": 0.9774128219577195,
+      "stage2_cumulative_event_efficiency": 0.397202
+    },
+    "lambda_pi0": {
+      "generated_events": 1000000,
+      "stage1_selected_events": 433280,
+      "stage2_output_events": 422202,
+      "stage1_event_efficiency": 0.43328,
+      "stage2_conditional_event_efficiency": 0.9744322378138848,
+      "stage2_cumulative_event_efficiency": 0.422202
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "input": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/analysis/studies/pointing_trial_v4_10000/signal_physics_first10000_candidates.parquet",
+  "output_parquet": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/docs/data/stage1_v4_pointing_truth_anchor_resolution_scan_10000events/signal_stage1_pointing_scan.parquet",
+  "plot": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/docs/data/stage1_v4_pointing_truth_anchor_resolution_scan_10000events/signal_pointing_resolution_scan.png",
+  "namespace": "stage1_v4_signal_first10000_events",
+  "input_sha256": "c4f0103c0b5c1198e8cd50b59042b687ae423fd8ce8c05efbb3497f9183c12cd",
+  "scan_script_sha256": "c927a1860117a40dee8391c87a540890620dfbad8215710dee619428a34b9188",
+  "smearing_module_sha256": "e02b6486f1eab7cf13489f4bdded98e0a098702c73c7b3f346072ba69655141b",
+  "geometry_module_sha256": "148382c98cc09dead6c18b6f038681474d637ae421c8204d1d63a618d571f3c3",
+  "seed": 20261005,
+  "anchor": "truth",
+  "anchor_definition": "ideal effective-surface hit projected from generated photon vertex and momentum",
+  "smeared_direction": "matched truth momentum plus paired tangent-plane Gaussian smear",
+  "sigma_mrad_per_component": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0
+  ],
+  "candidate_rows": 5604,
+  "input_events_processed": 10000,
+  "selection_stage": "after Stage 1",
+  "input_candidate_rows_before_truth_label_filter": 6139,
+  "truth_matched_candidate_rows": 5604,
+  "all_scanned_rows_truth_matched": true,
+  "valid_pointing_rows": 5604,
+  "baseline_ip3d_median_mm": 0.18665829425705532,
+  "baseline_ip3d_q16_q84_mm": [
+    0.050031656253929926,
+    0.43629406080338917
+  ],
+  "truth_line_ip3d_median_mm": 0.21065625635759933,
+  "truth_line_ip3d_q16_q84_mm": [
+    0.04452581328294405,
+    0.7258936351573182
+  ],
+  "photon_production_displacement_3d_q16_median_q84_mm": [
+    0.37198182008815306,
+    1.5995017151336257,
+    4.432651737020681
+  ],
+  "photon_production_displacement_xy_q16_median_q84_mm": [
+    0.2463035552566155,
+    1.1086322605530152,
+    3.3332874248059494
+  ],
+  "scan_ip3d_quantiles_mm": {
+    "0.1": {
+      "q16": 0.20430692181673185,
+      "median": 0.4337357937911337,
+      "q84": 0.8906990323707338
+    },
+    "0.2": {
+      "q16": 0.3592156185824484,
+      "median": 0.7332457074205969,
+      "q84": 1.2909564534460967
+    },
+    "0.3": {
+      "q16": 0.507897222250937,
+      "median": 1.0325794461402182,
+      "q84": 1.7562875243577312
+    },
+    "0.4": {
+      "q16": 0.6581323302995508,
+      "median": 1.3335253403108709,
+      "q84": 2.251521622306204
+    },
+    "0.5": {
+      "q16": 0.8141060510558014,
+      "median": 1.6356077773136128,
+      "q84": 2.7458411984562434
+    },
+    "0.6": {
+      "q16": 0.964228882687224,
+      "median": 1.9430029312330441,
+      "q84": 3.226752277859018
+    },
+    "0.7": {
+      "q16": 1.1234236282863612,
+      "median": 2.25023958438039,
+      "q84": 3.7333139918859306
+    },
+    "0.8": {
+      "q16": 1.2814420193363054,
+      "median": 2.559004596164555,
+      "q84": 4.238124172419119
+    },
+    "0.9": {
+      "q16": 1.4451188408649038,
+      "median": 2.870270978489099,
+      "q84": 4.735439430832298
+    },
+    "1.0": {
+      "q16": 1.5966019995683056,
+      "median": 3.174444495434403,
+      "q84": 5.239271542220462
+    },
+    "1.1": {
+      "q16": 1.757410278828194,
+      "median": 3.489157317739232,
+      "q84": 5.745076701735796
+    },
+    "1.2": {
+      "q16": 1.9164084381209179,
+      "median": 3.799931908280647,
+      "q84": 6.246724037971383
+    },
+    "1.3": {
+      "q16": 2.0650856939165547,
+      "median": 4.0952855246202855,
+      "q84": 6.74392244062062
+    },
+    "1.4": {
+      "q16": 2.2107731335216587,
+      "median": 4.404082728504516,
+      "q84": 7.262574919970876
+    },
+    "1.5": {
+      "q16": 2.3585043695008157,
+      "median": 4.713982477733346,
+      "q84": 7.769524670112204
+    },
+    "1.6": {
+      "q16": 2.5164109572858484,
+      "median": 5.021332901602454,
+      "q84": 8.283104514697307
+    },
+    "1.7": {
+      "q16": 2.66647815890631,
+      "median": 5.34051388394111,
+      "q84": 8.794167388378504
+    },
+    "1.8": {
+      "q16": 2.8100011181393367,
+      "median": 5.65569916570702,
+      "q84": 9.302905063965753
+    },
+    "1.9": {
+      "q16": 2.965984503000081,
+      "median": 5.971364254531441,
+      "q84": 9.806623305503086
+    },
+    "2.0": {
+      "q16": 3.1200359968827143,
+      "median": 6.280002474594378,
+      "q84": 10.321495836629179
+    }
+  },
+  "interpretation_limit": "Conditional distribution of reconstructed truth-matched signal candidates. Truth is used only for diagnostic grouping, generated-line closure, and emulated direction. The truth-ray anchor is an ideal geometry control, not a measurement. This is not an efficiency, background comparison, data observable, or detector significance."
+}

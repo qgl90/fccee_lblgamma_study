@@ -1,0 +1,292 @@
+[
+ {
+  "file": "gal_bdt_importance.png",
+  "title": "BDT feature importance",
+  "caption": "XGBoost gain importance of the 27 inputs of the frozen v5 model (model_complete/feature_importance.csv), grouped by type."
+ },
+ {
+  "file": "gal_bdt_overtraining.png",
+  "title": "BDT overtraining check",
+  "caption": "Frozen-model score of truth-matched signal and weighted Zbb+Zcc+Zss for the training (30%) and test (35%) event partitions, each class unit-normalised."
+ },
+ {
+  "file": "gal_bdt_score_per_flavour.png",
+  "title": "BDT score per background flavour",
+  "caption": "Test-partition score of signal, Zbb, Zcc and Zss Stage 1 candidates, physically weighted and unit-normalised per sample."
+ },
+ {
+  "file": "gal_bdt_efficiency_vs_cut.png",
+  "title": "Candidate efficiency vs. BDT cut",
+  "caption": "Weighted candidate efficiency of score > cut on the test partition for signal and each background flavour; the chosen cut is marked."
+ },
+ {
+  "file": "gal_feat_gamma_energy.png",
+  "title": "BDT input: $E_\\gamma$ [GeV]",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_gamma_energy.png",
+  "title": "BDT input per flavour: $E_\\gamma$ [GeV]",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_gamma_eta.png",
+  "title": "BDT input: $\\eta_\\gamma$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_gamma_eta.png",
+  "title": "BDT input per flavour: $\\eta_\\gamma$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_lb_energy.png",
+  "title": "BDT input: $E(\\Lambda_b)$ [GeV]",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_lb_energy.png",
+  "title": "BDT input per flavour: $E(\\Lambda_b)$ [GeV]",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_lb_eta.png",
+  "title": "BDT input: $\\eta(\\Lambda_b)$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_lb_eta.png",
+  "title": "BDT input per flavour: $\\eta(\\Lambda_b)$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_pion_d0sig.png",
+  "title": "BDT input: $d_0(\\pi)/\\sigma_{d_0}$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_pion_d0sig.png",
+  "title": "BDT input per flavour: $d_0(\\pi)/\\sigma_{d_0}$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_proton_d0sig.png",
+  "title": "BDT input: $d_0(p)/\\sigma_{d_0}$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_proton_d0sig.png",
+  "title": "BDT input per flavour: $d_0(p)/\\sigma_{d_0}$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_lambda_d0sig_signed.png",
+  "title": "BDT input: signed $d_0(\\Lambda)/\\sigma_{d_0}$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_lambda_d0sig_signed.png",
+  "title": "BDT input per flavour: signed $d_0(\\Lambda)/\\sigma_{d_0}$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_lambda_flight_xyz.png",
+  "title": "BDT input: $\\Lambda$ flight distance PV$\\to$SV [mm]",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_lambda_flight_xyz.png",
+  "title": "BDT input per flavour: $\\Lambda$ flight distance PV$\\to$SV [mm]",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_lambda_p.png",
+  "title": "BDT input: $|\\vec p(\\Lambda)|$ [GeV]",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_lambda_p.png",
+  "title": "BDT input per flavour: $|\\vec p(\\Lambda)|$ [GeV]",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_deltaE.png",
+  "title": "BDT input: Candidate-hemisphere $\\Delta E$ [GeV]",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_deltaE.png",
+  "title": "BDT input per flavour: Candidate-hemisphere $\\Delta E$ [GeV]",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_deltaP.png",
+  "title": "BDT input: Candidate-hemisphere $|\\Delta\\vec p|$ [GeV]",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_deltaP.png",
+  "title": "BDT input per flavour: Candidate-hemisphere $|\\Delta\\vec p|$ [GeV]",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_lambda_thrust_cos.png",
+  "title": "BDT input: $\\cos\\angle(\\Lambda,\\ \\mathrm{thrust})$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_lambda_thrust_cos.png",
+  "title": "BDT input per flavour: $\\cos\\angle(\\Lambda,\\ \\mathrm{thrust})$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_gamma_thrust_cos.png",
+  "title": "BDT input: $\\cos\\angle(\\gamma,\\ \\mathrm{thrust})$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_gamma_thrust_cos.png",
+  "title": "BDT input per flavour: $\\cos\\angle(\\gamma,\\ \\mathrm{thrust})$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_iso_R02_all_energy_over_gamma_E.png",
+  "title": "BDT input: Photon isolation: $\\sum E$ in $\\Delta R<0.2$ / $E_\\gamma$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_iso_R02_all_energy_over_gamma_E.png",
+  "title": "BDT input per flavour: Photon isolation: $\\sum E$ in $\\Delta R<0.2$ / $E_\\gamma$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_iso_R02_all_n.png",
+  "title": "BDT input: Photon isolation: particles in $\\Delta R<0.2$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_iso_R02_all_n.png",
+  "title": "BDT input per flavour: Photon isolation: particles in $\\Delta R<0.2$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_lambda0_iso_R02_charged_energy_over_lambda_E.png",
+  "title": "BDT input: $\\Lambda$ isolation: charged $\\sum E$ in $\\Delta R<0.2$ / $E_\\Lambda$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_lambda0_iso_R02_charged_energy_over_lambda_E.png",
+  "title": "BDT input per flavour: $\\Lambda$ isolation: charged $\\sum E$ in $\\Delta R<0.2$ / $E_\\Lambda$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_lambda0_iso_R02_charged_n.png",
+  "title": "BDT input: $\\Lambda$ isolation: charged particles in $\\Delta R<0.2$",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_lambda0_iso_R02_charged_n.png",
+  "title": "BDT input per flavour: $\\Lambda$ isolation: charged particles in $\\Delta R<0.2$",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_ft_B_associated.png",
+  "title": "BDT input: Flavour-tag b score, candidate jet",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_ft_B_associated.png",
+  "title": "BDT input per flavour: Flavour-tag b score, candidate jet",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_ft_B_other.png",
+  "title": "BDT input: Flavour-tag b score, max. other jet",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_ft_B_other.png",
+  "title": "BDT input per flavour: Flavour-tag b score, max. other jet",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_ft_C_associated.png",
+  "title": "BDT input: Flavour-tag c score, candidate jet",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_ft_C_associated.png",
+  "title": "BDT input per flavour: Flavour-tag c score, candidate jet",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_ft_C_other.png",
+  "title": "BDT input: Flavour-tag c score, max. other jet",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_ft_C_other.png",
+  "title": "BDT input per flavour: Flavour-tag c score, max. other jet",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_ft_S_associated.png",
+  "title": "BDT input: Flavour-tag s score, candidate jet",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_ft_S_associated.png",
+  "title": "BDT input per flavour: Flavour-tag s score, candidate jet",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_ft_S_other.png",
+  "title": "BDT input: Flavour-tag s score, max. other jet",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_ft_S_other.png",
+  "title": "BDT input per flavour: Flavour-tag s score, max. other jet",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_ft_Q_associated.png",
+  "title": "BDT input: Flavour-tag q score, candidate jet",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_ft_Q_associated.png",
+  "title": "BDT input per flavour: Flavour-tag q score, candidate jet",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_ft_Q_other.png",
+  "title": "BDT input: Flavour-tag q score, max. other jet",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_ft_Q_other.png",
+  "title": "BDT input per flavour: Flavour-tag q score, max. other jet",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_ft_G_associated.png",
+  "title": "BDT input: Flavour-tag g score, candidate jet",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_ft_G_associated.png",
+  "title": "BDT input per flavour: Flavour-tag g score, candidate jet",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ },
+ {
+  "file": "gal_feat_ft_G_other.png",
+  "title": "BDT input: Flavour-tag g score, max. other jet",
+  "caption": "Stage 1 candidates before the BDT: truth-matched signal vs physically weighted Zbb+Zcc+Zss, unit-normalised."
+ },
+ {
+  "file": "gal_featflav_ft_G_other.png",
+  "title": "BDT input per flavour: Flavour-tag g score, max. other jet",
+  "caption": "Stage 1 candidates before the BDT: signal, Zbb, Zcc and Zss separately, each physically weighted and unit-normalised."
+ }
+]

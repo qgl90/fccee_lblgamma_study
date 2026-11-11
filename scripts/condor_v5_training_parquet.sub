@@ -1,0 +1,18 @@
+# One job per Stage-1 ROOT file; each produces one candidate-level Parquet shard.
+REPO_DIR = /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study
+
+universe = vanilla
+initialdir = $(REPO_DIR)
+executable = /usr/bin/bash
+arguments = $(REPO_DIR)/scripts/condor_v5_parquet_worker.sh $(sample) $(input_path) $(source_id) $(output_path)
+request_cpus = 4
+request_memory = 4 GB
+request_disk = 3 GB
+should_transfer_files = NO
+getenv = True
++JobFlavour = "longlunch"
++AccountingGroup = "group_u_FCC.local_gen"
+output = $(REPO_DIR)/outputs/logs/condor/v5_parquet/$(sample)_$(source_id).out
+error = $(REPO_DIR)/outputs/logs/condor/v5_parquet/$(sample)_$(source_id).err
+log = $(REPO_DIR)/outputs/logs/condor/v5_parquet/stage1_parquet.log
+queue sample, input_path, source_id, output_path from work/condor/v5_training_parquet.queue

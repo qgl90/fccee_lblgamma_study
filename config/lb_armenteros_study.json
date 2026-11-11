@@ -1,0 +1,13 @@
+{
+  "input_offline_scenario": "lambda5_pi0",
+  "veto_box": {
+    "abs_alpha_min": 0.70,
+    "abs_alpha_max": 0.75,
+    "qt_min_gev": 0.09,
+    "qt_max_gev": 0.11
+  },
+  "plot_range": {
+    "alpha": [-1.0, 1.0],
+    "qt_gev": [0.0, 0.30]
+  }
+}

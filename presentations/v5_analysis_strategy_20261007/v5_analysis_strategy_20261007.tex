@@ -1,0 +1,1004 @@
+% v5 analysis strategy and Stage 1 reconstruction/selection for Lb -> Lambda gamma at FCC-ee.
+% Numbers trace to the README source list; Stage 1 counts come from counts_20261007.json.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Boadilla}
+\usecolortheme{default}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{url}
+\usepackage{tikz}
+% Feature names in typewriter that may break after underscores.
+\ExplSyntaxOn
+\cs_generate_variant:Nn \tl_replace_all:Nnn {NV}
+\NewDocumentCommand{\fn}{m}{
+  \group_begin:
+  \tl_set:Nx \l_tmpa_tl {\tl_to_str:n {#1}}
+  \tl_replace_all:NVn \l_tmpa_tl \c_underscore_str {\_\allowbreak}
+  \texttt{\l_tmpa_tl}
+  \group_end:
+}
+\ExplSyntaxOff
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,decorations.pathmorphing,calc}
+\definecolor{navy}{HTML}{17365D}
+\definecolor{orange}{HTML}{D97931}
+\definecolor{teal}{HTML}{2A7F62}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{bg=navy!5}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\graphicspath{{figures/}}
+\newcommand{\tinyref}[1]{\vfill\par{\tiny\color{gray}#1}}
+\newcommand{\Lb}{\Lambda_b^0}
+\newcommand{\Lz}{\Lambda^0}
+\input{counts_20261007.tex}
+
+\title[$\Lb\to\Lz\gamma$ at FCC-ee: v5]{$\Lb\to\Lz\gamma$ sensitivity study at FCC-ee}
+\subtitle{Analysis strategy and v5 Stage 1 reconstruction and selection}
+\author{R.~Quagliani}
+\date{7 October 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \vspace{-0.4cm}
+  \begin{center}\small The 27-feature BDT is trained; Stage 2 has scored all 3,963 Stage 1 chunks with a storage preselection at BDT $>0.4$.\end{center}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Physics goal}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\begin{itemize}
+  \item Radiative $b\to s\gamma$ in a baryon: the $\Lz$ decay is self-analysing, so the photon helicity $\alpha_\gamma$ enters $\mathrm{d}\Gamma/\mathrm{d}\cos\theta_p\propto1-\alpha_\gamma\alpha_\Lambda\cos\theta_p$.
+  \item Fit observables: reconstructed $m(p\pi\gamma)$ and the helicity angle $\cos\theta_p$ (proton vs.\ $-\vec p_{\Lb}$ in the $\Lz$ rest frame; LHCb convention, arXiv:2111.10194), with charge sign $\pm1$.
+  \item FCC-ee Tera-$Z$: large boosted $b\bar b$ sample, clean events, long $\Lz$ flight, but a neutral photon and a soft displaced $p\pi$ pair.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\begin{block}{Produced signal (arithmetic)}
+\small
+$N_Z\,\mathcal{B}(Z\to b\bar b)\,2f_{\Lb}\,\mathcal{B}(\Lb\to\Lz\gamma)\,\mathcal{B}(\Lz\to p\pi)$\\[2pt]
+$=6\times10^{12}\cdot0.15\cdot2\cdot0.10\cdot7.1\times10^{-6}\cdot0.639$\\[2pt]
+$\approx 8.2\times10^{5}$ decays (both charges)
+\end{block}
+\small Before any acceptance or selection. $f_{\Lb}$ and BRs are the inputs in \url{config/stage1_v5_weighted_comparison.json}.
+\end{column}
+\end{columns}
+\tinyref{The goal of this study is a reconstructed-candidate sensitivity estimate with explicit efficiencies and per-flavour backgrounds, not a branching-fraction prediction.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Analysis strategy: separate, reproducible stages}
+\centering
+\begin{tikzpicture}[
+  node distance=0.35cm and 0.22cm,
+  box/.style={draw=navy,rounded corners,fill=navy!6,align=center,minimum height=1.25cm,text width=1.72cm,font=\scriptsize},
+  hot/.style={box,fill=orange!18,draw=orange},
+  arr/.style={-{Stealth[length=2mm]},thick,navy}]
+  \node[box] (gen) {\textbf{Stage 0}\\Pythia8 + EvtGen\\forced $\Lb$ decays};
+  \node[box,right=of gen] (del) {\textbf{Detector}\\Delphes IDEA\\EDM4hep};
+  \node[hot,right=of del] (s1) {\textbf{Stage 1}\\FCCAnalyses\\reco-only candidates};
+  \node[box,right=of s1] (tr) {\textbf{Truth labels}\\attached after\\candidate building};
+  \node[hot,right=of tr] (s2) {\textbf{Stage 2}\\offline region\\+ BDT};
+  \node[box,right=of s2] (fit) {\textbf{Sensitivity}\\$m$--$\cos\theta_p$\\fit / yields};
+  \foreach \a/\b in {gen/del,del/s1,s1/tr,tr/s2,s2/fit} \draw[arr] (\a) -- (\b);
+  \node[box,below=0.7cm of del,text width=3.0cm,fill=teal!8,draw=teal] (inc) {Winter2023 IDEA\\$Z\to b\bar b,\ c\bar c,\ s\bar s$};
+  \draw[arr,teal] (inc) -| (s1);
+\end{tikzpicture}
+
+\vspace{0.3cm}
+\begin{itemize}\small
+  \item Candidates are built from reconstructed particles, tracks, fitted PV/SV, selected photons and thrust only; MC truth is a \emph{label}, never an input selection.
+  \item Both charge conjugates throughout. Generated decays, input events, and candidates are counted separately; one candidate per row downstream (\texttt{event\_entry}, \texttt{candidate\_slot}).
+  \item Every change (card, config, veto, PV/SV assumption) is a named scenario compared to the unchanged baseline on the same events.
+\end{itemize}
+\tinyref{Workflow contract: docs/ANALYSIS\_WORKFLOW.md.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{How v5 relates to earlier iterations}
+\small
+\begin{tabular}{>{\bfseries}l p{0.80\textwidth}}
+\toprule
+v3 & Configured builder: both $p\pi$ mass hypotheses, fitted SV momenta, Rxy displacement baseline; later 3D-flight scenario (\texttt{lb\_reco\_preselection\_15mev\_45\_65\_3d}). First XGBoost on $Z\to b\bar b$; $Z\to c\bar c$/$s\bar s$ studied after the fact.\\
+v4 & Same v3-3D candidate selection; adds photon-pointing inputs for offline detector hypotheses.\\
+v5 & v4 chain with three changes:\par
+\quad(1) Stage 1 fitted-$\Lz$ window $\pm15\to\pm12.5$ MeV (was already the offline region);\par
+\quad(2) event gate: $\geq1$ candidate with $E(\Lb)\geq10.5$ GeV, applied before truth/observables/tagging;\par
+\quad(3) Weaver jet-flavour scores for two exclusive event jets, aligned to each candidate.\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3cm}
+\begin{block}{Why v5}
+The v3 study found the peak background after the BDT dominated by $Z\to s\bar s$, then $Z\to c\bar c$. The flavour of the jet opposite the candidate is an event-level handle on light-flavour backgrounds; v5 stores it for training and does not cut on it.
+\end{block}
+\tinyref{docs/agents/BDT\_ITERATIONS.md; docs/STAGE2\_V3\_FLAVOUR\_FEATURES\_2026-10-04.md; diff of config/lb\_reco\_preselection\_15mev\_45\_65\_3d.json vs config/lb\_reco\_v5\_training.json.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Samples processed with v5 Stage 1}
+\small
+\begin{tabular}{l l r r}
+\toprule
+Sample & Generator model & Generated events & Seeds \\
+\midrule
+\texttt{Lb2LambdaGammaPhysics} & HELAMP $\Lb\to\Lz\gamma$ (signal) & $100\times10$k & 72601--72700\\
+\texttt{Lb2LambdaGamma} & PHSP $\Lb\to\Lz\gamma$ (acceptance) & $100\times10$k & 72701--72800\\
+\texttt{Lb2LambdaEtaPhysics} & HELAMP $\Lb\to\Lz\eta(\gamma\gamma)$ & $100\times10$k & 72801--72900\\
+\texttt{Lb2LambdaPi0Physics} & HELAMP $\Lb\to\Lz\pi^0(\gamma\gamma)$ & $100\times10$k & 72901--73000\\
+\midrule
+$Z\to b\bar b$, $c\bar c$, $s\bar s$ & Winter2023 IDEA central production & see counts slide & --\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3cm}
+\begin{itemize}
+  \item Forced samples: one $\Lb$ forced to the named mode per event (conditional MC). Their counts are \emph{not} physical $Z\to b\bar b$ yields.
+  \item PHSP gives the angular acceptance denominator; HELAMP Physics gives the signal shape for training and the projection.
+  \item $\eta/\pi^0$ modes are reconstructed with the \emph{same one-photon} builder: partially reconstructed feed-down shapes.
+  \item Inclusive $Z$ samples supply combinatorial and misidentified backgrounds; each flavour is normalised separately.
+\end{itemize}
+\tinyref{config/lbgamma\_v5\_forced\_modes\_1m\_campaign.yaml; howto/lbgamma\_physics\_1m\_campaign.md; analysis/studies/analysis\_preselection\_v5.py.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Reconstruction topology}
+\centering
+\begin{tikzpicture}[scale=0.95,
+  trk/.style={thick,-{Stealth[length=2mm]}},
+  lab/.style={font=\scriptsize}]
+  \draw[gray!60,dashed] (-1.5,0) -- (11,0) node[right,lab,gray]{beam};
+  \draw[teal,thick,dash dot] (-1.5,-0.9) -- (10.5,2.9) node[right,lab,teal]{thrust axis};
+  \fill[navy] (0,0) circle (2.5pt);
+  \node[lab,navy,anchor=south east] at (-0.1,0.1) {PV (fitted, $\geq2$ tracks)};
+  \draw[navy,thick,densely dashed] (0,0) -- (2.0,0.9);
+  \node[lab,navy] at (0.8,0.75) {$\Lb$};
+  \draw[orange,thick,decorate,decoration={snake,amplitude=1.2pt,segment length=5pt}] (2.0,0.9) -- (7.2,3.6);
+  \node[orange,lab,anchor=west] at (7.3,3.65) {$\gamma$: \texttt{Photon\#0}, $E\geq2$ GeV};
+  \draw[navy,thick,densely dotted] (2.0,0.9) -- (6.0,1.5);
+  \node[lab,navy,anchor=north] at (4.4,1.05) {$\Lz$: $L_{xyz}\geq0.3$ mm, $L/\sigma\geq2$};
+  \fill[orange] (6.0,1.5) circle (2.5pt);
+  \node[lab,anchor=south] at (5.9,1.75) {SV: 2-track fit, $\chi^2\leq9$};
+  \draw[trk,navy] (6.0,1.5) -- (9.8,2.2) node[right,lab]{$h^+$};
+  \draw[trk,navy] (6.0,1.5) -- (9.3,0.55) node[right,lab]{$h^-$};
+  \node[lab,navy,anchor=west] at (7.2,-0.45) {$d_0/\sigma\geq3$; $p\pi$ or $\bar p\pi$ by closest mass};
+  \draw[trk,gray] (0,0) -- (-1.0,-0.8);
+  \draw[trk,gray] (0,0) -- (-1.3,-0.4);
+  \draw[trk,gray] (0,0) -- (-0.6,-1.0);
+  \node[lab,gray,anchor=north] at (-0.8,-1.05) {opposite jet};
+\end{tikzpicture}
+
+\vspace{0.2cm}
+\small Sketch, not to scale. The $\Lb$ vertex itself is not reconstructed (only one charged-track vertex exists); the photon is taken from the IP.
+\tinyref{Implementation: analysis/studies/lb\_candidate\_builder.h; photon four-vector is the measured Delphes photon momentum and energy.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Stage 1 (1/3): event prerequisites}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\small
+\begin{enumerate}
+  \item \textbf{Primary vertex}: \texttt{get\_PrimaryTracks} then \texttt{VertexFitter\_Tk(1,\ldots)} on \texttt{EFlowTrack\_1} with the beam-spot constraint used in the FCCAnalyses examples.
+  \item \textbf{Event filters} (reconstructed objects only):
+  \begin{itemize}
+    \item PV flagged primary, $\geq2$ tracks, finite position;
+    \item $\geq1$ photon in \texttt{Photon\#0} (type 22, neutral);
+    \item $\geq1$ positive and $\geq1$ negative track.
+  \end{itemize}
+  \item \textbf{Event thrust} from all reconstructed particles (candidate daughters included).
+\end{enumerate}
+\end{column}
+\begin{column}{0.41\textwidth}
+\begin{block}{Photon container}
+\small IDEA card \texttt{PhotonEfficiency}: $E\geq2$ GeV, $|\eta|\leq3$, 99\% efficiency. ECAL term $\sqrt{(0.005E)^2+(0.03\sqrt{E})^2+0.002^2}$.
+\end{block}
+\begin{block}{PV tracks removed}
+\small Tracks assigned to the PV are masked before any $\Lz$ pair is formed.
+\end{block}
+\end{column}
+\end{columns}
+\tinyref{analysis/studies/lb2lambda\_gamma\_baseline.py (build\_dataframe); analysis/studies/lb\_event\_selection.h; cards/card\_IDEA.tcl.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Stage 1 (2/3): $\Lz\to p\pi$ candidates}
+\small
+For every opposite-charge, non-PV track pair (no particle ID):
+\begin{enumerate}
+  \item Both tracks: transverse impact-parameter significance at the fitted PV, $d_0/\sigma_{d_0}\geq3$.
+  \item One two-track vertex fit, \texttt{VertexFitter\_Tk(2)}; masses use the \emph{fitted} momenta at the SV.
+  \item Vertex: not flagged primary, $\chi^2\leq9$, PV$\to$SV $L_{xyz}\geq0.3$ mm, 3D flight significance $\geq2$ (PV+SV covariance projected on the flight direction, all off-diagonal terms).
+  \item Mass assignment: test $p^+\pi^-$ and $\bar p^-\pi^+$; keep hypotheses in 0.7--1.3 GeV and choose the one closest to $m_{\Lz}=1.115683$ GeV.
+  \item Fitted $|m(p\pi)-m_{\Lz}|\leq12.5$ MeV.
+\end{enumerate}
+\begin{alertblock}{Not enabled}
+\small A $\pm0.15$ GeV raw (pre-fit) mass prefilter was tested on 200 events: it retained 73/129 (56.6\%) of shared-region signal candidates and was rejected.
+\end{alertblock}
+\tinyref{analysis/studies/lb\_candidate\_builder.h (fit\_pair, build\_impl); config/lb\_reco\_v5\_training.json; docs/STAGE1\_V5\_FLAVTAG\_SIGNAL\_PILOT\_2026-10-05.md.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Stage 1 (3/3): $\Lb\to\Lz\gamma$ candidates}
+\small
+\begin{enumerate}
+  \item Combine each accepted $\Lz$ with \emph{every} selected photon; all combinations kept (wrong photons included).
+  \item $4.5\leq m(p\pi\gamma)\leq6.5$ GeV.
+  \item Same thrust hemisphere: $\cos(\Lz,\hat T)\cdot\cos(\gamma,\hat T)>0$.
+  \item Drop events with no candidate. \textbf{v5 gate:} keep the event if $\geq1$ candidate has $E(\Lb)\geq10.5$ GeV; all candidates in a passing event are kept, and the candidate-level cut is applied offline.
+  \item Only then: truth annotation, offline observables, photon pointing, jet tagging.
+\end{enumerate}
+\begin{block}{Truth labelling (evaluation only)}
+\small Unique MC$\leftrightarrow$reco association; \texttt{lb\_truth\_matched} requires the correct $p/\pi$ hypothesis, both tracks from one $\Lz$ of matching sign, and that $\Lz$ and the photon from one $\Lb$ of the candidate's sign. Hypothesis and ancestry fields separate wrong combinations from true signal.
+\end{block}
+\tinyref{analysis/studies/lb2lambda\_gamma\_reco\_v5.py; analysis/studies/lb\_candidate\_truth.h. The gate saves downstream CPU; pair building and vertex fits still run for every event.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Stage 1 v5 selection at a glance}
+\centering\small
+\begin{tabular}{l l l}
+\toprule
+Step & Requirement & Level\\
+\midrule
+PV & primary, $\geq2$ tracks & event\\
+Objects & $\geq1$ \texttt{Photon\#0}; $\geq1$ track of each charge & event\\
+Tracks & not in PV; $d_0/\sigma\geq3$ (both) & pair\\
+SV fit & $\chi^2\leq9$; $L_{xyz}\geq0.3$ mm; $L_{xyz}/\sigma\geq2$ & pair\\
+$\Lz$ mass & closest hypothesis in 0.7--1.3 GeV; $|\Delta m|\leq12.5$ MeV & $\Lz$\\
+$\Lb$ mass & $4.5\leq m(p\pi\gamma)\leq6.5$ GeV & candidate\\
+Hemisphere & $\Lz$ and $\gamma$ on the same side of thrust axis & candidate\\
+Energy (v5) & $\geq1$ candidate with $E(\Lb)\geq10.5$ GeV & event\\
+Flavour tag & stored, \textbf{no cut} & --\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3cm}
+Offline pre-BDT region \texttt{lambda12p5\_lbE10p5\_same\_hemi\_all}: $|\Delta m(\Lz)|\leq12.5$ MeV and candidate $E(\Lb)\geq10.5$ GeV.
+\tinyref{config/lb\_reco\_v5\_training.json (SHA-256 c35ba612\ldots); config/lb\_offline\_selections.json.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Signal cutflow: where $\Lb\to\Lz\gamma$ decays are lost}
+\centering\scriptsize
+\begin{tabular}{l r r r}
+\toprule
+Stage (v5 builder order) & Decays & Cumulative & Conditional\\
+\midrule
+Generated $\Lb\to\Lz(p\pi)\gamma$ (both charges) & 10000 & 100\% & --\\
+Both charged tracks reconstructed & 7900 & 79.0\% & 79.0\%\\
+\quad + reconstructed direct photon & 7832 & 78.3\% & 99.1\%\\
+Photon in IDEA \texttt{Photon\#0} container & 7368 & 73.7\% & 94.1\%\\
+Valid PV, event tracks & 7243 & 72.4\% & 98.3\%\\
+Both tracks outside PV set & 7156 & 71.6\% & 98.8\%\\
+Both $d_0/\sigma\geq3$ & 6911 & 69.1\% & 96.6\%\\
+Valid SV fit & 6910 & 69.1\% & 100\%\\
+\textbf{SV $\chi^2\leq9$} & \textbf{5615} & \textbf{56.1\%} & \textbf{81.3\%}\\
+$L_{xyz}\geq0.3$ mm, $L_{xyz}/\sigma\geq2$ & 5614 & 56.1\% & 100\%\\
+$\Lz$ mass hypothesis, $|\Delta m(p\pi)|\leq12.5$ MeV & 5523 & 55.2\% & 98.4\%\\
+$4.5\leq m(p\pi\gamma)\leq6.5$ GeV, same hemisphere & 5465 & 54.6\% & 98.9\%\\
+$E(\Lb)\geq10.5$ GeV & 5437 & 54.4\% & 99.5\%\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.15cm}
+\raggedright\scriptsize
+\begin{itemize}
+  \item Denominator: generated direct decays, one per event in HELAMP chunk 0 (10\,000 events: 5045 $\Lb$, 4955 $\bar\Lb$). Final: 2748/5045 (54.5\%) and 2689/4955 (54.3\%). Statistical precision $\approx\pm0.5\%$.
+  \item Closure: the 5437 final events are \emph{exactly} the events in which the production Stage 1 tuple has a truth-matched candidate with $E\geq10.5$ GeV.
+  \item Full $10^6$-event sample: \textbf{55.0\%} (\SigMatchedRegion{} truth-matched candidates in the offline region). The 56.0\% Stage 1 event fraction also counts $\approx1\%$ of events selected only through wrong combinations.
+\end{itemize}
+\tinyref{Estimate from one 10k chunk. analysis/studies/lb2lambda\_gamma\_cutflow\_v5.py + lb\_signal\_cutflow\_v5.h (truth-gated diagnostic; candidates still built without truth), studies/reconstruction/audit\_signal\_losses\_v5.py. Config lb\_reco\_v5\_training.json.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{What drives the two main losses}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{v5_signal_losses_vs_lambda_decay_distance.png}
+\end{column}
+\begin{column}{0.42\textwidth}
+\scriptsize
+\textbf{Long $\Lz$ flight} (median generated PV$\to\Lz$ decay distance 0.67 m, transverse 0.46 m):
+\begin{itemize}
+  \item 19.6\% of $\Lz$ decay beyond 2 m; only 235/1963 keep both tracks and the photon. This is $\approx$80\% (1728/2168) of the loss at that stage.
+  \item Within 2 m, 92--97\% keep both tracks and the photon.
+\end{itemize}
+\textbf{SV $\chi^2\leq9$} loses 1295/6910 valid true vertices:
+\begin{itemize}
+  \item Median $\chi^2$ 0.82 but a long tail ($q_{90}\approx99$): 5884 pass $\chi^2\leq25$, 6221 pass $\leq100$.
+  \item Strongly distance dependent: keeps 97.8\% of valid true SVs within 0.3 m, 78\% at 0.3--0.5 m, 70.5--71\% beyond.
+  \item Final/generated: 0.76 ($<$0.3 m), 0.65 (0.3--0.5 m), 0.62 (0.5--1 m), 0.55 (1--2 m), 0.05 ($>$2 m).
+\end{itemize}
+\textbf{Observation, not yet understood}: whether the tail comes from daughters measured without vertex-detector hits needs a dedicated check. Loosening $\chi^2$ requires the background study first.
+\end{column}
+\end{columns}
+\tinyref{10\,000 generated decays; studies/reconstruction/plot\_v5\_signal\_losses\_vs\_radius.py (distance slices use bin centres). Earlier IDEA response study: proton match fraction 98.7\% (209--520 mm), 93.2\% (0.52--1.3 m), 45.2\% (1.3--3.2 m), 0 beyond (studies/resolutions/FINDINGS.md).}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Stored observables per candidate (no cut applied)}
+\small
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{itemize}
+  \item \textbf{Kinematics}: $E$, $p$ of $\Lb$, $p$, $\pi$, $\gamma$, $\Lz$; $m(p\pi\gamma)$, $\cos\theta_p$, sign.
+  \item \textbf{Displacement}: $d_0$ significances, $L_{xyz}$, flight significance, $\Lz$ trajectory IP to the PV.
+  \item \textbf{Topology}: $|\cos(\Lb,\hat T)|$; Armenteros $\alpha$, $q_T$.
+  \item \textbf{Isolation}: candidate-removed cones $R=0.2\ldots7.0$, all / charged / neutral; charged $d_0$ extrema.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{itemize}
+  \item \textbf{$Z$ closure}: candidate + opposite hemisphere vs.\ $(0,0,0,91.2)$ GeV ($\Delta E$, $\Delta p$).
+  \item \textbf{Diphoton partners}: same-hemisphere $\gamma\gamma$ masses $\to$ distances to $\pi^0$, $\eta$ for offline vetoes.
+  \item \textbf{Photon pointing} (v4): inputs for offline pointing hypotheses.
+  \item \textbf{Flavour tag} (v5): B/C/S/Q/G scores of the candidate's nearest jet and the other jet.
+\end{itemize}
+\end{column}
+\end{columns}
+\tinyref{27 of these enter the v5 BDT (feature table and distributions in the BDT section). studies/reconstruction/STAGE1\_OBSERVABLES.md; analysis/studies/lb\_candidate\_observables.h; docs/STAGE1\_V5\_FLAVTAG\_VARIABLES.md.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{v5 addition: event-jet flavour tagging}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\small
+\begin{itemize}
+  \item Cluster all reconstructed particles into 2 exclusive $ee$-$k_t$ jets.
+  \item Winter2023 Weaver model \texttt{fccee\_flavtagging\_edm4hep\_wc\_v1}: per-jet B, C, S, Q, G scores.
+  \item The reconstructed Stage 1 PV is supplied to the impact-parameter features (no MC PV).
+  \item Each candidate gets the nearest-jet (\texttt{\_associated}) and other-jet (\texttt{\_otherjet\_max}) score.
+  \item Physics idea: in signal the opposite jet is a $b$; in selected $Z\to s\bar s$/$c\bar c$ it is not.
+\end{itemize}
+\end{column}
+\begin{column}{0.41\textwidth}
+\begin{block}{Pilot (6k events per flavour)}
+\scriptsize
+Other-jet B $\geq0.8$ kept 506/572 direct signal events, 13/16 Zbb, 0/26 Zcc, 0/36 Zss.\\[2pt]
+Small denominators: not a rejection measurement, not a cut.
+\end{block}
+\begin{alertblock}{Caveats}
+\scriptsize Model trained with an MC PV; candidate daughters stay in the jets. Score calibration must be validated. Zbb combinatorics also have an opposite $b$ jet.
+\end{alertblock}
+\end{column}
+\end{columns}
+\tinyref{analysis/studies/flavour\_tagging\_v5.py; docs/STAGE1\_V5\_ZFLAVOUR\_PILOT\_2026-10-06.md; previous deck presentations/stage1\_v5\_flavtag\_pilot\_20261006/.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Stage 1 v5 output: events and candidates}
+\centering\scriptsize
+\begin{tabular}{l r r r r r}
+\toprule
+Sample & Files & Processed events & Selected events & Event fraction & Truth-matched cands.\\
+\midrule
+HELAMP $\Lz\gamma$ & \SigFiles & \SigProc & \SigSel & \SigFrac & \SigMatched\\
+PHSP $\Lz\gamma$ & \PhspFiles & \PhspProc & \PhspSel & \PhspFrac & \PhspMatched\\
+HELAMP $\Lz\eta$ & \EtaFiles & \EtaProc & \EtaSel & \EtaFrac & --\\
+HELAMP $\Lz\pi^0$ & \PiFiles & \PiProc & \PiSel & \PiFrac & --\\
+\midrule
+$Z\to b\bar b$ & \ZbbFiles/1200 & \ZbbProc & \ZbbSel & \ZbbFrac & --\\
+$Z\to c\bar c$ & \ZccFiles/1200 & \ZccProc & \ZccSel & \ZccFrac & --\\
+$Z\to s\bar s$ & \ZssFiles/1200 & \ZssProc & \ZssSel & \ZssFrac & --\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.25cm}
+\begin{itemize}\small
+  \item ``Selected event'' = at least one Stage 1 candidate and passing the $E(\Lb)$ gate. Event fraction = selected / processed (\emph{event} denominator).
+  \item Signal: \SigMatched{} truth-matched candidates out of \SigCands{} candidate rows; \SigMatchedRegion{} matched in the offline region.
+  \item Forced-mode fractions are conditional on one forced decay per event and are not physical rates.
+\end{itemize}
+\tinyref{EOS snapshot \CountsDate; Zbb, Zcc and Zss are complete (1200 chunks each). Counters summed from eventsProcessed/eventsSelected in every Stage 1 ROOT file: counts\_20261007.json.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{From Stage 1 to physical yields}
+\small
+Candidate-level weights used for plots and projections:
+\begin{align*}
+w_{Z\to q\bar q} &= \frac{N_Z\,\mathcal{B}(Z\to q\bar q)}{\sum \text{eventsProcessed}},\qquad
+w_{\rm sig} = \frac{N_Z\,\mathcal{B}(Z\to b\bar b)\,2f_{\Lb}\,\mathcal{B}(\Lb\to\Lz\gamma)\,\mathcal{B}(\Lz\to p\pi)}{\sum \text{eventsProcessed (Physics)}}
+\end{align*}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+  \item $N_Z=6\times10^{12}$; $\mathcal{B}(Z\to b\bar b)=0.15$, $c\bar c=0.1203$, $s\bar s=0.156$.
+  \item Signal: truth-matched candidates only; truth-matched candidates in inclusive samples are removed from the background.
+  \item Selected rows already include the Stage 1 efficiency; it is not applied twice.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{Normalisation caveats}
+\small
+$\mathcal{B}(Z\to s\bar s)$ uses the down-type average $(d\bar d+s\bar s+b\bar b)/3$; $Z\to d\bar d$ ($u\bar u$) not yet processed. $\eta/\pi^0$ feed-down needs its own BR scaling. Multiple candidates per event are separate rows.
+\end{alertblock}
+\end{column}
+\end{columns}
+\tinyref{howto/weighted\_stage1\_v5\_comparison.md; config/stage1\_v5\_weighted\_comparison.json (PDG 2025 Z listing).}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\section{v5 BDT}
+\begin{frame}{v5 BDT: training dataset and labels}
+\small
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{One row per Stage 1 candidate} (all v5 Stage 1 candidates; no further offline cut, $E(\Lb)$ enters as a feature):
+\begin{itemize}
+  \item \textbf{Signal} (label 1): truth-matched candidates of the forced HELAMP $\Lb\to\Lz\gamma$ sample.
+  \item \textbf{Background} (label 0): non-matched candidates of inclusive $Z\to b\bar b$, $c\bar c$, $s\bar s$.
+  \item Wrong combinations in the signal sample are in neither class.
+\end{itemize}
+\textbf{Event-level split}: hash of (sample, source file, \texttt{event\_entry}); 30\% train, 35\% validation, 35\% test, seed 314159. Candidates of one event never cross partitions.
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{block}{Production chain}
+\scriptsize
+\begin{enumerate}
+  \item Condor: one job per Stage 1 ROOT file $\to$ RDataFrame snapshot of the 27 features $\to$ unweighted Parquet shard + JSON with \texttt{eventsProcessed}.
+  \item Assemble all available shards, attach a per-sample weight.
+  \item Train XGBoost; export JSON and TMVA RBDT models.
+\end{enumerate}
+\end{block}
+\scriptsize Values $\leq-998$ or non-finite are stored as missing (NaN) and handled natively by XGBoost.
+\end{column}
+\end{columns}
+\tinyref{scripts/condor\_v5\_training\_parquet.sub; studies/reconstruction/\{extract\_v5\_chunk\_rdf, flatten\_v5\_snapshot\_to\_parquet, prepare\_v5\_bdt\_training\_from\_parquet, train\_v5\_weighted\_bdt\}.py.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Sample weighting: $Z\to b\bar b$, $c\bar c$, $s\bar s$ and signal}
+\small
+Every candidate of sample $k$ gets the same physical weight
+\[
+w_k=\frac{N_Z\,\mathcal{B}_k}{\sum_{\rm files\ used}\text{eventsProcessed}_k},\qquad
+\mathcal{B}_{\rm sig}=\mathcal{B}(Z\to b\bar b)\,2f_{\Lb}\,\mathcal{B}(\Lb\to\Lz\gamma)\,\mathcal{B}(\Lz\to p\pi)
+\]
+\centering\scriptsize
+\begin{tabular}{l r r r r r}
+\toprule
+Sample & $N_Z\mathcal{B}_k$ & Processed events & $w_k$ & Expected Stage 1 events & Share of bkg.\\
+\midrule
+$Z\to b\bar b$ & \ZbbNum & \ZbbProc & \ZbbWeight & \ZbbExpSel & \ZbbExpShare\\
+$Z\to c\bar c$ & \ZccNum & \ZccProc & \ZccWeight & \ZccExpSel & \ZccExpShare\\
+$Z\to s\bar s$ & \ZssNum & \ZssProc & \ZssWeight & \ZssExpSel & \ZssExpShare\\
+\midrule
+Signal (HELAMP) & \SigNum & \SigProc & \SigWeight & \SigExpSel & --\\
+\bottomrule
+\end{tabular}
+
+\raggedright\small
+\begin{itemize}
+  \item \textbf{In the loss}: weights are rescaled so that signal and background each sum to 0.5; inside the background the \emph{physical} Zbb:Zcc:Zss ratio is kept, so the classifier learns the expected mixture (Zss largest).
+  \item \textbf{For metrics and yields}: the unscaled physical weights $w_k$ (weighted AUC, ROC, expected candidates).
+\end{itemize}
+\tinyref{Table uses the full Stage 1 inventory of \CountsDate{}; the training uses only files with a Parquet shard, so its $w_k$ follow the same rule with its own denominator (prepared-dataset summary). $\mathcal{B}(Z\to s\bar s)=0.156$ is the down-type average.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{BDT input features (27)}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{tabular}{@{}l l@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Kinematics}}\\
+\texttt{gamma\_energy} & $E(\gamma)$\\
+\texttt{gamma\_eta} & $\eta(\gamma)$\\
+\texttt{lb\_energy} & $E(\Lb)$\\
+\texttt{lb\_eta} & $\eta(\Lb)$\\
+\texttt{lambda\_p} & $|\vec p(\Lz)|$ (fitted)\\
+\multicolumn{2}{@{}l}{\textbf{Displacement}}\\
+\texttt{proton\_d0sig}, \texttt{pion\_d0sig} & $d_0/\sigma_{d_0}$ at the PV\\
+\texttt{lambda\_d0sig\_signed} & signed $\Lz$-trajectory IP$/\sigma$ (xy)\\
+\texttt{lambda\_flight\_xyz} & PV--SV distance [mm]\\
+\multicolumn{2}{@{}l}{\textbf{Topology}}\\
+\texttt{lambda\_thrust\_cos} & $\cos(\Lz,\hat T)$\\
+\texttt{gamma\_thrust\_cos} & $\cos(\gamma,\hat T)$\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.50\linewidth} >{\raggedright\arraybackslash}p{0.46\linewidth}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{$Z$ closure}}\\
+\fn{deltaE}, \fn{deltaP} & $\Delta E$, $|\Delta\vec p|$ of cand.\ + opposite ROE vs.\ $(\vec 0,m_Z)$\\
+\multicolumn{2}{@{}l}{\textbf{Isolation ($\Delta R=0.2$, candidate removed)}}\\
+\fn{iso_R02_all_energy_over_gamma_E} & $\sum E/E_\gamma$ around $\gamma$\\
+\fn{iso_R02_all_n} & multiplicity around $\gamma$\\
+\fn{lambda0_iso_R02_charged_energy_over_lambda_E} & charged $\sum E/E_{\Lz}$ around $\Lz$\\
+\fn{lambda0_iso_R02_charged_n} & charged multiplicity around $\Lz$\\
+\multicolumn{2}{@{}l}{\textbf{Flavour tagging (10)}}\\
+\texttt{ft\_\{B,C,S,Q,G\}\_associated} & nearest-jet score\\
+\texttt{ft\_\{B,C,S,Q,G\}\_other} & other-jet score\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+
+\vspace{0.2cm}
+\small Not inputs: $m(p\pi\gamma)$, $m(p\pi)$, $\cos\theta_p$, truth, ancestry, event/candidate keys.
+\tinyref{Feature set \texttt{v5\_stage1\_user\_proposed\_27\_features}: FEATURES in studies/reconstruction/audit\_v5\_bdt\_features.py. No pruning; 1D AUCs and correlations are diagnostic only. This set differs from the 26-column \texttt{v5\_offline\_plus\_flavtag} in config/lb\_bdt\_features\_v5\_flavtag.json.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Classifier configuration and evaluation}
+\small
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\begin{block}{XGBoost}
+\scriptsize
+\begin{tabular}{@{}l l@{}}
+trees & $\leq900$, early stop 50 rounds\\
+depth & 3\\
+learning rate & 0.04\\
+row / column subsample & 0.8 / 0.85\\
+min child weight & 5\\
+objective & binary logistic, \texttt{hist}\\
+stopping metric & weighted validation AUC\\
+\end{tabular}
+\end{block}
+\end{column}
+\begin{column}{0.50\textwidth}
+\textbf{Outputs per training}
+\begin{itemize}\scriptsize
+  \item Weighted test ROC: combined background and each flavour separately (signal vs.\ Zbb, Zcc, Zss).
+  \item Test-score distributions in expected candidates.
+  \item Weighted feature correlations (signal, background mixture); gain importance.
+  \item Per-feature distributions with physical weights.
+\end{itemize}
+\textbf{Then}: fix a score on validation only, check once on test; $S/\sqrt{S+B_{bb}+B_{cc}+B_{ss}}$ in the peak; compare with v3 at matched signal efficiency; PHSP $\cos\theta_p$ acceptance.
+\end{column}
+\end{columns}
+\tinyref{studies/reconstruction/train\_v5\_weighted\_bdt.py; completed run in /tmp/rquaglia/v5\_bdt\_all\_20261007/model\_complete/ (32 threads).}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\newcommand{\featplot}[1]{%
+  \IfFileExists{figures/feat_#1.png}{%
+    \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{feat_#1.png}}{%
+    \fbox{\parbox[c][0.30\textheight][c]{0.9\linewidth}{\centering\scriptsize\fn{#1}\\[2pt]\color{gray}plot pending: BDT training output}}}}
+\newcommand{\featframe}[7]{%
+\begin{frame}{BDT inputs: #1}
+\centering
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}\centering\featplot{#2}\\[2pt]\featplot{#5}\end{column}
+\begin{column}{0.32\textwidth}\centering\featplot{#3}\\[2pt]\featplot{#6}\end{column}
+\begin{column}{0.32\textwidth}\centering\featplot{#4}\\[2pt]\featplot{#7}\end{column}
+\end{columns}
+\tinyref{Unit-normalised shapes: truth-matched HELAMP signal vs.\ the physically weighted Zbb+Zcc+Zss mixture, all candidates of the prepared training dataset (no BDT cut), 50 bins over the 0.5--99.5\% quantiles. Source: /tmp/rquaglia/v5\_bdt\_all\_20261007/feature\_comparisons/ (hashes in figures/).}
+\end{frame}}
+\newcommand{\blankfeat}{\phantom{x}}
+% Note: background candidates with E(Lb) < 10.5 GeV appear because the v5 gate keeps whole events.
+
+\featframe{kinematics}{gamma_energy}{gamma_eta}{lb_energy}{lb_eta}{lambda_p}{lambda_thrust_cos}
+\featframe{displacement and topology}{proton_d0sig}{pion_d0sig}{lambda_d0sig_signed}{lambda_flight_xyz}{gamma_thrust_cos}{deltaE}
+\featframe{$Z$ closure and isolation}{deltaP}{iso_R02_all_energy_over_gamma_E}{iso_R02_all_n}{lambda0_iso_R02_charged_energy_over_lambda_E}{lambda0_iso_R02_charged_n}{ft_B_associated}
+\featframe{flavour tagging (1/2)}{ft_C_associated}{ft_S_associated}{ft_Q_associated}{ft_G_associated}{ft_B_other}{ft_C_other}
+
+\begin{frame}{BDT inputs: flavour tagging (2/2)}
+\centering
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}\centering\featplot{ft_S_other}\end{column}
+\begin{column}{0.32\textwidth}\centering\featplot{ft_Q_other}\end{column}
+\begin{column}{0.32\textwidth}\centering\featplot{ft_G_other}\end{column}
+\end{columns}
+\vspace{0.3cm}
+\begin{block}{Reading the flavour scores}
+\small Opposite-jet scores separate $Z$ flavour (signal: opposite $b$ jet). They do not separate signal from $Z\to b\bar b$ combinatorics, which also have an opposite $b$; that rejection must come from the candidate-side features. The model was trained with an MC PV and the jets include the candidate daughters.
+\end{block}
+\tinyref{Pilot evidence: docs/STAGE1\_V5\_ZFLAVOUR\_PILOT\_2026-10-06.md.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\newcommand{\resultplot}[2]{%
+  \IfFileExists{figures/#1}{\includegraphics[width=\linewidth,height=#2\textheight,keepaspectratio]{#1}}{%
+    \fbox{\parbox[c][#2\textheight][c]{0.9\linewidth}{\centering\scriptsize\fn{#1}\\[2pt]\color{gray}pending: BDT training output}}}}
+%---------------------------------------------------------------------------
+\begin{frame}{v5 BDT: completed training}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\textbf{Dataset}: all-inventory prepared table, 6{,}928{,}901 candidates (shards used: 100 HELAMP signal, 1155 Zbb, 1184 Zcc, 1196 Zss).
+
+\vspace{3pt}
+\begin{tabular}{l r r r r}
+\toprule
+Split & Candidates & Signal & Background & Events\\
+\midrule
+train & 2{,}077{,}466 & 165{,}175 & 1{,}912{,}291 & 1{,}814{,}008\\
+validation & 2{,}423{,}878 & 192{,}935 & 2{,}230{,}943 & 2{,}117{,}222\\
+test & 2{,}427{,}557 & 191{,}865 & 2{,}235{,}692 & 2{,}119{,}400\\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\textbf{Fit}: XGBoost, 900 trees (cap), depth 3, learning rate 0.04, weighted validation AUC for early stopping; best iteration 899, i.e.\ the cap was reached: convergence with more trees not yet checked.
+
+\vspace{3pt}
+\textbf{Weights}: classes equalised and rescaled to the candidate count (\texttt{min\_child\_weight} is not invariant under a global weight scale); a first run without this rescaling learned nothing (AUC 0.5).
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{block}{Weighted AUC}
+\centering
+\begin{tabular}{l r}
+train & 0.99979\\
+validation & 0.99976\\
+test & 0.99976\\
+\midrule
+test, signal vs.\ Zbb & 0.99931\\
+test, signal vs.\ Zcc & 0.99991\\
+test, signal vs.\ Zss & 0.99994\\
+\end{tabular}
+\end{block}
+Train/test agree to $4\times10^{-5}$: no sign of over-training.
+
+\vspace{3pt}
+\textbf{Outputs}: \texttt{v5\_weighted\_bdt\_all27.json} (XGBoost), \texttt{v5\_weighted\_bdt\_rbdt.root} (TMVA RBDT for RDataFrame), summary, plots.
+\end{column}
+\end{columns}
+\tinyref{/tmp/rquaglia/v5\_bdt\_all\_20261007/model\_complete/ (trained in the parallel session); model SHA-256 2d21679128d3\ldots; studies/reconstruction/train\_v5\_weighted\_bdt.py, STAGE2\_V5\_RBDT.md.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Test performance: ROC per background flavour}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\centering\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{roc_test_logx.png}
+\end{column}
+\begin{column}{0.40\textwidth}
+\small
+\begin{itemize}
+  \item Weighted test candidates; log background axis.
+  \item At 80\% signal efficiency (score $\geq0.9988$): Zbb $8.3\times10^{-4}$ (431 raw test candidates), Zcc $8.9\times10^{-6}$ (7), Zss $6.5\times10^{-6}$ (6).
+  \item \textbf{Zbb is the limiting background}: $\approx$100 times Zcc/Zss and 3.5 times the weighted mixture ($2.35\times10^{-4}$).
+  \item Zcc/Zss curves end in steps: only a handful of raw test candidates survive there.
+\end{itemize}
+\end{column}
+\end{columns}
+\tinyref{Redrawn from the frozen model on the rebuilt test split (same seed and fractions; candidate counts and test AUC reproduce training\_summary.json): studies/reconstruction/plot\_v5\_bdt\_performance.py.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Test score distributions and example working points}
+\begin{columns}[T]
+\begin{column}{0.40\textwidth}
+\centering\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{score_test_expected.png}
+\end{column}
+\begin{column}{0.58\textwidth}
+\tiny
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Score $>$ & $\varepsilon_{\rm sig}$ & $S$ & Zbb & Zcc & Zss\\
+\midrule
+0.4 & 99.6\% & $4.5\times10^{5}$ & 6202 / $3.8\times10^{7}$ & 3161 / $1.3\times10^{7}$ & 2434 / $1.3\times10^{7}$\\
+0.9 & 98.3\% & $4.4\times10^{5}$ & 1774 / $1.1\times10^{7}$ & 554 / $2.3\times10^{6}$ & 385 / $2.1\times10^{6}$\\
+0.99 & 93.3\% & $4.2\times10^{5}$ & 748 / $4.6\times10^{6}$ & 75 / $3.1\times10^{5}$ & 46 / $2.5\times10^{5}$\\
+0.995 & 90.3\% & $4.1\times10^{5}$ & 612 / $3.7\times10^{6}$ & 24 / $1\times10^{5}$ & 28 / $1.5\times10^{5}$\\
+0.999 & 77.9\% & $3.5\times10^{5}$ & 408 / $2.5\times10^{6}$ & 5 / $2.1\times10^{4}$ & 3 / $1.6\times10^{4}$\\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+Background columns: raw test candidates / expected candidates. $\varepsilon_{\rm sig}$ is relative to Stage 1 truth-matched candidates. Expected = test weight / test event fraction (0.35), over all Stage 1 candidates (4.5--6.5 GeV, no peak window).
+
+\vspace{3pt}
+\textbf{Zbb stays above the signal at all scores}: signal-like $b$-hadron decays, not combinatorics. Its ancestry is the next study.
+\end{column}
+\end{columns}
+\tinyref{Example thresholds only; a working point must be fixed on validation and include the peak window and $\pi^0/\eta$ vetoes. One raw Zbb test candidate $\approx6\times10^3$ expected. v5\_bdt\_working\_points\_test.json.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{What the BDT uses: gain importance}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.72\linewidth} r@{}}
+\toprule
+Feature (top 10 of 27) & Gain\\
+\midrule
+\fn{lb_energy} & 39.4\%\\
+\fn{deltaP} & 13.4\%\\
+\fn{iso_R02_all_energy_over_gamma_E} & 8.6\%\\
+\fn{ft_B_other} & 8.2\%\\
+\fn{ft_S_associated} & 7.7\%\\
+\fn{deltaE} & 4.5\%\\
+\fn{lambda0_iso_R02_charged_energy_over_lambda_E} & 4.4\%\\
+\fn{ft_B_associated} & 3.2\%\\
+\fn{ft_S_other} & 2.2\%\\
+\fn{lambda_p} & 1.2\%\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\begin{itemize}
+  \item $E(\Lb)$ dominates: signal $\Lb$ carry most of the beam energy, combinatorial candidates do not.
+  \item Next: $Z$-closure $|\Delta\vec p|$, photon isolation, and the flavour-tag scores (other-jet B, associated-jet S).
+  \item Displacement variables rank low: the Stage 1 vertex cuts have already used most of that information.
+  \item Gain importance is model-specific and correlated features share it; no feature is removed on this basis.
+\end{itemize}
+\end{column}
+\end{columns}
+\tinyref{feature\_importance.csv from model\_complete/.}
+\end{frame}
+
+\begin{frame}{Weighted feature correlations}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\centering\resultplot{correlation_signal_weighted.png}{0.70}\end{column}
+\begin{column}{0.49\textwidth}\centering\resultplot{correlation_background_mixture_weighted.png}{0.70}\end{column}
+\end{columns}
+\tinyref{Left: truth-matched signal. Right: physically weighted Zbb+Zcc+Zss mixture. Training dataset, all candidates. Diagnostic only: no feature was removed. From model\_complete/.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Stage 2: attaching the BDT to the Stage 1 tuples}
+\small
+Each Stage 1 ROOT chunk is scored with the trained 27-feature TMVA RBDT. Stage 2 keeps every original Stage 1 branch and adds per-candidate \fn{v5_bdt_score}, \fn{v5_bdt_pass}, and the event split label. It writes one filtered ROOT chunk and a JSON sidecar with counts, efficiencies, model hash, and feature list.
+
+\vspace{0.25cm}
+\begin{block}{Production complete}
+\centering
+\textbf{3,963 / 3,963} ROOT and sidecar pairs are on EOS: 100 Physics signal, 100 PHSP, 100 each $\Lambda\eta$ and $\Lambda\pi^0$, 1,163 Zbb, 1,200 Zcc, and 1,200 Zss chunks.
+\end{block}
+\begin{alertblock}{Interpretation of the $0.4$ threshold}
+It is a storage preselection, not the final analysis working point. Events with no passing candidate are removed; candidates in retained events remain aligned with their Stage 1 branches and are selected downstream with \fn{v5_bdt_pass}.
+\end{alertblock}
+\tinyref{EOS: outputs/stage2\_v5\_bdt0p4\_20261007/; per-chunk counts: .stage2.json sidecars; model: stage2\_v5\_bdt0p4\_20261007/model/.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Stage-1 selection and Stage-2 BDT retention}
+\centering
+\includegraphics[width=0.94\textwidth,height=0.73\textheight,keepaspectratio]{stage1_stage2_event_efficiency.png}
+
+\tinyref{$\epsilon_1=N_{\rm selected}^{\rm Stage1}/N_{\rm processed}$; $\epsilon_2=N_{\rm out}^{\rm Stage2}/N_{\rm selected}^{\rm Stage1}$; cumulative efficiency $=\epsilon_1\epsilon_2$. Stage 2 uses BDT score $>0.4$. Background panel uses a log scale. Values are summed from the complete per-chunk sidecars.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Signal and feed-down efficiency at full statistics}
+\centering
+\includegraphics[width=0.82\textwidth,height=0.69\textheight,keepaspectratio]{signal_gamma_efficiency_stage1_stage2.png}
+
+\small
+For the Physics and PHSP $\Lambda_b\to\Lambda\gamma$ samples, Stage 1 selects 56.0\% and 55.7\% of generated events. The Stage-2 event retention is 99.3\% for both; cumulative efficiencies are 55.6\% and 55.3\%. The $\eta$ and $\pi^0$ curves are forced feed-down controls, not signal efficiencies.
+\tinyref{Event-level denominators use eventsProcessed; selected events use eventsSelected. Per-mode counts are in figures/stage1\_stage2\_efficiency\_summary.json.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{PHSP $\cos\theta_p$ acceptance through Stage 1 and Stage 2}
+\centering
+\includegraphics[width=0.88\textwidth,height=0.72\textheight,keepaspectratio]{phsp_costhetap_stage1_stage2_acceptance.png}
+
+\small
+The denominator is every generated direct $\Lambda_b/\bar\Lambda_b\to\Lambda^0(p\pi)\gamma$ decay in the unselected PHSP Delphes files. Numerators count unique truth-matched decays after Stage 1 and after the BDT $>0.4$ filter. The plotted angle is generated $\cos\theta_p$; the efficiency curve measures detector and selection acceptance, not the polarization shape.
+\tinyref{100 PHSP Delphes chunks, 1,000,000 generated events; exact generated-chain angle from MC truth. Binned counts and efficiencies: figures/phsp\_costhetap\_stage1\_stage2\_acceptance.json.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\section{BDT working point}
+\begin{frame}{BDT working point: method}
+\small
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\textbf{Input}: complete Stage 2 production (score $>0.4$, all Stage 1 branches kept): 100 HELAMP signal, 1,163 Zbb, 1,200 Zcc, 1,200 Zss, 100 $\Lambda\eta$, and 100 $\Lambda\pi^0$ files.
+
+\vspace{3pt}
+\textbf{Expected candidates} for $N_Z=6\times10^{12}$: per-candidate weight $N_Z\mathcal{B}_k/\sum$eventsProcessed of the files read; the Stage 1 and Stage 2 efficiencies are therefore already folded in.
+\begin{itemize}\scriptsize
+  \item Signal: truth-matched HELAMP; backgrounds: non-matched Zbb/Zcc/Zss.
+  \item $\Lambda\eta$, $\Lambda\pi^0$: $\mathcal{B}(\Lb\to\Lambda\eta)=9.3\times10^{-6}$ (LHCb), $\mathcal{B}(\Lb\to\Lambda\pi^0)=1.58\times10^{-8}$ (theory), times $\mathcal{B}(P\to\gamma\gamma)$.
+  \item Offline region $E(\Lb)\geq10.5$ GeV; signal window $5.4\leq m(p\pi\gamma)\leq5.9$ GeV.
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{block}{Figure of merit}
+\scriptsize
+$S/\sqrt{S+B_{bb}+B_{cc}+B_{ss}}$ in the window.\par
+Score \textbf{chosen on validation} events, \textbf{quoted on test} events (split label from the training's own rule), each scaled by its event fraction ($\approx0.35$).\par
+If a species has $<3$ raw MC candidates left, it is set to $3\times$ its weight: the 95\% CL upper limit for zero observed (``conservative $B$'').\par
+$\Lambda\eta$/$\Lambda\pi^0$ are reported, drawn and shown in a second FoM, but not optimised on ($\pi^0/\eta$ veto studied next).
+\end{block}
+\end{column}
+\end{columns}
+\tinyref{studies/reconstruction/scan\_v5\_stage2\_fom.py, v5\_stage2\_tables.py; outputs/plots/stage2\_v5\_fom\_scan\_20261007/.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Selection scenarios and the tighter $\Lambda^0$ window}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Post-BDT $\Lambda^0$ resolution} (validation, score $>0.99$, fitted $|m(p\pi)-m_\Lambda|$):
+\vspace{3pt}
+
+\centering\scriptsize
+\begin{tabular}{l r r}
+\toprule
+Window & Signal kept & Non-matched Zbb kept\\
+\midrule
+$\pm3$ MeV & 96.7\% & 46.5\%\\
+$\pm5$ MeV & 98.2\% & 58.6\%\\
+$\pm12.5$ MeV (Stage 1) & 100\% & 100\%\\
+\bottomrule
+\end{tabular}
+
+\raggedright\scriptsize
+\vspace{3pt}
+95\% of signal within 2.0 MeV; Zbb nearly flat in the Stage 1 window $\Rightarrow$ $\pm3$ MeV.
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Scenarios} (on top of the offline region):
+\begin{enumerate}\scriptsize
+  \item baseline: $\pm12.5$ MeV;
+  \item $\pm3$ MeV;
+  \item $\pm3$ MeV + \textbf{narrow} Armenteros $K^0_S$ veto: reject $0.70\leq|\alpha|\leq0.75$, $0.09\leq q_T\leq0.11$ GeV;
+  \item $\pm3$ MeV + \textbf{broad} veto: reject $0.67\leq|\alpha|\leq0.78$, $0.075\leq q_T\leq0.12$ GeV.
+\end{enumerate}
+\scriptsize Both boxes are the v3 proposals (\texttt{config/lb\_armenteros\_study.json}, v3 Armenteros review); they sit where the $\Lambda$ and $K^0_S$ ellipses overlap.
+\end{column}
+\end{columns}
+\tinyref{v5 Stage 2 tables, validation partition; docs/STAGE2\_V3\_ARMENTEROS\_REVIEW\_2026-10-03.md.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Score scan: baseline and $\pm3$ MeV + narrow Armenteros}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\centering\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{fom_baseline_scan.png}\end{column}
+\begin{column}{0.49\textwidth}\centering\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{fom_lambda3_arm_narrow_scan.png}\end{column}
+\end{columns}
+\tinyref{Top: FoM (validation used to choose; test conservative and central). Bottom: expected test yields in the window; dotted = central $B$ before the 3-event floor. Broad maxima: every scenario peaks at score $\approx0.9968$.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Result per scenario (test partition, 5.4--5.9 GeV)}
+\centering\tiny
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}l c c c c c c c c c c c@{}}
+\toprule
+Scenario & Score $>$ & $S$ & Zbb (raw) & Zcc (raw) & Zss (raw) & $\Lambda\eta$ & $\Lambda\pi^0$ & $\varepsilon_{\rm sig}$ & FoM val & FoM test & + feed-down\\
+\midrule
+baseline ($\pm12.5$ MeV) & 0.99684 & $3.9\!\times\!10^{5}$ & $1.3\!\times\!10^{6}$ (216) & $2.1\!\times\!10^{4}$ (5) & $1.6\!\times\!10^{4}$ (1) & $2.8\!\times\!10^{4}$ & 210 & 47.3\% & 309 & 293 & 291\\
+$\Lambda^0\pm3$ MeV & 0.99684 & $3.7\!\times\!10^{5}$ & $3.7\!\times\!10^{5}$ (61) & $2.1\!\times\!10^{4}$ (5) & $1.6\!\times\!10^{4}$ (1) & $2.7\!\times\!10^{4}$ & 205 & 45.7\% & 456 & 423 & 416\\
+\textbf{$\pm3$ MeV + narrow Arm.} & 0.99684 & $3.3\!\times\!10^{5}$ & $9.1\!\times\!10^{4}$ (15) & $1.2\!\times\!10^{4}$ (3) & $1.6\!\times\!10^{4}$ (1) & $2.3\!\times\!10^{4}$ & 179 & 40.2\% & 504 & \textbf{491} & 479\\
+$\pm3$ MeV + broad Arm. & 0.99684 & $2.7\!\times\!10^{5}$ & $6.7\!\times\!10^{4}$ (11) & $1.2\!\times\!10^{4}$ (3) & $1.6\!\times\!10^{4}$ (1) & $1.8\!\times\!10^{4}$ & 150 & 33.5\% & 455 & 450 & 440\\
+\bottomrule
+\end{tabular}}
+
+\vspace{0.3cm}
+\raggedright\small
+\begin{itemize}
+  \item $\varepsilon_{\rm sig}$ = expected signal candidates / produced decays ($8.17\times10^5$), all steps from generation.
+  \item Tighter $\Lambda^0$ window: FoM $293\to423$; adding the narrow Armenteros veto: $\to491$. The broad box removes too much signal ($\to450$).
+  \item Zcc and Zss are at, or close to, their 3-event floors: the light-flavour estimate is an upper limit, not a measurement.
+  \item Validation and test agree within $\approx$7\%.
+\end{itemize}
+\tinyref{fom\_scan\_20261007.json; ``+ feed-down'' adds $\Lambda\eta$ and $\Lambda\pi^0$ to the denominator.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Cutflow at the chosen score (test partition)}
+\centering\scriptsize
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}l c c c c c c c c@{}}
+\toprule
+Step & $S$ & Zbb (raw) & Zcc (raw) & Zss (raw) & $\Lambda\eta$ & $\Lambda\pi^0$ & FoM & + feed-down\\
+\midrule
+Stage 2 ($>0.4$), offline region, window & $4.4\!\times\!10^{5}$ & $9.3\!\times\!10^{6}$ (1529) & $3.4\!\times\!10^{6}$ (834) & $3.0\!\times\!10^{6}$ (559) & $3.4\!\times\!10^{4}$ & 246 & 109 & 109\\
++ score $>0.99684$ & $3.9\!\times\!10^{5}$ & $1.3\!\times\!10^{6}$ (216) & $2.1\!\times\!10^{4}$ (5) & $1.6\!\times\!10^{4}$ (1) & $2.8\!\times\!10^{4}$ & 210 & 293 & 291\\
++ $|\Delta m(p\pi)|\leq3$ MeV & $3.7\!\times\!10^{5}$ & $3.7\!\times\!10^{5}$ (61) & $2.1\!\times\!10^{4}$ (5) & $1.6\!\times\!10^{4}$ (1) & $2.7\!\times\!10^{4}$ & 205 & 423 & 416\\
++ narrow Armenteros veto & $3.3\!\times\!10^{5}$ & $9.1\!\times\!10^{4}$ (15) & $1.2\!\times\!10^{4}$ (3) & $1.6\!\times\!10^{4}$ (1) & $2.3\!\times\!10^{4}$ & 179 & 491 & 479\\
+\textit{(alt.) broad Armenteros veto} & $2.7\!\times\!10^{5}$ & $6.7\!\times\!10^{4}$ (11) & $1.2\!\times\!10^{4}$ (3) & $1.6\!\times\!10^{4}$ (1) & $1.8\!\times\!10^{4}$ & 150 & 450 & 440\\
+\bottomrule
+\end{tabular}}
+
+\vspace{0.3cm}
+\raggedright\small
+\begin{itemize}
+  \item The tight score does most of the work on Zcc/Zss: $\approx0.6\%$ of the Zcc and $<0.5\%$ of the Zss present at score $>0.4$ survive (Zss already at its floor).
+  \item Zbb is reduced in two further steps: $\Lambda^0$ mass ($\times0.28$) and Armenteros ($\times0.25$) $\Rightarrow$ a large part of the surviving Zbb has a wrongly assigned or $K^0_S$-like $p\pi$ pair.
+  \item After all cuts only 15 raw Zbb test candidates remain ($\pm26\%$ statistical).
+\end{itemize}
+\tinyref{cutflow\_test.md. Each raw test candidate $\approx6\times10^3$ (Zbb), $4\times10^3$ (Zcc), $5\times10^3$ (Zss) expected.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Expected $m(p\pi\gamma)$: Z backgrounds and signal}
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{fom_lambda3_arm_narrow_mass_zqq_only.png}
+\tinyref{$\pm3$ MeV + narrow Armenteros, score $>0.99684$. Stacked expected candidates, test partition scaled to $N_Z$; legend: expected over 4.7--6.5 GeV and raw MC count. Each spike is a single MC candidate ($\approx4$--$6\times10^3$ expected).}
+\end{frame}
+
+\begin{frame}{Expected $m(p\pi\gamma)$: adding $\Lambda\eta$ and $\Lambda\pi^0$ feed-down}
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{fom_lambda3_arm_narrow_mass_with_feeddown.png}
+\tinyref{Same selection. $\Lambda\eta$/$\Lambda\pi^0$ from the forced samples (all events, never seen by the BDT), scaled with $\mathcal{B}(\Lb\to\Lambda\eta)=9.3\times10^{-6}$, $\mathcal{B}(\Lb\to\Lambda\pi^0)=1.58\times10^{-8}$. $\Lambda\eta$ sits mostly below the window; $\Lambda\pi^0$ is negligible.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Expected $\cos\theta_p$ in the signal window}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\centering\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{fom_lambda3_arm_narrow_costhetap_zqq_only.png}\end{column}
+\begin{column}{0.49\textwidth}\centering\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{fom_lambda3_arm_narrow_costhetap_with_feeddown.png}\end{column}
+\end{columns}
+\small
+\begin{itemize}
+  \item Signal (HELAMP generator scenario, acceptance included) dominates in every bin; Z backgrounds are a few MC candidates.
+  \item $\Lambda\eta$ feed-down $\approx7\%$ of signal in the window, with its own $\cos\theta_p$ shape: to be modelled or vetoed.
+\end{itemize}
+\tinyref{$\pm3$ MeV + narrow Armenteros, score $>0.99684$, 5.4--5.9 GeV.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Decision requested and next step}
+\small
+\begin{block}{Proposal (not adopted)}
+Score $>0.99684$, fitted $|m(p\pi)-m_\Lambda|\leq3$ MeV, narrow Armenteros $K^0_S$ veto.\par
+Test: $S=3.3\times10^5$, $B_{bb}+B_{cc}+B_{ss}\leq1.2\times10^5$, $\Lambda\eta=2.3\times10^4$; FoM 491 (479 with feed-down); $\varepsilon_{\rm sig}=40\%$ per produced decay.
+\end{block}
+\begin{alertblock}{Limitations}
+\begin{itemize}\scriptsize
+  \item Background tail MC-limited: 15 Zbb, 3 Zcc, 1 Zss raw test candidates; Zcc/Zss at upper-limit floors.
+  \item Armenteros boxes and the 5.4--5.9 GeV window come from v3 and were not re-optimised here.
+  \item $\mathcal{B}(\Lb\to\Lambda\eta)$ uncertain by $+80/-60\%$; no $Z\to u\bar u/d\bar d$ sample; inclusive Zbb's genuine $\Lb\to\Lambda\gamma$ excluded from $B$.
+\end{itemize}
+\end{alertblock}
+\begin{block}{Next, on the chosen selection}
+Add the $\pi^0$ (and $\eta$) veto from the same-hemisphere $\gamma\gamma$ pairs; measure its signal cost and its rejection of $\Lambda\pi^0$, $\Lambda\eta$ and Zbb (photons from $\pi^0$); redo the FoM; then derive the toy-fit shapes and PHSP acceptance after the final selection.
+\end{block}
+\end{frame}
+
+\input{sensitivity_section.tex}
+
+%---------------------------------------------------------------------------
+\begin{frame}{Status, limitations, next steps}
+\scriptsize
+\begin{block}{Done}
+v5 Stage 1 on 4 forced modes $\times$ $10^6$ events and inclusive $Z\to b\bar b$/$c\bar c$/$s\bar s$; signal cutflow (54.4\% per generated decay, 10k estimate); 27-feature BDT trained on the physical Zbb/Zcc/Zss mixture (test AUC 0.9998); Stage 2 BDT-filtered samples produced for all seven samples; working-point scan done (proposal: score $>0.99684$, $\Lambda^0\pm3$ MeV, narrow Armenteros; FoM 491).
+\end{block}
+\begin{alertblock}{Limitations}
+\begin{itemize}
+  \item BDT reached its 900-tree cap; Zbb is the limiting background at high score, with few raw MC candidates in the tail.
+  \item Inclusive Zbb contains 708 genuine $\Lb\to\Lz\gamma$ candidates ($\approx3.4\times$ our normalisation): excluded from background, rate to understand.
+  \item Flavour-tag calibration (reco PV, daughters in jets) not validated.
+  \item No $Z\to d\bar d$/$u\bar u$ sample; $s\bar s$ BR is an equal-down-type approximation.
+  \item The single-photon builder keeps all photon combinations; wrong combinations are tracked separately.
+\end{itemize}
+\end{alertblock}
+\begin{block}{Next}
+PI choice of final working point $\to$ $\pi^0/\eta$ veto on the chosen selection $\to$ post-cut shapes and PHSP acceptance for the toy model $\to$ compare with v3 at fixed signal efficiency $\to$ $m$--$\cos\theta_p$ projection with per-flavour backgrounds and $\eta/\pi^0$ feed-down.
+\end{block}
+\end{frame}
+
+%---------------------------------------------------------------------------
+\appendix
+\begin{frame}[fragile]{Backup: exact Stage 1 configuration}
+\scriptsize
+\texttt{config/lb\_reco\_v5\_training.json}
+\begin{verbatim}
+{ "lambda_mass_gev": 1.115683,
+  "lambda_mass_min_gev": 0.7,           "lambda_mass_max_gev": 1.3,
+  "candidate_lambda_mass_min_gev": 1.103183,
+  "candidate_lambda_mass_max_gev": 1.128183,
+  "choose_closest_mass_hypothesis": true,
+  "vertex_max_chi2": 9.0,
+  "min_flight_rxy_mm": 0.0,             "min_vertex_flight_sig": 0.0,
+  "min_track_d0sig": 3.0,
+  "min_flight_xyz_mm": 0.3,             "min_vertex_flight_xyz_sig": 2.0,
+  "require_good_vertex": true,
+  "lb_mass_min_gev": 4.5,               "lb_mass_max_gev": 6.5,
+  "require_same_hemisphere": true }
+\end{verbatim}
+Event gate: \texttt{LB\_V5\_MIN\_LB\_ENERGY\_GEV=10.5} (default). Repository HEAD \texttt{b51defb}; FCCAnalyses \texttt{0315db1e}.
+\end{frame}
+
+\end{document}

@@ -1,0 +1,156 @@
+{
+  "model": "/tmp/rquaglia/v5_bdt_all_20261007/model_complete/v5_weighted_bdt_all27.json",
+  "rbdt_model": "/tmp/rquaglia/v5_bdt_all_20261007/model_complete/v5_weighted_bdt_rbdt.root",
+  "rbdt_inference": {
+    "class": "TMVA::Experimental::RBDT<>",
+    "reader_example": "TMVA::Experimental::RBDT<> bdt(\"v5_weighted_bdt\", \"/tmp/rquaglia/v5_bdt_all_20261007/model_complete/v5_weighted_bdt_rbdt.root\");",
+    "compute_example": "auto computeModel = TMVA::Experimental::Compute<27, float>(bdt);",
+    "features_object": "variables TList in the ROOT model file"
+  },
+  "dataset": "/tmp/rquaglia/v5_bdt_all_20261007/prepared/v5_stage1_bdt_all_27features.parquet",
+  "features_json": "/tmp/rquaglia/v5_bdt_all_20261007/prepared/selected_features.json",
+  "features": [
+    "gamma_energy",
+    "gamma_eta",
+    "lb_energy",
+    "lb_eta",
+    "pion_d0sig",
+    "proton_d0sig",
+    "lambda_d0sig_signed",
+    "lambda_flight_xyz",
+    "lambda_p",
+    "deltaE",
+    "deltaP",
+    "lambda_thrust_cos",
+    "gamma_thrust_cos",
+    "iso_R02_all_energy_over_gamma_E",
+    "iso_R02_all_n",
+    "lambda0_iso_R02_charged_energy_over_lambda_E",
+    "lambda0_iso_R02_charged_n",
+    "ft_B_associated",
+    "ft_B_other",
+    "ft_C_associated",
+    "ft_C_other",
+    "ft_S_associated",
+    "ft_S_other",
+    "ft_Q_associated",
+    "ft_Q_other",
+    "ft_G_associated",
+    "ft_G_other"
+  ],
+  "feature_definitions": {
+    "gamma_energy": "$E(\\gamma)$ [GeV]",
+    "gamma_eta": "$\\eta(\\gamma)$",
+    "lb_energy": "$E(\\Lambda_b)$ [GeV]",
+    "lb_eta": "$\\eta(\\Lambda_b)$",
+    "pion_d0sig": "$d_0(\\pi)/\\sigma$",
+    "proton_d0sig": "$d_0(p)/\\sigma$",
+    "lambda_d0sig_signed": "signed $d_0(\\Lambda^0)/\\sigma$",
+    "lambda_flight_xyz": "PV--SV flight distance [mm]",
+    "lambda_p": "$|\\vec p(\\Lambda^0)|$ [GeV]",
+    "deltaE": "Candidate-side $\\Delta E$ [GeV]",
+    "deltaP": "Candidate-side $|\\Delta\\vec p|$ [GeV]",
+    "lambda_thrust_cos": "$\\cos(\\Lambda^0,\\mathrm{thrust})$",
+    "gamma_thrust_cos": "$\\cos(\\gamma,\\mathrm{thrust})$",
+    "iso_R02_all_energy_over_gamma_E": "photon $\\Delta R(\\eta,\\phi)=0.20$ all activity $\\sum E/E_\\gamma$",
+    "iso_R02_all_n": "photon $\\Delta R(\\eta,\\phi)=0.20$ all multiplicity",
+    "lambda0_iso_R02_charged_energy_over_lambda_E": "$\\Lambda^0$ $\\Delta R(\\eta,\\phi)=0.20$ charged activity $\\sum E/E_{\\Lambda^0}$",
+    "lambda0_iso_R02_charged_n": "$\\Lambda^0$ $\\Delta R(\\eta,\\phi)=0.20$ charged multiplicity",
+    "ft_B_associated": "FT B-score, candidate-associated jet",
+    "ft_B_other": "FT B-score, other-jet maximum",
+    "ft_C_associated": "FT C-score, candidate-associated jet",
+    "ft_C_other": "FT C-score, other-jet maximum",
+    "ft_S_associated": "FT S-score, candidate-associated jet",
+    "ft_S_other": "FT S-score, other-jet maximum",
+    "ft_Q_associated": "FT Q-score, candidate-associated jet",
+    "ft_Q_other": "FT Q-score, other-jet maximum",
+    "ft_G_associated": "FT G-score, candidate-associated jet",
+    "ft_G_other": "FT G-score, other-jet maximum"
+  },
+  "n_features": 27,
+  "all_proposed_features_used": true,
+  "training_fraction_of_unique_events": 0.3,
+  "holdout_fractions": {
+    "validation": 0.35,
+    "test": 0.35
+  },
+  "split_key": [
+    "sample",
+    "source_file",
+    "event_entry"
+  ],
+  "weighting": {
+    "training": "physical per-sample weights normalized to equal total signal and background class weights in each split; relative Zbb/Zcc/Zss weights preserved",
+    "projection": "original physical per-candidate weights from the Stage-1 comparison config"
+  },
+  "best_iteration": 899,
+  "weighted_auc": {
+    "train": 0.9997906898944987,
+    "validation": 0.9997630293533398,
+    "test": 0.9997564629306991
+  },
+  "weighted_auc_signal_vs_each_background": {
+    "zbb": 0.999305871049562,
+    "zcc": 0.9999138276613218,
+    "zss": 0.9999380377252017
+  },
+  "counts_and_yields": {
+    "train": {
+      "candidates": 2077466,
+      "unique_events": 1814008,
+      "unique_events_fraction": 0.2998048137136133,
+      "signal_candidates": 165175,
+      "background_candidates": 1912291,
+      "physical_signal_yield": 134888.84235,
+      "physical_background_yield": 3428245407.4210734
+    },
+    "validation": {
+      "candidates": 2423878,
+      "unique_events": 2117222,
+      "unique_events_fraction": 0.3499176118850434,
+      "signal_candidates": 192935,
+      "background_candidates": 2230943,
+      "physical_signal_yield": 157558.82427000004,
+      "physical_background_yield": 3999472672.584763
+    },
+    "test": {
+      "candidates": 2427557,
+      "unique_events": 2119400,
+      "unique_events_fraction": 0.35027757440134333,
+      "signal_candidates": 191865,
+      "background_candidates": 2235692,
+      "physical_signal_yield": 156685.01733000003,
+      "physical_background_yield": 4007233553.0868397
+    }
+  },
+  "samples_in_input": [
+    "signal",
+    "zbb",
+    "zcc",
+    "zss"
+  ],
+  "background_mixture": {
+    "N_Z": 6000000000000.0,
+    "f_Lambdab_per_b": 0.1,
+    "branching_fractions": {
+      "Zbb": 0.15,
+      "Zcc": 0.1203,
+      "Zss": 0.156,
+      "Lb_to_Lambda_gamma": 7.1e-06,
+      "Lambda_to_p_pi": 0.639
+    },
+    "Z_branching_sources": {
+      "Zcc": "PDG 2025 Z-boson listing: B(Z to ccbar)=(12.03 +/- 0.21)%",
+      "Zss": "PDG 2025 Z-boson listing gives (ddbar+ssbar+bbbar)/3=(15.6 +/- 0.4)%; using it for ssbar assumes equal down-type fractions, not a direct strange-only measurement",
+      "url": "https://pdg.lbl.gov/2025/listings/rpp2025-list-z-boson.pdf"
+    }
+  },
+  "correlations_are_not_pruned": true,
+  "mass_and_angle_features_excluded": true,
+  "seed": 314159,
+  "xgboost": {
+    "estimators": 900,
+    "max_depth": 3,
+    "threads": 32
+  }
+}

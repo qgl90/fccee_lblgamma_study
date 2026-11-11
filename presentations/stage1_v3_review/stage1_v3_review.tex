@@ -1,0 +1,237 @@
+% Author: Renato Quagliani (rquaglia@cern.ch)
+% Reproducible Stage-1 v3 review; data snapshot: 2026-10-02.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Boadilla}
+\usecolortheme{default}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\definecolor{navy}{HTML}{17365D}
+\definecolor{orange}{HTML}{D97931}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{bg=navy!5}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\graphicspath{{figures/}}
+\newcommand{\Lz}{\Lambda^{0}}
+\newcommand{\Lb}{\Lambda_{b}}
+\newcommand{\tinyref}[1]{\vfill\par{\tiny\color{gray}#1}}
+
+\title[Stage 1 v3 review]{\texorpdfstring{$\Lb\to\Lz\gamma$}{Lb to Lambda gamma}: Stage 1 v3 and offline inspection}
+\subtitle{Reconstruction, validation, selected distributions and BDT inputs}
+\author{Renato Quagliani}
+\institute{FCC-ee analysis review}
+\date{2 October 2026}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+  \vspace{-0.5cm}
+  \begin{center}\small Frozen Physics sample and 191 completed $Z\to b\bar b$ chunks; no BDT or photon veto in the offline reference.\end{center}
+\end{frame}
+
+\begin{frame}{Scope and frozen inputs}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{block}{Physics $\Lb\to\Lz\gamma$}
+100,000 Delphes input events. Direct Stage 1 processing; 60,598 candidates in 56,871 output events. Truth labels are attached after reconstruction.
+\end{block}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{block}{$Z\to b\bar b$}
+76,222,397 processed events from 191 valid v3 Condor chunks. Stage 1 produced 1,200,822 candidates in 953,634 output events.
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.3cm}
+\begin{itemize}
+\item The direct and Condor entry points call the same candidate builder and observable definitions.
+\item Reconstruction configuration: \texttt{lb\_reco\_preselection\_15mev\_45\_65\_3d.json}.
+\item FCCAnalyses revision: \texttt{0315db1e2941e2886813cb645193e348f3863d5d}.
+\item Stage 1 output keeps candidate arrays per event; the offline Parquets contain one row per candidate with event entry, candidate slot and multiplicity.
+\end{itemize}
+\tinyref{Inputs and exact command/file catalog: reference\_mass5/summary.json and reference\_mass12p5\_lbE10p5/manifest.json. The 191 chunks are a partial campaign snapshot.}
+\end{frame}
+
+\begin{frame}{Stage 1: candidate construction and filters}
+\begin{enumerate}
+\item Reconstruct the PV; take selected photons from \texttt{Photon\#0.index} and displaced, opposite-charge reconstructed tracks.
+\item Fit a common $p\pi$ vertex; evaluate both mass assignments from the fitted track momenta and keep the hypothesis closest to $m_{\Lz}=1.115683$ GeV.
+\item Require a good vertex, $\chi^2_{\rm SV}\leq 9$, both $|d_0|/\sigma_{d_0}\geq3$, $L_{3D}\geq0.3$ mm, $L_{3D}/\sigma_{L_{3D}}\geq2$.
+\item Keep $|m(p\pi)-m_{\Lz}|\leq15$ MeV, pair the $\Lz$ with a photon on the same original-thrust hemisphere, and require $4.5\leq m(\Lz\gamma)\leq6.5$ GeV.
+\item Write events with at least one $\Lb$ candidate; attach MC matching and up-to-four-generation ancestry only after candidate building.
+\end{enumerate}
+\begin{block}{What is not an upstream cut}
+No truth-ID selection, $R_{xy}$ flight cut, photon isolation cut, $\pi^0/\eta$ veto or BDT cut enters this Stage 1 configuration.
+\end{block}
+\tinyref{Source: analysis/studies/lb2lambda\_gamma\_reco.py, analysis/studies/analysis\_preselection\_zbb.py and the frozen reconstruction JSON. Both charge conjugates are included.}
+\end{frame}
+
+\begin{frame}{What Stage 1 stores for each candidate}
+\small
+\begin{tabular}{p{0.22\textwidth}p{0.72\textwidth}}
+\toprule
+Family & Representative saved quantities \\
+\midrule
+Decay and topology & Four-momenta and masses of $p,\pi,\Lz,\gamma,\Lb$; vertex fit, track $d_0$ significance, 3D flight distance and significance. \\
+Event geometry & $\Lb$--thrust cosine, hemisphere assignments, reconstructed multiplicities. \\
+Activity & Photon- and $\Lz$-centred $\Delta R=0.2,0.3,0.5,0.7,1.0,2.0$ cones: all/charged/neutral multiplicity, $\sum E$, $\sum p_x,p_y,p_z$, $|\sum\vec p|$; charged-track $|d_0|$ extrema. \\
+Event balance & Partial/full recoil energy and momentum differences using $\sqrt{s}=91.2$ GeV. \\
+Photon partners & All same-$\Lz$-hemisphere $\gamma\gamma'$ masses, nearest $\pi^0/\eta$ mass distances, lowest pair mass; empty list retained. \\
+Diagnostics & Reco-to-MC matching and daughter ancestry to four generations, added after candidate construction. \\
+\bottomrule
+\end{tabular}
+\vspace{0.18cm}
+\scriptsize Charged isolation omits the $p,\pi$ candidate daughters; neutral omits the candidate photon; all omits all three. Hemisphere is defined by the fitted $\Lz$ relative to the original full-event thrust axis.
+\tinyref{Definitions: config/lb\_observables.json, howto/understand\_isolation.md and howto/understand\_z\_balance.md.}
+\end{frame}
+
+\begin{frame}{Stage 1 checks before interpreting distributions}
+\begin{itemize}
+\item A 100-input-event direct trial gave 63 candidate-bearing events and 71 candidates, equal to the unchanged baseline on the same entries; candidate IDs and masses matched.
+\item All 115 shared photon-centred isolation branches matched exactly. Independent recalculation from raw reconstructed objects agreed for 15,336 saved photon- and $\Lz$-centred values within float precision.
+\item Activity decomposition, charged-$d_0$ missing sentinels and candidate-mass consistency were checked; the new $\Lz$-centred branches propagated to flattened output.
+\item The Physics and Zbb comparison below uses the frozen v3 inputs. The 100-event validation checks implementation, while the much larger frozen sample gives the displayed shapes.
+\end{itemize}
+\begin{block}{Accounting rule}
+Do not exchange candidate counts, candidate-bearing event counts and processed-event denominators. The truth-matched Physics numerator is a candidate count; the Zbb event numerator is a distinct event count.
+\end{block}
+\tinyref{Source: docs/STAGE1\_DUAL\_ISOLATION\_REVIEW\_2026-10-02.md and frozen v3 manifests.}
+\end{frame}
+
+\begin{frame}{Named offline reference before BDT training}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{block}{Reconstructed cuts}
+\begin{align*}
+4.7 &\leq m(\Lz\gamma)\leq6.5~\mathrm{GeV},\\
+|m(p\pi)-1.115683|&\leq0.0125~\mathrm{GeV},\\
+E(\Lb)&\geq10.5~\mathrm{GeV}.
+\end{align*}
+No photon-partner veto. The same-hemisphere pair information is retained for model inputs and later checks.
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Why this reference}
+Relative to Stage 1 candidates already in the offline mass fit range, it retains 54,872/55,395 = 99.06\% direct Physics candidates and 214,554/979,293 = 21.91\% nonmatched Zbb candidates.
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.25cm}
+\small Thresholds were selected and evaluated on these same 191 chunks. Their observed rejection is a reference comparison, not held-out performance.
+\tinyref{JSON scenario: config/lb\_offline\_selections.json, lambda12p5\_lbE10p5\_same\_hemi\_all. Study: docs/STAGE1\_V3\_MASS\_ENERGY\_NO\_VETO\_REVIEW\_2026-10-02.md.}
+\end{frame}
+
+\begin{frame}{Cutflow on the same frozen events}
+\small
+\begin{tabular}{p{0.37\textwidth}rrr}
+\toprule
+Selection & Physics direct & Physics wrong & Zbb nonmatched \\
+\midrule
+Stage 1, then $4.7$--$6.5$ GeV fit range & 55,395 & 4,508 & 979,293 \\
+$\Lz$ $\pm12.5$ MeV & 55,264 & 4,389 & 889,560 \\
+plus $E(\Lb)\geq10.5$ GeV & \textbf{54,872} & 3,005 & \textbf{214,554} \\
+\midrule
+Retention vs fit-range Stage 1 & 99.06\% & 66.66\% & 21.91\% \\
+\bottomrule
+\end{tabular}
+\vspace{0.45cm}
+\begin{itemize}
+\item Signal candidate rate: $54{,}872/100{,}000$ processed Physics events; conditional energy-step retention $54{,}872/55{,}264=99.29\%$.
+\item Zbb event rate: $199{,}782/76{,}222{,}397$ processed events; conditional energy-step candidate retention $214{,}554/889{,}560=24.12\%$.
+\item A generated-decay efficiency must use a counted generated-decay denominator before a physical yield projection.
+\end{itemize}
+\tinyref{Counts: reference\_mass5/summary.json and reference\_mass12p5\_lbE10p5/manifest.json. No $\pi^0/\eta$ veto or BDT.}
+\end{frame}
+
+\begin{frame}{Mass-window and energy trade-off}
+\centering
+\includegraphics[height=0.72\textheight,keepaspectratio]{joint_frontier.png}
+\par\scriptsize Same-event scan; signal retention and Zbb rejection are candidate-level and conditional on Stage 1's $4.7$--$6.5$ GeV fit range.
+\tinyref{Source: joint\_mass\_energy\_scan/joint\_frontier.png. The chosen $\pm12.5$ MeV, 10.5 GeV point is a reference scenario, not a measured optimum on independent data.}
+\end{frame}
+
+\begin{frame}{After offline selection: normalized 1D comparison}
+\centering
+\includegraphics[height=0.77\textheight,keepaspectratio]{offline_signal_zbb_1d.png}
+\par\scriptsize Each curve is divided by all selected candidates in its own category. It compares shapes, not expected yields. Nonfinite no-partner $d_{\pi^0}$ values are excluded from the displayed bins and quoted in the panel.
+\end{frame}
+
+\begin{frame}{Daughter and $\Lz$ momentum after offline selection}
+\centering
+\includegraphics[height=0.77\textheight,keepaspectratio]{offline_kinematics_1d.png}
+\par\scriptsize Reconstructed 3D momentum and photon energy. Each Physics/Zbb histogram is normalized to its own selected candidate count; the displayed range is fixed at 0--45 GeV.
+\end{frame}
+
+\begin{frame}{Recoil, thrust and 3D flight after offline selection}
+\centering
+\includegraphics[height=0.77\textheight,keepaspectratio]{offline_recoil_1d.png}
+\par\scriptsize Partial recoil assumes a $Z$ produced at rest at $\sqrt{s}=91.2$ GeV. Both signs of the thrust cosine are retained in this diagnostic; the proposed BDT uses its absolute value.
+\end{frame}
+
+\begin{frame}{Activity handles for the next model}
+\centering
+\includegraphics[height=0.77\textheight,keepaspectratio]{activity_feature_proposal.png}
+\par\scriptsize Photon- and $\Lz$-centred cones after the same offline reference. Candidate-level shape comparison; no additional activity cut is applied.
+\tinyref{Source: reference\_mass12p5\_lbE10p5/feature\_proposal/activity\_feature\_proposal.png. The single-variable ranking is exploratory on the same selected candidates.}
+\end{frame}
+
+\begin{frame}{Photon-partner checks, with no hard veto}
+\centering
+\includegraphics[height=0.74\textheight,keepaspectratio]{diphoton_min_and_veto_windows.png}
+\par\scriptsize Partners are other raw type-22 photons on the fitted $\Lz$ hemisphere. Empty lists are retained. $d_{\pi^0}$ and $d_\eta$ use the nearest pair mass to the corresponding meson; a low minimum pair mass alone does not establish a $\pi^0$ or $\eta$ veto.
+\tinyref{Source: reference\_mass12p5\_lbE10p5/plots/diphoton\_min\_and\_veto\_windows.png.}
+\end{frame}
+
+\begin{frame}{Proposed BDT inputs: candidate and activity}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{p{0.19\textwidth}p{0.53\textwidth}p{0.22\textwidth}}
+\toprule
+Group & Ordered inputs & Motivation \\
+\midrule
+Kinematics & \texttt{lb\_E}, \texttt{proton\_p}, \texttt{pion\_p}, \texttt{gamma\_E}, \texttt{lambda\_p} & Energy and 3D momentum after the loose energy cut. \\
+Topology & \texttt{proton\_d0sig}, \texttt{pion\_d0sig}, \texttt{lambda\_flight\_xyz\_sig}, \texttt{lb\_thrust\_abs\_cos} & Displacement, 3D flight and thrust alignment. \\
+Photon cone & \texttt{iso\_R03\_all\_energy\_over\_gamma\_E}, \texttt{iso\_R05\_charged\_n}, \texttt{iso\_R03\_neutral\_n} & Relative activity and charged/neutral multiplicity. \\
+$\Lz$ cone & \texttt{lambda0\_iso\_R05\_charged\_n\_d0}, \texttt{lambda0\_iso\_R05\_charged\_absd0\_min}, \texttt{lambda0\_iso\_R05\_charged\_absd0\_max} & Nearby track count and PV-corrected $|d_0|$ range. \\
+\bottomrule
+\end{tabular}
+\vspace{0.3cm}
+\scriptsize $|\cos\theta_{\mathrm{thrust}}|$ and energy/$E_\gamma$ are derived at Stage 2; the saved raw branches remain available. Track $d_0$ extrema use mm and missing sentinels when no valid track exists.
+\tinyref{Exact 20-column order: config/lb\_bdt\_features.json, v3\_offline\_no\_veto\_proposal. This is a proposal, not a trained model.}
+\end{frame}
+
+\begin{frame}{Proposed BDT inputs: event balance and partners}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{p{0.19\textwidth}p{0.49\textwidth}p{0.25\textwidth}}
+\toprule
+Group & Ordered inputs & Motivation \\
+\midrule
+Event balance & \texttt{z\_partial\_deltaE}, \texttt{z\_partial\_deltaP} & Residual energy and momentum under the $Z$-at-rest approximation; check correlation with $E(\Lb)$. \\
+Photon partners & \texttt{d\_pi0}, \texttt{d\_eta}, \texttt{min\_pair} & Same-hemisphere pair-mass structure as model variables, with no hard veto. \\
+\bottomrule
+\end{tabular}
+\vspace{0.45cm}
+\begin{block}{Reserved for diagnostics and physics fits}
+$m(\Lz\gamma)$, $m(p\pi)$, $\cos\theta_p$, truth/ancestry, candidate multiplicity and pass flags are excluded from this feature proposal. Missing partner lists give $+\infty$ in the table and a missing branch in XGBoost.
+\end{block}
+\small Compare feature-group ablations on event/chunk-disjoint validation and test sets; inspect mass and angular sculpting, and test $\Lb\to\Lz\eta$ feed-down separately.
+\tinyref{Source: docs/STAGE2\_V3\_FEATURE\_PROPOSAL\_2026-10-02.md. No full v3 BDT result is claimed here.}
+\end{frame}
+
+\begin{frame}{Review point and reproducibility}
+\begin{itemize}
+\item The named offline default retains 99.06\% of fit-range Stage 1 direct signal candidates while leaving 21.91\% of nonmatched Zbb candidates in this frozen snapshot.
+\item The displayed 1D plots identify energy, activity and photon-partner structure for training. They are normalized shape comparisons; background yield and BDT performance require a scored, independently checked sample.
+\item Retain all candidate columns in Stage 2, train from the ordered 20-variable JSON set, attach the model score, and inspect $m(\Lz\gamma)$ and $\cos\theta_p$ without using them as model inputs.
+\end{itemize}
+\begin{block}{Provenance}
+Physics: 100,000 processed events. Zbb: 76,222,397 processed events from 191 valid v3 chunks. FCCAnalyses revision \texttt{0315db1e2941e2886813cb645193e348f3863d5d}. Exact files, hashes, commands and event counts are in the manifests shipped with the plot source.
+\end{block}
+\tinyref{Code and run guides: howto/stage1.md and howto/stage2.md. This deck uses the 2026-10-02 frozen v3 comparison; later Condor chunks must be catalogued separately.}
+\end{frame}
+\end{document}

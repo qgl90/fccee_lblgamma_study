@@ -1,0 +1,172 @@
+[
+ {
+  "file": "gal_toy_set_a082_A.png",
+  "title": "Toys: a082_A",
+  "caption": "64 toys (DSCB, alpha_gen 0.82, lambda3_arm_narrow): σ(αγ) = 0.0042, pull width 1.06 ± 0.09; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_a082_B.png",
+  "title": "Toys: a082_B",
+  "caption": "64 toys (DSCB, alpha_gen 0.82, lambda3_arm_narrow_floatshapes): σ(αγ) = 0.0043, pull width 1.10 ± 0.10; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_agen0p0.png",
+  "title": "Toys: agen0p0",
+  "caption": "64 toys (alphagen 0p0): σ(αγ) = 0.0044, pull width 0.98 ± 0.09; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_agen0p5.png",
+  "title": "Toys: agen0p5",
+  "caption": "64 toys (alphagen 0p5): σ(αγ) = 0.0043, pull width 0.95 ± 0.08; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_agen1p0.png",
+  "title": "Toys: agen1p0",
+  "caption": "64 toys (alphagen 1p0): σ(αγ) = 0.0040, pull width 0.99 ± 0.09; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_nscale0p25.png",
+  "title": "Toys: nscale0p25",
+  "caption": "64 toys (nscale 0p25): σ(αγ) = 0.0084, pull width 0.96 ± 0.09; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_nscale0p5.png",
+  "title": "Toys: nscale0p5",
+  "caption": "64 toys (nscale 0p5): σ(αγ) = 0.0059, pull width 1.01 ± 0.09; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_nscale1p5.png",
+  "title": "Toys: nscale1p5",
+  "caption": "64 toys (nscale 1p5): σ(αγ) = 0.0034, pull width 0.98 ± 0.09; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_nscale2.png",
+  "title": "Toys: nscale2",
+  "caption": "64 toys (nscale 2): σ(αγ) = 0.0030, pull width 1.12 ± 0.10; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_gauss_baseline.png",
+  "title": "Toys: gauss_baseline",
+  "caption": "64 toys (gaussian, baseline): σ(αγ) = 0.0056, pull width 1.20 ± 0.11; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_gauss_lambda3.png",
+  "title": "Toys: gauss_lambda3",
+  "caption": "64 toys (gaussian, lambda3): σ(αγ) = 0.0043, pull width 0.86 ± 0.08; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_gauss_lambda3_arm_narrow.png",
+  "title": "Toys: gauss_lambda3_arm_narrow",
+  "caption": "64 toys (Gaussian signal, Λ±3 MeV + narrow Armenteros): σ(αγ) = 0.0040, pull width 1.08 ± 0.10; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_gauss_lambda3_arm_broad.png",
+  "title": "Toys: gauss_lambda3_arm_broad",
+  "caption": "64 toys (gaussian, lambda3_arm_broad): σ(αγ) = 0.0043, pull width 0.90 ± 0.08; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_gauss_lambda3_arm_narrow_pi0.png",
+  "title": "Toys: gauss_lambda3_arm_narrow_pi0",
+  "caption": "64 toys (gaussian, lambda3_arm_narrow_pi0): σ(αγ) = 0.0040, pull width 0.98 ± 0.09; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_gauss_lambda3_arm_narrow_pi0eta.png",
+  "title": "Toys: gauss_lambda3_arm_narrow_pi0eta",
+  "caption": "64 toys (gaussian, lambda3_arm_narrow_pi0eta): σ(αγ) = 0.0043, pull width 1.02 ± 0.09; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_gauss_accflat.png",
+  "title": "Toys: gauss_accflat",
+  "caption": "64 toys (lambda3_arm_narrow_accflat): σ(αγ) = 0.0042, pull width 1.22 ± 0.11; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_gauss_acclambda3.png",
+  "title": "Toys: gauss_acclambda3",
+  "caption": "64 toys (lambda3_arm_narrow_acclambda3): σ(αγ) = 0.0041, pull width 1.00 ± 0.09; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_set_dscb_a1.png",
+  "title": "Toys: dscb_a1",
+  "caption": "64 toys (dscb, lambda3_arm_narrow): σ(αγ) = 0.0040, pull width 0.99 ± 0.09; slope pulls from the macro tree."
+ },
+ {
+  "file": "gal_toy_sigma_by_scenario.png",
+  "title": "σ(αγ) for every toy configuration",
+  "caption": "Mean fit error (filled) and RMS of fitted values (open) for the selection scenarios (Gaussian, αγ = 1), the acceptance variants and the DSCB configurations."
+ },
+ {
+  "file": "gal_toy_sigma_vs_alphagen.png",
+  "title": "Precision and bias vs generated αγ",
+  "caption": "σ(αγ) falls from 0.0044 at αγ = 0 to 0.0040 at αγ = 1; no bias at any generated value."
+ },
+ {
+  "file": "gal_toy_feeddown_alpha.png",
+  "title": "Λη feed-down toys: fitted αγ and pulls",
+  "caption": "Ignoring Λη shifts αγ by -0.0503; with the Λη component (free, fixed, or generated from the 2D MC histogram) the pulls are unbiased."
+ },
+ {
+  "file": "gal_toy_feeddown_feta.png",
+  "title": "Λη feed-down toys: fitted Λη fraction",
+  "caption": "f_η is recovered without bias (pull +0.05 / 0.96); its fitted-value correlation with αγ is +0.18."
+ },
+ {
+  "file": "gal_toy_acc_baseline.png",
+  "title": "PHSP acceptance: baseline",
+  "caption": "Legendre-4 acceptance fit to selected PHSP reconstructed cos θp (479,851 candidates), scenario baseline."
+ },
+ {
+  "file": "gal_toy_closure_baseline.png",
+  "title": "HELAMP closure: baseline",
+  "caption": "HELAMP signal fitted with that acceptance: αγ = 0.8486 ± 0.0034 (expected 0.852), scenario baseline."
+ },
+ {
+  "file": "gal_toy_acc_lambda3.png",
+  "title": "PHSP acceptance: lambda3",
+  "caption": "Legendre-4 acceptance fit to selected PHSP reconstructed cos θp (463,643 candidates), scenario lambda3."
+ },
+ {
+  "file": "gal_toy_closure_lambda3.png",
+  "title": "HELAMP closure: lambda3",
+  "caption": "HELAMP signal fitted with that acceptance: αγ = 0.8504 ± 0.0034 (expected 0.852), scenario lambda3."
+ },
+ {
+  "file": "gal_toy_acc_lambda3_arm_narrow.png",
+  "title": "PHSP acceptance: lambda3_arm_narrow",
+  "caption": "Legendre-4 acceptance fit to selected PHSP reconstructed cos θp (401,317 candidates), scenario lambda3_arm_narrow."
+ },
+ {
+  "file": "gal_toy_closure_lambda3_arm_narrow.png",
+  "title": "HELAMP closure: lambda3_arm_narrow",
+  "caption": "HELAMP signal fitted with that acceptance: αγ = 0.8503 ± 0.0036 (expected 0.852), scenario lambda3_arm_narrow."
+ },
+ {
+  "file": "gal_toy_acc_lambda3_arm_broad.png",
+  "title": "PHSP acceptance: lambda3_arm_broad",
+  "caption": "Legendre-4 acceptance fit to selected PHSP reconstructed cos θp (326,360 candidates), scenario lambda3_arm_broad."
+ },
+ {
+  "file": "gal_toy_closure_lambda3_arm_broad.png",
+  "title": "HELAMP closure: lambda3_arm_broad",
+  "caption": "HELAMP signal fitted with that acceptance: αγ = 0.8508 ± 0.0038 (expected 0.852), scenario lambda3_arm_broad."
+ },
+ {
+  "file": "gal_toy_acc_lambda3_arm_narrow_pi0.png",
+  "title": "PHSP acceptance: lambda3_arm_narrow_pi0",
+  "caption": "Legendre-4 acceptance fit to selected PHSP reconstructed cos θp (390,943 candidates), scenario lambda3_arm_narrow_pi0."
+ },
+ {
+  "file": "gal_toy_closure_lambda3_arm_narrow_pi0.png",
+  "title": "HELAMP closure: lambda3_arm_narrow_pi0",
+  "caption": "HELAMP signal fitted with that acceptance: αγ = 0.8501 ± 0.0036 (expected 0.852), scenario lambda3_arm_narrow_pi0."
+ },
+ {
+  "file": "gal_toy_acc_lambda3_arm_narrow_pi0eta.png",
+  "title": "PHSP acceptance: lambda3_arm_narrow_pi0eta",
+  "caption": "Legendre-4 acceptance fit to selected PHSP reconstructed cos θp (320,366 candidates), scenario lambda3_arm_narrow_pi0eta."
+ },
+ {
+  "file": "gal_toy_closure_lambda3_arm_narrow_pi0eta.png",
+  "title": "HELAMP closure: lambda3_arm_narrow_pi0eta",
+  "caption": "HELAMP signal fitted with that acceptance: αγ = 0.8497 ± 0.0040 (expected 0.852), scenario lambda3_arm_narrow_pi0eta."
+ }
+]

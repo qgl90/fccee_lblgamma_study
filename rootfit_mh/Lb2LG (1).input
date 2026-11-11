@@ -1,0 +1,31 @@
+[Initial parameter values]
+
+alphaG = 0.1  L(-2. - 2.)
+fSig = 0.3 L(0. - 1.)
+
+CombSlopenCombBkg = -0.0003  L(-0.1 - 0) 
+
+
+//Acceptance
+c1P = -0.4994 C L(-1 - 1) 
+c2P = -0.301 C L(-1 - 1) 
+c3P = +0.027 C L(-1 - 1) 
+c4P = -0.0694 C L(-1 - 1) 
+
+
+// Model for the combinatorial background angular distributions
+aP1 =  -0.820 C L(-100 - 100) 
+aP2 =  -0.159 C L(-100 - 100) 
+aP3 =  0.116 C L(-100 - 100) 
+aP4 =  -0.119 C L(-100 - 100) 
+
+
+// Mass PDF 
+alphaLCB =  2.4 C L(0.1 - 10) 
+alphaRCB =  1.5 C L(0.1 - 10) 
+massBCB =  5600. C L(4500 - 6500) // [MeV/c^2]
+nL =  0.48 C L(0.1 - 100) 
+nR =  7.9 C L(0.1 - 100) 
+sigmaCB =  94. C L(2 - 200) // [MeV/c^2]
+
+
