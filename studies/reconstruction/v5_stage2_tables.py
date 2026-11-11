@@ -117,10 +117,28 @@ def load_sample(sample, stage2_dir=STAGE2, max_files=0, workers=32, cache_dir=No
             stored = json.loads(meta.read_text())
             if stored["manifest"] == manifest and stored.get("branches") == BRANCHES + DERIVED:
                 return pd.read_parquet(cache), stored["info"]
+    num, _ = weights_per_generated_event()
     summary = json.loads((Path(stage2_dir) / "model/training_summary.json").read_text())
+    frame, info = load_files(files, sample, num[sample], summary, workers)
+    if cache_dir is not None:
+        Path(cache_dir).mkdir(parents=True, exist_ok=True)
+        frame.to_parquet(cache, index=False)
+        meta.write_text(json.dumps({"manifest": manifest, "branches": BRANCHES + DERIVED, "info": info}) + "\n")
+    return frame, info
+
+
+def load_files(files, sample, numerator, summary, workers=8):
+    """Load Stage-2 files of one sample; weight = numerator / sum(eventsProcessed).
+
+    `sample` is the Stage-2 label: only the BDT training labels (TRAINED) get the
+    event split and split_fraction; any other label uses all events (split -1).
+    `summary` is the model's training_summary.json (split seed and fraction).
+    """
     tasks = [(f, sample, summary["training_fraction_of_unique_events"], summary["seed"]) for f in files]
+    if not tasks:
+        raise ValueError(f"no Stage-2 files for {sample}")
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(workers) as ex:
+    with ProcessPoolExecutor(max(1, min(workers, len(tasks)))) as ex:
         parts = list(ex.map(_read, tasks, chunksize=max(1, len(tasks) // (4 * workers))))
     frame = pd.concat([p[0] for p in parts], ignore_index=True)
     sidecars = [p[1] for p in parts]
@@ -135,13 +153,8 @@ def load_sample(sample, stage2_dir=STAGE2, max_files=0, workers=32, cache_dir=No
         counts = {code: sum(p[2][code] for p in parts) for code in (0, 1, 2)}
         total = sum(counts.values())
         info["split_fraction"] = {str(k): v / total for k, v in counts.items()}
-    num, _ = weights_per_generated_event()
-    frame["weight"] = num[sample] / processed
+    frame["weight"] = numerator / processed
     frame["sample"] = sample
-    if cache_dir is not None:
-        Path(cache_dir).mkdir(parents=True, exist_ok=True)
-        frame.to_parquet(cache, index=False)
-        meta.write_text(json.dumps({"manifest": manifest, "branches": BRANCHES + DERIVED, "info": info}) + "\n")
     return frame, info
 
 

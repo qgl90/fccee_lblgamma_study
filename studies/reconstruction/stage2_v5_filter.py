@@ -92,7 +92,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--input", type=Path, required=True, help="one Stage-1 ROOT file")
     ap.add_argument("--source-file", help="stable Stage-1 path used in the training split key; defaults to --input")
-    ap.add_argument("--sample", required=True, choices=SAMPLES)
+    ap.add_argument("--sample", required=True,
+                    help="Stage-2 label. Only the training labels %s get the BDT event split "
+                         "(use them only for the frozen training files); any other label, e.g. "
+                         "%s or a new mode name, gets split -1 and all events count." % (TRAINED_SAMPLES, SAMPLES[1:4]))
     ap.add_argument("--model", type=Path, required=True, help="TMVA RBDT ROOT file")
     ap.add_argument("--features-json", type=Path, required=True)
     ap.add_argument("--training-summary", type=Path, required=True,

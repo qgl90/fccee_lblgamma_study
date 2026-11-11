@@ -17,6 +17,9 @@ Samples: Lb2LambdaGamma, Lb2LambdaGammaPhysics,
          Lb2LambdaPi0, Lb2LambdaPi0Physics
 Outputs: outputs/delphes/chunks/ and outputs/logs/.
 Set GEN_SETUP to choose the Key4hep generation setup script.
+Generic decays: any SAMPLE name with LB_DECAY_FILE=<.dec>, optionally
+LB_SIGNAL_PDG (5122), LB_SIGNAL_ALIAS (Lambdab0_SIGNAL), LB_PYTHIA_CARD,
+LB_DELPHES_CARD, LB_EDM4HEP_CARD. Output dir: LB_DELPHES_OUTPUT_DIR/chunks.
 EOF
 }
 if [[ ${1:-} == "--help" || ${1:-} == "-h" ]]; then usage; exit 0; fi
@@ -36,8 +39,20 @@ case "$sample" in
     Lb2LambdaEtaPhysics) decay_file=evtgen/Lb2LambdaEtaPhysics.dec ;;
     Lb2LambdaPi0) decay_file=evtgen/Lb2LambdaPi0PHSP.dec ;;
     Lb2LambdaPi0Physics) decay_file=evtgen/Lb2LambdaPi0.dec ;;
-    *) echo "Unknown sample: $sample" >&2; exit 2 ;;
+    *) decay_file= ;;
 esac
+# Generic decay studies: any sample name with an explicit decay file and signal particle.
+decay_file=${LB_DECAY_FILE:-$decay_file}
+[[ -n "$decay_file" ]] || { echo "Unknown sample $sample: set LB_DECAY_FILE" >&2; exit 2; }
+[[ -f "$decay_file" ]] || { echo "Decay file not found: $decay_file" >&2; exit 2; }
+signal_pdg=${LB_SIGNAL_PDG:-5122}
+signal_alias=${LB_SIGNAL_ALIAS:-Lambdab0_SIGNAL}
+pythia_card=${LB_PYTHIA_CARD:-cards/p8_ee_Zbb_ecm91_EVTGEN.cmd}
+delphes_card=${LB_DELPHES_CARD:-cards/card_IDEA.tcl}
+edm4hep_card=${LB_EDM4HEP_CARD:-cards/edm4hep_IDEA.tcl}
+for f in "$pythia_card" "$delphes_card" "$edm4hep_card"; do
+    [[ -f "$f" ]] || { echo "Card not found: $f" >&2; exit 2; }
+done
 for value in "$chunk" "$seed" "$chunk_events" "$total_events"; do
     [[ "$value" =~ ^[0-9]+$ ]] || { echo "Arguments must be nonnegative integers" >&2; exit 2; }
 done
@@ -85,21 +100,26 @@ if [[ -e "$partial" ]]; then
 fi
 
 python3 scripts/prepare_pythia_card.py \
-    --input cards/p8_ee_Zbb_ecm91_EVTGEN.cmd \
+    --input "$pythia_card" \
     --output "$card" --nevents "$chunk_events" --seed "$seed"
 printf 'sample=%s chunk=%s total_events=%s chunk_events=%s seed=%s\n' \
     "$sample" "$chunk" "$total_events" "$chunk_events" "$seed" > "$log"
+for f in "$decay_file" "$pythia_card" "$delphes_card" "$edm4hep_card"; do
+    printf 'input=%s sha256=%s\n' "$f" "$(sha256sum "$f" | cut -d' ' -f1)" >> "$log"
+done
+printf 'signal_pdg=%s signal_alias=%s stack=%s host=%s\n' \
+    "$signal_pdg" "$signal_alias" "$stack" "$(hostname)" >> "$log"
 set +u
 source "$stack" >> "$log" 2>&1
 set -u
 {
     command -v DelphesPythia8EvtGen_EDM4HEP_k4Interface
     DelphesPythia8EvtGen_EDM4HEP_k4Interface \
-        cards/card_IDEA.tcl cards/edm4hep_IDEA.tcl \
+        "$delphes_card" "$edm4hep_card" \
         "$card" "$partial" \
         evtgen/DECAY.DEC evtgen/evt.pdl \
         "$decay_file" \
-        5122 Lambdab0_SIGNAL 1
+        "$signal_pdg" "$signal_alias" 1
     python3 scripts/check_root_entries.py "$partial" "$chunk_events"
 } >> "$log" 2>&1
 mv "$partial" "$output"

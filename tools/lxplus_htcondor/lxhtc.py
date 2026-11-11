@@ -365,7 +365,7 @@ class Task:
                     code = 3
                     rec["error"] = "stage_out source missing: %s" % src
                     break
-                if _is_eos(dest):
+                if _is_eos(dest) and (shutil.which("xrdcp") or dest.startswith("root://")):
                     ok = subprocess.call(["xrdcp", "-f", "-p", str(src), _xrootd_url(dest)]) == 0
                 else:
                     Path(dest).parent.mkdir(parents=True, exist_ok=True)

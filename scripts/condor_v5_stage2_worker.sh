@@ -23,12 +23,18 @@ to_xrootd() {
     *) printf '%s\n' "$1" ;;
   esac
 }
-input_url=$(to_xrootd "$input")
-model_url=$(to_xrootd "$model_dir/v5_weighted_bdt_rbdt.root")
-summary_url=$(to_xrootd "$model_dir/training_summary.json")
-xrdcp -f "$input_url" "$work/stage1.root"
-xrdcp -f "$model_url" "$work/v5_weighted_bdt_rbdt.root"
-xrdcp -f "$summary_url" "$work/training_summary.json"
+# fetch SRC DEST: xrdcp for EOS/XRootD sources when available, plain cp otherwise
+# (local/AFS files, or EOS through the FUSE mount on hosts without xrdcp).
+fetch() {
+  if [[ $1 == root://* || ( $1 == /eos/* && -n $(command -v xrdcp) ) ]]; then
+    xrdcp -f "$(to_xrootd "$1")" "$2"
+  else
+    cp -f "$1" "$2"
+  fi
+}
+fetch "$input" "$work/stage1.root"
+fetch "$model_dir/v5_weighted_bdt_rbdt.root" "$work/v5_weighted_bdt_rbdt.root"
+fetch "$model_dir/training_summary.json" "$work/training_summary.json"
 
 # Keep the submitting shell's Key4hep Python environment out of the ROOT 6.36 job.
 env -u PYTHONPATH -u PYTHONHOME -u ROOTSYS -u LD_LIBRARY_PATH -u KEY4HEP_STACK \
@@ -38,7 +44,7 @@ env -u PYTHONPATH -u PYTHONHOME -u ROOTSYS -u LD_LIBRARY_PATH -u KEY4HEP_STACK \
   --features-json "$repo/studies/reconstruction/v5_bdt_feature_schema.json.in" \
   --training-summary "$work/training_summary.json" \
   --score-cut "$score_cut" --filter --output "$local_out"
-if [[ $output == /eos/* ]]; then
+if [[ $output == /eos/* && -n $(command -v xrdcp) ]]; then
   EOS_MGM_URL=root://eoslhcb.cern.ch eos mkdir -p "$(dirname "$output")"
   xrdcp -f "$local_out" "root://eoslhcb.cern.ch//${output#/}"
   xrdcp -f "$local_out.stage2.json" "root://eoslhcb.cern.ch//${output#/}.stage2.json"

@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""Drive one decay study through the nominal v5 chain from a study YAML.
+
+    myenv/bin/python scripts/fccstudy.py STUDY.yaml plan
+    myenv/bin/python scripts/fccstudy.py STUDY.yaml stage0 prepare|local|submit|status [opts]
+    myenv/bin/python scripts/fccstudy.py STUDY.yaml stage1 prepare|local|submit|status [opts]
+    myenv/bin/python scripts/fccstudy.py STUDY.yaml stage2 prepare|local|submit|status [opts]
+    myenv/bin/python scripts/fccstudy.py STUDY.yaml yields [--workers N]
+
+Stages (each one lxhtc task under <task_root>/<stage>, outputs under <output_root>/<stage>):
+  stage0  EvtGen+Pythia+Delphes for every `type: forced` sample (scripts/produce_chunk.sh)
+  stage1  v5 reconstruction + truth + flavour tagging, one job per input chunk
+          (scripts/stage1_v5_job.sh -> fccanalysis --batch, in scratch, staged out)
+  stage2  frozen v5 BDT scoring + storage filter (scripts/condor_v5_stage2_worker.sh)
+  yields  final selection and normalised expected yields, written to
+          <output_root>/yields/<selection>.json with full sample provenance
+
+Options for prepare/local/submit: --samples a,b  ;  local: -j N, --ids ... ;
+submit: --dry-run, --state missing|failed|all. Every prepare rewrites the job
+list but keeps finished-job status, so reruns only redo what is missing.
+See docs/agents/DECAY_STUDY_WORKFLOW.md and skills/fcc-decay-study/SKILL.md.
+"""
+import argparse
+import datetime as dt
+import glob
+import hashlib
+import json
+import math
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "tools/lxplus_htcondor"))
+import lxhtc  # noqa: E402
+
+SYSTEM_PYTHON = "/usr/bin/python3"
+TRAINING_LABELS = ("signal", "zbb", "zcc", "zss")   # = stage2_v5_filter.TRAINED_SAMPLES
+
+
+def now():
+    return dt.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def git_rev():
+    try:
+        rev = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
+        dirty = subprocess.call(["git", "-C", str(REPO), "diff", "--quiet", "HEAD"]) != 0
+        return rev + ("+dirty" if dirty else "")
+    except Exception:  # noqa: BLE001
+        return "unknown"
+
+
+def to_xrootd(path):
+    p = str(path)
+    if p.startswith("/eos/"):
+        return lxhtc._xrootd_url(p)
+    return p
+
+
+class Study:
+    def __init__(self, path):
+        self.path = Path(path).resolve()
+        self.cfg = yaml.safe_load(self.path.read_text())
+        c = self.cfg
+        self.name = c["study"]
+        self.out = Path(os.path.expandvars(c["output_root"]))
+        self.tasks = Path(os.path.expandvars(c.get("task_root", REPO / "work/condor_tasks" / self.name)))
+        self.samples = c["samples"]
+        for name, s in self.samples.items():
+            s.setdefault("type", "forced")
+            if s["type"] not in ("forced", "central", "edm4hep"):
+                raise ValueError(f"{name}: type must be forced, central or edm4hep")
+            # The BDT training labels carry the training/validation/test split, which is only
+            # meaningful for the exact frozen training files. New productions get a neutral label.
+            if "stage2_label" not in s:
+                s["stage2_label"] = name if name not in TRAINING_LABELS else f"new_{name}"
+            elif s["stage2_label"] in TRAINING_LABELS and s["type"] != "edm4hep":
+                raise ValueError(f"{name}: stage2_label {s['stage2_label']!r} is a BDT training label; "
+                                 "use it only for the frozen training outputs (type: edm4hep + stage2_dir)")
+
+    def select(self, names):
+        if not names:
+            return list(self.samples)
+        bad = set(names) - set(self.samples)
+        if bad:
+            raise SystemExit(f"unknown samples {sorted(bad)}; known: {list(self.samples)}")
+        return names
+
+    # ---------------- provenance ----------------
+    def manifest_path(self):
+        return self.out / "study_manifest.json"
+
+    def record(self, stage, payload):
+        self.out.mkdir(parents=True, exist_ok=True)
+        m = json.loads(self.manifest_path().read_text()) if self.manifest_path().exists() else {}
+        m.setdefault("study", self.name)
+        m["study_config"] = {"path": str(self.path), "sha256": sha256(self.path)}
+        m.setdefault("stages", {})[stage] = dict(payload, recorded=now(), repo_revision=git_rev())
+        self.manifest_path().write_text(json.dumps(m, indent=2) + "\n")
+
+    # ---------------- stage 0 ----------------
+    def stage0_output(self, name, chunk):
+        s = self.samples[name]
+        total = s["events_per_chunk"] * s["chunks"]
+        return self.out / "stage0" / name / "chunks" / f"{name}_nev{total}_chunk{chunk}_IDEA_edm4hep.root"
+
+    def stage0_jobs(self, names):
+        g = self.cfg.get("generation", {})
+        for name in names:
+            s = self.samples[name]
+            if s["type"] != "forced":
+                continue
+            total = s["events_per_chunk"] * s["chunks"]
+            for chunk in range(s["chunks"]):
+                env = {"LB_DECAY_FILE": s["decay_file"],
+                       "LB_DELPHES_OUTPUT_DIR": str(self.out / "stage0" / name),
+                       "LB_PRODUCTION_LOG_DIR": str(self.out / "stage0" / name / "logs")}
+                for key, var in (("signal_pdg", "LB_SIGNAL_PDG"), ("signal_alias", "LB_SIGNAL_ALIAS"),
+                                 ("pythia_card", "LB_PYTHIA_CARD"), ("delphes_card", "LB_DELPHES_CARD"),
+                                 ("edm4hep_card", "LB_EDM4HEP_CARD"), ("setup", "GEN_SETUP")):
+                    val = s.get(key, g.get(key))
+                    if val is not None:
+                        env[var] = str(val)
+                yield {"id": f"{name}_chunk{chunk}",
+                       "args": [name, chunk, s["seed_base"] + chunk, s["events_per_chunk"], total],
+                       "env": env, "outputs": [str(self.stage0_output(name, chunk))],
+                       "meta": {"sample": name, "chunk": chunk}}
+
+    # ---------------- stage 1 ----------------
+    def stage1_inputs(self, name):
+        """List of (chunk_id, [input files]) for one sample."""
+        s = self.samples[name]
+        if s["type"] == "forced":
+            return [(i, [str(self.stage0_output(name, i))]) for i in range(s["chunks"])]
+        files = sorted(glob.glob(os.path.expandvars(s["input_glob"])))
+        if not files:
+            raise SystemExit(f"{name}: no inputs match {s['input_glob']}")
+        per = int(s.get("files_per_chunk", 1))
+        chunks = [files[i:i + per] for i in range(0, len(files), per)]
+        if s.get("max_chunks"):
+            chunks = chunks[: int(s["max_chunks"])]
+        return list(enumerate(chunks))
+
+    def stage1_output(self, name, chunk):
+        return self.out / "stage1" / name / f"chunk_{chunk}.root"
+
+    def stage1_jobs(self, names):
+        st = self.cfg.get("stage1", {})
+        for name in names:
+            s = self.samples[name]
+            for chunk, files in self.stage1_inputs(name):
+                out = self.stage1_output(name, chunk)
+                env = {"LB_NCPUS": str(st.get("ncpus", 4))}
+                if st.get("reco_config"):
+                    env["LB_RECO_CONFIG"] = str(REPO / st["reco_config"])
+                if st.get("module"):
+                    env["LB_STAGE1_MODULE"] = str(REPO / st["module"])
+                yield {"id": f"{name}_chunk{chunk}",
+                       "args": [name, int(s.get("max_events", 0))] + [to_xrootd(f) for f in files],
+                       "env": env, "stage_out": [["stage1_v5.root", str(out)]], "outputs": [str(out)],
+                       "meta": {"sample": name, "chunk": chunk, "inputs": files}}
+
+    # ---------------- stage 2 ----------------
+    def stage2_output(self, name, chunk):
+        return self.out / "stage2" / name / f"chunk_{chunk}.root"
+
+    def stage2_jobs(self, names):
+        for name in names:
+            s = self.samples[name]
+            for chunk, _ in self.stage1_inputs(name):
+                out = self.stage2_output(name, chunk)
+                yield {"id": f"{name}_chunk{chunk}",
+                       "args": [name, s["stage2_label"], str(self.stage1_output(name, chunk)), str(out)],
+                       "outputs": [str(out), str(out) + ".stage2.json"],
+                       "meta": {"sample": name, "chunk": chunk}}
+
+    # ---------------- tasks ----------------
+    def task(self, stage, names):
+        b = self.cfg.get("batch", {})
+        st = self.cfg.get(stage, {}) if stage != "stage0" else self.cfg.get("generation", {})
+        common = dict(python=SYSTEM_PYTHON, accounting_group=b.get("accounting_group"),
+                      want_os=b.get("want_os"), max_retries=b.get("max_retries", 1),
+                      flavour=st.get("flavour", {"stage0": "longlunch", "stage1": "workday",
+                                                 "stage2": "microcentury"}[stage]))
+        if stage == "stage0":
+            settings = dict(command=f"cd {REPO} && bash scripts/condor_stage0_worker.sh {{args}}",
+                            workdir=str(REPO), request_memory=st.get("memory", "4 GB"),
+                            request_disk="2 GB", output_root=str(self.out / "stage0"))
+            jobs = list(self.stage0_jobs(names))
+        elif stage == "stage1":
+            settings = dict(command=f"bash {REPO}/scripts/stage1_v5_job.sh {{args}}",
+                            request_cpus=st.get("ncpus", 4), request_memory=st.get("memory", "6 GB"),
+                            request_disk="5 GB", output_root=str(self.out / "stage1"))
+            jobs = list(self.stage1_jobs(names))
+        elif stage == "stage2":
+            env = {"V5_STAGE2_MODEL_DIR": st.get("model_dir", ""), "V5_STAGE2_SCORE_CUT": str(st.get("score_cut", 0.4))}
+            settings = dict(command=f"bash {REPO}/scripts/condor_v5_stage2_worker.sh {{args}}",
+                            env=env, request_memory=st.get("memory", "2500 MB"), request_disk="2 GB",
+                            output_root=str(self.out / "stage2"))
+            jobs = list(self.stage2_jobs(names))
+        else:
+            raise ValueError(stage)
+        settings.update(common)
+        t = lxhtc.Task.create(self.tasks / stage, name=f"{self.name}_{stage}", overwrite_jobs=True, **settings)
+        t.add_jobs(jobs)
+        return t, jobs
+
+    # ---------------- yields ----------------
+    def numerator(self, name):
+        """Product of the sample's normalisation factors (numbers or constant names)."""
+        consts = self.cfg["normalisation"]["constants"]
+        factors = self.samples[name]["normalisation"]
+        value, used = 1.0, []
+        for f in factors:
+            v = consts[f] if isinstance(f, str) else float(f)
+            used.append([f, v])
+            value *= float(v)
+        return value, used
+
+    def yields(self, workers):
+        sys.path.insert(0, str(REPO / "studies/reconstruction"))
+        import numpy as np
+        import scan_v5_stage2_fom as scan
+        import v5_stage2_tables as tables
+        sel = self.cfg["selection"]
+        scenario, cut = sel["scenario"], float(sel["bdt_cut"])
+        window = tuple(sel.get("mass_window", [5.4, 5.9]))
+        floor = float(sel.get("floor_events", 3.0))
+        model_summary = Path(self.cfg["stage2"]["model_dir"]) / "training_summary.json"
+        summary = json.loads(model_summary.read_text())
+        result = {"study": self.name, "selection": sel, "created": now(), "repo_revision": git_rev(),
+                  "model_dir": self.cfg["stage2"]["model_dir"], "samples": {}}
+        for name, s in self.samples.items():
+            role = s.get("role", "background")
+            sdir = Path(os.path.expandvars(s["stage2_dir"])) if s.get("stage2_dir") else self.out / "stage2" / name
+            files = sorted(f for f in sdir.glob("*.root") if Path(str(f) + ".stage2.json").is_file())
+            if not files:
+                print(f"[{name}] no Stage-2 outputs in {sdir}; skipped")
+                continue
+            num, used = self.numerator(name)
+            frame, info = tables.load_files(files, s["stage2_label"], num, summary, workers)
+            mask = scan.selected(frame, scenario) & frame.lb_mass.between(*window).to_numpy()
+            mask &= frame.v5_bdt_score.to_numpy() > cut
+            truth = s.get("truth", {"signal": "matched", "acceptance": "matched",
+                                    "background": "unmatched"}.get(role, "all"))
+            if truth == "matched":
+                mask &= (frame.lb_truth_matched == 1).to_numpy()
+            elif truth == "unmatched":
+                mask &= (frame.lb_truth_matched != 1).to_numpy()
+            partition = s.get("partition", "test" if s["stage2_label"] in tables.TRAINED else "all")
+            frac = 1.0
+            if partition != "all":
+                code = {"validation": 1, "test": 2}[partition]
+                mask &= (frame.v5_bdt_split == code).to_numpy()
+                frac = info["split_fraction"][str(code)]
+            w = frame.weight.to_numpy()[mask] / frac
+            raw = int(mask.sum())
+            unit = num / info["events_processed"] / frac   # also defined when no candidate survives
+            expected = float(w.sum())
+            rec = {"role": role, "truth": truth, "partition": partition, "partition_fraction": frac,
+                   "expected": expected, "raw_candidates": raw,
+                   "raw_events": int(frame.loc[mask, ["source_file", "stage1_entry"]].drop_duplicates().shape[0]),
+                   "stat_rel_uncertainty": (1 / math.sqrt(raw)) if raw else None,
+                   "weight_per_candidate": unit, "numerator": num, "normalisation_factors": used,
+                   "stage2_dir": str(sdir), "inputs": info}
+            if role == "background" and raw < floor:
+                rec["expected_floor"] = floor * unit
+                rec["note"] = f"fewer than {floor:g} raw candidates: use expected_floor as conservative estimate"
+            if role in ("signal", "acceptance"):
+                rec["efficiency_per_generated_event"] = raw / frac / info["events_processed"]
+            result["samples"][name] = rec
+            print(f"[{name:28s}] {role:11s} expected={expected:14.1f} raw={raw:8d} "
+                  f"processed={info['events_processed']}")
+        sig = [r["expected"] for r in result["samples"].values() if r["role"] == "signal"]
+        bkg = [r.get("expected_floor", r["expected"]) for r in result["samples"].values() if r["role"] == "background"]
+        feed = [r["expected"] for r in result["samples"].values() if r["role"] == "feeddown"]
+        if sig:
+            s_, b_ = sum(sig), sum(bkg)
+            result["summary"] = {"S": s_, "B_conservative": b_, "feeddown": sum(feed),
+                                 "fom_conservative": s_ / math.sqrt(s_ + b_) if s_ + b_ > 0 else None,
+                                 "fom_with_feeddown": s_ / math.sqrt(s_ + b_ + sum(feed)) if s_ + b_ > 0 else None}
+            print(json.dumps(result["summary"], indent=2))
+        outdir = self.out / "yields"
+        outdir.mkdir(parents=True, exist_ok=True)
+        path = outdir / f"{sel.get('name', scenario)}.json"
+        path.write_text(json.dumps(result, indent=2, default=float) + "\n")
+        self.record("yields", {"output": str(path)})
+        print(f"wrote {path}")
+        return result
+
+
+def plan(study):
+    print(f"study {study.name}\n  config  {study.path}\n  outputs {study.out}\n  tasks   {study.tasks}")
+    for name, s in study.samples.items():
+        if s["type"] == "forced":
+            what = f"forced {s['decay_file']} {s['chunks']}x{s['events_per_chunk']} seeds {s['seed_base']}+"
+        else:
+            what = f"{s['type']} {s.get('input_glob')} files/chunk={s.get('files_per_chunk', 1)} " \
+                   f"max_chunks={s.get('max_chunks', 'all')} max_events={s.get('max_events', 'all')}"
+        print(f"  - {name:28s} role={s.get('role', 'background'):11s} label={s['stage2_label']:14s} {what}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("study")
+    ap.add_argument("stage", choices=["plan", "stage0", "stage1", "stage2", "yields"])
+    ap.add_argument("action", nargs="?", default="status", choices=["prepare", "local", "submit", "status"])
+    ap.add_argument("--samples", default="")
+    ap.add_argument("-j", "--jobs", type=int, default=1)
+    ap.add_argument("--ids", nargs="*")
+    ap.add_argument("--state", default="missing", choices=["missing", "failed", "all"])
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--workers", type=int, default=8)
+    a = ap.parse_args()
+    study = Study(a.study)
+    if a.stage == "plan":
+        return plan(study)
+    if a.stage == "yields":
+        study.yields(a.workers)
+        return 0
+    names = study.select([n for n in a.samples.split(",") if n])
+    if a.action == "status":
+        t = lxhtc.Task(study.tasks / a.stage)
+        if not (t.dir / "task.json").exists():
+            raise SystemExit(f"no task yet: run `{a.stage} prepare`")
+        print(json.dumps(t.summary(), indent=2))
+        return 0
+    t, jobs = study.task(a.stage, names)
+    print(f"{a.stage}: {len(jobs)} jobs in {t.dir}")
+    study.record(a.stage, {"task_dir": str(t.dir), "samples": names, "n_jobs": len(jobs),
+                           "output_root": t.spec["output_root"]})
+    if a.action == "local":
+        failed = t.run_local(a.state, a.ids, a.jobs)
+        print(json.dumps(t.summary(), indent=2))
+        return 1 if failed else 0
+    if a.action == "submit":
+        t.submit(a.state, a.ids, a.dry_run)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
