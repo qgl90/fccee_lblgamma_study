@@ -15,17 +15,20 @@ for settings. Never hand-write a `.sub` file for new work; write a task module.
    to rerun.
 2. **Task module** `<project>/condor/<name>_task.py`:
    ```python
-   TASK = {"name": "...", "command": "bash {task_dir}/../../scripts/worker.sh {args}",
+   TASK = {"name": "...", "command": "bash /afs/.../scripts/worker.sh {args}",
            "setup": ["source /cvmfs/.../setup.sh"], "flavour": "workday",
            "accounting_group": "group_u_...", "request_cpus": 4, "request_memory": "6 GB",
-           "output_root": "/eos/.../outputs/<campaign>"}
+           "output_dir": "/eos/.../outputs/<campaign>", "eos_type": "eoslhcb"}
    def jobs(args):
        for i, f in enumerate(inputs):
-           yield {"id": f"chunk{i:04d}", "args": [f, "out.root"],
-                  "stage_out": [["out.root", f"{OUT}/chunk{i:04d}.root"]],
-                  "outputs": [f"{OUT}/chunk{i:04d}.root"]}
+           yield {"id": f"chunk{i:04d}", "args": [f], "dest_subdir": "<sample>",
+                  "produces": ["out.root"]}          # or stage_out [[local, dest]] to rename
    ```
-   Put the worker logic in a script that writes to the current (scratch) dir.
+   The worker writes plain local files in its current (scratch) dir; lxhtc
+   transfers them at the end to `<output_dir>/<dest_subdir>/` (xrdcp for EOS,
+   retried and size/adler32-verified) and records each transfer in the job
+   status. Never write to EOS from inside the worker. Change the destination
+   with `prepare --output-dir ... --eos-type ...`.
 3. `lxhtc.py check`; then `prepare` with the task dir on AFS.
 4. **Local first:** `lxhtc.py local TASK --ids <one id>` with a bounded input
    (an env var or arg that limits events). Read `status/<id>.json`; record the

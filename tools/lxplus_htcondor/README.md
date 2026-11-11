@@ -13,18 +13,50 @@ tools/lxplus_htcondor/
   SKILL.md              agent instructions
 ```
 
+## Run in scratch, transfer at the end
+
+Every job runs in its own scratch directory (`$_CONDOR_SCRATCH_DIR` on batch,
+`$TMPDIR` locally) and writes plain local files there. Only when the command
+exits 0 does lxhtc transfer the declared files to their final place, verify
+them, record each transfer in `status/<id>.json`, and clean the scratch dir
+(kept on failure for debugging; set `LXHTC_KEEP_SCRATCH=1` to always keep it).
+This is the `fccanalysis` batch pattern, made configurable:
+
+| fccanalysis | lxhtc |
+|---|---|
+| `outputDir` (job-local `chunk_<i>.root`) | job writes `produces` files in its scratch dir |
+| `outputDirEos` | task `output_dir` (local/AFS path, `/eos/...`, or `root://...`) |
+| `eosType` | task `eos_type` (`eoslhcb`, `eosuser`, `eospublic`, …; default guessed from the path) |
+| `<process>/chunk_<i>.root` | job `dest_subdir` + produced name (globs allowed), or explicit `stage_out` pairs to rename |
+| `xrdcp` once, unchecked | `xrdcp --path` with `stage_retries` attempts, then size (or `verify: adler32`) check |
+
+```python
+TASK = {"name": "ntuples", "command": "python3 /afs/.../make_ntuple.py {args} -o ntuple.root",
+        "output_dir": "/eos/user/r/rquaglia/ntuples/v1", "eos_type": "eosuser"}
+def jobs(args):
+    for i, f in enumerate(files):
+        yield {"id": f"chunk{i}", "args": [f], "dest_subdir": "zbb", "produces": ["ntuple.root", "*.json"]}
+```
+Change the destination without touching the module:
+`lxhtc.py prepare ntuples_task.py --output-dir /eos/lhcb/.../ntuples/v2 --eos-type eoslhcb`.
+Jobs also see it as `$LXHTC_OUTPUT_DIR` and the `{output_dir}` placeholder.
+Without `xrdcp` (some local hosts) an `/eos/...` destination is written through
+the FUSE mount; local/AFS destinations are written to `<name>.part` and renamed,
+so a partial file never appears under its final name. `output_dir` on `/tmp`
+is refused for real submissions.
+
 ## Concepts
 
 | Term | Meaning |
 |---|---|
 | task module | your `*_task.py`: `TASK = {...}` settings + `def jobs(args): yield {...}` |
 | task dir | on **AFS**: `task.json`, `jobs.jsonl`, `submit.sub`, `logs/`, `status/`, `submissions.jsonl` |
-| job | one command: `id`, `args`, `env`, `vars`, `outputs` (must exist, non-empty), `stage_out` ([file in scratch, final dest]) |
+| job | one command: `id`, `args`, `env`, `vars`, `produces` (+`dest_subdir`), `stage_out` ([file in scratch, final dest]), `outputs` (extra files that must exist) |
 | wrapper | `lxhtc.py _exec TASK ID` — identical under Condor and `local`; writes `status/<id>.json` |
 
-A job is **done** only if its command exits 0, every `stage_out` copy succeeds
-(`xrdcp` for `/eos/...`, `cp` otherwise) and every declared output exists and
-is non-empty. Everything else is **failed** with the reason in its status file.
+A job is **done** only if its command exits 0, every produced/`stage_out`
+file is transferred and verified, and every declared output exists and is
+non-empty. Everything else is **failed** with the reason in its status file.
 
 ## Workflow
 
@@ -59,7 +91,10 @@ jobs are not rerun (resubmission is idempotent by job id).
 | `want_os` | none | `MY.WantOS` (e.g. `el9`) |
 | `send_credential` | True | forwards Kerberos so jobs can read AFS/EOS |
 | `workdir` | `scratch` | job runs in a private scratch dir (`$_CONDOR_SCRATCH_DIR`), removed on success |
-| `output_root` | none | informational: where final outputs land (printed by `status`) |
+| `output_dir` | none | destination root for `produces` files (see above); printed by `status` |
+| `eos_type` | guessed | EOS instance for `/eos/...` destinations |
+| `stage_retries` | 3 | transfer attempts per file (10 s, 20 s, … back-off) |
+| `verify` | `size` | `size`, `adler32` (xrdcp end-to-end checksum + size) or `none` |
 | `extra_submit` | `[]` | raw submit lines |
 
 ## lxplus rules this encodes

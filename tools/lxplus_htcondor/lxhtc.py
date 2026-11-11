@@ -50,7 +50,7 @@ FLAVOURS = {"espresso": "20m", "microcentury": "1h", "longlunch": "2h", "workday
 
 DEFAULTS = {
     "name": None,
-    # Command template. Placeholders: {args} (shell-quoted job args), {id}, {task_dir},
+    # Command template. Placeholders: {args} (shell-quoted job args), {id}, {task_dir}, {output_dir},
     # {scratch}, and any key of the job's "vars" dict.
     "command": None,
     "workdir": "scratch",        # "scratch" (job-private temp dir) or an absolute path
@@ -67,7 +67,12 @@ DEFAULTS = {
     "send_credential": True,     # MY.SendCredential: forward Kerberos for AFS/EOS
     "python": "/usr/bin/python3",
     "extra_submit": [],          # raw lines appended to the submit description
-    "output_root": None,         # informational: where final outputs land
+    "output_root": None,         # informational only (kept for older task specs)
+    # ---- run in scratch, transfer at the end (fccanalysis outputDir/outputDirEos/eosType) ----
+    "output_dir": None,          # final destination root: local/AFS path, /eos/... path or root:// URL
+    "eos_type": None,            # EOS instance, e.g. eoslhcb, eosuser, eospublic -> root://<eos_type>.cern.ch
+    "stage_retries": 3,          # attempts per file transfer
+    "verify": "size",            # after transfer: size | adler32 (xrdcp end-to-end checksum) | none
 }
 
 
@@ -153,6 +158,10 @@ class Task:
                        "outputs": [str(o) for o in j.get("outputs", [])],
                        # stage_out: [[local_name_in_workdir, final_destination], ...]
                        "stage_out": [[str(a), str(b)] for a, b in j.get("stage_out", [])],
+                       # produces: files (or glob patterns) the job writes in its scratch dir; each is
+                       # transferred to <output_dir>/<dest_subdir>/<name> when the command succeeds.
+                       "produces": [str(x) for x in j.get("produces", [])],
+                       "dest_subdir": str(j.get("dest_subdir", "")),
                        "meta": j.get("meta", {})}
                 fh.write(json.dumps(rec) + "\n")
 
@@ -312,6 +321,10 @@ class Task:
         s = self.spec
         if s["flavour"] not in FLAVOURS:
             problems.append("bad flavour %s" % s["flavour"])
+        if any(j.get("produces") for j in jobs) and not s.get("output_dir"):
+            problems.append("jobs declare produces but the task has no output_dir")
+        if s.get("output_dir", "") and str(s["output_dir"]).startswith("/tmp"):
+            problems.append("output_dir %s is node-local /tmp: outputs would be lost" % s["output_dir"])
         for j in jobs:
             try:
                 self.render(j, scratch="/tmp/x")
@@ -323,7 +336,7 @@ class Task:
     def render(self, job, scratch):
         s = self.spec
         values = {"args": " ".join(shlex.quote(a) for a in job["args"]), "id": job["id"],
-                  "task_dir": str(self.dir), "scratch": scratch}
+                  "task_dir": str(self.dir), "scratch": scratch, "output_dir": s.get("output_dir") or ""}
         values.update(job.get("vars", {}))
         return s["command"].format(**values)
 
@@ -350,38 +363,30 @@ class Task:
         env.update(s.get("env", {}))
         env.update(job.get("env", {}))
         env["LXHTC_JOBID"], env["LXHTC_TASK_DIR"], env["LXHTC_WORKDIR"] = jid, str(self.dir), str(work)
+        env["LXHTC_OUTPUT_DIR"] = s.get("output_dir") or ""
         t0 = time.time()
         print("[lxhtc] %s job %s on %s in %s" % (_now(), jid, rec["host"], work), flush=True)
         print("[lxhtc] command: %s" % command, flush=True)
         code = subprocess.call(["/bin/bash", "-c", script], cwd=str(work), env=env)
         rec["command"] = command
         rec["exit_code"] = code
-        # stage out: copy declared files from the work dir to their final place
-        staged = []
+        # stage out: transfer what the job produced from scratch to its final place
+        staged, transfers = [], []
         if code == 0:
-            for local_name, dest in job.get("stage_out", []):
-                src = work / local_name
-                if not src.exists():
-                    code = 3
-                    rec["error"] = "stage_out source missing: %s" % src
-                    break
-                if _is_eos(dest) and (shutil.which("xrdcp") or dest.startswith("root://")):
-                    ok = subprocess.call(["xrdcp", "-f", "-p", str(src), _xrootd_url(dest)]) == 0
-                else:
-                    Path(dest).parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(str(src), dest)
-                    ok = True
-                if not ok:
-                    code = 4
-                    rec["error"] = "stage_out copy failed: %s -> %s" % (src, dest)
-                    break
-                staged.append(dest)
-        rec["staged"] = staged
+            try:
+                for src, dest in self.transfer_plan(job, work):
+                    t = transfer(src, dest, s)
+                    transfers.append(t)
+                    staged.append(dest)
+            except StageError as exc:
+                code = 4
+                rec["error"] = str(exc)
+        rec["staged"], rec["transfers"] = staged, transfers
         # verify outputs
         missing = []
         if code == 0:
-            for out in job.get("outputs", []):
-                if not _exists_nonempty(out):
+            for out in job.get("outputs", []) + staged:
+                if not _exists_nonempty(out, s.get("eos_type")):
                     missing.append(out)
             if missing:
                 code = 5
@@ -394,6 +399,36 @@ class Task:
         print("[lxhtc] %s job %s %s (code %s, %.0fs)" % (_now(), jid, rec["state"], code, rec["seconds"]),
               flush=True)
         return code
+
+    def destination(self, job, name):
+        """Final location of a produced file: <output_dir>/<dest_subdir>/<name>."""
+        root = self.spec.get("output_dir")
+        if not root:
+            raise StageError("job %s declares produces but the task has no output_dir" % job["id"])
+        parts = [root.rstrip("/")] + [x for x in (job.get("dest_subdir", ""), name) if x]
+        return "/".join(parts)
+
+    def transfer_plan(self, job, work):
+        """[(source in scratch, destination)] for one finished job."""
+        import glob as _glob
+        plan = []
+        for local_name, dest in job.get("stage_out", []):
+            plan.append((work / local_name, dest))
+        for pattern in job.get("produces", []):
+            pattern = pattern.format(id=job["id"])
+            if any(c in pattern for c in "*?["):
+                matches = sorted(_glob.glob(str(work / pattern)))
+                if not matches:
+                    raise StageError("no file matches produces pattern %r in %s" % (pattern, work))
+                for m in matches:
+                    rel = os.path.relpath(m, str(work))
+                    plan.append((Path(m), self.destination(job, rel)))
+            else:
+                plan.append((work / pattern, self.destination(job, pattern)))
+        for src, _ in plan:
+            if not Path(src).is_file():
+                raise StageError("expected output not produced: %s" % src)
+        return plan
 
     def run_local(self, state="missing", ids=None, jobs=1):
         sel = self.select(state, ids)
@@ -420,22 +455,100 @@ class Task:
             counts[v] = counts.get(v, 0) + 1
         return {"task": self.spec["name"], "dir": str(self.dir), "jobs": len(states), "counts": counts,
                 "failed": sorted(k for k, v in states.items() if v == "failed"),
-                "output_root": self.spec.get("output_root")}
+                "output_root": self.spec.get("output_dir") or self.spec.get("output_root")}
 
 
-def _exists_nonempty(path):
+class StageError(RuntimeError):
+    pass
+
+
+def _endpoint_url(dest, eos_type=None):
+    """XRootD URL of an EOS destination; plain paths elsewhere are returned unchanged."""
+    d = str(dest)
+    if d.startswith("root://") or not d.startswith("/eos/"):
+        return d
+    return _xrootd_url(d, "root://%s.cern.ch" % eos_type if eos_type else None)
+
+
+def _remote_size(url):
+    """Size in bytes of a root:// file, or None if it does not exist / cannot be checked."""
+    if shutil.which("xrdfs") is None:
+        return None
+    host, _, rest = url[len("root://"):].partition("/")
+    out = subprocess.run(["xrdfs", host, "stat", "/" + rest.lstrip("/")], stdout=subprocess.PIPE,
+                         stderr=subprocess.DEVNULL, universal_newlines=True)
+    if out.returncode != 0:
+        return None
+    for line in out.stdout.splitlines():
+        if line.strip().startswith("Size:"):
+            return int(line.split()[1])
+    return None
+
+
+def _exists_nonempty(path, eos_type=None):
     p = str(path)
+    if p.startswith("/eos/") and shutil.which("xrdfs") and not os.path.exists(p):
+        p = _endpoint_url(p, eos_type)   # no FUSE mount here: ask the EOS server
     if p.startswith("root://"):
         if shutil.which("xrdfs") is None:
-            return True   # cannot check; trust stage-out exit code
-        host, _, rest = p[len("root://"):].partition("/")
-        out = subprocess.run(["xrdfs", host, "stat", "/" + rest.lstrip("/")], stdout=subprocess.PIPE,
-                             stderr=subprocess.DEVNULL, universal_newlines=True)
-        return out.returncode == 0 and "Size:   0\n" not in out.stdout
+            return True   # cannot check; trust the transfer's own verification
+        size = _remote_size(p)
+        return bool(size)
     return os.path.isfile(p) and os.path.getsize(p) > 0
 
 
-def prepare_from_module(module_path, task_dir=None, args=None, replace=False):
+def transfer(src, dest, spec):
+    """Copy one produced file to its destination with retries and verification.
+
+    EOS destinations (/eos/... or root://) go through xrdcp to
+    root://<eos_type>.cern.ch (or the instance guessed from the path), creating
+    missing directories; without xrdcp an /eos path is written through the FUSE
+    mount. Local/AFS destinations are written to <dest>.part and renamed, so a
+    partial file never appears under the final name. Returns a record for the
+    job status file; raises StageError after the last failed attempt.
+    """
+    src = Path(src)
+    size = src.stat().st_size
+    verify = spec.get("verify", "size")
+    retries = max(1, int(spec.get("stage_retries", 3)))
+    use_xrd = (str(dest).startswith("root://") or
+               (str(dest).startswith("/eos/") and shutil.which("xrdcp") is not None))
+    target = _endpoint_url(dest, spec.get("eos_type")) if use_xrd else str(dest)
+    t0, last = time.time(), ""
+    for attempt in range(1, retries + 1):
+        try:
+            if use_xrd:
+                cmd = ["xrdcp", "--force", "--nopbar", "--path", str(src), target]
+                if verify == "adler32":
+                    cmd[1:1] = ["--cksum", "adler32:source"]
+                out = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                     universal_newlines=True)
+                if out.returncode != 0:
+                    raise StageError(out.stdout.strip()[-500:])
+                if verify in ("size", "adler32"):
+                    remote = _remote_size(target)
+                    if remote is not None and remote != size:
+                        raise StageError("size mismatch after xrdcp: %s != %s" % (remote, size))
+            else:
+                Path(target).parent.mkdir(parents=True, exist_ok=True)
+                part = target + ".part"
+                shutil.copyfile(str(src), part)
+                if verify != "none" and os.path.getsize(part) != size:
+                    raise StageError("size mismatch after copy: %s" % part)
+                os.replace(part, target)
+            return {"source": str(src), "destination": target, "bytes": size, "attempts": attempt,
+                    "seconds": round(time.time() - t0, 1), "method": "xrdcp" if use_xrd else "copy",
+                    "verify": verify}
+        except (StageError, OSError) as exc:
+            last = str(exc)
+            print("[lxhtc] transfer attempt %d/%d failed: %s -> %s: %s" % (attempt, retries, src, target, last),
+                  flush=True)
+            if attempt < retries:
+                time.sleep(min(60, 10 * attempt))
+    raise StageError("transfer failed after %d attempts: %s -> %s: %s" % (retries, src, target, last))
+
+
+def prepare_from_module(module_path, task_dir=None, args=None, replace=False, overrides=None):
     """fccanalysis-style declarative task: a Python module that defines
 
         TASK = {"name": ..., "command": ..., "flavour": ..., ...}   # any DEFAULTS key
@@ -452,6 +565,7 @@ def prepare_from_module(module_path, task_dir=None, args=None, replace=False):
     sys.path.insert(0, str(module_path.parent))
     spec.loader.exec_module(mod)
     settings = dict(getattr(mod, "TASK"))
+    settings.update({k: v for k, v in (overrides or {}).items() if v is not None})
     settings.setdefault("name", module_path.stem)
     target = task_dir or getattr(mod, "TASK_DIR", None) or (module_path.parent / "condor_tasks" / settings["name"])
     jobs = list(mod.jobs(args or []))
@@ -497,6 +611,9 @@ def main(argv=None):
     sub.add_parser("check")
     p = sub.add_parser("prepare", help="build/refresh a task dir from a declarative task module")
     p.add_argument("module"); p.add_argument("--task-dir")
+    p.add_argument("--output-dir", help="override TASK output_dir (final destination of produced files)")
+    p.add_argument("--eos-type", help="override TASK eos_type (eoslhcb, eosuser, eospublic, ...)")
+    p.add_argument("--flavour", help="override TASK flavour (JobFlavour)")
     p.add_argument("-a", "--arg", dest="module_args", action="append", default=[],
                    help="argument passed to the module's jobs(args); repeatable")
     p = sub.add_parser("init"); p.add_argument("task"); p.add_argument("--command", required=True)
@@ -509,7 +626,9 @@ def main(argv=None):
     if a.cmd == "check":
         return cmd_check(a)
     if a.cmd == "prepare":
-        t = prepare_from_module(a.module, a.task_dir, a.module_args)
+        t = prepare_from_module(a.module, a.task_dir, a.module_args,
+                                overrides={"output_dir": a.output_dir, "eos_type": a.eos_type,
+                                           "flavour": a.flavour})
         print("prepared %s with %d jobs" % (t.dir, len(t.jobs())))
         print("next: lxhtc.py local %s --ids <one id>   then   lxhtc.py submit %s --dry-run" % (t.dir, t.dir))
         return 0
