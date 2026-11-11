@@ -27,7 +27,7 @@ forced direct decay per generated Physics event and does not include η/π⁰
 feed-down or other physical backgrounds. Verify that assumption with the
 Stage 0 generated-chain audit before interpreting S physically.
 The frozen 1,028-chunk model, audit and dense score scan are complete in
-`docs/STAGE2_V3_BDT_REVIEW_2026-10-03.md`. The forced signal sample has
+`docs/archive/v3/STAGE2_V3_BDT_REVIEW_2026-10-03.md`. The forced signal sample has
 100,002 direct decays in 100,000 events; the event-normalization difference
 is about 0.002%. No score has been adopted as the reference selection.
 
@@ -41,7 +41,7 @@ chunks and generated signal events. The PI reviews the score scan,
 mass/angle shapes and uncertainty before adopting a final cut; do not treat
 the algorithmic scan choice as an adopted reference selection.
 The separate post-score K⁰S ancestry and Armenteros veto comparison is in
-`docs/STAGE2_V3_ARMENTEROS_REVIEW_2026-10-03.md`. Its proposed box is also
+`docs/archive/v3/STAGE2_V3_ARMENTEROS_REVIEW_2026-10-03.md`. Its proposed box is also
 not an adopted selection; the descriptive test check followed inspection of
 the post-BDT distributions.
 
@@ -67,7 +67,7 @@ forced η/π⁰ feed-down separately.
 The full 1,200-chunk v3 Zcc and Zss catalogs have now been prepared and
 scored with the frozen 1,091-chunk Zbb model. The separate candidate rates,
 physical projections, four-step reconstructed veto plots, and finite-sample
-intervals are in the [light-flavour PI review](../STAGE2_V3_ZCC_ZSS_AND_VETO_REVIEW_2026-10-04.md).
+intervals are in the [light-flavour PI review](../archive/v3/STAGE2_V3_ZCC_ZSS_AND_VETO_REVIEW_2026-10-04.md).
 Zss dominates the current expected peak under the explicit down-type-average
 branching scenario. A future mixture model therefore needs a frozen
 light-flavour training/test split and new score optimization against all
@@ -76,14 +76,14 @@ The Zss sample and its per-flavour 0.156 scaling do **not** cover Zdd. Before
 claiming a complete light-flavour mixture or final peak optimum, process a
 dedicated Zdd sample through the same v3 chain and add its own expected yield.
 
-The [paired displacement scan](../STAGE2_V3_DISPLACEMENT_ZSS_2026-10-04.md)
+The [paired displacement scan](../archive/v3/STAGE2_V3_DISPLACEMENT_ZSS_2026-10-04.md)
 finds additional Zss separation from reconstructed `|lambda_d0_sig|` after
 the present veto proposals. The threshold-5 descriptive point is not an
 adopted cut. Test it on an independent sample, recompute PHSP angular
 acceptance and check PV/SV resolution assumptions before using it in a fit
 or treating its same-sample counting metric as an optimization result.
 
-The full [three-flavour feature comparison](../STAGE2_V3_FLAVOUR_FEATURES_2026-10-04.md)
+The full [three-flavour feature comparison](../archive/v3/STAGE2_V3_FLAVOUR_FEATURES_2026-10-04.md)
 plots offline-selected and high-score Zbb/Zcc/Zss distributions, including
 the 5.4–5.9 GeV peak. After the current BDT and veto proposals, physically
 scaled inclusive peak background is 4.4% Zbb, 26.2% Zcc and 69.4% Zss.
@@ -94,7 +94,7 @@ specific additional feature candidate. The next named ablation is Zbb-only
 Λ d0, using frozen per-flavour held-out chunks and the same signal sample.
 Do not infer a trained-model gain from the marginal feature plots alone.
 
-The [three-flavour peak-score scan](../STAGE2_V3_THREE_FLAVOUR_SCORE_REOPTIMIZATION_2026-10-04.md)
+The [three-flavour peak-score scan](../archive/v3/STAGE2_V3_THREE_FLAVOUR_SCORE_REOPTIMIZATION_2026-10-04.md)
 now fixes a **provisional** Armenteros-only validation point at 0.985562 on
 this unchanged Zbb-trained model. Its independent test central FoM increases
 from 157.5 to 174.5 relative to the old 0.953827 score when inclusive
@@ -114,7 +114,7 @@ reconstructed **|lambda_d0_sig|≥5** cut, added only after the frozen BDT,
 has a separately optimized score of 0.981096 and improves the held-out
 central FoM 174.5→217.1 while lowering PHSP generated-decay acceptance
 16.05%→11.88%. The [six-scenario scan](../data/stage2_v3_three_flavour_splusb_d0sig5_1091peak/three_flavour_score_scan.json)
-and [PI review](../STAGE2_V3_THREE_FLAVOUR_SCORE_REOPTIMIZATION_2026-10-04.md)
+and [PI review](../archive/v3/STAGE2_V3_THREE_FLAVOUR_SCORE_REOPTIMIZATION_2026-10-04.md)
 show expected Zbb/Zcc/Zss components and raw tail counts. Only 0/4/6
 Zbb/Zcc/Zss validation peak rows survive the IP optimum. Its threshold was
 chosen after prior inspection of these campaigns and its significance

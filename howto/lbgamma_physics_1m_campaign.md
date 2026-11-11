@@ -12,7 +12,7 @@ total):
 | `Lb2LambdaPi0Physics` | HELAMP Physics Λb→Λπ⁰(γγ) | 72901–73000 |
 
 The η and π⁰ HELAMP modes have separate 200-event generation audits in
-`docs/STAGE0_PSEUDOSCALAR_MODELS_REVIEW_2026-10-02.md`. The gamma decay
+`docs/archive/v3/STAGE0_PSEUDOSCALAR_MODELS_REVIEW_2026-10-02.md`. The gamma decay
 files, Pythia card and IDEA response are unchanged from their named samples.
 Forced decays are conditional MC samples, not physical Z→bb yields.
 

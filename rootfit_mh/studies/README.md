@@ -10,7 +10,7 @@ rootfit_mh/studies/run_reference_toy.sh --ndata 20000 --out /tmp/...   # quick s
 ```
 
 The runner copies the five originals under the names the macro expects (the
-supplied copies carry a ` (1)` suffix), compiles `dGoverdctPSigPdf.cxx` with
+supplied copies carried a ` (1)` suffix; renamed 2026-11-11), compiles `dGoverdctPSigPdf.cxx` with
 ACLiC, and runs `Lb2LGamma()` in Key4hep ROOT 6.28/10. The default output is
 `output/reference_toy/`. `manifest.txt` records the input and output SHA-256
 values, any `--ndata` override, the run time, and the ROOT version.

@@ -15,13 +15,13 @@ For offline cuts, veto studies, BDT training and preserved per-candidate
 outputs, see [howto/stage2.md](../../howto/stage2.md).
 For a frozen v3 Physics-versus-available-Zbb candidate reference and a simple
 normalized plotting command, see
-[howto/v3_reference_plots.md](../../howto/v3_reference_plots.md).
+[howto/archive/v3/v3_reference_plots.md](../../howto/archive/v3/v3_reference_plots.md).
 
 The completed direct-sample 3D/activity stage-1 v2 tuples (Physics, PHSP,
 and Λb→Λη reconstructed as one photon) are listed with hashes and exact
 commands in [lb_stage1_v2_samples.json](../../config/lb_stage1_v2_samples.json).
 Their full old/new keyed comparison and plots are documented in
-[STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md](../../docs/STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md).
+[STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md](../../docs/archive/v2/STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md).
 The historical tuples remain available; the v2 Zbb Condor production is
 reserved for the PI.
 
@@ -29,7 +29,7 @@ The current post-stage-1 Physics MC versus catalogued Zbb study, including
 the historical Lambda ±5 MeV offline cut, optional photon vetoes, candidate
 tables, BDT training, score scan, and expected-yield plots, is documented in
 [OFFLINE_BDT_PIPELINE.md](OFFLINE_BDT_PIPELINE.md). Its PI review note is
-[docs/OFFLINE_BDT_REVIEW_2026-10-01.md](../../docs/OFFLINE_BDT_REVIEW_2026-10-01.md).
+[docs/archive/v2/OFFLINE_BDT_REVIEW_2026-10-01.md](../../docs/archive/v2/OFFLINE_BDT_REVIEW_2026-10-01.md).
 The current v3 offline default is Λ⁰ ±12.5 MeV with Λb energy ≥10.5 GeV,
 without a photon veto. See [howto/stage2.md](../../howto/stage2.md) for the
 reproducible v3 training and scored-candidate recipe.
@@ -40,7 +40,7 @@ The later dual-center isolation extension, with photon and fitted-Λ⁰ cones
 through R20, is defined in
 [howto/understand_isolation.md](../../howto/understand_isolation.md) and its
 bounded trial is recorded in
-[STAGE1_DUAL_ISOLATION_REVIEW_2026-10-02.md](../../docs/STAGE1_DUAL_ISOLATION_REVIEW_2026-10-02.md).
+[STAGE1_DUAL_ISOLATION_REVIEW_2026-10-02.md](../../docs/archive/v3/STAGE1_DUAL_ISOLATION_REVIEW_2026-10-02.md).
 The flattened Parquet schema and every candidate/alias column are described in
 [`readme_columns.md`](readme_columns.md).
 
@@ -81,7 +81,7 @@ unavailable is not fatal; a NumPy `_multiarray_umath` error means the wrong
 Python was selected for FCCAnalyses.
 
 The exact local Snakemake commands are shown in the root README and are
-reproduced in the [preselection review note](../../docs/PRESELECTION15_REVIEW_2026-09-30.md).
+reproduced in the [preselection review note](../../docs/archive/v2/PRESELECTION15_REVIEW_2026-09-30.md).
 Outputs include ROOT reconstruction files, one-row-per-candidate Parquet
 tables, rejected rows, cut summaries, and Snakemake logs under
 `outputs/analysis/studies/nominal_preselection_1000/`.

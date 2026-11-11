@@ -18,7 +18,7 @@ replacing a figure. Check its source manifest against the copied figure and
 keep the 191-chunk denominator shown in that historical presentation.
 
 The current Stage 2 v3 1,028-chunk score review is in
-[`presentations/stage2_v3_bdt_1028/`](../presentations/stage2_v3_bdt_1028/).
+[`presentations/stage2_v3_bdt_1028/`](../presentations/stage2_v3_bdt_1028).
 Rebuild it with:
 
 ```bash
@@ -28,7 +28,7 @@ bash presentations/stage2_v3_bdt_1028/build.sh
 Its nine-slide PDF includes the PV/SV event display, frozen candidate
 cutflow, held-out response, tight score and purity scans, independent test
 projection, and angular-shape check. The underlying full scan and model are
-in [`docs/data/stage2_v3_bdt_1028/`](../docs/data/stage2_v3_bdt_1028/).
+in [`docs/data/stage2_v3_bdt_1028/`](../docs/data/stage2_v3_bdt_1028).
 
 For a new BDT deck, first finish the frozen Stage 2 preparation, train the
 named model, and run the validation score scan as in [Stage 2](stage2.md).

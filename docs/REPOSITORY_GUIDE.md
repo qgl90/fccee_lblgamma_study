@@ -256,7 +256,7 @@ bash scripts/run_nn_study.sh --help
 The BDT workflow stages are documented in
 [`docs/BDT_WORKFLOW.md`](BDT_WORKFLOW.md), feature definitions in
 [`docs/BDT_FEATURES.md`](BDT_FEATURES.md), and the current interpretation and
-statistics limits in [`docs/BDT_REVIEW_2026-09-29.md`](BDT_REVIEW_2026-09-29.md).
+statistics limits in [`docs/archive/v2/BDT_REVIEW_2026-09-29.md`](archive/v2/BDT_REVIEW_2026-09-29.md).
 Additional cut scans and candidate plots are in `studies/reconstruction/`.
 Keep training labels/ancestry separate from the reconstructed features, and
 report candidate counts and distinct event counts separately.

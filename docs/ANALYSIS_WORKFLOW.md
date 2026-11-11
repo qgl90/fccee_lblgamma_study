@@ -49,7 +49,7 @@ older `native_batch` Zbb outputs. The latest frozen 2026-10-03 catalog of
 pass ROOT counter and branch/type checks and share one schema. They cover
 376,723,929 processed input events and contain 4,710,435 candidate-bearing
 output events. The earlier 629-chunk snapshot is documented in
-[the Stage 1 Zbb review](STAGE1_ZBB_CATALOG_REVIEW_2026-10-03.md); 172 jobs
+[the Stage 1 Zbb review](archive/v3/STAGE1_ZBB_CATALOG_REVIEW_2026-10-03.md); 172 jobs
 still have no ROOT output in the current snapshot. Its frozen path is in
 [the study index](agents/STUDY_INDEX.md). These are input-event and
 candidate-bearing-event counts, not candidate counts or a final inclusive
@@ -57,8 +57,8 @@ background yield. Refresh and freeze a new catalog before each downstream
 comparison; the reproducible check is in [howto/stage1.md](../howto/stage1.md).
 
 The fixed 1,028-chunk v3 BDT scan is reviewed in
-[the Stage 2 note](STAGE2_V3_BDT_REVIEW_2026-10-03.md). A separate
-[post-BDT Armenteros review](STAGE2_V3_ARMENTEROS_REVIEW_2026-10-03.md)
+[the Stage 2 note](archive/v3/STAGE2_V3_BDT_REVIEW_2026-10-03.md). A separate
+[post-BDT Armenteros review](archive/v3/STAGE2_V3_ARMENTEROS_REVIEW_2026-10-03.md)
 uses truth ancestry to diagnose K⁰S pair contamination and evaluates a
 reconstructed-only veto after the same fixed score. Both cuts remain
 proposals for PI review.
@@ -182,8 +182,8 @@ events. Keep MC ancestry as an evaluation label, never a veto input.
 The PI requested a new Stage 1 campaign carrying the inputs for offline
 pointing hypotheses. This preserves the v3 candidate selection and attaches
 truth/geometry diagnostics afterward. Follow
-[the v4 handoff](../howto/stage1_v4_photon_pointing.md) and
-[paired validation](STAGE1_V4_POINTING_REVIEW_2026-10-05.md).
+[the v4 handoff](../howto/archive/v4/stage1_v4_photon_pointing.md) and
+[paired validation](archive/v4/STAGE1_V4_POINTING_REVIEW_2026-10-05.md).
 Detector-hypothesis scans remain a separate offline stage; adopting a cut
 requires signal acceptance and separately normalized Zbb/Zcc/Zss studies.
 

@@ -54,3 +54,17 @@ presentations/v5_sensitivity_talk_20261007/*.pdf
 !docs/data/**/*.json
 !presentations/**/*.json
 !rootfit_mh/studies/fccee_v5_shapes/out_*/**/*.json
+# personal scratch kept out of git
+/prompt
+/private/
+/rquaglia_plots/
+/plots_checks/
+/stage1_v5_chunk.root
+/fccanalysis_graph.*
+/tutorial/DECAY.DEC
+/tutorial/evt.pdl
+/tutorial/*.tcl
+/tutorial/chain.md~
+/work/condor_tasks/
+# third-party reference scripts kept locally only
+/archive/references/

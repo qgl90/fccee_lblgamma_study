@@ -4,8 +4,8 @@ Build with `bash presentations/stage2_v3_light_flavour_veto_1091peak/build.sh`
 from the repository root. The output is
 `stage2_v3_light_flavour_veto_1091peak.pdf` (15 pages). The deck presents
 expected candidate rows on a **linear scale**. Its source review is
-[`docs/STAGE2_V3_ZCC_ZSS_AND_VETO_REVIEW_2026-10-04.md`](../../docs/STAGE2_V3_ZCC_ZSS_AND_VETO_REVIEW_2026-10-04.md);
-reproduce all plots via [`howto/v3_post_bdt_veto_sequence.md`](../../howto/v3_post_bdt_veto_sequence.md).
+[`docs/archive/v3/STAGE2_V3_ZCC_ZSS_AND_VETO_REVIEW_2026-10-04.md`](../../docs/archive/v3/STAGE2_V3_ZCC_ZSS_AND_VETO_REVIEW_2026-10-04.md);
+reproduce all plots via [`howto/archive/v3/v3_post_bdt_veto_sequence.md`](../../howto/archive/v3/v3_post_bdt_veto_sequence.md).
 
 Frozen Zcc catalog SHA-256:
 `d725275fdf52322c6dcbfbe11f6934bc36c346e9f1de130a8419fa4fc60b0dc9`.
@@ -35,6 +35,6 @@ visible under the same physical weights. Forced b-mode projections are never
 summed with inclusive Zbb.
 The Zss ancestry slides use the [separate frozen truth audit](../../docs/data/stage2_v3_zss_ancestry_1200_bdt1091peak/zss_ancestry.json),
 SHA-256 `5f3df8bc0a2ce7b1ca3a03d5729a9955e51e1743ca0f61a95e099c7f09f6973f`.
-The displacement slides use the [separate paired scan](../../docs/STAGE2_V3_DISPLACEMENT_ZSS_2026-10-04.md)
-and [command](../../howto/v3_displacement_zss.md); its frozen JSON SHA-256 is
+The displacement slides use the [separate paired scan](../../docs/archive/v3/STAGE2_V3_DISPLACEMENT_ZSS_2026-10-04.md)
+and [command](../../howto/archive/v3/v3_displacement_zss.md); its frozen JSON SHA-256 is
 `bacf97f883d739587698f4ef97aad24855c9a27ce1e3920cf328331797dc1c64`.

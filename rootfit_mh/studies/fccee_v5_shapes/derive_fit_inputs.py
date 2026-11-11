@@ -46,8 +46,8 @@ def compile_pdf(build):
     """Compile the original rootfit_mh PDF class (copied under the names it includes)."""
     build.mkdir(parents=True, exist_ok=True)
     src = REPO / "rootfit_mh"
-    shutil.copy(src / "dGoverdctPSigPdf (1).h", build / "dGoverdctPSigPdf.h")
-    shutil.copy(src / "dGoverdctPSigPdf (1).cxx", build / "dGoverdctPSigPdf.cxx")
+    shutil.copy(src / "dGoverdctPSigPdf.h", build / "dGoverdctPSigPdf.h")
+    shutil.copy(src / "dGoverdctPSigPdf.cxx", build / "dGoverdctPSigPdf.cxx")
     ROOT.gSystem.Load("libRooFit")
     ROOT.gSystem.ChangeDirectory(str(build))
     if ROOT.gROOT.ProcessLine(f'.L {build / "dGoverdctPSigPdf.cxx"}+') != 0 and not hasattr(ROOT, "dGoverdctPSigPdf"):

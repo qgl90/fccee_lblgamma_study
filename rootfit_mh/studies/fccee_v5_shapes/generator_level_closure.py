@@ -77,7 +77,7 @@ def main():
     import ROOT
     build = args.output_dir / "build"; build.mkdir(exist_ok=True)
     for ext in ("h", "cxx"):
-        shutil.copy(REPO / f"rootfit_mh/dGoverdctPSigPdf (1).{ext}", build / f"dGoverdctPSigPdf.{ext}")
+        shutil.copy(REPO / f"rootfit_mh/dGoverdctPSigPdf.{ext}", build / f"dGoverdctPSigPdf.{ext}")
     ROOT.gSystem.Load("libRooFit"); ROOT.gSystem.ChangeDirectory(str(build))
     ROOT.gROOT.ProcessLine(f'.L {build / "dGoverdctPSigPdf.cxx"}+')
     out = {"expected_abs_physics": (0.906**2 - 0.423**2) / (0.906**2 + 0.423**2) / 0.754, "generator_level": {}, "reconstruction_level": {}}

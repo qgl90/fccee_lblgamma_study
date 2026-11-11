@@ -33,7 +33,7 @@ input events and present the difference to the PI before promoting it.
 ## v4 photon-pointing extension
 
 For the PI-requested v4 reprocessing, use the opt-in v4 entry points and
-`howto/stage1_v4_photon_pointing.md`. This is a tuple-schema extension of the
+`howto/archive/v4/stage1_v4_photon_pointing.md`. This is a tuple-schema extension of the
 v3 selection. Keep v3 outputs and use distinct v4 campaigns. Attach true
 photon momentum/vertex and geometric projections after candidate building;
 keep stochastic detector hypotheses offline. Validate unchanged common

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fit and draw one generated Lb2LGamma toy with the macro's own model, with legends and pulls.
 
-Rebuilds the model of rootfit_mh/Lb2LGamma (1).C exactly (same classes, observable
+Rebuilds the model of rootfit_mh/Lb2LGamma.C exactly (same classes, observable
 ranges, and parameters read with RooArgSet::readFromFile from the same .input
 files): signal RooCrystalBall(mB) x dGoverdctPSigPdf(ctP), combinatorial
 RooExponential(mB) x RooPolynomial(ctP), RooAddPdf with fSig. The toy dataset is
@@ -28,8 +28,8 @@ plt.rcParams.update({"font.size": 11, "legend.fontsize": 9})
 
 def build(work):
     work.mkdir(parents=True, exist_ok=True)
-    shutil.copy(SRC / "dGoverdctPSigPdf (1).h", work / "dGoverdctPSigPdf.h")
-    shutil.copy(SRC / "dGoverdctPSigPdf (1).cxx", work / "dGoverdctPSigPdf.cxx")
+    shutil.copy(SRC / "dGoverdctPSigPdf.h", work / "dGoverdctPSigPdf.h")
+    shutil.copy(SRC / "dGoverdctPSigPdf.cxx", work / "dGoverdctPSigPdf.cxx")
     ROOT.gSystem.Load("libRooFit")
     ROOT.gSystem.ChangeDirectory(str(work))
     ROOT.gROOT.ProcessLine(f'.L {work / "dGoverdctPSigPdf.cxx"}+')

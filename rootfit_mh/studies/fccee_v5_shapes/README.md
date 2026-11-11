@@ -1,7 +1,7 @@
 # FCC-ee v5: from the selected dataset to the α_γ sensitivity toys
 
 This folder turns the v5 Stage 2 selection into inputs for the `rootfit_mh`
-mass–cos θp fit (`Lb2LGamma (1).C` with `dGoverdctPSigPdf`). It runs that
+mass–cos θp fit (`Lb2LGamma.C` with `dGoverdctPSigPdf`). It runs that
 macro unchanged as toys to estimate the statistical precision on α_γ. Every
 step reads the Stage 2 tables built by
 `studies/reconstruction/v5_stage2_tables.py`. Those are the complete

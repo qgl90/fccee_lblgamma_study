@@ -3,8 +3,8 @@
 Build from repository root with
 `bash presentations/stage2_v3_flavour_features_1091peak/build.sh`.
 The 10-page PDF is `stage2_v3_flavour_features_1091peak.pdf`.
-Its analysis source is the [PI review](../../docs/STAGE2_V3_FLAVOUR_FEATURES_2026-10-04.md);
-the exact command is in [howto](../../howto/v3_flavour_feature_comparison.md).
+Its analysis source is the [PI review](../../docs/archive/v3/STAGE2_V3_FLAVOUR_FEATURES_2026-10-04.md);
+the exact command is in [howto](../../howto/archive/v3/v3_flavour_feature_comparison.md).
 The [raw histogram JSON](../../docs/data/stage2_v3_flavour_features_1091peak/flavour_feature_comparison.json)
 has SHA-256
 `029afc9fc2bf3d4a6085d3d006df8f02054e5e578bea02826cb59aa30f211317`.

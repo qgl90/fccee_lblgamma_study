@@ -18,9 +18,9 @@ mkdir -p "$out"
 prepare() {  # dir seed ntoys
   local d=$1 seed=$2 n=$3
   mkdir -p "$d"
-  cp "$src/dGoverdctPSigPdf (1).h" "$d/dGoverdctPSigPdf.h"
-  cp "$src/dGoverdctPSigPdf (1).cxx" "$d/dGoverdctPSigPdf.cxx"
-  cp "$src/Lb2LGamma (1).C" "$d/Lb2LGamma.C"
+  cp "$src/dGoverdctPSigPdf.h" "$d/dGoverdctPSigPdf.h"
+  cp "$src/dGoverdctPSigPdf.cxx" "$d/dGoverdctPSigPdf.cxx"
+  cp "$src/Lb2LGamma.C" "$d/Lb2LGamma.C"
   cp "$in/Lb2LG.input" "$in/Lb2LG_ForGeneration.input" "$d/"
   sed -i -e "s/^  Double_t nData = 2000000\. ;/  Double_t nData = ${ndata}. ;/" \
          -e "s/^  Int_t nToys = 1;/  Int_t nToys = ${n};/" \

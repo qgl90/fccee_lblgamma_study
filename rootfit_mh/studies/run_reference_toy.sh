@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce the rootfit_mh Lb2LGamma toy fit without editing the original code.
 #
-# The original files in rootfit_mh/ carry a " (1)" suffix, while the macro
+# The supplied files (renamed 2026-11-11 from their " (1)" download names); the macro
 # includes "dGoverdctPSigPdf.h" and reads "Lb2LG.input" /
 # "Lb2LG_ForGeneration.input". This script copies them under the expected
 # names into a fresh work directory, compiles the PDF class with ACLiC, runs
@@ -24,11 +24,11 @@ while (( $# )); do
   esac
 done
 rm -rf "$out"; mkdir -p "$out"
-cp "$src/dGoverdctPSigPdf (1).h"   "$out/dGoverdctPSigPdf.h"
-cp "$src/dGoverdctPSigPdf (1).cxx" "$out/dGoverdctPSigPdf.cxx"
-cp "$src/Lb2LGamma (1).C"          "$out/Lb2LGamma.C"
-cp "$src/Lb2LG (1).input"          "$out/Lb2LG.input"
-cp "$src/Lb2LG_ForGeneration (1).input" "$out/Lb2LG_ForGeneration.input"
+cp "$src/dGoverdctPSigPdf.h"   "$out/dGoverdctPSigPdf.h"
+cp "$src/dGoverdctPSigPdf.cxx" "$out/dGoverdctPSigPdf.cxx"
+cp "$src/Lb2LGamma.C"          "$out/Lb2LGamma.C"
+cp "$src/Lb2LG.input"          "$out/Lb2LG.input"
+cp "$src/Lb2LG_ForGeneration.input" "$out/Lb2LG_ForGeneration.input"
 if [[ -n $ndata ]]; then
   sed -i "s/^  Double_t nData = 2000000\. ;/  Double_t nData = ${ndata}. ;/" "$out/Lb2LGamma.C"
   grep -q "Double_t nData = ${ndata}\. ;" "$out/Lb2LGamma.C" || { echo "nData substitution failed" >&2; exit 1; }
@@ -38,8 +38,8 @@ fi
   echo "host: $(hostname)"
   echo "nData override: ${ndata:-none (macro default 2000000)}"
   echo "## original inputs (sha256)"
-  (cd "$src" && sha256sum "dGoverdctPSigPdf (1).h" "dGoverdctPSigPdf (1).cxx" "Lb2LGamma (1).C" \
-     "Lb2LG (1).input" "Lb2LG_ForGeneration (1).input")
+  (cd "$src" && sha256sum "dGoverdctPSigPdf.h" "dGoverdctPSigPdf.cxx" "Lb2LGamma.C" \
+     "Lb2LG.input" "Lb2LG_ForGeneration.input")
 } > "$out/manifest.txt"
 
 unset KEY4HEP_STACK

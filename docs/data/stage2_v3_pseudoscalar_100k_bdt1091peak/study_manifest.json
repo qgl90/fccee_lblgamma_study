@@ -7,7 +7,7 @@
   "generation": "Snakemake ten independent 10k chunks per mode, --cores 10; seeds pi0 71801-71810, eta 71901-71910",
   "stage1_command_template": "bash scripts/run_reco_preselection.sh <sample> <stage0> <stage1_v3.root> all config/lb_reco_preselection_15mev_45_65_3d.json 8",
   "stage2_command_template": "env -u PYTHONPATH -u PYTHONHOME myenv/bin/python studies/reconstruction/score_stage1_v3_dataset.py --input <stage1_v3.root> --model-dir <1091_model> --projection <1091_peak_projection> --output-dir <stage2> --sample <sample_v3> --source-id <id>",
-  "evaluation_commands": "see howto/v3_pseudoscalar_backgrounds_100k.md",
+  "evaluation_commands": "see howto/archive/v3/v3_pseudoscalar_backgrounds_100k.md",
   "config_and_cards": [
     {
       "path": "config/config.yaml",

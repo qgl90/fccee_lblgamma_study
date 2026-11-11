@@ -173,7 +173,7 @@ env -u PYTHONPATH -u PYTHONHOME myenv/bin/python \
 ```
 
 The exact pilot commands, counts, and model assumptions are recorded in
-[the η/π⁰ review note](../docs/STAGE0_PSEUDOSCALAR_MODELS_REVIEW_2026-10-02.md).
+[the η/π⁰ review note](../docs/archive/v3/STAGE0_PSEUDOSCALAR_MODELS_REVIEW_2026-10-02.md).
 
 ## 100k production: local Snakemake or Condor
 

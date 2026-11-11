@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """alpha_gamma toys with the Lambda_b -> Lambda eta(gamma gamma) feed-down as a third component.
 
-The two-component model is rebuilt from the rootfit_mh macro (Lb2LGamma (1).C) with the
+The two-component model is rebuilt from the rootfit_mh macro (Lb2LGamma.C) with the
 same PDF classes and parameters: signal = RooCrystalBall(m) x dGoverdctPSigPdf(cos theta_p),
 combinatorial = RooExponential(m) x RooPolynomial_4(cos theta_p), with fit start values
 alphaG = 0.1, fSig = 0.8 x true, slope = 0.5 x true as in Lb2LG.input. Parameters come from
@@ -34,7 +34,7 @@ def compile_pdf(build):
     import ROOT
     build.mkdir(parents=True, exist_ok=True)
     for ext in ("h", "cxx"):
-        shutil.copy(REPO / f"rootfit_mh/dGoverdctPSigPdf (1).{ext}", build / f"dGoverdctPSigPdf.{ext}")
+        shutil.copy(REPO / f"rootfit_mh/dGoverdctPSigPdf.{ext}", build / f"dGoverdctPSigPdf.{ext}")
     ROOT.gSystem.Load("libRooFit"); ROOT.gSystem.ChangeDirectory(str(build))
     ROOT.gROOT.ProcessLine(f'.L {build / "dGoverdctPSigPdf.cxx"}+')
 
