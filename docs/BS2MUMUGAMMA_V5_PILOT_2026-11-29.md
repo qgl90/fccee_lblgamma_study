@@ -19,11 +19,27 @@ myenv/bin/python scripts/fccstudy.py config/studies/bs2mumugamma_v5_smoke.yaml p
 **Generated.** 1,000 events (1 chunk, seed 74101); 1,000/1,000 complete forced
 Bs → μ+μ−γ chains (Bs0 493, anti-Bs0 507). Conditional sample, not a yield.
 
-**Selected (Stage 1).** 318 events kept, 332 candidates:
-318 truth-matched dimuons / 312 truth-matched Bs candidates (94% of candidates;
-20 wrong combinations, mean 5.31 GeV). Truth-matched peak: mean 5.354 GeV,
-RMS 0.096 GeV, left tail as expected for the 3-body final state with the storage
-window; matching uses matched μ+ (−13), μ− (+13), γ sharing the same Bs0 parent.
+**Selected (Stage 1).** 599 events kept, 624 candidates:
+591 truth-matched Bs candidates (94.7% purity; 33 wrong combinations).
+Per 1,000 generated decays: 624 (62.4%) have all three daughters reconstructed
+(both signal muons in the Muon collection 73.4%, signal photon reconstructed
+85.6%, of which E_γ < 2 GeV below the Delphes photon floor in 12.8% of decays),
+and 591 (59.1%) yield a truth-matched candidate. The offline selection
+(dimuon vertex χ², flight significance ≥ 3, mass window, sign-invariant
+dimuon×photon same-hemisphere) is 0.90–1.00 efficient across the whole
+generated m(μμ) spectrum; the total-efficiency shape vs m(μμ) is entirely
+daughter-reconstruction driven: ∼0.5 at m(μμ) ≲ 1 GeV (soft/collimated
+muons) and falls to ∼0.15 above ∼4.5 GeV as E_γ = (m_Bs²−m_μμ²)/2m_Bs
+drops below 2 GeV. Truth-matched peak: mean 5.350 GeV, RMS 0.100 GeV, left
+tail as expected for the 3-body final state; matching uses matched μ+ (−13),
+μ− (+13), γ sharing the same Bs0 parent.
+
+**Hemisphere lesson.** The thrust axis sign is arbitrary (matched Λb
+candidates in the frozen v5 smoke tuples split 49.9%/50.1% in
+cos(Λb, thrust)). The Λ builder's cut is the sign-invariant Λ×photon
+product; this builder uses the analogous dimuon×photon product. An
+earlier iteration of this pilot required cos(candidate, thrust) > 0 and
+wrongly rejected ~50% of true signal.
 
 **Comparison to unchanged baseline.** Untouched: no file of the Λb chain was
 modified; `lbgamma_v5_production.yaml yields` regression is unaffected (Bs code

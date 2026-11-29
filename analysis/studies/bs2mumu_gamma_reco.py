@@ -90,7 +90,8 @@ _BS = [
     "bs_photon_index", "bs_mass", "bs_pt", "bs_energy", "bs_dimuon_mass",
     "bs_px", "bs_py", "bs_pz",
     "bs_photon_px", "bs_photon_py", "bs_photon_pz", "bs_photon_energy",
-    "bs_same_hemisphere", "bs_thrust_cos",
+    "bs_same_hemisphere", "bs_dimuon_thrust_cos", "bs_photon_thrust_cos",
+    "bs_thrust_cos",
 ]
 _TRUTH = [
     "reco_mc_index", "reco_mc_pdg", "reco_mc_n_parents",

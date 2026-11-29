@@ -124,6 +124,7 @@ struct Result {
   std::vector<float> bs_photon_px, bs_photon_py, bs_photon_pz;
   std::vector<float> bs_photon_energy;
   std::vector<int> bs_same_hemisphere;
+  std::vector<float> bs_dimuon_thrust_cos, bs_photon_thrust_cos;
   std::vector<float> bs_thrust_cos;
 };
 
@@ -363,15 +364,25 @@ inline Result build(
       if (!std::isfinite(bmass) || bmass < config.bs_mass_min_gev ||
           bmass > config.bs_mass_max_gev) continue;
       ++out.n_bs_before_hemisphere;
-      const double norm = std::hypot(std::hypot(thrust[1], thrust[2]),
-                                     thrust[3]);
-      const double pnorm = std::hypot(std::hypot(bs.px, bs.py), bs.pz);
-      float thrust_cos = -999.f;
-      if (norm > 0. && pnorm > 0. && thrust.size() >= 4) {
-        thrust_cos = (bs.px * thrust[1] + bs.py * thrust[2] +
-                      bs.pz * thrust[3]) / (pnorm * norm);
-      }
-      const bool same_hemisphere = thrust_cos > 0.f;
+      // Thrust-axis sign is arbitrary, so the same-hemisphere requirement is
+      // sign-invariant: the dimuon and the photon must be in the same
+      // hemisphere as EACH OTHER (lambda x neutral product rule of the
+      // Lambda_b builder). Requiring cos(candidate, thrust) > 0 would reject
+      // half of the true signal on the arbitrary axis sign.
+      const auto cos_of = [&](const FourMomentum& p) {
+        if (thrust.size() < 4) return -999.f;
+        const double norm = std::hypot(std::hypot(thrust[1], thrust[2]),
+                                       thrust[3]);
+        const double pnorm = std::hypot(std::hypot(p.px, p.py), p.pz);
+        return norm > 0. && pnorm > 0. ?
+            static_cast<float>((p.px * thrust[1] + p.py * thrust[2] +
+                                p.pz * thrust[3]) / (pnorm * norm)) : -999.f;
+      };
+      const float dimuon_cos = cos_of(dimuon);
+      const float photon_cos = cos_of(photon);
+      const float thrust_cos = cos_of(bs);
+      const bool same_hemisphere = dimuon_cos != -999.f &&
+          photon_cos != -999.f && dimuon_cos * photon_cos > 0.f;
       if (config.require_same_hemisphere && !same_hemisphere) continue;
       ++out.n_bs;
       out.bs_dimuon_slot.push_back(static_cast<int>(s));
@@ -390,6 +401,8 @@ inline Result build(
       out.bs_photon_pz.push_back(photon.pz);
       out.bs_photon_energy.push_back(photon.energy);
       out.bs_same_hemisphere.push_back(same_hemisphere ? 1 : 0);
+      out.bs_dimuon_thrust_cos.push_back(dimuon_cos);
+      out.bs_photon_thrust_cos.push_back(photon_cos);
       out.bs_thrust_cos.push_back(thrust_cos);
     }
   }
