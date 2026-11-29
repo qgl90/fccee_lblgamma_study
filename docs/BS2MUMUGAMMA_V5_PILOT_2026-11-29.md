@@ -41,6 +41,20 @@ product; this builder uses the analogous dimuon×photon product. An
 earlier iteration of this pilot required cos(candidate, thrust) > 0 and
 wrongly rejected ~50% of true signal.
 
+**100k q²-scan campaign (same day).** Study
+`config/studies/bs2mumugamma_v5_q2scan_100k.yaml` (100 chunks × 1,000, seeds
+75101+, Stage 0 and Stage 1 100/100 locally): 100,000 generated decays →
+62,472 with all three daughters reconstructed → 59,209 events with a
+truth-matched candidate (59.2% ± 0.16%). Per-0.5 GeV ε(matched, gen): rises
+0.50→0.65 over 0.5–4 GeV, 0.65 at 3.5–4.0, 0.53 at 4.5–5.0, 0.22 at 5.0–5.5;
+conditional offline ε (matched | daughters reco) is 0.79–0.97, slowly rising
+with m(μμ). Photon-threshold scenario scan from the truth join (muons reco ×
+photon available-or-recoverable, ×0.95 sub-2 GeV): total 0.625 → 0.666
+(2→0.5 GeV); high-m(μμ)>4.9 region 0.311 → 0.627 — the E_γ<2 GeV
+Delphes PhotonEfficiency floor is the single largest calorimeter-driven
+signal lever for this channel, concentrated exactly in the cleanest q²
+region.
+
 **Comparison to unchanged baseline.** Untouched: no file of the Λb chain was
 modified; `lbgamma_v5_production.yaml yields` regression is unaffected (Bs code
 is new and disjoint). The one shared file, `scripts/stage1_v5_job.sh`, is used
