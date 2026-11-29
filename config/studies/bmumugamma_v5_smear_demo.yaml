@@ -1,0 +1,33 @@
+# Local check of the plug-and-play smearing scenarios on the Bs mumu gamma
+# smoke chain (1,000 events). Compares nominal bs_mass with per-scenario
+# bs_mass_smear_<name> branches under identical events.
+study: bmumugamma_v5_smear_demo
+output_root: ${PWD}/outputs/studies/bmumugamma_v5_smear_demo
+task_root: ${PWD}/work/condor_tasks/bmumugamma_v5_smear_demo
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+generation:
+  signal_pdg: 531
+  signal_alias: Bs0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5_smear_demo.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  bs2mumugamma_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bs2MuMuGammaPHSP.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 74101

@@ -21,7 +21,8 @@ processList = {}
 analysisName = "bs2mumu_gamma_reco"
 outputDir = os.environ.get("LB_STAGE1_OUTPUT_DIR", "outputs/analysis/studies")
 nCPUS = 4
-includePaths = ["bs_candidate_builder.h", "bs_candidate_truth.h"]
+includePaths = ["bs_candidate_builder.h", "bs_candidate_truth.h",
+                "photon_smearing.h"]
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = Path(os.environ.get(
@@ -44,6 +45,13 @@ BS_MASS_MAX = float(CONFIG["bs_mass_max_gev"])
 REQUIRE_SAME_HEMISPHERE = bool(CONFIG["require_same_hemisphere"])
 # b-meson PDG the truth labels match against; 531 for Bs, 511 for B0.
 TRUTH_PARENT_PDG = int(CONFIG.get("truth_parent_pdg_abs", 531))
+# Plug-and-play photon smearing scenarios (truth rebuild; empty by default).
+# Each entry: {name, stochastic, constant, electronics, angular}; -1 disables
+# a term. One branch bs_mass_smear_<name> per entry, nominal untouched.
+SMEAR_SCENARIOS = CONFIG.get("smearing_scenarios", [])
+for _sc in SMEAR_SCENARIOS:
+    if not isinstance(_sc.get("name"), str) or not _sc["name"].isalnum():
+        raise ValueError(f"Invalid smearing scenario name: {_sc}")
 if not (math.isfinite(MUON_MASS) and MUON_MASS > 0. and
         BS_MASS_MIN < BS_MASS_MAX and
         isinstance(REQUIRE_NONPRIMARY, bool) and
@@ -174,6 +182,13 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
         df = df.Define(name, "candidates." + name)
     for name in _TRUTH:
         df = df.Define(name, "candidate_truth." + name)
+    for sc in SMEAR_SCENARIOS:
+        df = df.Define(
+            f"bs_mass_smear_{sc['name']}",
+            "FCCAnalyses::PhotonSmearing::smeared_mumu_masses("
+            "candidates, candidate_truth, Particle, event_entry, "
+            f"{sc.get('stochastic', -1.)!r}, {sc.get('constant', -1.)!r}, "
+            f"{sc.get('electronics', -1.)!r}, {sc.get('angular', -1.)!r})")
     if filter_empty_candidates:
         # After candidate construction on purpose: an event can only be
         # rejected once the fully selected Bs list is known. It reduces
@@ -192,4 +207,5 @@ class RDFanalysis:
         return (["event_entry"] +
                 [f for f in _COUNTS + _DIMUON + _BS
                  if not f.startswith("input_")] +
-                _TRUTH)
+                _TRUTH +
+                [f"bs_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS])

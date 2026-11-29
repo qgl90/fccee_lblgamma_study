@@ -29,7 +29,8 @@ from bs2mumu_gamma_reco import RDFanalysis as _bs_RDFanalysis
 batch.CONFIG_PATH = BS_CONFIG
 
 batch._RDFanalysis = _bs_RDFanalysis
-batch.include_paths = ["bs_candidate_builder.h", "bs_candidate_truth.h"]
+batch.include_paths = ["bs_candidate_builder.h", "bs_candidate_truth.h",
+                       "photon_smearing.h"]
 # FCCAnalyses' initializer reads custom headers from the top-level analysis
 # module, not from the delegated batch module.
 include_paths = batch.include_paths
