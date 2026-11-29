@@ -1,0 +1,23 @@
+# FCC-ee Bs0 -> gamma gamma signal decay file, PHSP scenario.
+#
+# Third mode of the radiative-B programme of this repository (branch
+# rquaglia/bs2mumugamma-v5), sister of Bs2MuMuGammaPHSP.dec. For a two-body
+# decay PHSP fixes only the isotropy of the photon pair; no angular structure
+# is forced anyway. The forced 1.0 fraction is not a physical branching
+# fraction; both charge conjugates are forced.
+#
+# Production card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd (Z -> b bbar), Bs0 via
+# fragmentation. Pure-calorimeter channel: the dominant discriminator knobs
+# are the ECAL resolution, granularity (merged pi0), and photon energy
+# threshold - the same knobs as the other radiative modes.
+
+Alias Bs0_SIGNAL B_s0
+Alias aBs0_SIGNAL anti-B_s0
+ChargeConj Bs0_SIGNAL aBs0_SIGNAL
+
+Decay Bs0_SIGNAL
+  1.000 gamma gamma PHSP;
+Enddecay
+CDecay aBs0_SIGNAL
+
+End

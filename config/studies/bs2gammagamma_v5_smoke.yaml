@@ -1,0 +1,35 @@
+# Bs -> gamma gamma development study (1,000 events), third radiative mode.
+# Stage 0 + Stage 1 only (no BDT anywhere in this programme yet).
+#
+#   myenv/bin/python scripts/fccstudy.py config/studies/bs2gammagamma_v5_smoke.yaml plan
+#   ... stage0 local -j 1 ; stage1 local -j 1
+study: bs2gammagamma_v5_smoke
+output_root: ${PWD}/outputs/studies/bs2gammagamma_v5_smoke
+task_root: ${PWD}/work/condor_tasks/bs2gammagamma_v5_smoke
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+generation:
+  signal_pdg: 531
+  signal_alias: Bs0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_b2gammagamma.py
+  reco_config: config/b2gammagamma_reco_v5.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  bs2gammagamma_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bs2GammaGammaPHSP.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 78101
