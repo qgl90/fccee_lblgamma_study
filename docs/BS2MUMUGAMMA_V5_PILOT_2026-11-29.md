@@ -55,6 +55,18 @@ Delphes PhotonEfficiency floor is the single largest calorimeter-driven
 signal lever for this channel, concentrated exactly in the cleanest q²
 region.
 
+**B0→μμγ twin (same day).** `evtgen/Bd2MuMuGammaPHSP.dec`,
+`config/bd_reco_v5.json` (`truth_parent_pdg_abs: 511`; `label` takes the
+parent PDG as an argument, default 531), studies `bd2mumugamma_v5_smoke`
+and `bd2mumugamma_v5_q2scan_100k` (seeds 76101/77101+). Smoke:
+1,000/1,000 chains, 598/644 candidates matched (92.9%, PDG ±511 only,
+zero Bs cross-contamination). 100k: 64,456 candidates, 59,264 matched
+(91.9%); median peak 5.275 GeV, RMS 101 MeV; global matched efficiency
+59.2%; per-bin ε 0.50–0.65 falling to 0.14 at m(μμ)>5.0 (sharper endpoint
+than Bs); threshold scan total 0.622→0.663, high-q² 0.251→0.595.
+Public summary page: https://upgrade2rquaglia.web.cern.ch/bmumugamma_fccee/
+(built from /eos/user/r/rquaglia/www/workshare/bmumugamma_fccee).
+
 **Comparison to unchanged baseline.** Untouched: no file of the Λb chain was
 modified; `lbgamma_v5_production.yaml yields` regression is unaffected (Bs code
 is new and disjoint). The one shared file, `scripts/stage1_v5_job.sh`, is used
