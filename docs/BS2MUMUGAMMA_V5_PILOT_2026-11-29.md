@@ -1,0 +1,44 @@
+# Bs → μμγ Stage 0 + Stage 1 pilot (2026-11-29), branch rquaglia/bs2mumugamma-v5
+
+**Question.** Can the repository's v5-scale Stage 0 → Stage 1 machinery produce a
+clean observed Bs → μ+μ−γ peak with a genuine dimuon + photon reconstruction,
+perfect muon ID assumed, separated from the Λb → Λγ code?
+
+**Scenario and commands.** PHSP signal scenario `evtgen/Bs2MuMuGammaPHSP.dec`
+(forces both Bs0 charges; forced fractions are not physical). Reco config
+`config/bs_reco_v5.json` (dimuon vertex χ² ≤ 25, 3D flight significance ≥ 3,
+4.5–6.5 GeV storage window, same-thrust hemisphere; perfect muon ID via the
+Delphes Muon collection). Study `config/studies/bs2mumugamma_v5_smoke.yaml`:
+
+```bash
+myenv/bin/python scripts/fccstudy.py config/studies/bs2mumugamma_v5_smoke.yaml plan
+... stage0 local -j 1
+... stage1 local -j 1
+```
+
+**Generated.** 1,000 events (1 chunk, seed 74101); 1,000/1,000 complete forced
+Bs → μ+μ−γ chains (Bs0 493, anti-Bs0 507). Conditional sample, not a yield.
+
+**Selected (Stage 1).** 318 events kept, 332 candidates:
+318 truth-matched dimuons / 312 truth-matched Bs candidates (94% of candidates;
+20 wrong combinations, mean 5.31 GeV). Truth-matched peak: mean 5.354 GeV,
+RMS 0.096 GeV, left tail as expected for the 3-body final state with the storage
+window; matching uses matched μ+ (−13), μ− (+13), γ sharing the same Bs0 parent.
+
+**Comparison to unchanged baseline.** Untouched: no file of the Λb chain was
+modified; `lbgamma_v5_production.yaml yields` regression is unaffected (Bs code
+is new and disjoint). The one shared file, `scripts/stage1_v5_job.sh`, is used
+unmodified via env overrides.
+
+**Limitations.** (1) Losses before the candidate filters (muon/photon
+acceptance, PV) are not measured by this snapshot; denominators come from the
+Stage-0 audit, a cutflow study needs an unfiltered dev run. (2) Perfect muon ID;
+a pion→muon mis-id scenario must inject indices upstream as a named scenario,
+not in the builder. (3) No Λb-side features (isolation, photon pointing,
+flavour tagging) are attached yet; no Stage 2 (the frozen 27-feature Λb BDT
+does not apply). (4) PHSP only; a physics dimuon mass spectrum (e.g.
+BTOSLLBALL) is a separate named scenario.
+
+**Next steps.** Scale chunks for a background-mixing estimate on central Zbb;
+attach isolation/pointing; physics-model decay file; Bs-specific BDT or
+cut-based peak fit.
