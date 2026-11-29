@@ -42,6 +42,8 @@ DIMUON_MASS_MAX = float(CONFIG.get("dimuon_mass_max_gev", -1.))
 BS_MASS_MIN = float(CONFIG["bs_mass_min_gev"])
 BS_MASS_MAX = float(CONFIG["bs_mass_max_gev"])
 REQUIRE_SAME_HEMISPHERE = bool(CONFIG["require_same_hemisphere"])
+# b-meson PDG the truth labels match against; 531 for Bs, 511 for B0.
+TRUTH_PARENT_PDG = int(CONFIG.get("truth_parent_pdg_abs", 531))
 if not (math.isfinite(MUON_MASS) and MUON_MASS > 0. and
         BS_MASS_MIN < BS_MASS_MAX and
         isinstance(REQUIRE_NONPRIMARY, bool) and
@@ -164,7 +166,8 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
     df = df.Define("candidate_truth",
                    "FCCAnalyses::BsMuMuGammaTruth::label("
                    "candidates, ReconstructedParticles, Particle, "
-                   "AssocReco, AssocMC, MCParents)")
+                   "AssocReco, AssocMC, MCParents, " +
+                   str(TRUTH_PARENT_PDG) + ")")
     candidate_fields = [f for f in _COUNTS + _DIMUON + _BS
                         if not f.startswith("input_")]
     for name in candidate_fields:

@@ -1,0 +1,36 @@
+# B0 -> mu+ mu- gamma development study, twin of bs2mumugamma_v5_smoke.yaml.
+# Bounded (1,000 events) Stage 0 + Stage 1 validation of the Bd decay file
+# and the truth_parent_pdg_abs=511 config; identical reconstruction.
+#
+#   myenv/bin/python scripts/fccstudy.py config/studies/bd2mumugamma_v5_smoke.yaml plan
+#   ... stage0 local -j 1 ; stage1 local -j 1
+study: bd2mumugamma_v5_smoke
+output_root: ${PWD}/outputs/studies/bd2mumugamma_v5_smoke
+task_root: ${PWD}/work/condor_tasks/bd2mumugamma_v5_smoke
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+generation:
+  signal_pdg: 511
+  signal_alias: B0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bd_reco_v5.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  bd2mumugamma_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bd2MuMuGammaPHSP.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 76101

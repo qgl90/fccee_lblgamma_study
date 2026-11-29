@@ -56,14 +56,15 @@ inline std::vector<int> parents(int index,
   return out;
 }
 
-// Shared Bs0/anti-Bs0 index if both daughter MC particles list the same Bs
-// as a parent; -1 otherwise.
+// Shared b-meson index (default Bs0, PDG configurable per sample for the
+// B0 -> mu+ mu- gamma twin study) if both daughter MC particles list the
+// same b meson as a parent; -1 otherwise.
 inline int shared_bs(int first, int second,
                      const RVec<edm4hep::MCParticleData>& mc,
-                     const RVec<int>& parent_indices) {
+                     const RVec<int>& parent_indices, int parent_pdg_abs) {
   if (first < 0 || second < 0) return -1;
   for (int fparent : parents(first, mc, parent_indices)) {
-    if (std::abs(mc[fparent].PDG) != 531) continue;
+    if (std::abs(mc[fparent].PDG) != parent_pdg_abs) continue;
     for (int sparent : parents(second, mc, parent_indices)) {
       if (fparent == sparent) return fparent;
     }
@@ -76,7 +77,8 @@ inline Labels label(const Result& candidates,
                     const RVec<edm4hep::MCParticleData>& mc,
                     const RVec<int>& assoc_reco,
                     const RVec<int>& assoc_mc,
-                    const RVec<int>& parent_indices) {
+                    const RVec<int>& parent_indices,
+                    int parent_pdg_abs) {
   Labels out;
   std::vector<int> reco_links(reco.size(), 0), mc_links(mc.size(), 0);
   std::vector<int> associated_mc(reco.size(), -1);
@@ -143,7 +145,7 @@ inline Labels label(const Result& candidates,
     out.dimuon_mass_hypothesis_correct.push_back(
         correct_hypothesis ? 1 : 0);
     const int bs = correct_hypothesis ?
-        shared_bs(mup, mum, mc, parent_indices) : -1;
+        shared_bs(mup, mum, mc, parent_indices, parent_pdg_abs) : -1;
     out.dimuon_truth_matched.push_back(bs >= 0 ? 1 : 0);
     out.dimuon_bs_mc_index.push_back(bs);
   }

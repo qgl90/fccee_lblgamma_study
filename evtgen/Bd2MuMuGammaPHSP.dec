@@ -1,0 +1,21 @@
+# FCC-ee B0 -> mu+ mu- gamma signal decay file, PHSP scenario.
+#
+# Twin of evtgen/Bs2MuMuGammaPHSP.dec (branch rquaglia/bs2mumugamma-v5):
+# plain phase-space scenario used for reconstruction development; forced
+# 1.0 decay fraction is not a physical branching fraction. Both charge
+# conjugates forced. Same eta-less alias conventions as the Bs file.
+#
+# Production card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd (Z -> b bbar); B0/B0bar
+# signal particles arrive through b fragmentation (f_d scenario, not
+# applied here).
+
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+
+Decay B0_SIGNAL
+  1.000 mu+ mu- gamma PHSP;
+Enddecay
+CDecay aB0_SIGNAL
+
+End
