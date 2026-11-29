@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lb2lambda_gamma_reco_v4 import RDFanalysis as V4
 from lb2lambda_gamma_reco_v4 import includePaths as V4_INCLUDE_PATHS
-from lb2lambda_gamma_reco import build_dataframe, CPP_CONFIG
+from lb2lambda_gamma_reco import build_dataframe, CPP_CONFIG, attach_smearing
 from observables_stage1 import attach as attach_observables
 from photon_pointing_stage1 import attach as attach_pointing
 from flavour_tagging_v5 import attach as attach_flavour_tagging
@@ -33,7 +33,7 @@ class RDFanalysis:
             filter_min_lb_energy_gev=MIN_LB_ENERGY_GEV)
         df = attach_observables(df)
         df = attach_pointing(df)
-        return attach_flavour_tagging(df)
+        return attach_smearing(attach_flavour_tagging(df))
 
     @staticmethod
     def output():

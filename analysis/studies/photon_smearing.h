@@ -32,6 +32,8 @@
 #include "bs_candidate_builder.h"
 #include "b2gammagamma_candidate_truth.h"
 #include "b2gammagamma_candidate_builder.h"
+#include "lb_candidate_truth.h"
+#include "lb_candidate_builder.h"
 
 namespace FCCAnalyses::PhotonSmearing {
 
@@ -173,6 +175,40 @@ inline RVec<float> smeared_gg_masses(
     if (!g1.ok || !g2.ok) { out.push_back(-999.f); continue; }
     out.push_back(mass_of(g1.px + g2.px, g1.py + g2.py, g1.pz + g2.pz,
                           g1.energy + g2.energy));
+  }
+  return out;
+}
+
+// Lambda_b -> Lambda gamma: recompute m(Lambda_fitted, photon_smeared) per
+// candidate. Direct-photon candidates (lb_photon2_index < 0) smear one
+// photon; eta->gamma gamma neutral candidates smear both.
+inline RVec<float> smeared_lb_masses(
+    const LbCandidateBuilder::Result& candidates,
+    const LbCandidateTruth::Labels& labels,
+    const RVec<edm4hep::MCParticleData>& mc,
+    uint64_t event_entry, double stochastic, double constant,
+    double electronics, double angular) {
+  const Params p{stochastic, constant, electronics, angular};
+  RVec<float> out;
+  out.reserve(candidates.lb_mass.size());
+  for (size_t i = 0; i < candidates.lb_mass.size(); ++i) {
+    const int slot = candidates.lb_lambda_slot[i];
+    const SmearedPhoton g1 = smear_one(candidates.lb_photon_index[i],
+                                       labels.reco_mc_index, mc, event_entry,
+                                       0xABC1ULL, p);
+    if (!g1.ok) { out.push_back(-999.f); continue; }
+    double npx = g1.px, npy = g1.py, npz = g1.pz, ne = g1.energy;
+    if (candidates.lb_photon2_index[i] >= 0) {
+      const SmearedPhoton g2 = smear_one(candidates.lb_photon2_index[i],
+                                         labels.reco_mc_index, mc, event_entry,
+                                         0xABC2ULL, p);
+      if (!g2.ok) { out.push_back(-999.f); continue; }
+      npx += g2.px; npy += g2.py; npz += g2.pz; ne += g2.energy;
+    }
+    out.push_back(mass_of(candidates.lambda_px[slot] + npx,
+                          candidates.lambda_py[slot] + npy,
+                          candidates.lambda_pz[slot] + npz,
+                          candidates.lambda_energy[slot] + ne));
   }
   return out;
 }

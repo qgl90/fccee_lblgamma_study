@@ -21,7 +21,7 @@ batch._RDFanalysis = _v5_RDFanalysis
 batch.include_paths = batch.include_paths + [
     "lb_event_selection.h", "lb_candidate_builder.h",
     "lb_candidate_truth.h", "lb_candidate_observables.h",    
-    "photon_pointing_v4.h", "flavour_tagging_v5.h"]
+    "photon_pointing_v4.h", "flavour_tagging_v5.h", "photon_smearing.h"]
 # FCCAnalyses' initializer reads custom headers from the top-level analysis
 # module (analysis_preselection_v5), not from the delegated batch module.
 include_paths = batch.include_paths

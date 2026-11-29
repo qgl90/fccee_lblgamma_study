@@ -44,7 +44,8 @@ outputDir = "outputs/analysis/studies"
 nCPUS = 4
 includePaths = ["lb_event_selection.h", "lb_candidate_builder.h",
                 "lb_candidate_truth.h", "lb_candidate_observables.h",
-                "photon_pointing_v4.h", "flavour_tagging_v5.h"]
+                "photon_pointing_v4.h", "flavour_tagging_v5.h",
+                "photon_smearing.h"]
 CONFIG_PATH = Path(os.environ.get("LB_RECO_CONFIG",Path(__file__).resolve().parents[2] / "config" / "lb_reco.json"))
 CONFIG = json.loads(CONFIG_PATH.read_text())
 # Keep this positional mapping synchronized with LbCandidateBuilder::Config.
@@ -106,6 +107,25 @@ def cpp_config(neutral_pdg=22, neutral_min=-1., neutral_max=-1.):
 
 CPP_CONFIG = cpp_config()
 
+# Plug-and-play photon smearing scenarios (truth rebuild; empty by default,
+# so the production v5 chain is unchanged): one lb_mass_smear_<name> branch
+# per entry, computed in the same pass.
+SMEAR_SCENARIOS = CONFIG.get("smearing_scenarios", [])
+for _sc in SMEAR_SCENARIOS:
+    if not isinstance(_sc.get("name"), str) or not _sc["name"].isalnum():
+        raise ValueError(f"Invalid smearing scenario name: {_sc}")
+
+
+def attach_smearing(df):
+    for sc in SMEAR_SCENARIOS:
+        df = df.Define(
+            f"lb_mass_smear_{sc['name']}",
+            "FCCAnalyses::PhotonSmearing::smeared_lb_masses("
+            "candidates, candidate_truth, Particle, event_entry, "
+            f"{sc.get('stochastic', -1.)!r}, {sc.get('constant', -1.)!r}, "
+            f"{sc.get('electronics', -1.)!r}, {sc.get('angular', -1.)!r})")
+    return df
+
 
 class RDFanalysis:
     @staticmethod
@@ -113,8 +133,9 @@ class RDFanalysis:
         df = build_dataframe(df, CPP_CONFIG, with_vertices=True,
                              filter_min_photons=1,
                              filter_empty_candidates=True)
-        return attach_observables(df)
+        return attach_smearing(attach_observables(df))
 
     @staticmethod
     def output():
-        return Baseline.output() + _INPUT + list(OBS_BRANCHES)
+        return (Baseline.output() + _INPUT + list(OBS_BRANCHES) +
+                [f"lb_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS])
