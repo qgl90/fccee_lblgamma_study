@@ -6,6 +6,8 @@
 outputs/
 work/
 cards/
+# named IDEA detector scenario cards are versioned next to the baseline card
+!cards/card_IDEA_*.tcl
 evtgen/DECAY.DEC
 evtgen/evt.pdl
 evtgen/DECAY.DEC.bak
