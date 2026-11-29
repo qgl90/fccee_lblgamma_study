@@ -1,0 +1,25 @@
+# Bounded central Z->bb background pilot for the Bs mumu gamma reconstruction.
+# One winter2023 central file, 10k events: timing + fake-candidate rate.
+# Result 2026-11-29: 1 fake / 10k events (in the B0 mass region), 8.5 ev/s/job.
+study: bs2mumugamma_zbb_pilot
+output_root: ${PWD}/outputs/studies/bs2mumugamma_zbb_pilot
+task_root: ${PWD}/work/condor_tasks/bs2mumugamma_zbb_pilot
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_*.root
+    files_per_chunk: 1
+    max_chunks: 1
+    max_events: 10000
