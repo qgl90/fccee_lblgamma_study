@@ -153,10 +153,74 @@ def index(cal, lr, ref, fom):
                   "&gamma;&gamma; and K<sup>*0</sup>&gamma;, and how the choice of electromagnetic calorimeter changes them. One page per task; every page has the same blocks "
                   "<i>Question, Inputs, Method, Results, Assumptions and limitations, Reproduce, Status</i>.</p>")
             + f'<div class="cards">{c}</div>'
+            + pending_block(compact=True)
             + block("Slides", '<ul><li><a href="slides/calo_designs_20261205.pdf">Calorimeter options for the radiative-b programme (2026-12-05)</a></li>'
                     '<li><a href="slides/lb2lgamma_v5_sensitivity_20261007.pdf">&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;: v5 selection and &alpha;<sub>&gamma;</sub> sensitivity (2026-10-07)</a>; '
                     'Overleaf source <a href="https://github.com/qgl90/Fccee_presentation">github.com/qgl90/Fccee_presentation</a></li></ul>'))
     return page("index.html", "FCC-ee radiative b-hadron decays: overview", body)
+
+
+# (area, action, state, link): state is "run" (in progress), "todo" (planned) or "check" (to verify)
+PENDING = [
+    ("Background samples", "Zbb v5 campaign for the four modes (designs, perfect-PID flag, MVA features): one test job per mode on Condor, then the full 4,398 files per mode; outputs on EOS lbdt3, Condor logs archived to EOS afterwards", "run", "status.html"),
+    ("Background samples", "Zcc, Zss and Zuu/Zdd with the same modules (needed for the final background mixture and the limit setting)", "todo", "inputs.html"),
+    ("Signal samples", "Finish the 100k signal runs: B0 -> gamma gamma and B0 -> pi0 pi0 generation, the 91 mu mu gamma and 16 K* gamma jobs to rerun", "run", "calo_designs.html"),
+    ("Signal samples", "Rerun the 100k signal Stage 1 of mu mu gamma, K* gamma and gamma gamma with the MVA features (training signal)", "todo", "calo_designs.html"),
+    ("Peaking backgrounds", "100k samples per design: B -> pi0 pi0, pi0 eta, eta eta (gamma gamma); B0 -> K*0 pi0, eta K*0, Bs -> phi gamma, B0 -> rho0 gamma (K* gamma); 1k pilots done", "todo", "bkstgamma.html"),
+    ("MVA", "Train simple per-mode XGBoost classifiers (mu mu gamma, K* gamma, gamma gamma) on signal vs physically weighted Zbb (later + Zcc, Zss, Zqq), as for Lambda_b v5; working points by expected S/sqrt(S+B)", "todo", "bmumugamma.html"),
+    ("Lambda_b", "Lambda_b Stage 2 (frozen BDT) on the Zbb v5 campaign; per-design combinatorial; per-design sigma(alpha_gamma) with the Lambda eta component and the per-design background", "todo", "lb2lgamma.html"),
+    ("Projections", "Per design, PID scenario and eps_eff: expected limits/significance and sigma(B) for B -> gamma gamma, K* gamma, mu mu gamma; sigma(A_CP) for K* gamma (self-tagged) and B0 -> gamma gamma (tagged, eps_eff 23.6-50%)", "todo", "inputs.html#ft"),
+    ("Calorimetry", "Photon-threshold axis (1.0, 0.5 GeV) on the signal side, and the private re-Delphes cards under config/delphes for the background side", "todo", "calo_primer.html"),
+    ("Inputs to verify", "SM B(Bs/B0 -> gamma gamma) and their CP observables (arXiv:2009.02723 Sec. 6.3); HFLAV A_CP(B0 -> K*0 gamma) average; any Bs -> anti-K*0 gamma measurement or prediction", "check", "inputs.html"),
+    ("Inputs to verify", "Z-pole f_d, f_s, f(Lambda_b) against PDG/HFLAV; GRAiNITA resolution targets with the GRAiNITA group; LHCb Upgrade II projections", "check", "inputs.html"),
+    ("Inputs to verify", "Lambda_b residual background: confirm the Lambda* gamma (not Sigma0 gamma) origin from the stored ancestry; fix the label in the October material", "check", "inputs.html"),
+    ("Physics models", "Physics decay model for B -> mu mu gamma (BTOSLLBALL-type) instead of phase space", "todo", "bmumugamma.html"),
+    ("Delivery", "Rebuild the deck and the site from the 100k outputs; then a presentation of inputs and assumptions from the site blocks", "todo", "index.html"),
+]
+
+
+def pending_block(compact=False):
+    tag = {"run": ("run", "in progress"), "todo": ("todo", "planned"), "check": ("todo", "to verify")}
+    items = PENDING if not compact else [p for p in PENDING if p[2] == "run"] + [p for p in PENDING if p[2] != "run"][:5]
+    rows = "".join(f'<tr><td>{a}</td><td style="text-align:left">{t.replace("->", "&rarr;")}</td><td><span class="tag {tag[st][0]}">{tag[st][1]}</span></td>'
+                   f'<td><a href="{l}">page</a></td></tr>' for a, t, st, l in items)
+    more = '<p class="upd">Full list on the <a href="status.html#pending">status page</a>.</p>' if compact else ""
+    return block("Pending actions and next studies", f"<table><tr><th>area</th><th>action</th><th>state</th><th></th></tr>{rows}</table>{more}", anchor=None if compact else "pending")
+
+
+def ft_block(ref):
+    ft, mx, cp = ref.get("flavour_tagging", {}), ref.get("mixing", {}), ref.get("cp_observables", {})
+    if not ft:
+        return ""
+    def pct(v):
+        return v if isinstance(v, str) else f"{100 * v:.1f}%"
+    refs = "".join(f"<tr><td>{k.replace('_', ' ')}</td><td>{pct(v['eps_eff'])}</td><td>{v['source']}</td></tr>"
+                   for k, v in ft["references"].items())
+    xd, xs = mx["x_d"]["value"], mx["x_s"]["value"]
+    dd, ds = 1 / (1 + xd * xd), 1 / (1 + xs * xs)
+    scen = ", ".join(f"{100 * e:.0f}%" if abs(100 * e - round(100 * e)) < 0.05 else f"{100 * e:.1f}%" for e in ft["scan"])
+    return block("Flavour tagging and CP measurements", f"""<p>A flavour-tagged measurement needs to know whether the decaying meson was produced as a B or a B&#772;.
+Taggers use the rest of the event (mostly the other b hadron); their quality is the <b>effective tagging power</b> &epsilon;<sub>eff</sub> = &epsilon;<sub>tag</sub>(1 &minus; 2&omega;)<sup>2</sup>,
+where &epsilon;<sub>tag</sub> is the fraction of events tagged and &omega; the mistag rate. The statistical precision of a tagged asymmetry scales as 1/&radic;(&epsilon;<sub>eff</sub> N).</p>
+<h3>Reference values (literature check of 2026-12-05)</h3>
+<table><tr><th>source</th><th>&epsilon;<sub>eff</sub></th><th>reference</th></tr>{refs}</table>
+<p>No FCC-ee-specific tagging-power assumption was found in the literature searched. The only full-simulation value at a Z factory is the CEPC Tera-Z study
+(23.6%); Belle II reaches 37.4% at the &Upsilon;(4S), where the B pair is produced coherently; hadron-collider values (LHCb, 2&ndash;6%) are not comparable.</p>
+<table><tr><th>scenario used here</th><th>&epsilon;<sub>eff</sub></th></tr>
+<tr><td>baseline (Z-pole full simulation, CEPC)</td><td>{100 * ft['baseline_eps_eff']:.1f}%</td></tr>
+<tr><td>optimistic (Belle II-like)</td><td>{100 * ft['optimistic_eps_eff']:.1f}%</td></tr>
+<tr><td>upper (PI scenario)</td><td>{100 * ft['upper_eps_eff']:.0f}%</td></tr>
+<tr><td>scan</td><td>{scen}</td></tr></table>
+<h3>Which CP asymmetries survive</h3>
+<ul><li><b>Time-integrated tagged asymmetries</b> of neutral B mesons are diluted by mixing by 1/(1 + x<sup>2</sup>): with x<sub>d</sub> = {xd:.4f} and x<sub>s</sub> = {xs:.2f} (PDG 2026, HFLAV)
+this is <b>{dd:.3f} for B<sup>0</sup></b> and <b>{ds:.4f} for B<sub>s</sub></b>. Recovering the B<sub>s</sub> asymmetry needs the decay time.</li>
+<li><b>B&rarr;&gamma;&gamma; has no charged tracks, hence no decay vertex and no decay time</b>: B<sub>s</sub>&rarr;&gamma;&gamma; CP asymmetries are out of reach (dilution {ds:.4f}); B<sup>0</sup>&rarr;&gamma;&gamma; keeps a time-integrated tagged asymmetry with dilution {dd:.2f} and precision &prop; 1/({dd:.2f}&radic;(&epsilon;<sub>eff</sub>N)).</li>
+<li><b>B<sup>0</sup>&rarr;K<sup>*0</sup>(&rarr;K<sup>+</sup>&pi;<sup>&minus;</sup>)&gamma; and B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; are self-tagging</b> (the kaon charge gives the b flavour): their direct A<sub>CP</sub> needs no flavour tagging.
+A swapped K/&pi; assignment flips the tag and dilutes A<sub>CP</sub> by (1 &minus; 2w); without PID w &asymp; 25% of matched candidates (pilot), with the perfect-PID scenario w &asymp; 0.</li>
+<li><b>Photon polarisation S</b> in B<sup>0</sup>&rarr;K<sup>*0</sup>(&rarr;K<sub>S</sub>&pi;<sup>0</sup>)&gamma; needs flavour tagging and the decay time (not in this round). SM: S = {cp['S_B0_Kst0gamma_SM']['value']} &plusmn; {cp['S_B0_Kst0gamma_SM']['error']}
+({cp['S_B0_Kst0gamma_SM']['source']}); measured: Belle 2005 {cp['S_B0_Kst0gamma_Belle2005']['value']} (+{cp['S_B0_Kst0gamma_Belle2005']['error_up']}/&minus;{cp['S_B0_Kst0gamma_Belle2005']['error_down']}).</li>
+<li>Measured direct asymmetry: A<sub>CP</sub>(B&rarr;K<sup>*</sup>&gamma;) = {cp['ACP_B_Kstgamma_Belle2004']['value']} &plusmn; {cp['ACP_B_Kstgamma_Belle2004']['stat']} &plusmn; {cp['ACP_B_Kstgamma_Belle2004']['syst']} ({cp['ACP_B_Kstgamma_Belle2004']['source']}).</li></ul>
+<p class="upd">Values and sources: <code>config/radiative_bf_reference.json</code> (<code>flavour_tagging</code>, <code>mixing</code>, <code>cp_observables</code>). Still open: SM predictions of B(B<sub>s</sub>/B<sup>0</sup>&rarr;&gamma;&gamma;) and their CP observables, and the HFLAV A<sub>CP</sub>(K<sup>*0</sup>&gamma;) average.</p>""", anchor="ft")
 
 
 def inputs(ref, fit):
@@ -192,6 +256,7 @@ photon and electron efficiency 0 below 2 GeV.</li>
 (<code>{FIT.relative_to(REPO)}/fit_inputs_summary.json</code>).</p>""") + \
         block("Branching fractions for the B twins", f"""<table><tr><th>mode</th><th>value</th><th>source</th></tr>{''.join(bfrows)}</table>
 <p class="upd"><code>config/radiative_bf_reference.json</code>. Limits are PDG 2026 (90% CL); 'assumed' values are not measurements and are scanned.</p>""") + \
+        ft_block(ref) + \
         block("Conventions and statistical methods", """<ul>
 <li>Candidates are built without MC identity; truth labels are attached afterwards and used only to label, never to select. Both charge conjugates are included.</li>
 <li>Efficiencies are per generated decay unless stated; MC counts, events and candidates are counted separately.</li>
@@ -316,6 +381,8 @@ def gg_page(orig, cal, lr, ref):
     body = (block("Question", "<p>Can FCC-ee separate B<sub>s</sub>&rarr;&gamma;&gamma; from B<sup>0</sup>&rarr;&gamma;&gamma; (87 MeV apart), how far below the current limits can it go, and how much do merged &pi;<sup>0</sup> from B&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> pollute the peaks, per calorimeter design?</p>")
             + block("Inputs", '<p>Forced PHSP B<sub>s</sub>&rarr;&gamma;&gamma; (10<sup>5</sup>), B<sup>0</sup>&rarr;&gamma;&gamma;, B<sup>0</sup>/B<sub>s</sub>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup>, &pi;<sup>0</sup>&eta;, &eta;&eta; (&pi;<sup>0</sup>/&eta; forced to &gamma;&gamma;); branching fractions on <a href="inputs.html">inputs</a>.</p>')
             + block("First look (2026-11-29)", '<p class="warn">Correction: the SM value quoted below for B<sub>s</sub>&rarr;&gamma;&gamma; (&asymp;3&times;10<sup>&minus;10</sup>) appears copied from B<sub>s</sub>&rarr;&mu;&mu;&gamma;; SM predictions are of order 10<sup>&minus;7</sup>&ndash;10<sup>&minus;6</sup> (to cite, see <a href="inputs.html">open rechecks</a>). The current limits are B<sub>s</sub>&rarr;&gamma;&gamma; &lt; 3.1&times;10<sup>&minus;6</sup> and B<sup>0</sup>&rarr;&gamma;&gamma; &lt; 6.4&times;10<sup>&minus;8</sup> (PDG 2026).</p>' + orig.get("7b", "").split("</h2>", 1)[-1])
+            + block("CP measurements", '<p class="note">B&rarr;&gamma;&gamma; has no decay vertex, so no decay time: B<sub>s</sub>&rarr;&gamma;&gamma; CP asymmetries are washed out by the fast B<sub>s</sub> oscillation (dilution 0.0014); '
+                    'only B<sup>0</sup>&rarr;&gamma;&gamma; keeps a time-integrated flavour-tagged asymmetry (dilution 0.63), with &epsilon;<sub>eff</sub> = 23.6% (baseline) to 50%. See <a href="inputs.html#ft">flavour tagging</a>.</p>')
             + block("Method", "<p>Diphoton candidates in the same hemisphere; each photon rebuilt per design with the calorimeter emulation (merged &pi;<sup>0</sup> included). Limit: binned two-peak fit with the twin mode, B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> fakes (PDG rate) and a flat combinatorial; asymptotic CLs.</p>")
             + block("Results", f"<h3>Separation</h3>{sep_table(cal, 'gammagamma')}" + img("plots/calo/gammagamma_bs_b0_designs.png", "B<sub>s</sub> and B<sup>0</sup> peaks per design, unit-normalised.", 980)
                     + f"<h3>Merged-&pi;<sup>0</sup>&pi;<sup>0</sup> fakes</h3>{fkt}"
@@ -353,6 +420,8 @@ def kst_page(cal, lr, ref):
     k_twin = f"{ref['modes']['B0_Kst0gamma']['value']:.3g}"
     body = (block("Question", "<p>Can FCC-ee isolate the b&rarr;d mode B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; next to the ~30&times; more abundant B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;, per calorimeter design, and what does it give for the ratio, A<sub>CP</sub> and polarisation observables?</p>")
             + block("Inputs", '<p>Forced B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma; and B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; (K<sup>*0</sup>&rarr;K&pi; forced); B(B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;) = 4.21&times;10<sup>&minus;5</sup> (PDG 2026); B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; not in PDG 2026, U-spin estimate ~1.5&times;10<sup>&minus;6</sup> (assumption).</p>')
+            + block("CP measurements", '<p class="note">B<sup>0</sup>&rarr;K<sup>*0</sup>(&rarr;K<sup>+</sup>&pi;<sup>&minus;</sup>)&gamma; and B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; tag themselves through the kaon charge: the direct A<sub>CP</sub> needs no flavour tagging, '
+                    'but a swapped K/&pi; assignment flips the tag (dilution 1 &minus; 2w, w &asymp; 25% without PID, &asymp; 0 with perfect PID). The photon polarisation S (K<sup>*0</sup>&rarr;K<sub>S</sub>&pi;<sup>0</sup>) would need flavour tagging and the decay time. See <a href="inputs.html#ft">flavour tagging</a>.</p>')
             + block("Method", "<p>Two opposite-charge tracks from a common vertex with m(K&pi;) within &plusmn;100 MeV of the K<sup>*0</sup> mass, both K/&pi; assignments kept (no PID in IDEA Delphes); photon rebuilt per design. Limit as for &gamma;&gamma;, with B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma; as the twin.</p>")
             + block("Results", f"<h3>Separation</h3>{sep_table(cal, 'kstgamma')}" + img("plots/calo/kstgamma_bs_b0_designs.png", "B<sub>s</sub> and B<sup>0</sup> peaks per design, unit-normalised.", 980)
                     + "<h3>Limit reach on B(B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma;)</h3>" + limit_table(lr, "kstgamma", k_twin)
@@ -528,10 +597,12 @@ def status_page(orig):
 <li><b>2026-12-05</b>: calorimeter-design emulation with &pi;<sup>0</sup>/&eta; merging (<code>calo_emulation.h</code>), validated on Delphes IDEA; wired into the &Lambda;<sub>b</sub>, &mu;&mu;&gamma;, &gamma;&gamma; and new K<sup>*0</sup>&gamma; chains.</li>
 <li><b>2026-12-05</b>: new decay files B<sup>0</sup>&rarr;&gamma;&gamma;, B<sup>0</sup>/B<sub>s</sub>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup>, &pi;<sup>0</sup>&eta;, &eta;&eta;, B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;, B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma;; 1k pilots; 10<sup>5</sup> in production.</li>
 <li><b>2026-12-05</b>: B<sup>0</sup>&rarr;&gamma;&gamma; and B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; expected-limit reach per design (asymptotic CLs); site reorganised into one page per task.</li>
+<li><b>2026-12-05</b>: flavour-tagging assumptions fixed from the literature: baseline &epsilon;<sub>eff</sub> = 23.6% (CEPC Tera-Z full simulation), optimistic 37.4% (Belle II GFlaT), upper 50%; mixing dilutions and the self-tagging of K<sup>*0</sup>&gamma; documented on <a href="inputs.html#ft">inputs</a>.</li>
+<li><b>2026-12-05</b>: Zbb v5 campaign for the four modes prepared (outputs on EOS lbdt3); one test job per mode submitted to Condor.</li>
 <li><b>2026-12-05</b>: AFS work quota reached; study outputs moved to <code>/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/</code> with local symlinks.</li>
 <li><b>2026-11-11</b>: v5 &Lambda;<sub>b</sub> chain snapshot, study driver <code>scripts/fccstudy.py</code>, skills and HTCondor runner.</li>
 <li><b>2026-10-07</b>: &Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; v5 selection and &sigma;(&alpha;<sub>&gamma;</sub>) = 0.0042 (toys).</li></ul>"""
-    body = block(f"{UPDATED} and earlier", new) + block("2026-11-29 log (B<sub>q</sub>&rarr;&mu;&mu;&gamma;, &gamma;&gamma;)", orig.get("8", "").split("</h2>", 1)[-1])
+    body = pending_block() + block(f"{UPDATED} and earlier", new) + block("2026-11-29 log (B<sub>q</sub>&rarr;&mu;&mu;&gamma;, &gamma;&gamma;)", orig.get("8", "").split("</h2>", 1)[-1])
     return page("status.html", "Status log", body)
 
 
