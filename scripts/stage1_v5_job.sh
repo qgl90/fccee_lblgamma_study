@@ -8,7 +8,10 @@
 # Env: LB_NCPUS (4), LB_RECO_CONFIG (config/lb_reco_v5_training.json),
 #      LB_STAGE1_MODULE (analysis/studies/analysis_preselection_v5.py),
 #      FCCANA_DIR (external/FCCAnalyses; a field-aware build for non-2 T scenarios),
-#      FCCANA_BZ (tesla, read by the field-aware build only; unset = 2 T)
+#      FCCANA_BZ (tesla, read by the field-aware build only; unset = 2 T),
+#      STAGE1_BDT_FILTER (unset = none; "mode": studies/mva/stage1_bdt_filter.py with STAGE1_BDT_MODEL_DIR;
+#        "lb_v5": the frozen Lb v5 Stage 2 filter), STAGE1_BDT_CUT: soft storage cut. The filtered file
+#        replaces ./stage1_v5.root (the unfiltered one is not kept) and its sidecar is ./stage1_v5.root.bdt.json.
 set -euo pipefail
 (( $# >= 3 )) || { sed -n 2,10p "$0" >&2; exit 2; }
 sample=$1; nevents=$2; shift 2
@@ -32,3 +35,27 @@ echo "[stage1_v5_job] fccanalysis ${args[*]}"
 echo "[stage1_v5_job] FCCAnalyses $fccana, FCCANA_BZ=${FCCANA_BZ:-unset}"
 "$fccana/bin/fccanalysis" "${args[@]}"
 test -s stage1_v5.root
+
+# Optional soft BDT (storage) cut in the same job, run in the repo's ROOT 6.36 environment.
+if [[ -n ${STAGE1_BDT_FILTER:-} ]]; then
+  clean=(env -u PYTHONPATH -u PYTHONHOME -u ROOTSYS -u LD_LIBRARY_PATH -u KEY4HEP_STACK -u ROOT_INCLUDE_PATH)
+  mv stage1_v5.root stage1_unfiltered.root
+  case $STAGE1_BDT_FILTER in
+    mode)
+      "${clean[@]}" "$repo/myenv/run" python -u "$repo/studies/mva/stage1_bdt_filter.py" \
+        --input stage1_unfiltered.root --model-dir "$STAGE1_BDT_MODEL_DIR" --cut "$STAGE1_BDT_CUT" \
+        --output stage1_v5.root ;;
+    lb_v5)
+      md=${STAGE1_BDT_MODEL_DIR:-/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/model}
+      "${clean[@]}" "$repo/myenv/run" python -u "$repo/studies/reconstruction/stage2_v5_filter.py" \
+        --input stage1_unfiltered.root --source-file "${V5_STAGE2_SPLIT_SOURCE:-stage1_unfiltered.root}" \
+        --sample "$sample" --model "$md/v5_weighted_bdt_rbdt.root" \
+        --features-json "$repo/studies/reconstruction/v5_bdt_feature_schema.json.in" \
+        --training-summary "$md/training_summary.json" --score-cut "$STAGE1_BDT_CUT" --filter \
+        --output stage1_v5.root
+      mv stage1_v5.root.stage2.json stage1_v5.root.bdt.json ;;
+    *) echo "unknown STAGE1_BDT_FILTER=$STAGE1_BDT_FILTER" >&2; exit 2 ;;
+  esac
+  rm -f stage1_unfiltered.root
+  test -s stage1_v5.root && test -s stage1_v5.root.bdt.json
+fi

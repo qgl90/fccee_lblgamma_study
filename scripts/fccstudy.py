@@ -151,7 +151,9 @@ class Study:
         chunks = [files[i:i + per] for i in range(0, len(files), per)]
         if s.get("max_chunks"):
             chunks = chunks[: int(s["max_chunks"])]
-        return list(enumerate(chunks))
+        # first_chunk: skip chunks [0, first_chunk) but keep the global chunk ids (e.g. the remaining
+        # Zbb files after a BDT training slice)
+        return list(enumerate(chunks))[int(s.get("first_chunk", 0)):]
 
     def stage1_output(self, name, chunk):
         return self.out / "stage1" / name / f"chunk_{chunk}.root"
@@ -174,9 +176,18 @@ class Study:
                     env["FCCANA_DIR"] = os.path.expandvars(str(fdir))
                 if bz is not None:
                     env["FCCANA_BZ"] = str(float(bz))
+                stage_out, outputs = [["stage1_v5.root", str(out)]], [str(out)]
+                # soft BDT storage cut in the job (stage1.bdt_filter: {kind: mode|lb_v5, cut, model_dir})
+                bf = s.get("bdt_filter", st.get("bdt_filter"))
+                if bf:
+                    env["STAGE1_BDT_FILTER"], env["STAGE1_BDT_CUT"] = str(bf["kind"]), str(float(bf["cut"]))
+                    if bf.get("model_dir"):
+                        env["STAGE1_BDT_MODEL_DIR"] = os.path.expandvars(str(bf["model_dir"]))
+                    stage_out.append(["stage1_v5.root.bdt.json", str(out) + ".bdt.json"])
+                    outputs.append(str(out) + ".bdt.json")
                 yield {"id": f"{name}_chunk{chunk}",
                        "args": [name, int(s.get("max_events", 0))] + [to_xrootd(f) for f in files],
-                       "env": env, "stage_out": [["stage1_v5.root", str(out)]], "outputs": [str(out)],
+                       "env": env, "stage_out": stage_out, "outputs": outputs,
                        "meta": {"sample": name, "chunk": chunk, "inputs": files}}
 
     # ---------------- stage 2 ----------------
