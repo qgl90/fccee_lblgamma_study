@@ -268,7 +268,7 @@ design & $\varepsilon(B^0\to\gamma\gamma)$ & UL, flat 1 & UL, flat 100 & UL, fla
 \end{tabular}
 
 \raggedright
-Expected 95\% CL upper limit (asymptotic CLs, Asimov), $N_Z=6\times10^{12}$, $f_d=0.40$, $f_s=0.10$; $B_s\to\gamma\gamma$ at an assumed $3\times10^{-7}$ (PDG: $<3.1\times10^{-6}$), $B^0\to\pi^0\pi^0$ at the PDG $1.46\times10^{-6}$ with its merged-$\pi^0$ fakes. Below $\sim10^3$ events/100 MeV the reach is set by the $B_s$ twin peak and the $\pi^0\pi^0$ fakes, i.e.\ by the ECAL: the best case gains $\sim3\times$. No systematics; shapes known.
+Expected 95\% CL upper limit (asymptotic CLs, Asimov; signal shapes = per-design double-sided Crystal Ball fits), $N_Z=6\times10^{12}$, $f_d=0.40$, $f_s=0.10$; $B_s\to\gamma\gamma$ at an assumed $3\times10^{-7}$ (PDG: $<3.1\times10^{-6}$), $B^0\to\pi^0\pi^0$ at the PDG $1.46\times10^{-6}$ with its merged-$\pi^0$ fakes. Below $\sim10^3$ events/100 MeV the reach is set by the $B_s$ twin peak and the $\pi^0\pi^0$ fakes, i.e.\ by the ECAL: the best case gains $\sim3\times$. No systematics; shapes known.
 \tinyref{studies/calo\_designs/limit\_reach.py; config/radiative\_bf\_reference.json (PDG 2026 values and labelled assumptions).}
 \end{frame}
 
@@ -286,7 +286,7 @@ design & $\varepsilon(B_s\to\bar K^{*0}\gamma)$ & UL, flat 1 & UL, flat 100 & UL
 \end{tabular}
 
 \raggedright
-$B^0\to K^{*0}\gamma$ at the PDG $4.21\times10^{-5}$ is the twin; $B_s\to\bar K^{*0}\gamma$ is not in the PDG 2026 listing (U-spin estimate $\sim1.5\times10^{-6}$, shaded). No $K/\pi$ identification.
+$B^0\to K^{*0}\gamma$ at the PDG $4.21\times10^{-5}$ ($\sim$10$^7$ events) is the twin: its tail under the $B_s$ peak sets the reach, so the flat background hardly matters. $B_s\to\bar K^{*0}\gamma$ is not in the PDG 2026 listing (U-spin estimate $\sim1.5\times10^{-6}$, shaded): observable in every design. The answer depends on the fitted (double-sided Crystal Ball) $B^0$ tail. No $K/\pi$ identification (25\% wrong assignments kept).
 \tinyref{studies/calo\_designs/limit\_reach.py.}
 \end{frame}
 

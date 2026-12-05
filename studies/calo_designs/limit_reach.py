@@ -14,8 +14,11 @@ the forced samples, truth-matched for signals):
   N_flat  combinatorial, flat, scanned (not measured yet: the Zbb reprocessing per
           design is the next step), free in the fit
 
-N = N_Z B(Z->bb) 2 f_q B x efficiency; efficiency = truth-matched candidates in the
-mass region per generated decay (design-dependent). The expected (median, background-only)
+N = N_Z B(Z->bb) 2 f_q B x efficiency; efficiency = generated decays with >= 1 truth-matched
+candidate in the mass region (design-dependent). Signal shapes are unbinned double-sided
+Crystal Ball fits per design, so the tail of a large twin peak under the rare one is
+extrapolated smoothly beyond the sample statistics (with ~1e5 events the tail of a 1e7-event
+twin is otherwise unconstrained); the peaking-fake shape is a Gaussian KDE. The expected (median, background-only)
 95% CL upper limit uses the asymptotic CLs result N_UL = 1.96 sigma(N_rare), with
 sigma from the Asimov Fisher information profiled over N_twin and N_flat, floored at
 3.0 events (zero-background Poisson limit). This is a counting-shape projection: no
@@ -59,6 +62,61 @@ def masses(s, prefix, design, truth):
     return ak.to_numpy(ak.flatten(m))
 
 
+def event_efficiency(s, prefix, design, lo, hi):
+    """Generated decays with >= 1 truth-matched candidate in [lo, hi] (one per event, not per candidate)."""
+    a = s["arr"]
+    m = a[f"{prefix}_mass" if design == "nominal" else f"{prefix}_mass_calo_{design}"]
+    ok = (a[f"{prefix}_truth_matched"] == 1) & (m > lo) & (m < hi)
+    return float(ak.sum(ak.any(ok, axis=1))) / s["generated"]
+
+
+def dscb_pdf(x, mu, sig, al, nl, ar, nr):
+    t = (x - mu) / sig
+    out = np.exp(-0.5 * t * t)
+    lo, hi = t < -al, t > ar
+    out[lo] = np.exp(nl * np.log(nl / al) - 0.5 * al * al - nl * np.log(nl / al - al - t[lo]))
+    out[hi] = np.exp(nr * np.log(nr / ar) - 0.5 * ar * ar - nr * np.log(nr / ar - ar + t[hi]))
+    return out
+
+
+def dscb_template(m, edges):
+    """Unbinned DSCB fit in the mass region; returns bin probabilities from the fitted shape,
+    so tails far below the sample statistics are extrapolated smoothly."""
+    from scipy.optimize import minimize
+    lo, hi = edges[0], edges[-1]
+    m = m[(m > lo) & (m < hi)]
+    grid = np.linspace(lo, hi, 4001)
+    med = np.median(m); w = np.subtract(*np.percentile(m, [75, 25])) / 1.35
+    def nll(p):
+        mu, ls, la, lnl, ra, lnr = p
+        par = (mu, np.exp(ls), np.exp(la), 1. + np.exp(lnl), np.exp(ra), 1. + np.exp(lnr))
+        norm = np.trapezoid(dscb_pdf(grid, *par), grid)
+        v = dscb_pdf(m, *par) / norm
+        return -np.sum(np.log(np.maximum(v, 1e-300)))
+    x0 = [med, np.log(w), np.log(1.5), np.log(2.), np.log(1.5), np.log(2.)]
+    r = minimize(nll, x0, method="Nelder-Mead", options={"maxiter": 4000, "xatol": 1e-5, "fatol": 1e-4})
+    mu, ls, la, lnl, ra, lnr = r.x
+    par = (mu, np.exp(ls), np.exp(la), 1. + np.exp(lnl), np.exp(ra), 1. + np.exp(lnr))
+    cdf = np.concatenate([[0.], np.cumsum(0.5 * (dscb_pdf(grid[1:], *par) + dscb_pdf(grid[:-1], *par)) * np.diff(grid))])
+    cdf /= cdf[-1]
+    probs = np.diff(np.interp(edges, grid, cdf))
+    return probs, {"mu": par[0], "sigma": par[1], "alpha_l": par[2], "n_l": par[3], "alpha_r": par[4], "n_r": par[5],
+                   "n_fit": int(len(m)), "converged": bool(r.success)}
+
+
+def smooth_template(m, edges):
+    """Peaking-fake shape: Gaussian KDE (Scott bandwidth) integrated per bin."""
+    from scipy.stats import gaussian_kde
+    m = m[(m > edges[0] - 0.3) & (m < edges[-1] + 0.3)]
+    if len(m) < 5:
+        h, _ = np.histogram(m, edges); return h / max(h.sum(), 1)
+    grid = np.linspace(edges[0], edges[-1], 2001)
+    pdf = gaussian_kde(m)(grid)
+    cdf = np.concatenate([[0.], np.cumsum(0.5 * (pdf[1:] + pdf[:-1]) * np.diff(grid))])
+    probs = np.diff(np.interp(edges, grid, cdf))
+    return probs / probs.sum()
+
+
 def template(m, edges):
     h, _ = np.histogram(m, edges)
     return h.astype(float), float(h.sum())
@@ -92,17 +150,20 @@ def run_pair(cfg, designs):
            "studies": {"rare": rare["study"], "twin": twin["study"], "peak": peak["study"] if peak else None},
            "n_produced_per_unit_bf": {"rare": cfg["n_rare"], "twin": cfg["n_twin"]}, "designs": {}}
     for d in designs:
-        R, nr = template(masses(rare, cfg["prefix"], d, True), edges)
-        T, nt = template(masses(twin, cfg["prefix"], d, True), edges)
-        eps_r, eps_t = nr / rare["generated"], nt / twin["generated"]
-        R, T = R / max(nr, 1), T / max(nt, 1)
+        lo, hi = cfg["range"]
+        R, fit_r = dscb_template(masses(rare, cfg["prefix"], d, True), edges)
+        T, fit_t = dscb_template(masses(twin, cfg["prefix"], d, True), edges)
+        eps_r = event_efficiency(rare, cfg["prefix"], d, lo, hi)
+        eps_t = event_efficiency(twin, cfg["prefix"], d, lo, hi)
         if peak:
             Pm = masses(peak, cfg["prefix"], d, False)
-            P, npk = template(Pm, edges); P = P / max(npk, 1)
+            npk = float(np.sum((Pm > lo) & (Pm < hi)))   # fake candidates in the region (all kept)
+            P = smooth_template(Pm, edges)
             n_peak = cfg["peak_rate"] * npk / peak["generated"]
         else:
             P, n_peak = np.zeros(nb), 0.
-        res = {"eff_rare": eps_r, "eff_twin": eps_t, "n_peak_expected": n_peak, "scan": {}}
+        res = {"eff_rare": eps_r, "eff_twin": eps_t, "n_peak_expected": n_peak, "shape_rare": fit_r, "shape_twin": fit_t,
+               "scan": {}}
         for bf_twin in cfg["twin_bf_scan"]:
             n_twin = cfg["n_twin"] * bf_twin * eps_t
             rows = []
