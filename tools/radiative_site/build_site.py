@@ -175,6 +175,8 @@ PENDING = [
     ("Inputs to verify", "Z-pole f_d, f_s, f(Lambda_b) against PDG/HFLAV; GRAiNITA resolution targets with the GRAiNITA group; LHCb Upgrade II projections", "check", "inputs.html"),
     ("Inputs to verify", "Lambda_b residual background: confirm the Lambda* gamma (not Sigma0 gamma) origin from the stored ancestry; fix the label in the October material", "check", "inputs.html"),
     ("Physics models", "Physics decay model for B -> mu mu gamma (BTOSLLBALL-type) instead of phase space", "todo", "bmumugamma.html"),
+    ("Calorimetry", "ALFA detector card (Delphes PR #226, GRAiNITA ECAL): postponed by PI decision. Needs a separate key4hep stack (Delphes after July 2026 plus the PR patch, k4SimDelphes rebuilt); assessment in docs/ALFA_CARD_ASSESSMENT_2026-12-05.md", "todo", "calo_primer.html"),
+    ("Inputs to verify", "GRAiNITA emulation row (11%/sqrt(E), 3 mrad) is far more pessimistic than the ALFA card (1.7%/sqrt(E) + 1.5%, ~0.3 mrad at 10 GeV, 0.01 towers, 0.2 GeV threshold): revise the row or add an ALFA-card row", "check", "calo_designs.html"),
     ("Delivery", "Rebuild the deck and the site from the 100k outputs; then a presentation of inputs and assumptions from the site blocks", "todo", "index.html"),
 ]
 
