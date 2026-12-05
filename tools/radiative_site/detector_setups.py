@@ -106,7 +106,10 @@ def page_html(h, repo):
                 "(K<sup>*0</sup>&gamma; 96&rarr;32 MeV, &gamma;&gamma; 127&rarr;43 MeV) and ~2&ndash;2.3&times; with ALFA (43, 56 MeV), against a "
                 "B<sub>s</sub>&minus;B<sup>0</sup> mass difference of 87 MeV: the twin separation and the limits of the design table, built on the old card, "
                 "are conservative. ALFA raises the &gamma;&gamma; efficiency (0.86&rarr;0.95, 0.2 GeV threshold) with 1.6 candidates per event. "
-                "Unexplained: the K<sup>*0</sup>&gamma; efficiency drops 0.76&rarr;0.71 with upstream IDEA (2.7&sigma;; 0.73 with ALFA).</li>"
+                "The K<sup>*0</sup>&gamma; efficiency drop with upstream IDEA (0.76&rarr;0.71) is entirely the flight-significance &ge; 3 cut: "
+                "up to that step the three setups agree within 9 events; the K<sup>*0</sup> flight uncertainty is 53 &mu;m (original), "
+                "79 &mu;m (upstream IDEA), 63 &mu;m (ALFA) for the same flight distance (soft K/&pi;, new vertex-detector geometry). "
+                "Cutflow: <code>docs/data/kst_cutflow_setups_20261205.json</code>.</li>"
                 "<li><b>Emulation closure</b>: the ALFA row of the calorimeter emulation (<code>config/calo_designs_v2.json</code>) gives a 47 MeV "
                 "&Lambda;<sub>b</sub> width against 44 MeV in the full ALFA Delphes (photon side only; the tracker loss is not emulated).</li></ul>")
     field = block("3 T field: what had to be fixed", "<ul>"

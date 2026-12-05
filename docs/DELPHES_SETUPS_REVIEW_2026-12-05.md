@@ -106,6 +106,34 @@ Mass widths are half of the central 68% interval of truth-matched candidates. Th
 - ALFA raises the γγ efficiency by +0.085 through the 0.2 GeV photon threshold, at the cost of 1.6 candidates per event. The background consequence, in particular merged π0, needs Z→bb and π0π0 samples with the new cards.
 - **Unexplained:** with upstream IDEA the K*0γ efficiency drops by 0.052 (2.7σ); with ALFA it is 0.73. Candidates are the K/π track pair or the vertex; to be checked with the cutflow.
 
+### K*0γ efficiency drop: cutflow (PI request)
+
+Per setup, 1000 generated events. The truth acceptance is computed from Stage 0 (`studies/field_scan/kst_truth_acceptance.py`). The selection steps come from Stage 1 rerun with the cuts relaxed one at a time (`config/studies/kst_cutflow_diag/`, `studies/field_scan/kst_cutflow_analyse.py`). All counts are cumulative. Frozen output: `docs/data/kst_cutflow_setups_20261205.json`.
+
+| events | original | upstream IDEA | ALFA |
+|---|---|---|---|
+| B0→K*0(Kπ)γ in the MC record | 932 | 920 | 927 |
+| K and π reconstructed as tracks | 909 | 897 | 862 |
+| photon reconstructed and in the Delphes Photon list | 839 | 839 | 837 |
+| truth-matched candidate: PV, vertex fit, any mass | 874 | 873 | 863 |
+| + K*0 and B mass windows | 789 | 784 | 782 |
+| + same hemisphere | 780 | 776 | 771 |
+| + vertex χ² ≤ 25 | 780 | 776 | 771 |
+| **+ flight significance ≥ 3 (nominal)** | **727** | **676** | **701** |
+| K*0 flight σ (median, truth-matched) | 53 µm | **79 µm** | 63 µm |
+| flight-significance median | 34 | 20 | 28 |
+
+(The candidate rows can exceed the truth-acceptance row because the candidate builder also uses tracks and photons not linked to the MC daughters, as in the nominal chain.)
+
+**Finding:**
+- The whole difference sits in the last cut. Up to the vertex χ² step the three setups agree within 9 events.
+- The K*0 flight distances are the same (median 1.8–2.0 mm), but the flight uncertainty is 1.5× larger with upstream IDEA and 1.2× larger with ALFA. The flight-significance ≥ 3 cut therefore removes 13% of the candidates (6% originally, 9% with ALFA).
+- This is consistent with the worse charged-momentum resolution of the upstream IDEA card: its vertex-detector geometry and material give larger multiple scattering for the soft K and π.
+- Bs→μμγ uses the same cut but its muons are harder; its efficiency does not drop.
+- ALFA loses more tracks at the truth step (low-momentum and forward π: 49 lost against 19). It makes this up on the photon side, so its final efficiency ends up between the other two.
+
+**Implication:** the flight-significance cut, tuned on the old card, costs 7% of K*0γ efficiency with upstream IDEA. Re-tune it (or replace it by the BDT inputs) when moving to the new card.
+
 ## Proposed next steps (PI to decide)
 
 1. Treat "upstream IDEA (new Delphes)" as the likely new reference card. Re-run the photon-direction part of the calorimeter emulation against it: the design table's baseline changes from ~8 mrad to ~0.4 mrad.
