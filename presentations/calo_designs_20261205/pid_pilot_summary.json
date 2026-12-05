@@ -1,0 +1,74 @@
+{
+ "pid_pilot_lb/signal_physics": {
+  "prefix": "lb",
+  "events_with_candidate": 530,
+  "candidates": 562,
+  "pid_ok_fraction": 0.994661921708185,
+  "truth_matched": 520,
+  "pid_ok_among_truth_matched": 1.0,
+  "events_truth_matched": 520,
+  "events_truth_matched_pid_ok": 520,
+  "nonmatched_5_6": 20,
+  "nonmatched_5_6_pid_ok": 18
+ },
+ "pid_pilot_lb/zbb": {
+  "prefix": "lb",
+  "events_with_candidate": 4,
+  "candidates": 4,
+  "pid_ok_fraction": 0.25,
+  "truth_matched": 0,
+  "pid_ok_among_truth_matched": null,
+  "events_truth_matched": 0,
+  "events_truth_matched_pid_ok": 0,
+  "nonmatched_5_6": 1,
+  "nonmatched_5_6_pid_ok": 0
+ },
+ "pid_pilot_kst/bd2kstgamma": {
+  "prefix": "bk",
+  "events_with_candidate": 740,
+  "candidates": 1221,
+  "pid_ok_fraction": 0.6150696150696151,
+  "truth_matched": 911,
+  "pid_ok_among_truth_matched": 0.7552140504939627,
+  "events_truth_matched": 702,
+  "events_truth_matched_pid_ok": 688,
+  "nonmatched_5_6": 138,
+  "nonmatched_5_6_pid_ok": 31
+ },
+ "pid_pilot_kst/bs2kstgamma": {
+  "prefix": "bk",
+  "events_with_candidate": 745,
+  "candidates": 1228,
+  "pid_ok_fraction": 0.6188925081433225,
+  "truth_matched": 938,
+  "pid_ok_among_truth_matched": 0.7398720682302772,
+  "events_truth_matched": 710,
+  "events_truth_matched_pid_ok": 694,
+  "nonmatched_5_6": 120,
+  "nonmatched_5_6_pid_ok": 25
+ },
+ "pid_pilot_kst/zbb": {
+  "prefix": "bk",
+  "events_with_candidate": 70,
+  "candidates": 222,
+  "pid_ok_fraction": 0.1891891891891892,
+  "truth_matched": 0,
+  "pid_ok_among_truth_matched": null,
+  "events_truth_matched": 0,
+  "events_truth_matched_pid_ok": 0,
+  "nonmatched_5_6": 108,
+  "nonmatched_5_6_pid_ok": 16
+ },
+ "pid_pilot_mumu/bs2mumugamma": {
+  "prefix": "bs",
+  "events_with_candidate": 589,
+  "candidates": 624,
+  "pid_ok_fraction": 1.0,
+  "truth_matched": 581,
+  "pid_ok_among_truth_matched": 1.0,
+  "events_truth_matched": 580,
+  "events_truth_matched_pid_ok": 580,
+  "nonmatched_5_6": 22,
+  "nonmatched_5_6_pid_ok": 22
+ }
+}

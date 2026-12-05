@@ -117,7 +117,8 @@ def main():
   \item Truth-level emulation of each candidate photon per design: energy and angular resolution \emph{and} whether the two photons of a $\pi^0/\eta$ merge into one cluster.
   \item The emulated IDEA towers reproduce Delphes: signal width @@LB_NOM@@ vs.\ @@LB_IDEA@@ MeV ($\Lambda_b$), and the $\pi^0$ merging decision for 99.7\% of $\pi^0$.
   \item $\Lambda_b\to\Lambda\gamma$ width: from @@LB_BEST@@ MeV (best case) to @@LB_CLD@@ MeV (CLD); the \textbf{angular} term dominates, not the stochastic term.
-  \item $B_s$/$B^0$ separation ($\Delta m=87$ MeV) is only possible for $\gamma\gamma$ with a best-case ECAL; for $\mu\mu\gamma$ the dimuon dominates.
+  \item $B_s$/$B^0$ separation ($\Delta m=87$ MeV, $\Delta\mu/\bar\sigma$ for IDEA towers $\to$ best case): @@SEP_SUMMARY@@; only the best case separates the twins, CLD is the worst everywhere.
+  \item $\sigma(\alpha_\gamma)$ of $\Lambda_b\to\Lambda\gamma$ changes little with the design: @@TOY_SUMMARY@@.
   \item Granularity decides merged $\pi^0$: coarse cells push $\Lambda\pi^0$ and $B^0\to\pi^0\pi^0$ \emph{into} the signal windows.
 \end{itemize}
 \end{frame}
@@ -347,6 +348,15 @@ $B^0\to\pi^0\pi^0$ [\% of gen.] & $B_s$ win. & $B^0$ win.\\
          "LIMIT_GG": limit_table("gammagamma", "3e-07"),
          "LIMIT_KST": limit_table("kstgamma", f"{REF['modes']['B0_Kst0gamma']['value']:.3g}"),
          "V_ETA_IDEA": veto(eta, "eta_veto", "idea_delphes"), "V_ETA_BEST": veto(eta, "eta_veto", "best")}
+    def sep_pair(pair, lab):
+        sp = S.get(f"separation_{pair}")
+        return f"{lab} {sp['idea_delphes']['nsigma']:.2f}$\\to${sp['best']['nsigma']:.2f}" if sp else f"{lab} pending"
+    K["SEP_SUMMARY"] = ", ".join([sep_pair("mumugamma", r"$\mu\mu\gamma$"), sep_pair("gammagamma", r"$\gamma\gamma$"),
+                                  sep_pair("kstgamma", r"$K^{*0}\gamma$")])
+    tdir = REPO / "rootfit_mh/studies/fccee_v5_shapes/out_designs_20261205"
+    tv = {d: json.loads((tdir / d / "toy_summary.json").read_text())["alphaG"]["mean_error"] for d in ["idea_delphes", "cld", "best"]
+          if (tdir / d / "toy_summary.json").exists()}
+    K["TOY_SUMMARY"] = (f"{tv['idea_delphes']:.4f} (IDEA), {tv['cld']:.4f} (CLD), {tv['best']:.4f} (best)" if len(tv) == 3 else "pending")
     for k, v in K.items():
         tex = tex.replace(f"@@{k}@@", v)
     assert "@@" not in tex, [p.split("@@")[0] for p in tex.split("@@")[1::2]]

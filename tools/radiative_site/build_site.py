@@ -32,6 +32,7 @@ TALK = REPO / "presentations/v5_sensitivity_talk_20261007"
 STRAT = REPO / "presentations/v5_analysis_strategy_20261007"
 FIT = REPO / "rootfit_mh/studies/fccee_v5_shapes/out_score0p99684_dscb_bkgangle0p9_alpha0p82"
 UPDATED = "2026-12-05"
+LR_CACHE, REF_CACHE = {}, {}
 
 CSS = """
   body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -191,6 +192,8 @@ photon and electron efficiency 0 below 2 GeV.</li>
 <li>Efficiencies are per generated decay unless stated; MC counts, events and candidates are counted separately.</li>
 <li>&Lambda;<sub>b</sub>: 2D unbinned mass &times; cos&theta;<sub>p</sub> RooFit toy fits (macro of M.-H. Schune), 64&ndash;128 toys per configuration; no systematics.</li>
 <li>B twins: expected 95% CL upper limits with the asymptotic CLs (Asimov) approximation; per-design double-sided Crystal Ball signal shapes; flat combinatorial scanned; no systematics.</li>
+<li>Perfect charged PID (named scenario, flag <code>charged_pid_flag</code>): each candidate carries <code>pid_ok</code> from the true species of its tracks (p/&pi;, K/&pi;, &mu;/&mu;);
+nothing is selected on it in Stage 1. No-PID results use all candidates, perfect-PID results require <code>pid_ok</code> offline. Neutrals and the &Lambda; origin are labelled offline from truth.</li>
 <li>Calorimeter designs: truth-level emulation of the candidate photon (<a href="calo_designs.html">calorimeter designs</a>); not a regenerated Delphes sample.</li></ul>""") + \
         block("Known caveats", """<ul>
 <li>The residual &Lambda;<sub>b</sub> background with a photon from the &Lambda;<sub>b</sub> and a &Lambda; from a &Sigma;<sup>0</sup> was labelled &Lambda;<sub>b</sub>&rarr;&Sigma;<sup>0</sup>&gamma; in the October material;
@@ -205,6 +208,20 @@ photon and electron efficiency 0 below 2 GeV.</li>
 <li>LHCb Upgrade II projections (&radic;L scaling) and the GRAiNITA resolution targets are indicative; confirm with the LHCb projections and the ALFA/GRAiNITA group.</li>
 <li>&Lambda;<sub>b</sub> residual background ancestry: confirm the &Lambda;<sup>*</sup>&gamma; (not &Sigma;<sup>0</sup>&gamma;) origin from the stored truth.</li></ul>""")
     return page("inputs.html", "Inputs and assumptions", body)
+
+
+def lb_design_toys():
+    t = design_toys()
+    if not t:
+        return "<p>&sigma;(&alpha;<sub>&gamma;</sub>) per design: in progress.</p>"
+    head = "".join(f"<th>{LAB[d]}</th>" for d in t)
+    r1 = "".join(f"<td>{t[d]['mean_error']:.5f}</td>" for d in t)
+    r2 = "".join(f"<td>{t[d]['mean_fit']:.4f}</td>" for d in t)
+    r3 = "".join(f"<td>{t[d]['pull_width']:.2f}</td>" for d in t)
+    return (f"<h3>&sigma;(&alpha;<sub>&gamma;</sub>) per calorimeter design (configuration A, &alpha;<sub>&gamma;</sub> = 0.82, 64 toys)</h3>"
+            f"<table><tr><th></th>{head}</tr><tr><td>&sigma;(&alpha;<sub>&gamma;</sub>)</td>{r1}</tr><tr><td>&lang;&alpha;&#770;<sub>&gamma;</sub>&rang;</td>{r2}</tr>"
+            f"<tr><td>pull width</td>{r3}</tr></table>"
+            "<p class='upd'>Per-design signal DSCB (and &Lambda;&eta; shape) refitted on the same 28k held-out candidates (<code>derive_design_inputs.py</code>); combinatorial, acceptance and BDT nominal; &Lambda;&eta; not in configuration A.</p>")
 
 
 def lb_page(fom, fit, scale, cal):
@@ -234,7 +251,8 @@ Fit range 4.7&ndash;6.5 GeV: S {y['signal']:,.0f}, combinatorial {y['background_
 {img('plots/lb/sigma_vs_dataset_size.png', '&sigma;(&alpha;<sub>&gamma;</sub>) against dataset size: 1/&radic;N<sub>Z</sub>.', 640)}
 {img('plots/lb/feeddown_model_components.png', 'Toy model with the &Lambda;&eta; feed-down component.', 900)}
 <h3>Per calorimeter design (signal width, IQR/1.35 in MeV)</h3><table><tr>{whead}</tr><tr>{wrow}</tr></table>
-<p>&sigma;(&alpha;<sub>&gamma;</sub>) per design: in progress (per-design signal and &Lambda;&eta; shapes into the toys). Details on <a href="calo_designs.html">calorimeter designs</a>.</p>""")
+{lb_design_toys()}
+<p>Details on <a href="calo_designs.html">calorimeter designs</a>.</p>""")
             + block("Assumptions and limitations", """<ul><li>Statistical precision only; the same PDF generates and fits the toys (no mis-modelling test); shapes fixed.</li>
 <li>Zcc and Zss in the signal window rest on 3 and 1 raw MC rows (3-event floor); Zbb is 1163/1200 chunks.</li>
 <li>The signal DSCB describes the selected peak only approximately (&chi;<sup>2</sup>/ndf &asymp; 40); &Lambda;<sub>b</sub> and anti-&Lambda;<sub>b</sub> merged; &alpha;<sub>&Lambda;</sub> = 0.754 in the fit PDF.</li>
@@ -305,6 +323,27 @@ def gg_page(orig, cal, lr, ref):
     return page("bgammagamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;&gamma;&gamma;", body)
 
 
+def pid_block():
+    p = pid_summary()
+    rows = []
+    for key, lab in (("pid_pilot_kst/bd2kstgamma", "B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;"), ("pid_pilot_kst/bs2kstgamma", "B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma;"),
+                     ("pid_pilot_kst/zbb", "Z&rarr;b&#772;b (K<sup>*</sup>&gamma; selection)"), ("pid_pilot_lb/signal_physics", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"),
+                     ("pid_pilot_mumu/bs2mumugamma", "B<sub>s</sub>&rarr;&mu;&mu;&gamma;")):
+        v = p.get(key)
+        if not v:
+            continue
+        sig = f"{v['events_truth_matched_pid_ok']}/{v['events_truth_matched']}" if v["events_truth_matched"] else "&ndash;"
+        rows.append(f"<tr><td>{lab}</td><td>{v['candidates']}</td><td>{100 * v['pid_ok_fraction']:.0f}%</td><td>{sig}</td>"
+                    f"<td>{v['nonmatched_5_6']} &rarr; {v['nonmatched_5_6_pid_ok']}</td></tr>")
+    if not rows:
+        return ""
+    return block("Perfect charged PID scenario (1k pilots)", "<table><tr><th>sample</th><th>candidates</th><th>pid_ok</th><th>signal events kept</th>"
+                 "<th>non-matched in 5&ndash;6 GeV: all &rarr; pid_ok</th></tr>" + "".join(rows) + "</table>"
+                 "<p>Without PID about a quarter of the matched K<sup>*0</sup>&gamma; candidates carry the swapped K/&pi; assignment; perfect PID keeps 98% of the signal events and removes "
+                 "~85% of the Z&rarr;b&#772;b fakes in the K<sup>*</sup>&gamma; selection (1k-event pilot). Muons already come from the Delphes Muon collection (truth-based).</p>"
+                 "<p class='upd'><code>config/studies/pid_pilot_*.yaml</code> &rarr; <code>studies/calo_designs/pid_pilot_summary.py</code>.</p>")
+
+
 def kst_page(cal, lr, ref):
     k_twin = f"{ref['modes']['B0_Kst0gamma']['value']:.3g}"
     body = (block("Question", "<p>Can FCC-ee isolate the b&rarr;d mode B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; next to the ~30&times; more abundant B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;, per calorimeter design, and what does it give for the ratio, A<sub>CP</sub> and polarisation observables?</p>")
@@ -314,10 +353,105 @@ def kst_page(cal, lr, ref):
                     + "<h3>Limit reach on B(B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma;)</h3>" + limit_table(lr, "kstgamma", k_twin)
                     + img("plots/calo/limit_reach_kstgamma.png", "Expected limit vs flat background; B<sup>0</sup> yield precision.", 980)
                     + f"<p class='upd'>Samples: {source_note(cal, ['bd2kstgamma', 'bs2kstgamma'])}. About 25% of truth-matched candidates have the K/&pi; assignment swapped.</p>")
+            + pid_block()
             + block("Assumptions and limitations", "<ul><li>The reach is set by the fitted (DSCB) tail of the ~10<sup>7</sup>-event B<sup>0</sup> peak under the B<sub>s</sub> peak: poorly constrained by 10<sup>3</sup>-event shapes.</li><li>Bs&rarr;&phi;&gamma; with K&harr;&pi; misidentification and K<sup>*</sup>&pi;<sup>0</sup>/K<sup>*</sup>&eta; merged backgrounds not yet included; no combinatorial measured; no systematics.</li><li>Polarisation observables (A<sub>&Delta;</sub>, S from flavour-tagged decay times) not yet studied.</li></ul>")
             + block("Reproduce", "<pre>config/studies/bkstgamma_v5_calo_pilot.yaml, bkstgamma_v5_calo_100k.yaml\nbash presentations/calo_designs_20261205/build.sh\ntools/radiative_site/build_site.py</pre>")
             + block("Status", '<p><span class="tag run">in progress</span> 10<sup>5</sup> per mode in production; figures above from the 10<sup>3</sup> pilot until then.</p>'))
     return page("bkstgamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;", body)
+
+
+def design_toys():
+    """Per-design alpha_gamma toy summaries (rootfit_mh/studies/fccee_v5_shapes/out_designs_20261205/<design>)."""
+    out = {}
+    base = REPO / "rootfit_mh/studies/fccee_v5_shapes/out_designs_20261205"
+    for d in ["nominal"] + MAIN:
+        f = base / d / "toy_summary.json"
+        if f.exists():
+            out[d] = load(f)["alphaG"] | {"toys": load(f)["toys"]}
+    return out
+
+
+def pid_summary():
+    f = DECK / "pid_pilot_summary.json"
+    return load(f) if f.exists() else {}
+
+
+def comparative(cal, lr, ref, toys):
+    """Observable x design table relative to the emulated IDEA towers, plus generated findings."""
+    ds = ["nominal"] + MAIN
+    def width(mode, d):
+        v = cal["modes"].get(mode, {}).get("designs", {}).get(d, {}).get("width_gev")
+        return None if v is None or v != v else 1000 * v
+    def sep(pair, d):
+        return cal.get(f"separation_{pair}", {}).get(d, {}).get("nsigma")
+    def veto(mode, key, d):
+        v = cal["modes"].get(mode, {}).get("designs", {}).get(d, {}).get(key)
+        return None if v is None else 100 * v
+    def fake(d):
+        v = cal.get("bd2pi0pi0_fake_rate_per_generated", {}).get("designs", {}).get(d, {}).get("bs_window")
+        return None if v is None else 100 * v
+    def ul(pair, twin, d):
+        p = lr.get("pairs", {}).get(pair, {}).get("designs", {}).get(d)
+        return None if not p else {x["flat_per_100mev"]: x for x in p["scan"][twin]}[100.0]["ul_bf"]
+    k_twin = f"{ref['modes']['B0_Kst0gamma']['value']:.3g}"
+    rows = [("&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; mass width [MeV]", lambda d: width("lb2lgamma", d), "{:.0f}", "low"),
+            ("&Lambda;<sub>b</sub>: &sigma;(&alpha;<sub>&gamma;</sub>) at 0.82 (64 toys)", lambda d: toys.get(d, {}).get("mean_error"), "{:.5f}", "low"),
+            ("B<sub>s</sub>&rarr;&mu;&mu;&gamma; width [MeV]", lambda d: width("bs2mumugamma", d), "{:.0f}", "low"),
+            ("B<sub>s</sub>&rarr;&gamma;&gamma; width [MeV]", lambda d: width("bs2gammagamma", d), "{:.0f}", "low"),
+            ("B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma; width [MeV]", lambda d: width("bd2kstgamma", d), "{:.0f}", "low"),
+            ("B<sub>s</sub>/B<sup>0</sup> separation &mu;&mu;&gamma; [&Delta;&mu;/&sigma;&#772;]", lambda d: sep("mumugamma", d), "{:.2f}", "high"),
+            ("B<sub>s</sub>/B<sup>0</sup> separation &gamma;&gamma;", lambda d: sep("gammagamma", d), "{:.2f}", "high"),
+            ("B<sub>s</sub>/B<sup>0</sup> separation K<sup>*0</sup>&gamma;", lambda d: sep("kstgamma", d), "{:.2f}", "high"),
+            ("&pi;<sup>0</sup> veto on &Lambda;&pi;<sup>0</sup> [%]", lambda d: veto("lambda_pi0", "pi0_veto", d), "{:.0f}", "high"),
+            ("&eta; veto on &Lambda;&eta; [%]", lambda d: veto("lambda_eta", "eta_veto", d), "{:.0f}", "high"),
+            ("B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> faking &gamma;&gamma; in B<sub>s</sub> window [% of gen.]", fake, "{:.2f}", "low"),
+            ("expected UL B(B<sup>0</sup>&rarr;&gamma;&gamma;), flat 100/100 MeV", lambda d: ul("gammagamma", "3e-07", d), "{:.1e}", "low"),
+            ("expected UL B(B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma;)", lambda d: ul("kstgamma", k_twin, d), "{:.1e}", "low")]
+    head = "".join(f"<th>{LAB[d]}</th>" for d in ds)
+    body = []
+    for name, f, fmt, better in rows:
+        vals = {d: f(d) for d in ds}
+        if all(v is None for v in vals.values()):
+            continue
+        ref_v = vals.get("idea_delphes")
+        cells = []
+        for d in ds:
+            v = vals[d]
+            if v is None:
+                cells.append("<td>&ndash;</td>"); continue
+            txt = fmt.format(v)
+            if d not in ("nominal", "idea_delphes") and ref_v:
+                r = v / ref_v - 1
+                good = (r < -0.02 and better == "low") or (r > 0.02 and better == "high")
+                bad = (r > 0.02 and better == "low") or (r < -0.02 and better == "high")
+                col = "#2e7d32" if good else ("#c62828" if bad else "#444")
+                txt += f' <span style="color:{col};font-size:.85em">({100 * r:+.0f}%)</span>'
+            cells.append(f"<td>{txt}</td>")
+        body.append(f"<tr><td>{name}</td>{''.join(cells)}</tr>")
+    table = f"<table><tr><th>observable</th>{head}</tr>{''.join(body)}</table>"
+    # findings, generated from the same numbers
+    f = []
+    wl = {d: width("lb2lgamma", d) for d in ds}
+    if all(wl.get(d) for d in ("idea_delphes", "best", "cld")):
+        f.append(f"&Lambda;<sub>b</sub> peak: {wl['best']:.0f} MeV (best) to {wl['cld']:.0f} MeV (CLD), against {wl['idea_delphes']:.0f} MeV for the IDEA towers.")
+    if toys.get("idea_delphes") and len(toys) >= 3:
+        sv = {d: toys[d]["mean_error"] for d in toys}
+        lo, hi = min(sv, key=sv.get), max(sv, key=sv.get)
+        f.append(f"&sigma;(&alpha;<sub>&gamma;</sub>) moves only from {sv[lo]:.5f} ({LAB[lo]}) to {sv[hi]:.5f} ({LAB[hi]}): "
+                 f"{100 * (sv[hi] / sv['idea_delphes'] - 1):+.0f}% / {100 * (sv[lo] / sv['idea_delphes'] - 1):+.0f}% around IDEA. The polarisation information is in cos&theta;<sub>p</sub>; "
+                 "the mass resolution only sharpens the signal/background separation (combinatorial and BDT kept nominal).")
+    gs = {d: sep("gammagamma", d) for d in ds}
+    if gs.get("best") and gs.get("idea_delphes"):
+        f.append(f"Twin-peak separation needs the best-case ECAL: &gamma;&gamma; {gs['idea_delphes']:.2f} &rarr; {gs['best']:.2f} &sigma;&#772;"
+                 + (f", K<sup>*0</sup>&gamma; {sep('kstgamma', 'idea_delphes'):.2f} &rarr; {sep('kstgamma', 'best'):.2f}" if sep("kstgamma", "best") else "") + ".")
+    vp = {d: veto("lambda_pi0", "pi0_veto", d) for d in ds}
+    if vp.get("cld") and vp.get("idea_delphes"):
+        f.append(f"Angular resolution, not the stochastic term, sets the &pi;<sup>0</sup>/&eta; vetoes: CLD (17%/&radic;E, 2 mrad) vetoes {vp['cld']:.0f}% of &Lambda;&pi;<sup>0</sup> against {vp['idea_delphes']:.0f}% for the IDEA towers.")
+    fk = {d: fake(d) for d in ds}
+    if fk.get("best") is not None and fk.get("idea_delphes"):
+        f.append(f"Fine cells resolve the &pi;<sup>0</sup>: B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> fakes in the B<sub>s</sub> window {fk['idea_delphes']:.2f}% (IDEA towers) vs {fk['best']:.2f}% (best).")
+    return table + ("<ul>" + "".join(f"<li>{x}</li>" for x in f) + "</ul>" if f else "") + \
+        "<p class='upd'>Relative change with respect to the emulated IDEA towers; green = better, red = worse (&gt;2%). Sample sizes per mode are given in the sections below.</p>"
 
 
 def calo_page(orig, cal):
@@ -343,6 +477,7 @@ def calo_page(orig, cal):
 <li>Smear each cluster: &sigma;<sub>E</sub><sup>2</sup> = s<sup>2</sup>E + c<sup>2</sup>E<sup>2</sup> + n<sup>2</sup>; direction with Gaussian noise, or uniform inside the tower as Delphes; 2 GeV threshold.</li>
 <li>The resolved sibling gives the mass a &pi;<sup>0</sup>/&eta; veto would see.</li></ol>
 <p class="note">Earlier method (2026-11-29, below) rebuilt only photons with a unique MC match; Delphes-merged &pi;<sup>0</sup> have two links and were dropped.</p>""")
+            + block("Comparative summary: what each design changes", comparative(cal, LR_CACHE, REF_CACHE, design_toys()))
             + block("Validation against Delphes", "<p>Same-tower rule = Delphes merging for 99.7% of &pi;<sup>0</sup> (1k &Lambda;<sub>b</sub>&rarr;&Lambda;&pi;<sup>0</sup>, 8,470 &pi;<sup>0</sup>); Delphes merges 0% below 15 GeV, 8/17/31% at 15&ndash;20/20&ndash;30/30&ndash;50 GeV.</p>"
                     + img("plots/calo/closure_idea_delphes.png", "Emulated IDEA towers vs nominal Delphes reconstruction.", 980))
             + block("Results", "<h3>Signal mass width (IQR/1.35, MeV)</h3>" + wt + f"<p class='upd'>{source_note(cal, [m for m, _ in modes])}.</p>"
@@ -406,6 +541,8 @@ def main():
     fom = load(STRAT / "fom_scan_20261007.json")
     fit = load(FIT / "fit_inputs_summary.json")
     scale = load(TALK / "figures/sigma_vs_dataset_size.json")
+    global LR_CACHE, REF_CACHE
+    LR_CACHE, REF_CACHE = lr, ref
     pages = {"index.html": index(cal, lr, ref, fom), "inputs.html": inputs(ref, fit), "lb2lgamma.html": lb_page(fom, fit, scale, cal),
              "bmumugamma.html": mumu_page(orig), "bgammagamma.html": gg_page(orig, cal, lr, ref), "bkstgamma.html": kst_page(cal, lr, ref),
              "calo_designs.html": calo_page(orig, cal), "status.html": status_page(orig)}
