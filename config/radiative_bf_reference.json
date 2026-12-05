@@ -146,5 +146,34 @@
   "B_phi_KK": {
     "value": 0.489,
     "source": "evtgen/DECAY.DEC (PDG2011 tag); PDG current ~0.49, to refresh"
+  },
+  "flavour_tagging": {
+    "baseline_eps_eff": 0.236,
+    "optimistic_eps_eff": 0.374,
+    "upper_eps_eff": 0.5,
+    "scan": [
+      0.1,
+      0.2,
+      0.236,
+      0.3,
+      0.374,
+      0.5
+    ],
+    "references": {
+      "CEPC_TeraZ_BsDsK": {
+        "eps_eff": 0.236,
+        "source": "arXiv:2502.11172 (JHEP 06 (2025) 212), full MC at the Z pole, CEPC detector"
+      },
+      "BelleII_GFlaT": {
+        "eps_eff": 0.374,
+        "error": "0.0043 (stat) 0.0036 (syst)",
+        "source": "arXiv:2402.17260, Upsilon(4S), B0 -> J/psi KS"
+      },
+      "LHCb_combined": {
+        "eps_eff": "0.02-0.06",
+        "source": "arXiv:1602.07252, 1202.4979 (hadron collider, not comparable)"
+      }
+    },
+    "note": "No FCC-ee-specific tagging power found in the literature searched (INSPIRE, 2026-12-05). eps_eff = eps_tag (1 - 2 omega)^2. Related Tera-Z studies: arXiv:2208.08327 (B -> pi0 pi0, eta eta), arXiv:2512.23992 (Bs -> phi gamma, CEPC)."
   }
 }

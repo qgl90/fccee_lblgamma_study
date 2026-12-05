@@ -1,0 +1,23 @@
+# Central Z->bb background campaign, Stage 1 for B->K*0 gamma (designs, PID flag, MVA features).
+# All 4,398 winter2023 IDEA Zbb files, one file per job. Outputs go only to EOS lbdt3 (xrdcp at job end);
+# the Condor bookkeeping (task_root: logs, status) stays on AFS as lxplus requires and is archived to EOS after.
+study: zbb_v5_mva_kst
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst
+task_root: ${PWD}/work/condor_tasks/zbb_v5_mva_kst
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  module: analysis/studies/analysis_preselection_bkstgamma.py
+  reco_config: config/bkstgamma_reco_v5_mva.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_*.root
+    files_per_chunk: 1
