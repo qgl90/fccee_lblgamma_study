@@ -1,0 +1,28 @@
+# Remaining central Zbb files (chunks 440-4397) for Lb -> Lambda gamma with the frozen v5 BDT applied in the
+# Stage 1 job as a storage cut (score > 0.4, as the v5 Stage 2 production); chunks 0-439 are the unfiltered
+# slice in zbb_v5_mva_lb. PI request 2026-12-05. v5_bdt_split is -1 here (see scripts/stage1_v5_job.sh).
+# Central Z->bb background campaign, Stage 1 for Lambda b->Lambda gamma v5 (designs, perfect-PID flag; native v5 BDT features).
+# All 4,398 winter2023 IDEA Zbb files, one file per job. Outputs go only to EOS lbdt3 (xrdcp at job end);
+# the Condor bookkeeping (task_root: logs, status) stays on AFS as lxplus requires and is archived to EOS after.
+study: zbb_v5_bdt_lb
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_bdt_lb
+task_root: ${PWD}/work/condor_tasks/zbb_v5_bdt_lb
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  module: analysis/studies/analysis_preselection_v5.py
+  reco_config: config/lb_reco_v5_calo_designs_pid.json
+  ncpus: 4
+  flavour: workday
+  bdt_filter: {kind: lb_v5, cut: 0.4}
+
+samples:
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_*.root
+    files_per_chunk: 1
+    first_chunk: 440
