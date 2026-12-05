@@ -9,6 +9,7 @@ Pages (written to the site folder, default /eos/user/r/rquaglia/www/workshare/bm
   bgammagamma.html    B(s) -> gamma gamma (section 7b of that page + calorimeter-design results)
   bkstgamma.html      B(s) -> K*0 gamma
   calo_designs.html   calorimeter-design emulation, validation, cross-mode comparison
+  detector_setups.html new Delphes, 3 T, upstream IDEA and ALFA cards on the signal modes (detector_setups.py)
   status.html         dated log
 Every task page has the same blocks: Question, Inputs, Method, Results, Assumptions and
 limitations, Reproduce, Status, so material can be lifted into slides.
@@ -27,6 +28,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import primer  # noqa: E402
+import detector_setups  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = Path("/eos/user/r/rquaglia/www/workshare/bmumugamma_fccee")
@@ -68,7 +70,7 @@ CSS = """
 NAV = [("index.html", "Overview"), ("inputs.html", "Inputs & assumptions"), ("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"),
        ("bmumugamma.html", "B<sub>q</sub>&rarr;&mu;&mu;&gamma;"), ("bgammagamma.html", "B<sub>q</sub>&rarr;&gamma;&gamma;"),
        ("bkstgamma.html", "B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma;"), ("calo_primer.html", "Calorimetry primer"),
-       ("calo_designs.html", "Calorimeter designs"), ("status.html", "Status log")]
+       ("calo_designs.html", "Calorimeter designs"), ("detector_setups.html", "Detector setups"), ("status.html", "Status log")]
 MAIN = ["idea_delphes", "idea_crystal", "cld", "allegro", "grainita", "best"]
 LAB = {"nominal": "Delphes IDEA (nominal)", "idea_delphes": "IDEA towers (emulated)", "idea_crystal": "IDEA crystal, 10 mm",
        "cld": "CLD Si-W, 5 mm", "allegro": "ALLEGRO LAr, 5 mm", "grainita": "GRAiNITA, 10 mm", "best": "best case, 5 mm"}
@@ -143,6 +145,9 @@ def index(cal, lr, ref, fom):
         ("bkstgamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;", "run", ks_txt + "."),
         ("calo_designs.html", "Calorimeter designs across the modes", "run",
          "Truth-level emulation incl. &pi;<sup>0</sup> merging, closes on Delphes IDEA (79 vs 79 MeV); signal widths, separation, vetoes per design."),
+        ("detector_setups.html", "Detector setups: new Delphes, upstream IDEA, ALFA", "run",
+         "Preliminary (1k signal events): the new Delphes alone changes nothing; the upstream IDEA photon pointing narrows the B peaks ~3&times;; "
+         "ALFA loses ~25% of &Lambda;<sub>b</sub> (no tracking layers at 4&ndash;77 cm) and has a worse photon energy resolution above a few GeV."),
         ("inputs.html", "Inputs and assumptions", "done", "Samples, detector card, normalisation, branching fractions (PDG 2026 and labelled assumptions), statistics methods."),
     ]
     status = {"done": ("done", "frozen"), "run": ("run", "in progress"), "todo": ("todo", "planned")}
@@ -162,12 +167,11 @@ def index(cal, lr, ref, fom):
 
 # (area, action, state, link): state is "run" (in progress), "todo" (planned) or "check" (to verify)
 PENDING = [
-    ("Background samples", "Zbb v5 campaign for the four modes (designs, perfect-PID flag, MVA features): one test job per mode on Condor, then the full 4,398 files per mode; outputs on EOS lbdt3, Condor logs archived to EOS afterwards", "run", "status.html"),
+    ("Background samples", "Zbb v5 campaign for the four modes: 4 test jobs done; training slice (files 0-439, unfiltered) running for all modes; remaining 3,958 files per mode with a soft BDT storage cut in the Stage 1 job (Lambda_b: frozen v5 BDT > 0.4, submitted; mu mu gamma, K* gamma, gamma gamma: after their BDTs are trained); outputs on EOS lbdt3", "run", "status.html"),
     ("Background samples", "Zcc, Zss and Zuu/Zdd with the same modules (needed for the final background mixture and the limit setting)", "todo", "inputs.html"),
-    ("Signal samples", "Finish the 100k signal runs: B0 -> gamma gamma and B0 -> pi0 pi0 generation, the 91 mu mu gamma and 16 K* gamma jobs to rerun", "run", "calo_designs.html"),
-    ("Signal samples", "Rerun the 100k signal Stage 1 of mu mu gamma, K* gamma and gamma gamma with the MVA features (training signal)", "todo", "calo_designs.html"),
+    ("Signal samples", "100k signal Stage 1 of mu mu gamma, K* gamma and gamma gamma (+ B0 -> pi0 pi0) with the MVA features on Condor; it supersedes the incomplete calo_100k Stage 1 (91 mu mu gamma jobs). 16 Bs -> K* gamma Stage 0 chunks to regenerate (lost to the AFS quota)", "run", "calo_designs.html"),
     ("Peaking backgrounds", "100k samples per design: B -> pi0 pi0, pi0 eta, eta eta (gamma gamma); B0 -> K*0 pi0, eta K*0, Bs -> phi gamma, B0 -> rho0 gamma (K* gamma); 1k pilots done", "todo", "bkstgamma.html"),
-    ("MVA", "Train simple per-mode XGBoost classifiers (mu mu gamma, K* gamma, gamma gamma) on signal vs physically weighted Zbb (later + Zcc, Zss, Zqq), as for Lambda_b v5; working points by expected S/sqrt(S+B)", "todo", "bmumugamma.html"),
+    ("MVA", "Per-mode XGBoost (studies/mva/train_mode_bdt.py) on signal vs the Zbb training slice: flavour tagging, vertex and displacement, isolation, energy/momentum balance, hemisphere multiplicities; no mass inputs; mu mu gamma first. Then working points by expected S/sqrt(S+B) (later + Zcc, Zss, Zqq)", "run", "bmumugamma.html"),
     ("Lambda_b", "Lambda_b Stage 2 (frozen BDT) on the Zbb v5 campaign; per-design combinatorial; per-design sigma(alpha_gamma) with the Lambda eta component and the per-design background", "todo", "lb2lgamma.html"),
     ("Projections", "Per design, PID scenario and eps_eff: expected limits/significance and sigma(B) for B -> gamma gamma, K* gamma, mu mu gamma; sigma(A_CP) for K* gamma (self-tagged) and B0 -> gamma gamma (tagged, eps_eff 23.6-50%)", "todo", "inputs.html#ft"),
     ("Calorimetry", "Photon-threshold axis (1.0, 0.5 GeV) on the signal side, and the private re-Delphes cards under config/delphes for the background side", "todo", "calo_primer.html"),
@@ -175,8 +179,8 @@ PENDING = [
     ("Inputs to verify", "Z-pole f_d, f_s, f(Lambda_b) against PDG/HFLAV; GRAiNITA resolution targets with the GRAiNITA group; LHCb Upgrade II projections", "check", "inputs.html"),
     ("Inputs to verify", "Lambda_b residual background: confirm the Lambda* gamma (not Sigma0 gamma) origin from the stored ancestry; fix the label in the October material", "check", "inputs.html"),
     ("Physics models", "Physics decay model for B -> mu mu gamma (BTOSLLBALL-type) instead of phase space", "todo", "bmumugamma.html"),
-    ("Calorimetry", "ALFA detector card (Delphes PR #226, GRAiNITA ECAL): postponed by PI decision. Needs a separate key4hep stack (Delphes after July 2026 plus the PR patch, k4SimDelphes rebuilt); assessment in docs/ALFA_CARD_ASSESSMENT_2026-12-05.md", "todo", "calo_primer.html"),
-    ("Inputs to verify", "GRAiNITA emulation row (11%/sqrt(E), 3 mrad) is far more pessimistic than the ALFA card (1.7%/sqrt(E) + 1.5%, ~0.3 mrad at 10 GeV, 0.01 towers, 0.2 GeV threshold): revise the row or add an ALFA-card row", "check", "calo_designs.html"),
+    ("Detector setups", "New Delphes (PR #226) stack built locally; 1k signal comparison of original / new Delphes / 3 T / upstream IDEA / ALFA done (preliminary). PI to decide: upstream IDEA as reference, 10k samples, private Zbb with the new cards", "run", "detector_setups.html"),
+    ("Inputs to verify", "GRAiNITA emulation row (11%/sqrt(E), 3 mrad) vs the ALFA card: an ALFA-card row now exists (config/calo_designs_v2.json, closes 47 vs 44 MeV on Lambda_b); revise the GRAiNITA row; re-base the design table on the upstream IDEA photon pointing", "check", "calo_designs.html"),
     ("Delivery", "Rebuild the deck and the site from the 100k outputs; then a presentation of inputs and assumptions from the site blocks", "todo", "index.html"),
 ]
 
@@ -596,6 +600,8 @@ This replaces the 2026-11-30 partial estimate (1,198 chunks) quoted in the log; 
 
 def status_page(orig):
     new = f"""<ul class="upd">
+<li><b>2026-12-05 (evening)</b>: Zbb campaign restructured (PI): files 0&ndash;439 unfiltered as BDT training slice for all modes; the remaining 3,958 files per mode run with a soft BDT cut in the Stage 1 job. &Lambda;<sub>b</sub> (frozen v5 BDT &gt; 0.4) submitted; on a test file 3 of 368 Zbb candidates pass. Signal Stage 1 with MVA features submitted; per-mode BDT trainer and in-job filter committed and tested.</li>
+<li><b>2026-12-05</b>: <a href="detector_setups.html">detector setups</a> (preliminary, 1k signal): new Delphes PR #226 built; old Delphes ignores the card field in the tracking; upstream IDEA narrows the B peaks ~3&times;; ALFA &minus;25% &Lambda;<sub>b</sub> efficiency.</li>
 <li><b>2026-12-05</b>: calorimeter-design emulation with &pi;<sup>0</sup>/&eta; merging (<code>calo_emulation.h</code>), validated on Delphes IDEA; wired into the &Lambda;<sub>b</sub>, &mu;&mu;&gamma;, &gamma;&gamma; and new K<sup>*0</sup>&gamma; chains.</li>
 <li><b>2026-12-05</b>: new decay files B<sup>0</sup>&rarr;&gamma;&gamma;, B<sup>0</sup>/B<sub>s</sub>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup>, &pi;<sup>0</sup>&eta;, &eta;&eta;, B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;, B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma;; 1k pilots; 10<sup>5</sup> in production.</li>
 <li><b>2026-12-05</b>: B<sup>0</sup>&rarr;&gamma;&gamma; and B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; expected-limit reach per design (asymptotic CLs); site reorganised into one page per task.</li>
@@ -625,6 +631,7 @@ def main():
     pages = {"index.html": index(cal, lr, ref, fom), "inputs.html": inputs(ref, fit), "lb2lgamma.html": lb_page(fom, fit, scale, cal),
              "bmumugamma.html": mumu_page(orig), "bgammagamma.html": gg_page(orig, cal, lr, ref), "bkstgamma.html": kst_page(cal, lr, ref),
              "calo_designs.html": calo_page(orig, cal), "status.html": status_page(orig),
+             "detector_setups.html": detector_setups.page_html(dict(page=page, block=block, load=load), REPO),
              "calo_primer.html": primer.primer_page(dict(page=page, block=block, img=img, load=load, DECK=DECK, LAB=LAB, MAIN=MAIN), cal, design_toys())}
     figs = {"plots/calo": (DECK / "figures", ["primer_energy_resolution.png", "primer_pi0_merging.png", "primer_mass_budget.png", "closure_idea_delphes.png", "summary_width_designs.png", "lb_signal_designs.png",
                                               "mumugamma_bs_b0_designs.png", "gammagamma_bs_b0_designs.png", "kstgamma_bs_b0_designs.png",
