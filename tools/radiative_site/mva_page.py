@@ -6,9 +6,9 @@ Numbers come only from the frozen training summaries docs/data/mode_bdt_<mode>_2
 import json
 from pathlib import Path
 
-MODES = [("mumu", "B<sub>s</sub>, B<sup>0</sup>&rarr;&mu;&mu;&gamma;", "preliminary (346 of 440 slice files)",
+MODES = [("mumu", "B<sub>s</sub>, B<sup>0</sup>&rarr;&mu;&mu;&gamma;", "full 440-file slice (background-limited: retrain on all 4,398 unfiltered files)",
           "B<sub>s</sub>&rarr;&mu;&mu;&gamma; and B<sup>0</sup>&rarr;&mu;&mu;&gamma; (phase space), 100 &times; 1,000 events each",
-          "none: the remaining Zbb files are stored unfiltered (0.3 MB per file); the final model follows when the slice is complete"),
+          "none: all Zbb files are stored unfiltered (0.3 MB per file) so the model can be retrained on ~10&times; more background"),
          ("kst", "B<sup>0</sup>, B<sub>s</sub>&rarr;K<sup>*0</sup>&gamma;", "preliminary (41 of 440 slice files)",
           "B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma; 100 &times; 1,000 events; B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; 84 &times; 1,000 (16 chunks lost to the AFS quota)",
           "score &gt; 0.05 in the Stage 1 job for Zbb files 440&ndash;4397 and the light-flavour 10% (this preliminary model)"),
@@ -73,7 +73,7 @@ def page_html(h, repo):
               "<li><b>Training</b>: truth-matched signal candidates from the 100k signal samples vs all Zbb slice candidates without a truth match.</li>"
               "<li><b>Soft cut</b>: files 440&ndash;4397 (and the light-flavour samples) run with the BDT applied in the Stage 1 job "
               "(<code>stage1.bdt_filter</code>); kept events retain all their candidates and the score.</li></ol>"
-              '<p class="warn"><b>Preliminary</b>: the &mu;&mu;&gamma; and K<sup>*0</sup>&gamma; models are trained on part of the slice; '
+              '<p class="warn"><b>Preliminary</b>: the K<sup>*0</sup>&gamma; model is trained on 41 slice files and the &mu;&mu;&gamma; model is background-limited; '
               "only Zbb is in the training (Zcc, Zss, Zud are being processed); no working point is chosen.</p>")
     samples = "".join(f"<tr><td>{t}</td><td style='text-align:left'>{sig}</td><td>{s['inputs']['zbb_files']}</td>"
                       f"<td>{s['counts']['train']['signal']:,} / {s['counts']['train']['zbb']:,}</td>"
@@ -123,6 +123,6 @@ def page_html(h, repo):
                 "config/studies/zbb_v5_bdt_{kst,gg,lb}.yaml       Zbb files 440-4397 with the soft cut (models in .../zbb_v5_bdt_&lt;mode&gt;/model)\n"
                 "config/studies/zqq_v5_{lb,mumu,kst,gg}.yaml      Zcc, Zss, Zud, 500 files each\n"
                 "frozen: docs/data/mode_bdt_{mumu,kst,gg}_20261205.json</pre>")
-    st = block("Status", "<p>&gamma;&gamma; final; &mu;&mu;&gamma; and K<sup>*0</sup>&gamma; to be retrained on the complete slice; then a mixed-flavour "
+    st = block("Status", "<p>&gamma;&gamma; final; &mu;&mu;&gamma; trained on the full slice (retrain on all files when they are processed); K<sup>*0</sup>&gamma; to be retrained on the complete slice; then a mixed-flavour "
                "training, working points by expected S/&radic;(S+B), and the K<sup>*0</sup>&gamma; displacement-preselection scan.</p>")
     return page("mva.html", "Per-mode BDTs and the soft-cut background campaigns", q + inp + meth + var + perf + lb + lim + rep + st)
