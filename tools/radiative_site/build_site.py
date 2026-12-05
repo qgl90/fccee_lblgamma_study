@@ -3,6 +3,7 @@
 
 Pages (written to the site folder, default /eos/user/r/rquaglia/www/workshare/bmumugamma_fccee):
   index.html          overview: task cards (question, headline, status), slides
+  summary.html        ongoing work and results, slide-ready bullets (docs/summary/summary.json)
   inputs.html         inputs and assumptions shared by all tasks
   lb2lgamma.html      Lambda_b -> Lambda gamma (v5 chain, alpha_gamma sensitivity)
   bmumugamma.html     B(s) -> mu mu gamma (sections 1-7 of the 2026-11-29 page, unchanged)
@@ -30,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import primer  # noqa: E402
 import detector_setups  # noqa: E402
 import mva_page  # noqa: E402
+import summary_page  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = Path("/eos/user/r/rquaglia/www/workshare/bmumugamma_fccee")
@@ -68,7 +70,7 @@ CSS = """
   pre { background: #f6f6f6; padding: .6em; overflow-x: auto; border: 1px solid #ddd; }
   .upd { font-size: .9em; color: #444; }
 """
-NAV = [("index.html", "Overview"), ("inputs.html", "Inputs & assumptions"), ("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"),
+NAV = [("index.html", "Overview"), ("summary.html", "Summary"), ("inputs.html", "Inputs & assumptions"), ("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"),
        ("bmumugamma.html", "B<sub>q</sub>&rarr;&mu;&mu;&gamma;"), ("bgammagamma.html", "B<sub>q</sub>&rarr;&gamma;&gamma;"),
        ("bkstgamma.html", "B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma;"), ("calo_primer.html", "Calorimetry primer"),
        ("calo_designs.html", "Calorimeter designs"), ("detector_setups.html", "Detector setups"), ("mva.html", "BDTs"), ("status.html", "Status log")]
@@ -161,7 +163,8 @@ def index(cal, lr, ref, fom):
     body = (block("The programme", "<p>Radiative b-hadron decays at the Z pole with the IDEA detector (Delphes): "
                   "the photon polarisation in &Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;, the rare twins B<sub>s</sub>/B<sup>0</sup>&rarr;&mu;&mu;&gamma;, "
                   "&gamma;&gamma; and K<sup>*0</sup>&gamma;, and how the choice of electromagnetic calorimeter changes them. One page per task; every page has the same blocks "
-                  "<i>Question, Inputs, Method, Results, Assumptions and limitations, Reproduce, Status</i>.</p>")
+                  "<i>Question, Inputs, Method, Results, Assumptions and limitations, Reproduce, Status</i>. "
+                  '<b><a href="summary.html">Summary page</a></b>: ongoing work and slide-ready results.</p>')
             + f'<div class="cards">{c}</div>'
             + pending_block(compact=True)
             + block("Slides", '<ul><li><a href="slides/calo_designs_20261205.pdf">Calorimeter options for the radiative-b programme (2026-12-05)</a></li>'
@@ -639,6 +642,7 @@ def main():
              "calo_designs.html": calo_page(orig, cal), "status.html": status_page(orig),
              "detector_setups.html": detector_setups.page_html(dict(page=page, block=block, load=load), REPO),
              "mva.html": mva_page.page_html(dict(page=page, block=block, img=img), REPO),
+             "summary.html": summary_page.page_html(dict(page=page, block=block), REPO),
              "calo_primer.html": primer.primer_page(dict(page=page, block=block, img=img, load=load, DECK=DECK, LAB=LAB, MAIN=MAIN), cal, design_toys())}
     figs = {"plots/calo": (DECK / "figures", ["primer_energy_resolution.png", "primer_pi0_merging.png", "primer_mass_budget.png", "closure_idea_delphes.png", "summary_width_designs.png", "lb_signal_designs.png",
                                               "mumugamma_bs_b0_designs.png", "gammagamma_bs_b0_designs.png", "kstgamma_bs_b0_designs.png",
