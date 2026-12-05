@@ -1,0 +1,47 @@
+{
+ "photon_energy_quantiles": [
+  [
+   "\u039bb\u2192\u039b\u03b3",
+   [
+    5.525959205627442,
+    18.04906940460205,
+    31.892674446105957
+   ],
+   54728
+  ],
+  [
+   "B0\u2192K*0\u03b3",
+   [
+    4.739758110046387,
+    15.990649223327637,
+    31.03251953125001
+   ],
+   9629
+  ],
+  [
+   "Bs\u2192\u03bc\u03bc\u03b3",
+   [
+    3.2873268604278563,
+    9.913158416748047,
+    21.865573501586915
+   ],
+   5859
+  ],
+  [
+   "Bs\u2192\u03b3\u03b3",
+   [
+    4.740425252914429,
+    15.57950210571289,
+    30.44744834899902
+   ],
+   1678
+  ]
+ ],
+ "pi0_merging": {
+  "pi0": 34977,
+  "files": [
+   "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_calo_pilot/stage0/bd2pi0pi0/chunks/bd2pi0pi0_nev1000_chunk0_IDEA_edm4hep.root",
+   "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaPi0Physics_nev1000000_chunk0_IDEA_edm4hep.root"
+  ]
+ }
+}

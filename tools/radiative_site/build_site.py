@@ -23,6 +23,10 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import primer  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = Path("/eos/user/r/rquaglia/www/workshare/bmumugamma_fccee")
@@ -63,7 +67,8 @@ CSS = """
 """
 NAV = [("index.html", "Overview"), ("inputs.html", "Inputs & assumptions"), ("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"),
        ("bmumugamma.html", "B<sub>q</sub>&rarr;&mu;&mu;&gamma;"), ("bgammagamma.html", "B<sub>q</sub>&rarr;&gamma;&gamma;"),
-       ("bkstgamma.html", "B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma;"), ("calo_designs.html", "Calorimeter designs"), ("status.html", "Status log")]
+       ("bkstgamma.html", "B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma;"), ("calo_primer.html", "Calorimetry primer"),
+       ("calo_designs.html", "Calorimeter designs"), ("status.html", "Status log")]
 MAIN = ["idea_delphes", "idea_crystal", "cld", "allegro", "grainita", "best"]
 LAB = {"nominal": "Delphes IDEA (nominal)", "idea_delphes": "IDEA towers (emulated)", "idea_crystal": "IDEA crystal, 10 mm",
        "cld": "CLD Si-W, 5 mm", "allegro": "ALLEGRO LAr, 5 mm", "grainita": "GRAiNITA, 10 mm", "best": "best case, 5 mm"}
@@ -468,7 +473,8 @@ def calo_page(orig, cal):
                                  ("bs2kstgamma", "B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma;")) if m in cal["modes"] and "width_gev" in next(iter(cal["modes"][m]["designs"].values()))]
     wt = "<table><tr><th>design</th>" + "".join(f"<th>{l}</th>" for _, l in modes) + "</tr>" + "".join(
         f"<tr><td>{LAB[d]}</td>" + "".join(f"<td>{mev(cal['modes'][m]['designs'][d]['width_gev'])}</td>" for m, _ in modes) + "</tr>" for d in ["nominal"] + MAIN) + "</table>"
-    body = (block("Question", "<p>How do alternative ECAL designs change the signal peaks of the radiative modes, and the photons from &pi;<sup>0</sup>/&eta; that fake or feed down into them?</p>")
+    body = (block("Question", "<p>How do alternative ECAL designs change the signal peaks of the radiative modes, and the photons from &pi;<sup>0</sup>/&eta; that fake or feed down into them?</p>"
+                  '<p class="note">New to calorimetry? Start with the <a href="calo_primer.html">calorimetry primer</a>: what each design changes physically, and why.</p>')
             + block("Inputs", "<p>The forced signal and feed-down samples of every task (Stage 1 outputs), the design set below, and the Delphes IDEA card as reference.</p>"
                     + f"<table><tr><th>design</th><th>stochastic</th><th>angular</th><th>&pi;<sup>0</sup> merge rule</th></tr>{''.join(rows)}</table>"
                     + "<p class='upd'>Constant 0.5%, noise 2 MeV, threshold 2 GeV for all; indicative concept values; merge distance scanned 2&ndash;45 mm (<code>config/calo_designs_v1.json</code>).</p>")
@@ -545,8 +551,9 @@ def main():
     LR_CACHE, REF_CACHE = lr, ref
     pages = {"index.html": index(cal, lr, ref, fom), "inputs.html": inputs(ref, fit), "lb2lgamma.html": lb_page(fom, fit, scale, cal),
              "bmumugamma.html": mumu_page(orig), "bgammagamma.html": gg_page(orig, cal, lr, ref), "bkstgamma.html": kst_page(cal, lr, ref),
-             "calo_designs.html": calo_page(orig, cal), "status.html": status_page(orig)}
-    figs = {"plots/calo": (DECK / "figures", ["closure_idea_delphes.png", "summary_width_designs.png", "lb_signal_designs.png",
+             "calo_designs.html": calo_page(orig, cal), "status.html": status_page(orig),
+             "calo_primer.html": primer.primer_page(dict(page=page, block=block, img=img, load=load, DECK=DECK, LAB=LAB, MAIN=MAIN), cal, design_toys())}
+    figs = {"plots/calo": (DECK / "figures", ["primer_energy_resolution.png", "primer_pi0_merging.png", "primer_mass_budget.png", "closure_idea_delphes.png", "summary_width_designs.png", "lb_signal_designs.png",
                                               "mumugamma_bs_b0_designs.png", "gammagamma_bs_b0_designs.png", "kstgamma_bs_b0_designs.png",
                                               "merging_scan.png", "veto_designs.png", "limit_reach_gammagamma.png", "limit_reach_kstgamma.png"]),
             "plots/mumu": (DECK / "figures", ["zbb_mumugamma_background.png"]),

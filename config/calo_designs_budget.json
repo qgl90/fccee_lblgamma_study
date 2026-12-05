@@ -1,0 +1,203 @@
+{
+  "designs": [
+    {
+      "name": "idea_delphes",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": -1.0,
+      "merge_mode": "tower",
+      "merge_size": 0.02,
+      "threshold_gev": 2.0,
+      "note": "Delphes IDEA card: 0.02 eta-phi towers, direction uniform inside the tower as in Delphes (closure reference)"
+    },
+    {
+      "name": "idea_delphes_E",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0,
+      "merge_mode": "tower",
+      "merge_size": 0.02,
+      "threshold_gev": 2.0,
+      "note": "energy term only (no direction noise)"
+    },
+    {
+      "name": "idea_delphes_A",
+      "stochastic": 0.0,
+      "constant": 0.0,
+      "electronics": 0.0,
+      "angular": -1.0,
+      "merge_mode": "tower",
+      "merge_size": 0.02,
+      "threshold_gev": 2.0,
+      "note": "direction term only (perfect energy)"
+    },
+    {
+      "name": "idea_crystal",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0075,
+      "merge_mode": "distance",
+      "merge_size": 10.0,
+      "threshold_gev": 2.0,
+      "note": "IDEA dual-readout crystal ECAL, 1x1 cm2 crystals (indicative)"
+    },
+    {
+      "name": "idea_crystal_E",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0,
+      "merge_mode": "distance",
+      "merge_size": 10.0,
+      "threshold_gev": 2.0,
+      "note": "energy term only (no direction noise)"
+    },
+    {
+      "name": "idea_crystal_A",
+      "stochastic": 0.0,
+      "constant": 0.0,
+      "electronics": 0.0,
+      "angular": 0.0075,
+      "merge_mode": "distance",
+      "merge_size": 10.0,
+      "threshold_gev": 2.0,
+      "note": "direction term only (perfect energy)"
+    },
+    {
+      "name": "cld",
+      "stochastic": 0.17,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.002,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "CLD-style Si-W, 5x5 mm2 pads (indicative)"
+    },
+    {
+      "name": "cld_E",
+      "stochastic": 0.17,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "energy term only (no direction noise)"
+    },
+    {
+      "name": "cld_A",
+      "stochastic": 0.0,
+      "constant": 0.0,
+      "electronics": 0.0,
+      "angular": 0.002,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "direction term only (perfect energy)"
+    },
+    {
+      "name": "allegro",
+      "stochastic": 0.1,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.002,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "ALLEGRO noble liquid, fine eta strips; 5 mm effective (indicative)"
+    },
+    {
+      "name": "allegro_E",
+      "stochastic": 0.1,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "energy term only (no direction noise)"
+    },
+    {
+      "name": "allegro_A",
+      "stochastic": 0.0,
+      "constant": 0.0,
+      "electronics": 0.0,
+      "angular": 0.002,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "direction term only (perfect energy)"
+    },
+    {
+      "name": "grainita",
+      "stochastic": 0.11,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.003,
+      "merge_mode": "distance",
+      "merge_size": 10.0,
+      "threshold_gev": 2.0,
+      "note": "GRAiNITA grain calorimeter; 10 mm effective (indicative)"
+    },
+    {
+      "name": "grainita_E",
+      "stochastic": 0.11,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0,
+      "merge_mode": "distance",
+      "merge_size": 10.0,
+      "threshold_gev": 2.0,
+      "note": "energy term only (no direction noise)"
+    },
+    {
+      "name": "grainita_A",
+      "stochastic": 0.0,
+      "constant": 0.0,
+      "electronics": 0.0,
+      "angular": 0.003,
+      "merge_mode": "distance",
+      "merge_size": 10.0,
+      "threshold_gev": 2.0,
+      "note": "direction term only (perfect energy)"
+    },
+    {
+      "name": "best",
+      "stochastic": 0.015,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.002,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "best case: 1.5%/sqrt(E), 5 mm cells"
+    },
+    {
+      "name": "best_E",
+      "stochastic": 0.015,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "energy term only (no direction noise)"
+    },
+    {
+      "name": "best_A",
+      "stochastic": 0.0,
+      "constant": 0.0,
+      "electronics": 0.0,
+      "angular": 0.002,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "direction term only (perfect energy)"
+    }
+  ],
+  "notes": "Resolution budget: each design in full, with only its energy term (_E) and with only its direction term (_A). Merging rule unchanged."
+}
