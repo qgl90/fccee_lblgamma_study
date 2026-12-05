@@ -1,0 +1,48 @@
+{
+ "comment": "Source of the site summary page (tools/radiative_site/summary_page.py). One entry per study; status done|run|todo|check. Bullets are slide-ready; every number must cite a frozen file or committed config in 'sources'. Update the entry (and 'updated') when a study produces new results; keep superseded statements out (they stay in the review notes).",
+ "entries": [
+  {"id": "bdt", "area": "Selection", "title": "Per-mode BDTs vs inclusive Z→bb", "status": "run", "updated": "2026-12-05", "page": "mva.html",
+   "bullets": [
+    "One XGBoost per mode (800 trees, depth 4); signal = truth-matched 100k samples, background = Z→bb training slice (files 0–439); no mass inputs",
+    "γγ (final, 440 files): test AUC 0.99994; score > 0.05 keeps 99.96% of signal and 0.66% of Z→bb candidates",
+    "K*γ (preliminary, 41 files): AUC 0.99995; > 0.05 keeps 99.98% / 0.30%",
+    "μμγ (preliminary, 346 files): AUC 0.9958; only ~20 Z→bb candidates per file, overfit; final model after the full slice",
+    "Strongest inputs: B pointing and momentum (μμγ, K*γ); photon energy, Z energy balance, flavour-tag light-quark score (γγ)"],
+   "sources": ["docs/data/mode_bdt_gg_20261205.json", "docs/data/mode_bdt_kst_20261205.json", "docs/data/mode_bdt_mumu_20261205.json"]},
+  {"id": "campaign", "area": "Samples", "title": "Full Z→bb and 10% Z→cc/ss/ud with a soft BDT cut in Stage 1", "status": "run", "updated": "2026-12-05", "page": "mva.html",
+   "bullets": [
+    "All 4,398 central Z→bb files for the four modes (4.4×10⁸ events); Z→cc, ss, ud: 500 files each (~5×10⁷ events per flavour)",
+    "Soft storage cut in the job: Λb v5 BDT > 0.4, K*γ and γγ > 0.05; μμγ unfiltered (0.3 MB per file)",
+    "On Condor: a γγ file keeps 0.6% of its candidates (63 kB instead of 4.3 MB); estimated total ~15 GB instead of ~110 GB"],
+   "sources": ["config/studies/zbb_v5_bdt_{lb,kst,gg}.yaml", "config/studies/zqq_v5_{lb,mumu,kst,gg}.yaml"]},
+  {"id": "survivors", "area": "Backgrounds", "title": "What survives the BDT in inclusive Z→bb (truth read back after selection)", "status": "run", "updated": "2026-12-05", "page": "mva.html",
+   "bullets": [
+    "Training-slice test split (~4.4×10⁷ events per mode), score > 0.9, B window",
+    "μμγ: 0 candidates after the φ, J/ψ, ψ(2S) m(μμ) vetoes (51 J/ψ, 4 ψ(2S) removed); π→μ misID is not in Delphes: B→πππ0 needs a weighted pass",
+    "γγ: 38 candidates, all combinatorial; 35 of the photons are single π0 photons, 2 are Delphes-merged π0",
+    "K*γ: 541 genuine B0→K*0γ (2.4× the PDG-based expectation: open), plus partially reconstructed B decays (K*0η with a lost photon, K0γ, Kπγ, πππ0)"],
+   "sources": ["studies/mva/survivor_ancestry.py (outputs in /tmp, to be frozen)"]},
+  {"id": "gg_pi0", "area": "Backgrounds", "title": "γγ: Z→bb fakes by π0 topology per calorimeter design", "status": "run", "updated": "2026-12-05", "page": "mva.html",
+   "bullets": ["In progress: merged / lost-partner / resolved (vetoable) π0 per design, from the emulation rules on the BDT survivors"],
+   "sources": ["studies/mva/gg_design_breakdown.py"]},
+  {"id": "setups", "area": "Detector", "title": "New Delphes, 3 T, upstream IDEA and ALFA on the signal modes", "status": "done", "updated": "2026-12-05", "page": "detector_setups.html",
+   "bullets": [
+    "New Delphes code alone: no change; the existing production stays a valid baseline at 2 T",
+    "Upstream IDEA: photon direction 8.5 → 0.4 mrad; B peaks ~3× narrower (Λb 89→28, Bs→μμγ 69→23, K*γ 96→32, γγ 127→43 MeV)",
+    "ALFA: Λb efficiency −25% (no tracking layers at 4–77 cm), worse photon energy resolution above a few GeV, 0.2 GeV threshold: γγ efficiency 0.86→0.95",
+    "K*γ efficiency drop with upstream IDEA (0.76→0.71) is the flight-significance cut: K*0 flight σ 53 → 79 μm"],
+   "sources": ["docs/data/delphes_setups_compare_20261205.json", "docs/data/delphes_setups_compare_kst_gg_20261205.json", "docs/data/kst_cutflow_setups_20261205.json"]},
+  {"id": "field", "area": "Detector", "title": "3 T field with the old stack", "status": "done", "updated": "2026-12-05", "page": "detector_setups.html",
+   "bullets": ["Delphes 3.5.1pre05 ignores the card field in the tracking; FCCAnalyses and Delphes VertexMore hard-code 2 T: field studies need the new Delphes and the field-aware FCCAnalyses copy"],
+   "sources": ["docs/FIELD_B3T_REVIEW_2026-12-05.md"]},
+  {"id": "calo", "area": "Detector", "title": "Calorimeter-design emulation with π0/η merging", "status": "done", "updated": "2026-12-05", "page": "calo_designs.html",
+   "bullets": ["Truth-level emulation closes on Delphes IDEA; per-design lineshapes, Bs/B0 separation, vetoes and limit reach on the calorimeter-designs page", "The IDEA-towers row describes the old card: to be re-based on the upstream IDEA photon pointing"],
+   "sources": ["presentations/calo_designs_20261205/signal_designs_summary.json"]}
+ ],
+ "decisions": [
+  "Adopt upstream IDEA (new Delphes) as the reference card? Re-base the design table on its photon pointing",
+  "10k-event samples for upstream IDEA and ALFA (Λb sensitivity, m(pπ) width); private Z→bb with the new cards",
+  "π→μ misID (0.5%) weighted pass for μμγ on B0→π+π−π0 and the Z→bb slice",
+  "Permanent EOS location of the final BDT models",
+  "Origin of the 2.4× genuine K*γ rate in the central Z→bb (Pythia vs EvtGen decay table)"]
+}
