@@ -88,7 +88,7 @@ def block(title, html, anchor=None):
 
 
 def img(path, cap, width=None):
-    src = {"plots/calo": DECK / "figures", "plots/lb": TALK / "figures"}.get(str(Path(path).parent))
+    src = {"plots/calo": DECK / "figures", "plots/mumu": DECK / "figures", "plots/lb": TALK / "figures"}.get(str(Path(path).parent))
     if src is not None and not (src / Path(path).name).exists():
         return f'<p class="upd"><i>{cap} &mdash; pending: the study outputs for this figure are not complete yet.</i></p>'
     w = f' style="max-width:{width}px"' if width else ""
@@ -132,7 +132,7 @@ def index(cal, lr, ref, fom):
          f"v5 selection: {lb['test']['signal']['expected']:,.0f} expected signal in 5.4&ndash;5.9 GeV, FoM {lb['test_fom_conservative']:.0f}; "
          "&sigma;(&alpha;<sub>&gamma;</sub>) = 0.0042 at &alpha;<sub>&gamma;</sub>=0.82 (statistical, toys). Per-design sensitivity: in progress."),
         ("bmumugamma.html", "B<sub>s</sub>, B<sup>0</sup>&rarr;&mu;&mu;&gamma;", "run",
-         "Chains validated, 100k q&sup2; scans: 59% efficiency, peak 106 MeV RMS; SM B<sub>s</sub> yield ~32 events (counting). Zbb background: campaign 97% on EOS."),
+         "Chains validated, 100k q&sup2; scans: 59% efficiency, peak 106 MeV RMS; SM B<sub>s</sub> yield ~32 events. Measured Zbb background: 2&times;10<sup>&minus;4</sup> fakes per Z&rarr;b&#772;b event, ~10<sup>6</sup> more rejection needed (BDT next)."),
         ("bgammagamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;&gamma;&gamma;", "run", gg_txt + "."),
         ("bkstgamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;", "run", ks_txt + "."),
         ("calo_designs.html", "Calorimeter designs across the modes", "run",
@@ -196,7 +196,14 @@ photon and electron efficiency 0 below 2 GeV.</li>
 <li>The residual &Lambda;<sub>b</sub> background with a photon from the &Lambda;<sub>b</sub> and a &Lambda; from a &Sigma;<sup>0</sup> was labelled &Lambda;<sub>b</sub>&rarr;&Sigma;<sup>0</sup>&gamma; in the October material;
 <code>evtgen/DECAY.DEC</code> has no such mode, so it is most likely &Lambda;<sub>b</sub>&rarr;&Lambda;(1520)&gamma; or &Lambda;(1670)&gamma; followed by &Lambda;<sup>*</sup>&rarr;&Sigma;<sup>0</sup>&pi;<sup>0</sup> (to be confirmed from the stored ancestry).</li>
 <li><code>DECAY.DEC</code> sets B(&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;) = 6.5&times;10<sup>&minus;5</sup>, about 9&times; the measured value; inclusive Zbb is weighted with the generic table.</li>
-<li>The October toy outputs were in <code>/tmp</code> and are lost; the &sigma;(&alpha;<sub>&gamma;</sub>) values survive in the slides and frozen JSON summaries.</li></ul>""")
+<li>The October toy outputs were in <code>/tmp</code> and are lost; the &sigma;(&alpha;<sub>&gamma;</sub>) values survive in the slides and frozen JSON summaries.</li></ul>""") + \
+        block("Open rechecks", """<ul>
+<li>The 2026-11-29 &gamma;&gamma; section quotes an SM B<sub>s</sub>&rarr;&gamma;&gamma; of &asymp;3&times;10<sup>&minus;10</sup>, which looks copied from B<sub>s</sub>&rarr;&mu;&mu;&gamma;; SM predictions are of order 10<sup>&minus;7</sup>&ndash;10<sup>&minus;6</sup>. Needs a cited value; the limit reach assumes 3&times;10<sup>&minus;7</sup> and scans it.</li>
+<li>SM B<sub>s</sub>&rarr;&mu;&mu;&gamma; &asymp; 3&times;10<sup>&minus;10</sup> and B<sup>0</sup> &asymp; 5&times;10<sup>&minus;12</sup>: add the citation (arXiv:1712.07926 quoted in the working notes).</li>
+<li>Z-pole f<sub>d</sub>, f<sub>s</sub>, f(&Lambda;<sub>b</sub>): repository convention, to check against the PDG/HFLAV Z-pole averages.</li>
+<li>The 2026-11-30 design matrix used an IDEA angular term of 7.5 mrad (Gaussian, &ldquo;26 mrad pitch/&radic;12&rdquo;): the Delphes towers are 0.02 rad and the object direction is uniform inside the tower (8.2 mrad effective). That matrix over-smears IDEA; it is superseded by the emulation on <a href="calo_designs.html">calorimeter designs</a>.</li>
+<li>LHCb Upgrade II projections (&radic;L scaling) and the GRAiNITA resolution targets are indicative; confirm with the LHCb projections and the ALFA/GRAiNITA group.</li>
+<li>&Lambda;<sub>b</sub> residual background ancestry: confirm the &Lambda;<sup>*</sup>&gamma; (not &Sigma;<sup>0</sup>&gamma;) origin from the stored truth.</li></ul>""")
     return page("inputs.html", "Inputs and assumptions", body)
 
 
@@ -285,7 +292,7 @@ def gg_page(orig, cal, lr, ref):
               f"<p class='upd'>{fk['generated']:,} generated ({'100k' if '100k' in fk['source'] else '1k pilot'}).</p>"
     body = (block("Question", "<p>Can FCC-ee separate B<sub>s</sub>&rarr;&gamma;&gamma; from B<sup>0</sup>&rarr;&gamma;&gamma; (87 MeV apart), how far below the current limits can it go, and how much do merged &pi;<sup>0</sup> from B&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> pollute the peaks, per calorimeter design?</p>")
             + block("Inputs", '<p>Forced PHSP B<sub>s</sub>&rarr;&gamma;&gamma; (10<sup>5</sup>), B<sup>0</sup>&rarr;&gamma;&gamma;, B<sup>0</sup>/B<sub>s</sub>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup>, &pi;<sup>0</sup>&eta;, &eta;&eta; (&pi;<sup>0</sup>/&eta; forced to &gamma;&gamma;); branching fractions on <a href="inputs.html">inputs</a>.</p>')
-            + block("First look (2026-11-29)", orig.get("7b", "").split("</h2>", 1)[-1])
+            + block("First look (2026-11-29)", '<p class="warn">Correction: the SM value quoted below for B<sub>s</sub>&rarr;&gamma;&gamma; (&asymp;3&times;10<sup>&minus;10</sup>) appears copied from B<sub>s</sub>&rarr;&mu;&mu;&gamma;; SM predictions are of order 10<sup>&minus;7</sup>&ndash;10<sup>&minus;6</sup> (to cite, see <a href="inputs.html">open rechecks</a>). The current limits are B<sub>s</sub>&rarr;&gamma;&gamma; &lt; 3.1&times;10<sup>&minus;6</sup> and B<sup>0</sup>&rarr;&gamma;&gamma; &lt; 6.4&times;10<sup>&minus;8</sup> (PDG 2026).</p>' + orig.get("7b", "").split("</h2>", 1)[-1])
             + block("Method", "<p>Diphoton candidates in the same hemisphere; each photon rebuilt per design with the calorimeter emulation (merged &pi;<sup>0</sup> included). Limit: binned two-peak fit with the twin mode, B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> fakes (PDG rate) and a flat combinatorial; asymptotic CLs.</p>")
             + block("Results", f"<h3>Separation</h3>{sep_table(cal, 'gammagamma')}" + img("plots/calo/gammagamma_bs_b0_designs.png", "B<sub>s</sub> and B<sup>0</sup> peaks per design, unit-normalised.", 980)
                     + f"<h3>Merged-&pi;<sup>0</sup>&pi;<sup>0</sup> fakes</h3>{fkt}"
@@ -347,15 +354,29 @@ def calo_page(orig, cal):
                     + '<p>Bs/B<sup>0</sup> separation and limit reach: <a href="bgammagamma.html">&gamma;&gamma;</a>, <a href="bkstgamma.html">K<sup>*0</sup>&gamma;</a>.</p>')
             + block("Assumptions and limitations", "<ul><li>Truth-level emulation of the candidate's own &pi;<sup>0</sup>/&eta; photons: no overlaps with unrelated photons, no shower shapes, leakage or dead regions; not a regenerated Delphes sample.</li><li>BDT inputs stay nominal; Z&rarr;q&#772;q backgrounds per design need the Zbb reprocessing (not yet run).</li></ul>")
             + block("Reproduce", "<pre>config/studies/lbgamma_v5_calo_100k.yaml, bmumugamma_v5_calo_100k.yaml, b2gammagamma_v5_calo_100k.yaml, bkstgamma_v5_calo_100k.yaml\nbash presentations/calo_designs_20261205/build.sh\ntools/radiative_site/build_site.py</pre><p class='upd'>Review note <code>docs/CALO_EMULATION_REVIEW_2026-12-05.md</code>; slides <a href='slides/calo_designs_20261205.pdf'>2026-12-05</a>; branch <code>rquaglia/calo-plugin-v5</code>.</p>")
-            + block("Earlier truth-rebuild smearing (2026-11-29)", orig.get("7c", "").split("</h2>", 1)[-1])
+            + block("Earlier truth-rebuild smearing (2026-11-29)", '<p class="warn">Superseded. This method drops Delphes-merged &pi;<sup>0</sup> (non-unique MC links) and models IDEA with a 7.5 mrad Gaussian; Delphes places the object uniformly inside the 0.02 tower (8.2 mrad effective), so its &ldquo;idea&rdquo; row is wider than Delphes (&Lambda;<sub>b</sub>: 103 vs 84 MeV on the same events). Kept for the record.</p>' + orig.get("7c", "").split("</h2>", 1)[-1])
             + block("Status", '<p><span class="tag run">in progress</span> 10<sup>5</sup>-event shapes for all modes; per-design &sigma;(&alpha;<sub>&gamma;</sub>); Zbb per design.</p>'))
     return page("calo_designs.html", "Calorimeter designs across the radiative modes", body)
 
 
 def mumu_page(orig):
     secs = "".join(orig.get(k, "") for k in ("1", "2", "3", "4", "5", "6", "7"))
+    bj = DECK / "zbb_mumugamma_background.json"
+    bkg = ""
+    if bj.exists():
+        b = load(bj)
+        bkg = block("Measured Z&rarr;b&#772;b background (full campaign, 2026-12-05)", f"""<table><tr><th>quantity</th><th>value</th></tr>
+<tr><td>Z&rarr;b&#772;b events processed</td><td>{b['events_processed']:,} ({b['chunks']}/{b['chunks_total']} chunks)</td></tr>
+<tr><td>fake candidates in 4.5&ndash;6.5 GeV</td><td>{b['fake_candidates_4p5_6p5']:,} (rate {b['rate_per_zbb_event']:.1e} per Z&rarr;b&#772;b event)</td></tr>
+<tr><td>within &plusmn;100 MeV of m(B<sub>s</sub>) / m(B<sup>0</sup>)</td><td>{b['in_bs_window_pm100']:,} / {b['in_b0_window_pm100']:,}</td></tr>
+<tr><td>genuine B&rarr;&mu;&mu;&gamma; among them</td><td>{b['truth_matched']}</td></tr>
+<tr><td>B<sub>s</sub> window scaled to Tera-Z (9&times;10<sup>11</sup> Z&rarr;b&#772;b)</td><td>{sci(b['tera_z_scaled']['in_bs_window_pm100'])}</td></tr></table>
+<p>Against &asymp;30 SM B<sub>s</sub>&rarr;&mu;&mu;&gamma; events, the loose Stage-1 selection needs &sim;10<sup>6</sup> more rejection: the per-candidate BDT on these Zbb outputs is the next step.
+This replaces the 2026-11-30 partial estimate (1,198 chunks) quoted in the log; the background-free reach numbers in section 7 do not include it.</p>"""
+            + img("plots/mumu/zbb_mumugamma_background.png", "Fake m(&mu;&mu;&gamma;) spectrum in the central Z&rarr;b&#772;b campaign.", 640)
+            + "<p class='upd'><code>studies/calo_designs/zbb_mumugamma_background.py</code> &rarr; <code>presentations/calo_designs_20261205/zbb_mumugamma_background.json</code>.</p>")
     body = (block("Question", "<p>Can FCC-ee observe B<sub>s</sub>&rarr;&mu;&mu;&gamma; and B<sup>0</sup>&rarr;&mu;&mu;&gamma;, with which efficiency per q&sup2;, and how does it compare with LHCb? (Page of 2026-11-29, sections 1&ndash;7, unchanged below.)</p>")
-            + secs
+            + secs + bkg
             + block("Calorimeter designs", '<p>Signal width and B<sub>s</sub>/B<sup>0</sup> separation per design: <a href="calo_designs.html">calorimeter designs</a>.</p>')
             + block("Status", '<p><span class="tag run">in progress</span> Zbb background campaign (2,126/2,199 chunks on EOS); BDT on Zbb; physics decay model (BTOSLLBALL).</p>'))
     return page("bmumugamma.html", "B<sub>s</sub>, B<sup>0</sup>&rarr;&mu;&mu;&gamma;", body)
@@ -391,6 +412,7 @@ def main():
     figs = {"plots/calo": (DECK / "figures", ["closure_idea_delphes.png", "summary_width_designs.png", "lb_signal_designs.png",
                                               "mumugamma_bs_b0_designs.png", "gammagamma_bs_b0_designs.png", "kstgamma_bs_b0_designs.png",
                                               "merging_scan.png", "veto_designs.png", "limit_reach_gammagamma.png", "limit_reach_kstgamma.png"]),
+            "plots/mumu": (DECK / "figures", ["zbb_mumugamma_background.png"]),
             "plots/lb": (TALK / "figures", ["fom_lambda3_arm_narrow_mass_with_feeddown.png", "toy_fit_example.png",
                                             "sigma_vs_dataset_size.png", "feeddown_model_components.png"])}
     slides = {"slides/calo_designs_20261205.pdf": DECK / "calo_designs_20261205.pdf",

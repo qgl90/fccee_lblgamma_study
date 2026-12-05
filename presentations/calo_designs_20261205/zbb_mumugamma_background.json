@@ -1,0 +1,38 @@
+{
+ "chunks": 2126,
+ "chunks_total": 2199,
+ "events_processed": 424279600,
+ "events_with_candidate": 72695,
+ "fake_candidates_4p5_6p5": 83737,
+ "per_100mev_4p5_6p5": [
+  6372,
+  5720,
+  5312,
+  4946,
+  4725,
+  4319,
+  4194,
+  4061,
+  3936,
+  3775,
+  3786,
+  3614,
+  3715,
+  3712,
+  3544,
+  3665,
+  3475,
+  3662,
+  3569,
+  3635
+ ],
+ "in_bs_window_pm100": 7790,
+ "in_b0_window_pm100": 8088,
+ "truth_matched": 0,
+ "rate_per_zbb_event": 0.00019736277681038636,
+ "tera_z_scaled": {
+  "N_Zbb": 900000000000.0,
+  "in_bs_window_pm100": 16524480.554803954,
+  "per_100mev_at_bs": 8262240.277401977
+ }
+}
