@@ -49,7 +49,9 @@ def attach(df, designs, wrapper, prefix):
             f"{float(d.get('constant', 0.005))!r}, {float(d.get('electronics', 0.002))!r}, "
             f"{float(d.get('angular', -1.))!r}, {MERGE_MODES[d.get('merge_mode', 'tower')]}, "
             f"{float(d.get('merge_size', 0.02))!r}, {float(d.get('threshold_gev', 2.0))!r}, "
-            f"{zlib.crc32(d['name'].encode())}ULL)")
+            f"{zlib.crc32(d['name'].encode())}ULL"
+            + (f", {float(d['angular_a'])!r}, {float(d.get('angular_b', 0.))!r}, {float(d.get('angular_c', 0.))!r}"
+               if "angular_a" in d else "") + ")")
         for field, branch in FIELDS:
             df = df.Define(f"{prefix}_{branch}_{d['name']}", f"calo_{d['name']}.{field}")
     return df

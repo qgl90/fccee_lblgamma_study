@@ -159,7 +159,9 @@ def attach_calo(df):
             f"{d.get('constant', 0.005)!r}, {d.get('electronics', 0.002)!r}, "
             f"{d.get('angular', -1.)!r}, {_MERGE_MODES[d.get('merge_mode', 'tower')]}, "
             f"{float(d.get('merge_size', 0.02))!r}, {float(d.get('threshold_gev', 2.0))!r}, "
-            f"{tag}ULL)")
+            f"{tag}ULL"
+            + (f", {float(d['angular_a'])!r}, {float(d.get('angular_b', 0.))!r}, {float(d.get('angular_c', 0.))!r}"
+               if "angular_a" in d else "") + ")")
         for field, branch in _CALO_FIELDS:
             df = df.Define(f"{branch}_{d['name']}", f"calo_{d['name']}.{field}")
     return df

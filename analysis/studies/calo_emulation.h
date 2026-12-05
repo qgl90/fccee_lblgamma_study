@@ -62,6 +62,10 @@ struct Design {
   double merge_size = 0.02; // bin size or distance
   double threshold = 2.0;   // GeV, cluster energy after smearing
   uint64_t tag = 0;         // per-design random stream
+  // Optional energy-dependent direction resolution (ALFA-card form):
+  // sigma_theta = 1e-3 * sqrt(ang_a^2/E + ang_b^2/E^2 + ang_c^2) rad, E in GeV, a/b/c in mrad;
+  // ang_a < 0 disables it (then `angular` applies).
+  double ang_a = -1., ang_b = 0., ang_c = 0.;
 };
 
 struct Cluster {
@@ -148,7 +152,10 @@ inline bool smear_cluster(const std::vector<int>& members,
   if (!(energy > d.threshold) || !std::isfinite(energy)) return false;
   double n = std::sqrt(sx * sx + sy * sy + sz * sz);
   double dx = sx / n, dy = sy / n, dz = sz / n;
-  if (d.merge_mode == 0 && d.angular < 0.) {
+  const double ang = d.ang_a >= 0. ? 1e-3 * std::sqrt(d.ang_a * d.ang_a / se + d.ang_b * d.ang_b / (se * se) +
+                                                      d.ang_c * d.ang_c)
+                                   : d.angular;
+  if (d.merge_mode == 0 && ang < 0.) {
     // Delphes tower: a uniformly random point inside the cluster's eta-phi bin.
     const double pt = std::hypot(sx, sy);
     const double eta = (std::floor(std::asinh(sz / pt) / d.merge_size) +
@@ -157,7 +164,7 @@ inline bool smear_cluster(const std::vector<int>& members,
                         PhotonSmearing::uniform01(state)) * d.merge_size;
     const double th = 2. * std::atan(std::exp(-eta));
     dx = std::sin(th) * std::cos(phi); dy = std::sin(th) * std::sin(phi); dz = std::cos(th);
-  } else if (d.angular > 0.) {
+  } else if (ang > 0.) {
     double ux = -dy, uy = dx, uz = 0.;
     double un = std::hypot(ux, uy);
     if (un < 1e-9) { ux = 1.; uy = 0.; un = 1.; }
@@ -165,9 +172,9 @@ inline bool smear_cluster(const std::vector<int>& members,
     const double vx = dy * uz - dz * uy, vy = dz * ux - dx * uz,
                  vz = dx * uy - dy * ux;
     const auto g = gauss2(state);
-    dx += d.angular * (g.first * ux + g.second * vx);
-    dy += d.angular * (g.first * uy + g.second * vy);
-    dz += d.angular * (g.first * uz + g.second * vz);
+    dx += ang * (g.first * ux + g.second * vx);
+    dy += ang * (g.first * uy + g.second * vy);
+    dz += ang * (g.first * uz + g.second * vz);
     n = std::sqrt(dx * dx + dy * dy + dz * dz);
     dx /= n; dy /= n; dz /= n;
   }
@@ -258,9 +265,9 @@ inline Result emulate(const RVec<double>& cpx, const RVec<double>& cpy,
     if (!c1.ok) { out.mass.push_back(-999.f); continue; }
     double px = cpx[i] + c1.px, py = cpy[i] + c1.py, pz = cpz[i] + c1.pz, e = ce[i] + c1.energy;
     if (i < neutral2.size() && neutral2[i] >= 0) {
+      Design d2 = d; d2.tag = d.tag ^ 0x5A5AULL;
       const Cluster c2 = rebuild(neutral2[i], links, mc, parent_indices, daughter_indices,
-                                 event_entry, Design{d.stochastic, d.constant, d.electronics,
-                                 d.angular, d.merge_mode, d.merge_size, d.threshold, d.tag ^ 0x5A5AULL});
+                                 event_entry, d2);
       if (!c2.ok) { out.mass.push_back(-999.f); continue; }
       px += c2.px; py += c2.py; pz += c2.pz; e += c2.energy;
     }
@@ -330,6 +337,73 @@ inline Result emulate_gg(const B2GammaGammaBuilder::Result& c, size_t n_reco,
                  make_design(stochastic, constant, electronics, angular, merge_mode,
                              merge_size, threshold, tag));
 }
+
+// Overloads with the energy-dependent direction term (ang_a, ang_b, ang_c in mrad).
+inline Design with_angular_formula(Design d, double a, double b, double c) {
+  d.ang_a = a; d.ang_b = b; d.ang_c = c;
+  return d;
+}
+
+#define CALO_EMULATION_ANG_OVERLOAD(NAME, RESULT_T, CANDS)                                          \
+  inline Result NAME(const RESULT_T& c, size_t n_reco, const RVec<edm4hep::MCParticleData>& mc,     \
+                     const RVec<int>& assoc_reco, const RVec<int>& assoc_mc,                         \
+                     const RVec<int>& parent_indices, const RVec<int>& daughter_indices,             \
+                     uint64_t event_entry, double stochastic, double constant, double electronics,   \
+                     double angular, int merge_mode, double merge_size, double threshold,            \
+                     unsigned long long tag, double ang_a, double ang_b, double ang_c) {             \
+    return NAME##_design(c, n_reco, mc, assoc_reco, assoc_mc, parent_indices, daughter_indices,      \
+                         event_entry, with_angular_formula(make_design(stochastic, constant,         \
+                         electronics, angular, merge_mode, merge_size, threshold, tag),              \
+                         ang_a, ang_b, ang_c));                                                      \
+  }
+
+inline Result emulate_lb_design(const LbCandidateBuilder::Result& c, size_t n_reco,
+                                const RVec<edm4hep::MCParticleData>& mc, const RVec<int>& assoc_reco,
+                                const RVec<int>& assoc_mc, const RVec<int>& parent_indices,
+                                const RVec<int>& daughter_indices, uint64_t event_entry, const Design& d) {
+  RVec<double> px, py, pz, e;
+  RVec<int> n1, n2;
+  for (size_t i = 0; i < c.lb_mass.size(); ++i) {
+    const int s = c.lb_lambda_slot[i];
+    px.push_back(c.lambda_px[s]); py.push_back(c.lambda_py[s]);
+    pz.push_back(c.lambda_pz[s]); e.push_back(c.lambda_energy[s]);
+    n1.push_back(c.lb_photon_index[i]); n2.push_back(c.lb_photon2_index[i]);
+  }
+  return emulate(px, py, pz, e, n1, n2, n_reco, mc, assoc_reco, assoc_mc, parent_indices,
+                 daughter_indices, event_entry, d);
+}
+
+inline Result emulate_mumu_design(const BsMuMuGammaBuilder::Result& c, size_t n_reco,
+                                  const RVec<edm4hep::MCParticleData>& mc, const RVec<int>& assoc_reco,
+                                  const RVec<int>& assoc_mc, const RVec<int>& parent_indices,
+                                  const RVec<int>& daughter_indices, uint64_t event_entry, const Design& d) {
+  RVec<double> px, py, pz, e;
+  RVec<int> n1, n2;
+  for (size_t i = 0; i < c.bs_mass.size(); ++i) {
+    const int s = c.bs_dimuon_slot[i];
+    px.push_back(c.dimuon_px[s]); py.push_back(c.dimuon_py[s]);
+    pz.push_back(c.dimuon_pz[s]); e.push_back(c.dimuon_energy[s]);
+    n1.push_back(c.bs_photon_index[i]); n2.push_back(-1);
+  }
+  return emulate(px, py, pz, e, n1, n2, n_reco, mc, assoc_reco, assoc_mc, parent_indices,
+                 daughter_indices, event_entry, d);
+}
+
+inline Result emulate_gg_design(const B2GammaGammaBuilder::Result& c, size_t n_reco,
+                                const RVec<edm4hep::MCParticleData>& mc, const RVec<int>& assoc_reco,
+                                const RVec<int>& assoc_mc, const RVec<int>& parent_indices,
+                                const RVec<int>& daughter_indices, uint64_t event_entry, const Design& d) {
+  const size_t n = c.gg_mass.size();
+  RVec<double> zero(n, 0.);
+  RVec<int> n1(c.gg_photon1_index.begin(), c.gg_photon1_index.end()),
+            n2(c.gg_photon2_index.begin(), c.gg_photon2_index.end());
+  return emulate(zero, zero, zero, zero, n1, n2, n_reco, mc, assoc_reco, assoc_mc,
+                 parent_indices, daughter_indices, event_entry, d);
+}
+
+CALO_EMULATION_ANG_OVERLOAD(emulate_lb, LbCandidateBuilder::Result, lb)
+CALO_EMULATION_ANG_OVERLOAD(emulate_mumu, BsMuMuGammaBuilder::Result, bs)
+CALO_EMULATION_ANG_OVERLOAD(emulate_gg, B2GammaGammaBuilder::Result, gg)
 
 }  // namespace FCCAnalyses::CaloEmulation
 

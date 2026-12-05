@@ -1,0 +1,29 @@
+# Field scenario 2 T -> 3 T (config/delphes/card_IDEA_B3T.tcl), 1k-event paired pilot: the same generator
+# seeds as existing 2 T samples (Lambda_b chunk 0 of the 1M production, seed 72601; Bs -> mu mu gamma
+# q2-scan chunk 0, seed 75101), so the generated events are identical and only the detector differs.
+# Stage 1 with the same configs as the 2 T counterparts (lbgamma_v5_calo_100k, bmumugamma_v5_calo_100k).
+study: field_b3t_pilot
+output_root: ${PWD}/outputs/studies/field_b3t_pilot
+task_root: ${PWD}/work/condor_tasks/field_b3t_pilot
+
+generation:
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: config/delphes/card_IDEA_B3T.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_v5.py
+  reco_config: config/lb_reco_v5_calo_designs.json
+  ncpus: 4
+
+samples:
+  lb2lgamma_b3t:
+    type: forced
+    role: signal
+    decay_file: evtgen/Lb2LambdaGamma_trpol.dec
+    signal_pdg: 5122
+    signal_alias: Lambdab0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 72601
