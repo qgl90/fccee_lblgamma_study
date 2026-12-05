@@ -1,0 +1,30 @@
+# Field scenario 2 T -> 3 T, Bs -> mu mu gamma, Stage 1 rerun with a field-aware FCCAnalyses.
+# The first 3 T pilot (field_b3t_pilot_mumu) ran the production FCCAnalyses, whose VertexingUtils hard-codes
+# fB = 2 T: vertex-fitted momenta were scaled by 2/3 and the pilot is invalid. Here Stage 1 uses the
+# local copy /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz (same revision, fB from FCCANA_BZ).
+#   bs_b3t        3 T Stage 0 of field_b3t_pilot, FCCANA_BZ=3
+#   bs_b2t_patch  2 T Stage 0 (seed 75101 chunk 0), patched build at 2 T: closure
+#                 against bmumugamma_v5_calo_100k/stage1/bs2mumugamma/chunk_0.root (must be identical)
+# Local-disk build: run with `stage1 local` only (not visible to Condor).
+study: field_b3t_bzfix_mumu
+output_root: ${PWD}/outputs/studies/field_b3t_bzfix_mumu
+task_root: ${PWD}/work/condor_tasks/field_b3t_bzfix_mumu
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5_calo_designs.json
+  fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+  ncpus: 4
+
+samples:
+  bs_b3t:
+    type: edm4hep
+    role: signal
+    field_bz: 3.0
+    input_glob: ${PWD}/outputs/studies/field_b3t_pilot_mumu/stage0/bs2mumugamma_b3t/chunks/*_IDEA_edm4hep.root
+  bs_b2t_patch:
+    type: edm4hep
+    role: signal
+    field_bz: 2.0
+    max_events: 1000
+    input_glob: ${PWD}/outputs/studies/bs2mumugamma_v5_q2scan_100k/stage0/bs2mumugamma_phsp/chunks/bs2mumugamma_phsp_nev100000_chunk0_IDEA_edm4hep.root

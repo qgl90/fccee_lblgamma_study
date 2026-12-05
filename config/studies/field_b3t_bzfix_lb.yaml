@@ -1,0 +1,30 @@
+# Field scenario 2 T -> 3 T, Lambda_b -> Lambda gamma, Stage 1 rerun with a field-aware FCCAnalyses.
+# The first 3 T pilot (field_b3t_pilot) ran the production FCCAnalyses, whose VertexingUtils hard-codes
+# fB = 2 T: vertex-fitted momenta were scaled by 2/3 and the pilot is invalid. Here Stage 1 uses the
+# local copy /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz (same revision, fB from FCCANA_BZ).
+#   lb_b3t        3 T Stage 0 of field_b3t_pilot, FCCANA_BZ=3
+#   lb_b2t_patch  2 T Stage 0 (seed 72601 chunk 0, first 1000 events), patched build at 2 T: closure
+#                 against lbgamma_v5_calo_100k/stage1/signal_physics/chunk_0.root (must be identical)
+# Local-disk build: run with `stage1 local` only (not visible to Condor).
+study: field_b3t_bzfix_lb
+output_root: ${PWD}/outputs/studies/field_b3t_bzfix_lb
+task_root: ${PWD}/work/condor_tasks/field_b3t_bzfix_lb
+
+stage1:
+  module: analysis/studies/analysis_preselection_v5.py
+  reco_config: config/lb_reco_v5_calo_designs.json
+  fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+  ncpus: 4
+
+samples:
+  lb_b3t:
+    type: edm4hep
+    role: signal
+    field_bz: 3.0
+    input_glob: ${PWD}/outputs/studies/field_b3t_pilot/stage0/lb2lgamma_b3t/chunks/*_IDEA_edm4hep.root
+  lb_b2t_patch:
+    type: edm4hep
+    role: signal
+    field_bz: 2.0
+    max_events: 1000
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaGammaPhysics_nev1000000_chunk0_IDEA_edm4hep.root

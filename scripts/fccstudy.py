@@ -168,6 +168,12 @@ class Study:
                     env["LB_RECO_CONFIG"] = str(REPO / reco_config)
                 if st.get("module"):
                     env["LB_STAGE1_MODULE"] = str(REPO / st["module"])
+                # field scenarios: FCCAnalyses copy whose vertexing reads FCCANA_BZ (upstream hard-codes 2 T)
+                fdir, bz = s.get("fccanalyses_dir", st.get("fccanalyses_dir")), s.get("field_bz", st.get("field_bz"))
+                if fdir:
+                    env["FCCANA_DIR"] = os.path.expandvars(str(fdir))
+                if bz is not None:
+                    env["FCCANA_BZ"] = str(float(bz))
                 yield {"id": f"{name}_chunk{chunk}",
                        "args": [name, int(s.get("max_events", 0))] + [to_xrootd(f) for f in files],
                        "env": env, "stage_out": [["stage1_v5.root", str(out)]], "outputs": [str(out)],
