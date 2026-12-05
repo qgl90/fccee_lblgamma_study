@@ -24,7 +24,7 @@ from b2gammagamma_reco import RDFanalysis as _gg_RDFanalysis
 batch.CONFIG_PATH = GG_CONFIG
 batch._RDFanalysis = _gg_RDFanalysis
 batch.include_paths = ["b2gammagamma_candidate_builder.h",
-                       "b2gammagamma_candidate_truth.h", "photon_smearing.h"]
+                       "b2gammagamma_candidate_truth.h", "photon_smearing.h", "calo_emulation.h"]
 include_paths = batch.include_paths
 batch.DEFAULT_OUTPUT_EOS = (
     "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/"

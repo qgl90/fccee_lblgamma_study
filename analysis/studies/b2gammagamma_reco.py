@@ -14,13 +14,14 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import calo_designs  # noqa: E402
 
 processList = {}
 analysisName = "b2gammagamma_reco"
 outputDir = os.environ.get("LB_STAGE1_OUTPUT_DIR", "outputs/analysis/studies")
 nCPUS = 4
 includePaths = ["b2gammagamma_candidate_builder.h",
-                "b2gammagamma_candidate_truth.h", "photon_smearing.h"]
+                "b2gammagamma_candidate_truth.h", "photon_smearing.h", "calo_emulation.h"]
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = Path(os.environ.get(
@@ -33,6 +34,8 @@ REQUIRE_SAME_HEMISPHERE = bool(CONFIG["require_same_hemisphere"])
 TRUTH_PARENT_PDG = int(CONFIG.get("truth_parent_pdg_abs", 531))
 # Plug-and-play photon smearing scenarios (truth rebuild; empty by default).
 SMEAR_SCENARIOS = CONFIG.get("smearing_scenarios", [])
+# Calorimeter-design emulation (calo_emulation.h via calo_designs.py); empty by default.
+CALO_DESIGNS = calo_designs.load(CONFIG)
 for _sc in SMEAR_SCENARIOS:
     if not isinstance(_sc.get("name"), str) or not _sc["name"].isalnum():
         raise ValueError(f"Invalid smearing scenario name: {_sc}")
@@ -111,6 +114,7 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
             "candidates, candidate_truth, Particle, event_entry, "
             f"{sc.get('stochastic', -1.)!r}, {sc.get('constant', -1.)!r}, "
             f"{sc.get('electronics', -1.)!r}, {sc.get('angular', -1.)!r})")
+    df = calo_designs.attach(df, CALO_DESIGNS, "emulate_gg", "gg")
     if filter_empty_candidates:
         df = df.Filter("n_gg > 0", "at least one diphoton candidate")
     return df
@@ -124,4 +128,5 @@ class RDFanalysis:
     @staticmethod
     def output():
         return (["event_entry"] + _COUNTS + _GG + _TRUTH +
-                [f"gg_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS])
+                [f"gg_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS] +
+                calo_designs.branches(CALO_DESIGNS, "gg"))

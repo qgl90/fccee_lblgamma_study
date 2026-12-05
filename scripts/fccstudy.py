@@ -163,8 +163,9 @@ class Study:
             for chunk, files in self.stage1_inputs(name):
                 out = self.stage1_output(name, chunk)
                 env = {"LB_NCPUS": str(st.get("ncpus", 4))}
-                if st.get("reco_config"):
-                    env["LB_RECO_CONFIG"] = str(REPO / st["reco_config"])
+                reco_config = s.get("reco_config", st.get("reco_config"))  # per-sample override
+                if reco_config:
+                    env["LB_RECO_CONFIG"] = str(REPO / reco_config)
                 if st.get("module"):
                     env["LB_STAGE1_MODULE"] = str(REPO / st["module"])
                 yield {"id": f"{name}_chunk{chunk}",
