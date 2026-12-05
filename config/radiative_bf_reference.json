@@ -1,0 +1,24 @@
+{
+  "comment": "Branching and production fractions for the radiative-B limit-reach projections (studies/calo_designs/limit_reach.py). Values marked pdg2026 were read from the PDG 2026 B0 and Bs listings (Int. J. Mod. Phys. A 41, 2630011 (2026)); limits are 90% CL. Values marked assumption are not measurements and are scanned in the projection.",
+  "N_Z": 6.0e12,
+  "B_Zbb": 0.15,
+  "two_b_hadrons": 2,
+  "f_d": {"value": 0.40, "source": "repository convention (Bs/B0 mumu gamma study, 2026-11-29); Z-pole value not re-checked against PDG"},
+  "f_s": {"value": 0.10, "source": "repository convention (Bs/B0 mumu gamma study, 2026-11-29); Z-pole value not re-checked against PDG"},
+  "B_pi0_gg": {"value": 0.98823, "source": "config/v3_pseudoscalar_branching_scenarios.json (PDG)"},
+  "B_eta_gg": {"value": 0.3936, "source": "config/v3_pseudoscalar_branching_scenarios.json (PDG)"},
+  "B_Kst0_Kpi": {"value": 0.6657, "source": "isospin: K*0 -> K+ pi- = 2/3 of K pi"},
+  "modes": {
+    "B0_gammagamma": {"limit": 6.4e-8, "source": "pdg2026 B0 listing, Gamma547, 90% CL"},
+    "Bs_gammagamma": {"limit": 3.1e-6, "source": "pdg2026 Bs listing, Gamma160, 90% CL", "assumed_scan": [1e-7, 3e-7, 1e-6]},
+    "B0_pi0pi0": {"value": 1.46e-6, "error": 0.19e-6, "source": "pdg2026 B0 listing, Gamma424"},
+    "B0_etapi0": {"value": 4.1e-7, "error": 1.7e-7, "source": "pdg2026 B0 listing, Gamma425"},
+    "B0_etaeta": {"limit": 1.0e-6, "source": "pdg2026 B0 listing, Gamma426, 90% CL"},
+    "Bs_pi0pi0": {"limit": 7.7e-6, "source": "pdg2026 Bs listing, Gamma117, 90% CL"},
+    "Bs_etapi0": {"limit": 1.0e-3, "source": "pdg2026 Bs listing, Gamma118, 90% CL"},
+    "Bs_etaeta": {"limit": 1.43e-4, "source": "pdg2026 Bs listing, Gamma119, 90% CL"},
+    "B0_Kst0gamma": {"value": 4.21e-5, "error": 0.24e-5, "source": "pdg2026 B0 listing, Gamma405"},
+    "Bs_phigamma": {"value": 3.4e-5, "error": 0.4e-5, "source": "pdg2026 Bs listing, Gamma161"},
+    "Bs_antiKst0gamma": {"assumed": 1.5e-6, "source": "assumption: not in the pdg2026 Bs listing; U-spin estimate B(Bs -> phi gamma) x |Vtd/Vts|^2 ~ 3.4e-5 x 0.044", "assumed_scan": [5e-7, 1.5e-6, 3e-6]}
+  }
+}
