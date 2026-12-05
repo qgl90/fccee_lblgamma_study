@@ -1,0 +1,26 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 42a22a4..528c676 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -44,7 +44,7 @@ if(TARGET ROOT::ROOTEve AND TARGET ROOT::ROOTWebDisplay AND TARGET ROOT::RHTTP)
+   find_library(ROOT_WEBDISPLAY_LIBRARY ROOTWebDisplay HINTS ${ROOT_LIBRARY_DIR} NO_DEFAULT_PATH)
+   find_library(ROOT_RHTTP_LIBRARY RHTTP HINTS ${ROOT_LIBRARY_DIR} NO_DEFAULT_PATH)
+   if(ROOT_EVE7_INCLUDE_DIR AND ROOT_EVE7_LIBRARY AND ROOT_WEBDISPLAY_LIBRARY AND ROOT_RHTTP_LIBRARY)
+-    set(DELPHES_EVE7 ON)
++    set(DELPHES_EVE7 OFF) # local patch: Eve7 API of ROOT 6.26 too old for display7
+   endif()
+ endif()
+ if(DELPHES_EVE7)
+diff --git a/classes/DelphesTF2.cc b/classes/DelphesTF2.cc
+index d4eb978..6253b4d 100644
+--- a/classes/DelphesTF2.cc
++++ b/classes/DelphesTF2.cc
+@@ -18,7 +18,7 @@
+ 
+ #include "classes/DelphesTF2.h"
+ 
+-#include "ROOT/RVersion.hxx"
++#include "RVersion.h" // local patch: ROOT 6.26 has no ROOT/RVersion.hxx
+ #include "TString.h"
+ 
+ #include <stdexcept>
