@@ -29,6 +29,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import primer  # noqa: E402
 import detector_setups  # noqa: E402
+import mva_page  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = Path("/eos/user/r/rquaglia/www/workshare/bmumugamma_fccee")
@@ -70,7 +71,7 @@ CSS = """
 NAV = [("index.html", "Overview"), ("inputs.html", "Inputs & assumptions"), ("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"),
        ("bmumugamma.html", "B<sub>q</sub>&rarr;&mu;&mu;&gamma;"), ("bgammagamma.html", "B<sub>q</sub>&rarr;&gamma;&gamma;"),
        ("bkstgamma.html", "B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma;"), ("calo_primer.html", "Calorimetry primer"),
-       ("calo_designs.html", "Calorimeter designs"), ("detector_setups.html", "Detector setups"), ("status.html", "Status log")]
+       ("calo_designs.html", "Calorimeter designs"), ("detector_setups.html", "Detector setups"), ("mva.html", "BDTs"), ("status.html", "Status log")]
 MAIN = ["idea_delphes", "idea_crystal", "cld", "allegro", "grainita", "best"]
 LAB = {"nominal": "Delphes IDEA (nominal)", "idea_delphes": "IDEA towers (emulated)", "idea_crystal": "IDEA crystal, 10 mm",
        "cld": "CLD Si-W, 5 mm", "allegro": "ALLEGRO LAr, 5 mm", "grainita": "GRAiNITA, 10 mm", "best": "best case, 5 mm"}
@@ -96,7 +97,8 @@ def block(title, html, anchor=None):
 
 
 def img(path, cap, width=None):
-    src = {"plots/calo": DECK / "figures", "plots/mumu": DECK / "figures", "plots/lb": TALK / "figures"}.get(str(Path(path).parent))
+    src = {"plots/calo": DECK / "figures", "plots/mumu": DECK / "figures", "plots/lb": TALK / "figures",
+           "plots/mva": REPO / "studies/mva/figures"}.get(str(Path(path).parent))
     if src is not None and not (src / Path(path).name).exists():
         return f'<p class="upd"><i>{cap} &mdash; pending: the study outputs for this figure are not complete yet.</i></p>'
     w = f' style="max-width:{width}px"' if width else ""
@@ -145,6 +147,9 @@ def index(cal, lr, ref, fom):
         ("bkstgamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;", "run", ks_txt + "."),
         ("calo_designs.html", "Calorimeter designs across the modes", "run",
          "Truth-level emulation incl. &pi;<sup>0</sup> merging, closes on Delphes IDEA (79 vs 79 MeV); signal widths, separation, vetoes per design."),
+        ("mva.html", "Per-mode BDTs vs Z&rarr;b&#772;b", "run",
+         "&gamma;&gamma; (final, 440 Zbb files): test AUC 0.99994, score &gt; 0.05 keeps 99.96% of signal and 0.66% of Zbb candidates; "
+         "&mu;&mu;&gamma; and K<sup>*0</sup>&gamma; preliminary. A soft BDT cut in the Stage 1 job makes the full Zbb sample ~15 GB instead of ~110 GB."),
         ("detector_setups.html", "Detector setups: new Delphes, upstream IDEA, ALFA", "run",
          "Preliminary (1k signal events): the new Delphes alone changes nothing; the upstream IDEA photon pointing narrows the B peaks ~3&times;; "
          "ALFA loses ~25% of &Lambda;<sub>b</sub> (no tracking layers at 4&ndash;77 cm) and has a worse photon energy resolution above a few GeV."),
@@ -167,8 +172,8 @@ def index(cal, lr, ref, fom):
 
 # (area, action, state, link): state is "run" (in progress), "todo" (planned) or "check" (to verify)
 PENDING = [
-    ("Background samples", "Zbb v5 campaign for the four modes: 4 test jobs done; training slice (files 0-439, unfiltered) running for all modes; remaining 3,958 files per mode with a soft BDT storage cut in the Stage 1 job (Lambda_b: frozen v5 BDT > 0.4, submitted; mu mu gamma, K* gamma, gamma gamma: after their BDTs are trained); outputs on EOS lbdt3", "run", "status.html"),
-    ("Background samples", "Zcc, Zss and Zuu/Zdd with the same modules (needed for the final background mixture and the limit setting)", "todo", "inputs.html"),
+    ("Background samples", "Zbb v5 full statistics for the four modes submitted: training slice (files 0-439) unfiltered; files 440-4397 with the soft BDT cut in the Stage 1 job (Lambda_b v5 > 0.4, K* gamma > 0.05, gamma gamma > 0.05; mu mu gamma unfiltered); ~15 GB on EOS lbdt3", "run", "mva.html"),
+    ("Background samples", "Zcc, Zss, Zud 10% (500 files each, ~50M events per flavour) for the four modes with the same storage cuts, submitted; the full samples later if needed", "run", "mva.html"),
     ("Signal samples", "100k signal Stage 1 of mu mu gamma, K* gamma and gamma gamma (+ B0 -> pi0 pi0) with the MVA features on Condor; it supersedes the incomplete calo_100k Stage 1 (91 mu mu gamma jobs). 16 Bs -> K* gamma Stage 0 chunks to regenerate (lost to the AFS quota)", "run", "calo_designs.html"),
     ("Peaking backgrounds", "100k samples per design: B -> pi0 pi0, pi0 eta, eta eta (gamma gamma); B0 -> K*0 pi0, eta K*0, Bs -> phi gamma, B0 -> rho0 gamma (K* gamma); 1k pilots done", "todo", "bkstgamma.html"),
     ("MVA", "Per-mode XGBoost (studies/mva/train_mode_bdt.py) on signal vs the Zbb training slice: flavour tagging, vertex and displacement, isolation, energy/momentum balance, hemisphere multiplicities; no mass inputs; mu mu gamma first. K* gamma: scan the displacement preselection (flight significance 2-3, K/pi d0 significance) at fixed Zbb rejection on the training slice. Then working points by expected S/sqrt(S+B) (later + Zcc, Zss, Zqq)", "run", "bmumugamma.html"),
@@ -600,6 +605,7 @@ This replaces the 2026-11-30 partial estimate (1,198 chunks) quoted in the log; 
 
 def status_page(orig):
     new = f"""<ul class="upd">
+<li><b>2026-12-05 (night)</b>: per-mode BDTs: &gamma;&gamma; final, &mu;&mu;&gamma; and K<sup>*0</sup>&gamma; preliminary (<a href="mva.html">BDT page</a>); full Zbb statistics and the 10% Zcc/Zss/Zud campaigns submitted with soft BDT storage cuts. K<sup>*0</sup>&gamma; efficiency drop with upstream IDEA traced to the flight-significance cut.</li>
 <li><b>2026-12-05 (evening)</b>: Zbb campaign restructured (PI): files 0&ndash;439 unfiltered as BDT training slice for all modes; the remaining 3,958 files per mode run with a soft BDT cut in the Stage 1 job. &Lambda;<sub>b</sub> (frozen v5 BDT &gt; 0.4) submitted; on a test file 3 of 368 Zbb candidates pass. Signal Stage 1 with MVA features submitted; per-mode BDT trainer and in-job filter committed and tested.</li>
 <li><b>2026-12-05</b>: <a href="detector_setups.html">detector setups</a> (preliminary, 1k signal): new Delphes PR #226 built; old Delphes ignores the card field in the tracking; upstream IDEA narrows the B peaks ~3&times;; ALFA &minus;25% &Lambda;<sub>b</sub> efficiency.</li>
 <li><b>2026-12-05</b>: calorimeter-design emulation with &pi;<sup>0</sup>/&eta; merging (<code>calo_emulation.h</code>), validated on Delphes IDEA; wired into the &Lambda;<sub>b</sub>, &mu;&mu;&gamma;, &gamma;&gamma; and new K<sup>*0</sup>&gamma; chains.</li>
@@ -632,11 +638,13 @@ def main():
              "bmumugamma.html": mumu_page(orig), "bgammagamma.html": gg_page(orig, cal, lr, ref), "bkstgamma.html": kst_page(cal, lr, ref),
              "calo_designs.html": calo_page(orig, cal), "status.html": status_page(orig),
              "detector_setups.html": detector_setups.page_html(dict(page=page, block=block, load=load), REPO),
+             "mva.html": mva_page.page_html(dict(page=page, block=block, img=img), REPO),
              "calo_primer.html": primer.primer_page(dict(page=page, block=block, img=img, load=load, DECK=DECK, LAB=LAB, MAIN=MAIN), cal, design_toys())}
     figs = {"plots/calo": (DECK / "figures", ["primer_energy_resolution.png", "primer_pi0_merging.png", "primer_mass_budget.png", "closure_idea_delphes.png", "summary_width_designs.png", "lb_signal_designs.png",
                                               "mumugamma_bs_b0_designs.png", "gammagamma_bs_b0_designs.png", "kstgamma_bs_b0_designs.png",
                                               "merging_scan.png", "veto_designs.png", "limit_reach_gammagamma.png", "limit_reach_kstgamma.png"]),
             "plots/mumu": (DECK / "figures", ["zbb_mumugamma_background.png"]),
+            "plots/mva": (REPO / "studies/mva/figures", ["mode_bdt_mumu.png", "mode_bdt_kst.png", "mode_bdt_gg.png"]),
             "plots/lb": (TALK / "figures", ["fom_lambda3_arm_narrow_mass_with_feeddown.png", "toy_fit_example.png",
                                             "sigma_vs_dataset_size.png", "feeddown_model_components.png"])}
     slides = {"slides/calo_designs_20261205.pdf": DECK / "calo_designs_20261205.pdf",
