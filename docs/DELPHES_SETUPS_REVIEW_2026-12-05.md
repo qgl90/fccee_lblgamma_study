@@ -123,7 +123,7 @@ Per setup, 1000 generated events. The truth acceptance is computed from Stage 0 
 | K*0 flight σ (median, truth-matched) | 53 µm | **79 µm** | 63 µm |
 | flight-significance median | 34 | 20 | 28 |
 
-(The candidate rows can exceed the truth-acceptance row because the candidate builder also uses tracks and photons not linked to the MC daughters, as in the nominal chain.)
+(The truth-acceptance rows count only decays recorded with exactly two daughters at each step, i.e. without an extra PHOTOS final-state photon: 920–932 of the 1000 events. The candidate rows count all events, so they can exceed the truth rows. The comparison between setups is unaffected.)
 
 **Finding:**
 - The whole difference sits in the last cut. Up to the vertex χ² step the three setups agree within 9 events.

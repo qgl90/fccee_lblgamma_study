@@ -2,7 +2,8 @@
 
 Diagnostic for the K* gamma efficiency drop with the upstream IDEA card (docs/DELPHES_SETUPS_REVIEW_2026-12-05.md).
 Per generated event, cumulative:
-  signal     a B0/anti-B0 -> K*0 gamma with K*0 -> K pi in the MC record
+  signal     a B0/anti-B0 -> K*0 gamma with K*0 -> K pi in the MC record, exactly two daughters at each step
+             (decays with an extra PHOTOS photon are not counted: a subset of the generated events)
   k_track    the MC kaon has an associated reco particle that is charged and has a track
   pi_track   same for the MC pion
   g_reco     the MC photon has an associated reco particle (any type)
