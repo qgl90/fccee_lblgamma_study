@@ -6,6 +6,7 @@ the text follows docs/DELPHES_SETUPS_REVIEW_2026-12-05.md and docs/FIELD_B3T_REV
 from pathlib import Path
 
 DATA = "docs/data/delphes_setups_compare_20261205.json"
+DATA_KG = "docs/data/delphes_setups_compare_kst_gg_20261205.json"   # K*gamma, gamma gamma (s0, s3, s4)
 SETUPS = [("s0_original", "original<br>Delphes 3.5.1pre05, our IDEA, 2 T"),
           ("s1_new_ourcard", "new Delphes<br>our IDEA, 2 T"),
           ("s2_new_ourb3t", "new Delphes<br>our IDEA, 3 T"),
@@ -26,7 +27,18 @@ ROWS = {"lb": [("events_with_candidate", "events with a candidate", "eff"),
                  ("photon_dE_over_E", "photon &delta;E/E [%]", "pct"),
                  ("photon_deta_mrad", "photon &delta;&eta; [mrad]", "w"),
                  ("photon_E_median_GeV", "median photon energy [GeV]", "num"),
-                 ("charged_dp_over_p", "charged &delta;p/p [%]", "pct3")]}
+                 ("charged_dp_over_p", "charged &delta;p/p [%]", "pct3")],
+        "kst": [("events_with_candidate", "events with a candidate", "eff"),
+                ("events_with_truth_matched", "events with a truth-matched candidate", "eff"),
+                ("candidates_per_event_with_candidate", "candidates per event (with a candidate)", "num"),
+                ("bk_mass_truth_matched", "m(K&pi;&gamma;) width [MeV]", "mev"),
+                ("kst_mass_truth_matched", "m(K&pi;) width [MeV] (natural width dominated)", "mev"),
+                ("photon_E_median_GeV", "median photon energy [GeV]", "num")],
+        "gg": [("events_with_candidate", "events with a candidate", "eff"),
+               ("events_with_truth_matched", "events with a truth-matched candidate", "eff"),
+               ("candidates_per_event_with_candidate", "candidates per event (with a candidate)", "num"),
+               ("gg_mass_truth_matched", "m(&gamma;&gamma;) width [MeV]", "mev"),
+               ("photon_E_median_GeV", "median photon energy [GeV]", "num")]}
 
 
 def _cell(x, kind):
@@ -42,10 +54,11 @@ def _cell(x, kind):
 
 
 def _table(d, mode):
-    head = "".join(f"<th>{lab}</th>" for _, lab in SETUPS)
+    setups = [(s, lab) for s, lab in SETUPS if s in d[mode]]
+    head = "".join(f"<th>{lab}</th>" for _, lab in setups)
     rows = ""
     for key, lab, kind in ROWS[mode]:
-        cells = "".join(f"<td>{_cell(d[mode][s].get(key), kind)}</td>" for s, _ in SETUPS)
+        cells = "".join(f"<td>{_cell(d[mode][s].get(key), kind)}</td>" for s, _ in setups)
         rows += f"<tr><td>{lab}</td>{cells}</tr>"
     return f"<table><tr><th></th>{head}</tr>{rows}</table>"
 
@@ -53,6 +66,7 @@ def _table(d, mode):
 def page_html(h, repo):
     page, block, load = h["page"], h["block"], h["load"]
     d = load(Path(repo) / DATA)
+    d.update({k: v for k, v in load(Path(repo) / DATA_KG).items() if k in ("kst", "gg")})
     q = block("Question", "<p>Where should we expect differences if we move from our current setup "
               "(key4hep 2023-04-08, Delphes 3.5.1pre05, our IDEA card at 2 T) to the new Delphes with the updated "
               "upstream IDEA card or with the ALFA card (Delphes PR #226, GRAiNITA ECAL, 3 T)? The central Z&rarr;b&#772;b "
@@ -61,7 +75,9 @@ def page_html(h, repo):
               "selections tuned on the old card; no background sample with the new setups yet.</p>")
     inp = block("Inputs", "<ul>"
                 "<li>&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; (<code>Lb2LambdaGamma_trpol.dec</code>, seed 72601) and "
-                "B<sub>s</sub>&rarr;&mu;&mu;&gamma; (phase space, seed 75101), 1,000 events per setup.</li>"
+                "B<sub>s</sub>&rarr;&mu;&mu;&gamma; (phase space, seed 75101), 1,000 events per setup, all five setups.</li>"
+                "<li>B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma; (seed 84101) and B<sub>s</sub>&rarr;&gamma;&gamma; (phase space, seed 78501): "
+                "original, upstream IDEA and ALFA only; these chains store no MC kinematics, so no photon/track resolution rows.</li>"
                 "<li>Original: production chunk 0 (events &lt; 1000). New Delphes: PR #226 head <code>0f85523</code>, built locally "
                 "(<code>tools/delphes_pr226_stack</code>); cards in <code>config/delphes/</code>, converted for the new Tcl namespace "
                 "(<code>scripts/delphes_card_tclns.py</code>, no physics change).</li>"
@@ -72,6 +88,8 @@ def page_html(h, repo):
                  "Truth is read after candidate building, as a label only.</p>")
     res = block("Results", "<h3>&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;</h3>" + _table(d, "lb")
                 + "<h3>B<sub>s</sub>&rarr;&mu;&mu;&gamma;</h3>" + _table(d, "mumu")
+                + "<h3>B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;</h3>" + _table(d, "kst")
+                + "<h3>B<sub>s</sub>&rarr;&gamma;&gamma;</h3>" + _table(d, "gg")
                 + "<ul>"
                 "<li><b>New Delphes code alone</b> (original &rarr; new, same card): efficiencies and B-mass widths agree within errors. "
                 "The existing production, including the central Z&rarr;b&#772;b samples, remains a valid baseline for the old card at 2 T.</li>"
@@ -84,6 +102,11 @@ def page_html(h, repo):
                 "<i>worse</i> than IDEA above a few GeV (1.5% constant term); photon direction as good as upstream IDEA. "
                 "The 0.2 GeV photon threshold raises the &mu;&mu;&gamma; efficiency but doubles the candidates per event; "
                 "the background consequence needs a Z&rarr;b&#772;b sample.</li>"
+                "<li><b>K<sup>*0</sup>&gamma; and &gamma;&gamma;</b>: the same pattern. The B peaks narrow ~3&times; with upstream IDEA "
+                "(K<sup>*0</sup>&gamma; 96&rarr;32 MeV, &gamma;&gamma; 127&rarr;43 MeV) and ~2&ndash;2.3&times; with ALFA (43, 56 MeV), against a "
+                "B<sub>s</sub>&minus;B<sup>0</sup> mass difference of 87 MeV: the twin separation and the limits of the design table, built on the old card, "
+                "are conservative. ALFA raises the &gamma;&gamma; efficiency (0.86&rarr;0.95, 0.2 GeV threshold) with 1.6 candidates per event. "
+                "Unexplained: the K<sup>*0</sup>&gamma; efficiency drops 0.76&rarr;0.71 with upstream IDEA (2.7&sigma;; 0.73 with ALFA).</li>"
                 "<li><b>Emulation closure</b>: the ALFA row of the calorimeter emulation (<code>config/calo_designs_v2.json</code>) gives a 47 MeV "
                 "&Lambda;<sub>b</sub> width against 44 MeV in the full ALFA Delphes (photon side only; the tracker loss is not emulated).</li></ul>")
     field = block("3 T field: what had to be fixed", "<ul>"
@@ -100,8 +123,9 @@ def page_html(h, repo):
                 "<li>Not understood yet: the m(p&pi;) width grows slightly at each step (0.29 &rarr; 0.38 &rarr; 0.45 MeV), including at 3 T; "
                 "needs 10k events.</li><li>No Z&rarr;b&#772;b with the new setups: no background statement.</li></ul>")
     rep = block("Reproduce", "<pre>config/studies/delphes_setups_{lb,mumu}.yaml   (scripts/fccstudy.py ... stage0|stage1 local)\n"
-                "myenv/bin/python studies/field_scan/compare_setups.py\n"
-                f"frozen: {DATA}\n"
+                "config/studies/delphes_setups_{kst,gg}.yaml\n"
+                "myenv/bin/python studies/field_scan/compare_setups.py [--modes kst,gg]\n"
+                f"frozen: {DATA}, {DATA_KG}\n"
                 "notes:  docs/DELPHES_SETUPS_REVIEW_2026-12-05.md, docs/FIELD_B3T_REVIEW_2026-12-05.md</pre>")
     st = block("Status", "<p>Preliminary. Decisions for the PI: adopt the upstream IDEA card (new Delphes) as reference and re-base the "
                "design table on its photon direction; 10k samples for upstream IDEA and ALFA (&Lambda;<sub>b</sub> sensitivity, "

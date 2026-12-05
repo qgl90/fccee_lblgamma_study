@@ -1,0 +1,143 @@
+{
+ "note": "Detector-setup comparison on signal modes (config/studies/delphes_setups_{lb,mumu}.yaml).",
+ "generated_events": 1000,
+ "kst": {
+  "s0_original": {
+   "input": "outputs/studies/bkstgamma_v5_calo_100k/stage1/bd2kstgamma/chunk_0.root",
+   "events_with_candidate": {
+    "k": 762,
+    "eff": 0.762,
+    "err": 0.01346684818359515
+   },
+   "events_with_truth_matched": {
+    "k": 727,
+    "eff": 0.727,
+    "err": 0.014087973594523805
+   },
+   "candidates_per_event_with_candidate": 1.6561679790026247,
+   "bk_mass_truth_matched": {
+    "n": 978,
+    "median": 5.280235052108765,
+    "half68": 0.09574905395507827
+   },
+   "kst_mass_truth_matched": {
+    "n": 978,
+    "median": 0.8994151949882507,
+    "half68": 0.038198963403701824
+   },
+   "photon_E_median_GeV": 15.747638702392578
+  },
+  "s3_new_idea": {
+   "input": "outputs/studies/delphes_setups_kst/stage1/s3_new_idea/chunk_0.root",
+   "events_with_candidate": {
+    "k": 710,
+    "eff": 0.71,
+    "err": 0.014349216006458334
+   },
+   "events_with_truth_matched": {
+    "k": 676,
+    "eff": 0.676,
+    "err": 0.014799459449588015
+   },
+   "candidates_per_event_with_candidate": 1.6408450704225352,
+   "bk_mass_truth_matched": {
+    "n": 887,
+    "median": 5.277242660522461,
+    "half68": 0.03230754852294959
+   },
+   "kst_mass_truth_matched": {
+    "n": 887,
+    "median": 0.8995417356491089,
+    "half68": 0.03965561628341674
+   },
+   "photon_E_median_GeV": 16.22415542602539
+  },
+  "s4_new_alfa": {
+   "input": "outputs/studies/delphes_setups_kst/stage1/s4_new_alfa/chunk_0.root",
+   "events_with_candidate": {
+    "k": 730,
+    "eff": 0.73,
+    "err": 0.014039230748157107
+   },
+   "events_with_truth_matched": {
+    "k": 701,
+    "eff": 0.701,
+    "err": 0.014477534320456642
+   },
+   "candidates_per_event_with_candidate": 1.9219178082191781,
+   "bk_mass_truth_matched": {
+    "n": 938,
+    "median": 5.276178359985352,
+    "half68": 0.043036403656005806
+   },
+   "kst_mass_truth_matched": {
+    "n": 938,
+    "median": 0.901696503162384,
+    "half68": 0.04098652482032772
+   },
+   "photon_E_median_GeV": 14.564165115356445
+  }
+ },
+ "gg": {
+  "s0_original": {
+   "input": "outputs/studies/b2gammagamma_v5_calo_100k/stage1/bs2gammagamma/chunk_0.root",
+   "events_with_candidate": {
+    "k": 860,
+    "eff": 0.86,
+    "err": 0.010972693379476163
+   },
+   "events_with_truth_matched": {
+    "k": 839,
+    "eff": 0.839,
+    "err": 0.011622349160131098
+   },
+   "candidates_per_event_with_candidate": 1.1093023255813954,
+   "gg_mass_truth_matched": {
+    "n": 839,
+    "median": 5.361599922180176,
+    "half68": 0.12692511558532704
+   },
+   "photon_E_median_GeV": 15.57950210571289
+  },
+  "s3_new_idea": {
+   "input": "outputs/studies/delphes_setups_gg/stage1/s3_new_idea/chunk_0.root",
+   "events_with_candidate": {
+    "k": 848,
+    "eff": 0.848,
+    "err": 0.011353237423748346
+   },
+   "events_with_truth_matched": {
+    "k": 839,
+    "eff": 0.839,
+    "err": 0.011622349160131098
+   },
+   "candidates_per_event_with_candidate": 1.1084905660377358,
+   "gg_mass_truth_matched": {
+    "n": 839,
+    "median": 5.362710952758789,
+    "half68": 0.04335886955261259
+   },
+   "photon_E_median_GeV": 15.403814315795898
+  },
+  "s4_new_alfa": {
+   "input": "outputs/studies/delphes_setups_gg/stage1/s4_new_alfa/chunk_0.root",
+   "events_with_candidate": {
+    "k": 945,
+    "eff": 0.945,
+    "err": 0.007209368904418749
+   },
+   "events_with_truth_matched": {
+    "k": 910,
+    "eff": 0.91,
+    "err": 0.009049861877399014
+   },
+   "candidates_per_event_with_candidate": 1.6275132275132276,
+   "gg_mass_truth_matched": {
+    "n": 910,
+    "median": 5.363520383834839,
+    "half68": 0.056076993942260955
+   },
+   "photon_E_median_GeV": 15.521994590759277
+  }
+ }
+}

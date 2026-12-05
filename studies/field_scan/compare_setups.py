@@ -25,6 +25,13 @@ MODES = {
     "mumu": dict(p="bs", s0="outputs/studies/bmumugamma_v5_calo_100k/stage1/bs2mumugamma/chunk_0.root",
                  root="outputs/studies/delphes_setups_mumu/stage1", window=(4.8, 6.0),
                  extra={"bs_dimuon_mass": (0.0, 5.5)}),
+    # K*gamma and gamma gamma chains store no MC kinematics: efficiencies, candidates and mass widths only
+    "kst": dict(p="bk", s0="outputs/studies/bkstgamma_v5_calo_100k/stage1/bd2kstgamma/chunk_0.root",
+                root="outputs/studies/delphes_setups_kst/stage1", window=(4.6, 6.0), light=True,
+                setups=["s0_original", "s3_new_idea", "s4_new_alfa"]),
+    "gg": dict(p="gg", s0="outputs/studies/b2gammagamma_v5_calo_100k/stage1/bs2gammagamma/chunk_0.root",
+               root="outputs/studies/delphes_setups_gg/stage1", window=(4.6, 6.2), light=True,
+               setups=["s0_original", "s3_new_idea", "s4_new_alfa"]),
 }
 SETUPS = ["s0_original", "s1_new_ourcard", "s2_new_ourb3t", "s3_new_idea", "s4_new_alfa"]
 
@@ -41,7 +48,31 @@ def eff(k):
     return {"k": int(k), "eff": k / N, "err": float(np.sqrt(k * (N - k) / N) / N)}
 
 
+def summarise_light(path, c):
+    p = c["p"]
+    t = uproot.open(path)["events"]
+    photons = [f"{p}_photon_energy"] if p == "bk" else [f"{p}_photon1_energy", f"{p}_photon2_energy"]
+    cols = ["event_entry", f"{p}_truth_matched", f"{p}_mass"] + photons + (["bk_kst_slot", "kst_mass"] if p == "bk" else [])
+    a = t.arrays(cols)
+    a = a[a.event_entry < N]
+    tm = a[f"{p}_truth_matched"] == 1
+    out = {"events_with_candidate": eff(ak.sum(ak.num(a[f"{p}_mass"]) > 0)),
+           "events_with_truth_matched": eff(ak.sum(ak.any(tm, axis=1))),
+           "candidates_per_event_with_candidate": float(ak.sum(ak.num(a[f"{p}_mass"])) / max(1, ak.sum(ak.num(a[f"{p}_mass"]) > 0)))}
+    lo, hi = c["window"]
+    v = ak.to_numpy(ak.flatten(a[f"{p}_mass"][tm]))
+    out[f"{p}_mass_truth_matched"] = width(v[(v > lo) & (v < hi)])
+    if p == "bk":
+        km = ak.to_numpy(ak.flatten(a.kst_mass[a.bk_kst_slot][tm]))
+        out["kst_mass_truth_matched"] = width(km[(km > 0.6) & (km < 1.2)])
+    e = np.concatenate([ak.to_numpy(ak.flatten(a[x][tm])) for x in photons])
+    out["photon_E_median_GeV"] = float(np.median(e)) if len(e) else None
+    return out
+
+
 def summarise(path, c):
+    if c.get("light"):
+        return summarise_light(path, c)
     p = c["p"]
     t = uproot.open(path)["events"]
     cols = ["event_entry", f"{p}_truth_matched", f"{p}_mass", f"{p}_photon_index", f"{p}_photon_px",
@@ -81,11 +112,14 @@ def summarise(path, c):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="outputs/studies/delphes_setups_lb/compare_setups.json")
+    ap.add_argument("--modes", default="lb,mumu,kst,gg")
     args = ap.parse_args()
     res = {"note": __doc__.strip().splitlines()[0], "generated_events": N}
     for mode, c in MODES.items():
+        if mode not in args.modes.split(","):
+            continue
         r = {}
-        for s in SETUPS:
+        for s in c.get("setups", SETUPS):
             path = c["s0"] if s == "s0_original" else f"{c['root']}/{s}/chunk_0.root"
             try:
                 r[s] = {"input": path, **summarise(path, c)}
@@ -101,7 +135,7 @@ def main():
         rows = [k for k in next(v for v in r.values() if "missing" not in v) if k != "input"]
         for k in rows:
             vals = []
-            for s in SETUPS:
+            for s in r:
                 x = r[s].get(k) if "missing" not in r[s] else None
                 if isinstance(x, dict) and "eff" in x:
                     vals.append(f"{x['eff']:.3f}±{x['err']:.3f}")
@@ -112,7 +146,7 @@ def main():
                 else:
                     vals.append(f"{x:.4g}")
             print(f"  {k:34s} " + " | ".join(f"{v:>13s}" for v in vals))
-        print("  columns: " + " | ".join(SETUPS))
+        print("  columns: " + " | ".join(r))
 
 
 if __name__ == "__main__":

@@ -81,6 +81,31 @@ Mass widths are half of the central 68% interval of truth-matched candidates. Th
 - The Λ-width effects in steps 1–2 are not understood yet.
 - There is no Z→bb sample with the new setups, so background statements are not possible from these samples.
 
+## Addendum: B0→K*0γ and Bs→γγ (original, upstream IDEA, ALFA)
+
+**Samples:** B0→K*0γ (`Bd2KstGamma.dec`, seed 84101) and Bs→γγ (PHSP, seed 78501), 1000 events per setup. s0 is chunk 0 of the 100k production. Configs: `config/studies/delphes_setups_{kst,gg}.yaml`. Script: `compare_setups.py --modes kst,gg`. Frozen output: `docs/data/delphes_setups_compare_kst_gg_20261205.json`. These chains store no MC kinematics, so there are no photon or track resolution rows.
+
+| B0→K*0γ | s0 | s3 upstream IDEA | s4 ALFA |
+|---|---|---|---|
+| events with a candidate | 0.762 ± 0.013 | 0.710 ± 0.014 | 0.730 ± 0.014 |
+| events with a truth-matched candidate | 0.727 | 0.676 | 0.701 |
+| candidates per event | 1.66 | 1.64 | 1.92 |
+| m(Kπγ) width | 96 MeV | **32** | 43 |
+| m(Kπ) width (natural-width dominated) | 38 MeV | 40 | 41 |
+| median photon E | 15.8 GeV | 16.2 | 14.6 |
+
+| Bs→γγ | s0 | s3 upstream IDEA | s4 ALFA |
+|---|---|---|---|
+| events with a candidate | 0.860 ± 0.011 | 0.848 ± 0.011 | **0.945 ± 0.007** |
+| events with a truth-matched candidate | 0.839 | 0.839 | 0.910 |
+| candidates per event | 1.11 | 1.11 | 1.63 |
+| m(γγ) width | 127 MeV | **43** | 56 |
+
+**Observations**
+- The B peaks narrow by about 3× with upstream IDEA and by 2–2.3× with ALFA, against m(Bs) − m(B0) = 87 MeV. The twin separation and the limits in the calorimeter-design table were built on the old card, so they are conservative for the current upstream IDEA.
+- ALFA raises the γγ efficiency by +0.085 through the 0.2 GeV photon threshold, at the cost of 1.6 candidates per event. The background consequence, in particular merged π0, needs Z→bb and π0π0 samples with the new cards.
+- **Unexplained:** with upstream IDEA the K*0γ efficiency drops by 0.052 (2.7σ); with ALFA it is 0.73. Candidates are the K/π track pair or the vertex; to be checked with the cutflow.
+
 ## Proposed next steps (PI to decide)
 
 1. Treat "upstream IDEA (new Delphes)" as the likely new reference card. Re-run the photon-direction part of the calorimeter emulation against it: the design table's baseline changes from ~8 mrad to ~0.4 mrad.
