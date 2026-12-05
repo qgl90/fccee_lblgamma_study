@@ -18,6 +18,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import calo_designs  # noqa: E402
 import truth_pid  # noqa: E402
+import mva_features  # noqa: E402
 
 processList = {}
 analysisName = "bs2mumu_gamma_reco"
@@ -30,6 +31,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = Path(os.environ.get(
     "LB_RECO_CONFIG", REPO_ROOT / "config" / "bs_reco_v5.json"))
 CONFIG = json.loads(CONFIG_PATH.read_text())
+includePaths = includePaths + mva_features.includes(CONFIG)
 
 # Keep this positional mapping synchronized with
 # BsMuMuGammaBuilder::Config. A changed threshold requires a new output
@@ -200,6 +202,8 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
         # rejected once the fully selected Bs list is known. It reduces
         # downstream output/flattening, not fit CPU time.
         df = df.Filter("n_bs > 0", "at least one selected Bs candidate")
+    # MVA training features (off unless mva_features is set), after the candidate filter.
+    df = mva_features.attach(df, CONFIG, "bs")
     return df
 
 
@@ -215,4 +219,5 @@ class RDFanalysis:
                  if not f.startswith("input_")] +
                 _TRUTH +
                 [f"bs_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS] +
-                calo_designs.branches(CALO_DESIGNS, "bs") + truth_pid.branches(CONFIG, "bs"))
+                calo_designs.branches(CALO_DESIGNS, "bs") + truth_pid.branches(CONFIG, "bs") +
+                mva_features.branches(CONFIG, "bs"))

@@ -16,6 +16,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import calo_designs  # noqa: E402
 import truth_pid  # noqa: E402
+import mva_features  # noqa: E402
 
 processList = {}
 analysisName = "bkstgamma_reco"
@@ -27,6 +28,7 @@ includePaths = ["bs_candidate_builder.h", "bs_candidate_truth.h", "bkstgamma_can
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = Path(os.environ.get("LB_RECO_CONFIG", REPO_ROOT / "config" / "bkstgamma_reco_v5_calo_designs.json"))
 CONFIG = json.loads(CONFIG_PATH.read_text())
+includePaths = includePaths + mva_features.includes(CONFIG)
 
 # Keep this positional mapping synchronized with BKstGammaBuilder::Config.
 _KEYS = ("kaon_mass_gev", "pion_mass_gev", "kst_mass_gev", "kst_half_window_gev", "vertex_max_chi2",
@@ -88,6 +90,8 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
     df = truth_pid.attach(df, CONFIG, "bk")
     if filter_empty_candidates:
         df = df.Filter("n_bk > 0", "at least one selected B -> K* gamma candidate")
+    # MVA training features (off unless mva_features is set), after the candidate filter.
+    df = mva_features.attach(df, CONFIG, "bk")
     return df
 
 
@@ -98,4 +102,4 @@ class RDFanalysis:
 
     @staticmethod
     def output():
-        return ["event_entry"] + _COUNTS + _KST + _BK + _TRUTH + calo_designs.branches(CALO_DESIGNS, "bk") + truth_pid.branches(CONFIG, "bk")
+        return ["event_entry"] + _COUNTS + _KST + _BK + _TRUTH + calo_designs.branches(CALO_DESIGNS, "bk") + truth_pid.branches(CONFIG, "bk") + mva_features.branches(CONFIG, "bk")

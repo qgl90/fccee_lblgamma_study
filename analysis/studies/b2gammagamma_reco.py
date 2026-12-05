@@ -15,6 +15,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import calo_designs  # noqa: E402
+import mva_features  # noqa: E402
 
 processList = {}
 analysisName = "b2gammagamma_reco"
@@ -27,6 +28,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = Path(os.environ.get(
     "LB_RECO_CONFIG", REPO_ROOT / "config" / "b2gammagamma_reco_v5.json"))
 CONFIG = json.loads(CONFIG_PATH.read_text())
+includePaths = includePaths + mva_features.includes(CONFIG)
 
 GG_MASS_MIN = float(CONFIG["gammagamma_mass_min_gev"])
 GG_MASS_MAX = float(CONFIG["gammagamma_mass_max_gev"])
@@ -117,6 +119,8 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
     df = calo_designs.attach(df, CALO_DESIGNS, "emulate_gg", "gg")
     if filter_empty_candidates:
         df = df.Filter("n_gg > 0", "at least one diphoton candidate")
+    # MVA training features (off unless mva_features is set), after the candidate filter.
+    df = mva_features.attach(df, CONFIG, "gg")
     return df
 
 
@@ -129,4 +133,4 @@ class RDFanalysis:
     def output():
         return (["event_entry"] + _COUNTS + _GG + _TRUTH +
                 [f"gg_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS] +
-                calo_designs.branches(CALO_DESIGNS, "gg"))
+                calo_designs.branches(CALO_DESIGNS, "gg") + mva_features.branches(CONFIG, "gg"))
