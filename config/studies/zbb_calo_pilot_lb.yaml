@@ -1,0 +1,18 @@
+# 1k-event pilot on one central Zbb file: cost and output size of the
+# calorimeter-design Stage 1 (analysis_preselection_v5.py, lb_reco_v5_calo_designs.json) before the full Zbb campaign.
+study: zbb_calo_pilot_lb
+output_root: ${PWD}/outputs/studies/zbb_calo_pilot_lb
+task_root: ${PWD}/work/condor_tasks/zbb_calo_pilot_lb
+
+stage1:
+  module: analysis/studies/analysis_preselection_v5.py
+  reco_config: config/lb_reco_v5_calo_designs.json
+  ncpus: 4
+
+samples:
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root
+    files_per_chunk: 1
+    max_events: 1000

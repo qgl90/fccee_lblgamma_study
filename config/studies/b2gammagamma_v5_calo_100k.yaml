@@ -1,0 +1,85 @@
+# 100k per mode: calorimeter-design emulation on B(s) -> gamma gamma and
+# its pi0/eta backgrounds (merged pi0 faking a photon). Existing Bs -> gamma gamma
+# Stage 0 (the 100k design sample) plus seven new forced modes.
+study: b2gammagamma_v5_calo_100k
+output_root: ${PWD}/outputs/studies/b2gammagamma_v5_calo_100k
+task_root: ${PWD}/work/condor_tasks/b2gammagamma_v5_calo_100k
+
+generation:
+  signal_pdg: 511
+  signal_alias: B0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_b2gammagamma.py
+  reco_config: config/bd2gammagamma_reco_v5_calo_designs.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  bs2gammagamma:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks/*_IDEA_edm4hep.root
+    reco_config: config/b2gammagamma_reco_v5_calo_designs.json
+  bd2gammagamma:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bd2GammaGammaPHSP.dec
+    events_per_chunk: 1000
+    chunks: 100
+    seed_base: 82101
+  bd2pi0pi0:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2Pi0Pi0.dec
+    events_per_chunk: 1000
+    chunks: 100
+    seed_base: 82201
+  bs2pi0pi0:
+    type: forced
+    role: background
+    decay_file: evtgen/Bs2Pi0Pi0.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    reco_config: config/b2gammagamma_reco_v5_calo_designs.json
+    events_per_chunk: 1000
+    chunks: 100
+    seed_base: 82301
+  bd2pi0eta:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2Pi0Eta.dec
+    events_per_chunk: 1000
+    chunks: 100
+    seed_base: 82401
+  bs2pi0eta:
+    type: forced
+    role: background
+    decay_file: evtgen/Bs2Pi0Eta.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    reco_config: config/b2gammagamma_reco_v5_calo_designs.json
+    events_per_chunk: 1000
+    chunks: 100
+    seed_base: 82501
+  bd2etaeta:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2EtaEta.dec
+    events_per_chunk: 1000
+    chunks: 100
+    seed_base: 82601
+  bs2etaeta:
+    type: forced
+    role: background
+    decay_file: evtgen/Bs2EtaEta.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    reco_config: config/b2gammagamma_reco_v5_calo_designs.json
+    events_per_chunk: 1000
+    chunks: 100
+    seed_base: 82701
