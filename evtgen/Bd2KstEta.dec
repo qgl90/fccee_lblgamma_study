@@ -1,0 +1,25 @@
+# FCC-ee B0 -> K*0 eta forced decay file: background to B -> K*0 gamma (one eta photon taken, or a merged
+# eta). K*0 -> K+ pi- and eta -> gamma gamma forced (normalise with B(B0 -> K*0 eta) x 2/3 x B(eta -> gamma gamma)).
+# SVS. Both charge conjugates.
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+Alias MyKst K*0
+Alias MyantiKst anti-K*0
+ChargeConj MyKst MyantiKst
+Alias eta_GG eta
+ChargeConj eta_GG eta_GG
+
+Decay B0_SIGNAL
+  1.000 MyKst eta_GG SVS;
+Enddecay
+CDecay aB0_SIGNAL
+Decay MyKst
+  1.000 K+ pi- VSS;
+Enddecay
+CDecay MyantiKst
+Decay eta_GG
+  1.000 gamma gamma PHSP;
+Enddecay
+
+End

@@ -1,0 +1,25 @@
+# FCC-ee B0 -> K*0 pi0 forced decay file: peaking background to B -> K*0 gamma when the pi0 is merged
+# in the ECAL and taken as the photon. K*0 -> K+ pi- and pi0 -> gamma gamma forced (normalise with
+# B(B0 -> K*0 pi0) x 2/3 x B(pi0 -> gamma gamma)). Spin 0 -> vector + scalar: SVS. Both charge conjugates.
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+Alias MyKst K*0
+Alias MyantiKst anti-K*0
+ChargeConj MyKst MyantiKst
+Alias pi0_GG pi0
+ChargeConj pi0_GG pi0_GG
+
+Decay B0_SIGNAL
+  1.000 MyKst pi0_GG SVS;
+Enddecay
+CDecay aB0_SIGNAL
+Decay MyKst
+  1.000 K+ pi- VSS;
+Enddecay
+CDecay MyantiKst
+Decay pi0_GG
+  1.000 gamma gamma PHSP;
+Enddecay
+
+End

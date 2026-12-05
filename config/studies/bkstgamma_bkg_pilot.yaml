@@ -1,0 +1,51 @@
+# 1k-event pilots of the K*0 gamma peaking backgrounds through the K* gamma chain with the calorimeter
+# designs and the perfect-PID flag (pid_ok per candidate): B0 -> K*0 pi0, B0 -> K*0 eta, Bs -> phi gamma,
+# B0 -> rho0 gamma. Outputs on EOS (outputs/studies/bkstgamma_bkg_pilot is a symlink).
+study: bkstgamma_bkg_pilot
+output_root: ${PWD}/outputs/studies/bkstgamma_bkg_pilot
+task_root: ${PWD}/work/condor_tasks/bkstgamma_bkg_pilot
+
+generation:
+  signal_pdg: 511
+  signal_alias: B0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_bkstgamma.py
+  reco_config: config/bkstgamma_reco_v5_calo_designs_pid.json
+  ncpus: 4
+
+samples:
+  bd2kstpi0:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2KstPi0.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 83101
+  bd2ksteta:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2KstEta.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 83201
+  bs2phigamma:
+    type: forced
+    role: background
+    decay_file: evtgen/Bs2PhiGamma.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 83301
+  bd2rho0gamma:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2Rho0Gamma.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 83401

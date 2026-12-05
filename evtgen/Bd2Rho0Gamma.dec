@@ -1,0 +1,18 @@
+# FCC-ee B0 -> rho0 gamma forced decay file: background to B -> K*0 gamma when a pion from rho0 -> pi+ pi-
+# is taken as a kaon (no hadron PID in IDEA Delphes; removed by the perfect-PID scenario).
+# rho0 -> pi+ pi- forced (normalise with B(B0 -> rho0 gamma) x B(rho0 -> pi+ pi-) ~ 1). HELAMP 1 0 1 0; VSS.
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+Alias MyRho rho0
+ChargeConj MyRho MyRho
+
+Decay B0_SIGNAL
+  1.000 MyRho gamma HELAMP 1.0 0.0 1.0 0.0;
+Enddecay
+CDecay aB0_SIGNAL
+Decay MyRho
+  1.000 pi+ pi- VSS;
+Enddecay
+
+End
