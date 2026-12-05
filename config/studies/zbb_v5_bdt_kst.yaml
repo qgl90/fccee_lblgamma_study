@@ -1,0 +1,29 @@
+# Remaining central Zbb files (chunks 440-4397) for B -> K*0 gamma with a soft BDT storage cut in the Stage 1 job
+# (score > 0.05; PI choice 2026-12-05). Model: preliminary K* gamma BDT trained on sig_v5_mva_kst + Zbb slice
+# chunks <= 40 (studies/mva/train_mode_bdt.py), frozen in /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_bdt_kst/model: test signal efficiency 99.98%, Zbb 0.30%.
+# A later model must be applied only to events kept here (re-scoring offline is valid above this cut).
+# Central Z->bb background campaign, Stage 1 for B->K*0 gamma (designs, PID flag, MVA features).
+# All 4,398 winter2023 IDEA Zbb files, one file per job. Outputs go only to EOS lbdt3 (xrdcp at job end);
+# the Condor bookkeeping (task_root: logs, status) stays on AFS as lxplus requires and is archived to EOS after.
+study: zbb_v5_bdt_kst
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_bdt_kst
+task_root: ${PWD}/work/condor_tasks/zbb_v5_bdt_kst
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  module: analysis/studies/analysis_preselection_bkstgamma.py
+  reco_config: config/bkstgamma_reco_v5_mva.json
+  ncpus: 4
+  flavour: workday
+  bdt_filter: {kind: mode, cut: 0.05, model_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_bdt_kst/model}
+
+samples:
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_*.root
+    files_per_chunk: 1
+    first_chunk: 440
