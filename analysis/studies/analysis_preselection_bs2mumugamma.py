@@ -30,7 +30,7 @@ batch.CONFIG_PATH = BS_CONFIG
 
 batch._RDFanalysis = _bs_RDFanalysis
 batch.include_paths = ["bs_candidate_builder.h", "bs_candidate_truth.h",
-                       "photon_smearing.h", "calo_emulation.h"]
+                       "photon_smearing.h", "calo_emulation.h", "truth_pid.h"]
 # FCCAnalyses' initializer reads custom headers from the top-level analysis
 # module, not from the delegated batch module.
 include_paths = batch.include_paths

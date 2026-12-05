@@ -15,13 +15,14 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import calo_designs  # noqa: E402
+import truth_pid  # noqa: E402
 
 processList = {}
 analysisName = "bkstgamma_reco"
 outputDir = os.environ.get("LB_STAGE1_OUTPUT_DIR", "outputs/analysis/studies")
 nCPUS = 4
 includePaths = ["bs_candidate_builder.h", "bs_candidate_truth.h", "bkstgamma_candidate_builder.h",
-                "bkstgamma_candidate_truth.h", "photon_smearing.h", "calo_emulation.h", "calo_emulation_kpi.h"]
+                "bkstgamma_candidate_truth.h", "photon_smearing.h", "calo_emulation.h", "calo_emulation_kpi.h", "truth_pid.h"]
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = Path(os.environ.get("LB_RECO_CONFIG", REPO_ROOT / "config" / "bkstgamma_reco_v5_calo_designs.json"))
@@ -84,6 +85,7 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
     for name in _TRUTH:
         df = df.Define(name, "candidate_truth." + name)
     df = calo_designs.attach(df, CALO_DESIGNS, "emulate_kpi", "bk")
+    df = truth_pid.attach(df, CONFIG, "bk")
     if filter_empty_candidates:
         df = df.Filter("n_bk > 0", "at least one selected B -> K* gamma candidate")
     return df
@@ -96,4 +98,4 @@ class RDFanalysis:
 
     @staticmethod
     def output():
-        return ["event_entry"] + _COUNTS + _KST + _BK + _TRUTH + calo_designs.branches(CALO_DESIGNS, "bk")
+        return ["event_entry"] + _COUNTS + _KST + _BK + _TRUTH + calo_designs.branches(CALO_DESIGNS, "bk") + truth_pid.branches(CONFIG, "bk")

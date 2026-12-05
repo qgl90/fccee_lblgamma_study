@@ -17,13 +17,14 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import calo_designs  # noqa: E402
+import truth_pid  # noqa: E402
 
 processList = {}
 analysisName = "bs2mumu_gamma_reco"
 outputDir = os.environ.get("LB_STAGE1_OUTPUT_DIR", "outputs/analysis/studies")
 nCPUS = 4
 includePaths = ["bs_candidate_builder.h", "bs_candidate_truth.h",
-                "photon_smearing.h", "calo_emulation.h"]
+                "photon_smearing.h", "calo_emulation.h", "truth_pid.h"]
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = Path(os.environ.get(
@@ -193,6 +194,7 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
             f"{sc.get('stochastic', -1.)!r}, {sc.get('constant', -1.)!r}, "
             f"{sc.get('electronics', -1.)!r}, {sc.get('angular', -1.)!r})")
     df = calo_designs.attach(df, CALO_DESIGNS, "emulate_mumu", "bs")
+    df = truth_pid.attach(df, CONFIG, "bs")
     if filter_empty_candidates:
         # After candidate construction on purpose: an event can only be
         # rejected once the fully selected Bs list is known. It reduces
@@ -213,4 +215,4 @@ class RDFanalysis:
                  if not f.startswith("input_")] +
                 _TRUTH +
                 [f"bs_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS] +
-                calo_designs.branches(CALO_DESIGNS, "bs"))
+                calo_designs.branches(CALO_DESIGNS, "bs") + truth_pid.branches(CONFIG, "bs"))

@@ -1,0 +1,26 @@
+# 1k-event check of the perfect-charged-PID flag (truth_pid.h): per-candidate pid_ok, no Stage-1 selection on it.
+study: pid_pilot_kst
+output_root: ${PWD}/outputs/studies/pid_pilot_kst
+task_root: ${PWD}/work/condor_tasks/pid_pilot_kst
+
+stage1:
+  module: analysis/studies/analysis_preselection_bkstgamma.py
+  reco_config: config/bkstgamma_reco_v5_calo_designs_pid.json
+  ncpus: 4
+
+samples:
+  bd2kstgamma:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/bkstgamma_v5_calo_pilot/stage0/bd2kstgamma/chunks/bd2kstgamma_nev1000_chunk0_IDEA_edm4hep.root
+  bs2kstgamma:
+    type: edm4hep
+    role: signal
+    reco_config: config/bs2kstgamma_reco_v5_calo_designs_pid.json
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/bkstgamma_v5_calo_pilot/stage0/bs2kstgamma/chunks/bs2kstgamma_nev1000_chunk0_IDEA_edm4hep.root
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root
+    files_per_chunk: 1
+    max_events: 1000
