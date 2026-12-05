@@ -132,7 +132,12 @@ Per setup, 1000 generated events. The truth acceptance is computed from Stage 0 
 - Bs→μμγ uses the same cut but its muons are harder; its efficiency does not drop.
 - ALFA loses more tracks at the truth step (low-momentum and forward π: 49 lost against 19). It makes this up on the photon side, so its final efficiency ends up between the other two.
 
-**Implication:** the flight-significance cut, tuned on the old card, costs 7% of K*0γ efficiency with upstream IDEA. Re-tune it (or replace it by the BDT inputs) when moving to the new card.
+**Implication:** a displacement requirement from the PV stays: the signal comes from a B (about 2 mm flight), and the requirement removes prompt K/π combinations from the primary vertex. Those combinations have a significance distribution roughly independent of the resolution, so a cut at 3 keeps about the same prompt rejection on every card. The signal significance, by contrast, scales as 1/σ. The 7% loss with upstream IDEA is therefore mostly the physical cost of its worse vertexing at fixed background rejection, not a tuning artefact.
+
+**Plan (PI agreed 2026-12-05):**
+1. Keep a loose displacement preselection in Stage 1: flight significance ≥ 2–3, or a K/π d0-significance minimum.
+2. Let the BDT use the flight distance and significance, the track d0 significances and the pointing as continuous inputs (already in `config/mode_bdt_features.json`).
+3. Choose the preselection threshold against background at fixed Zbb rejection: on the old card with the Zbb training slice; for upstream IDEA and ALFA only once a Zbb sample with those cards exists.
 
 ## Proposed next steps (PI to decide)
 

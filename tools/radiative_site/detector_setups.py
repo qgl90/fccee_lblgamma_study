@@ -109,6 +109,9 @@ def page_html(h, repo):
                 "The K<sup>*0</sup>&gamma; efficiency drop with upstream IDEA (0.76&rarr;0.71) is entirely the flight-significance &ge; 3 cut: "
                 "up to that step the three setups agree within 9 events; the K<sup>*0</sup> flight uncertainty is 53 &mu;m (original), "
                 "79 &mu;m (upstream IDEA), 63 &mu;m (ALFA) for the same flight distance (soft K/&pi;, new vertex-detector geometry). "
+                "The displacement requirement stays (the signal comes from a B; it removes prompt K&pi; pairs, whose significance does not depend on the resolution): "
+                "the loss is the cost of the worse vertexing at fixed background rejection. The threshold will be chosen against Z&rarr;b&#772;b, "
+                "with the BDT using the displacement variables as continuous inputs. "
                 "Cutflow: <code>docs/data/kst_cutflow_setups_20261205.json</code>.</li>"
                 "<li><b>Emulation closure</b>: the ALFA row of the calorimeter emulation (<code>config/calo_designs_v2.json</code>) gives a 47 MeV "
                 "&Lambda;<sub>b</sub> width against 44 MeV in the full ALFA Delphes (photon side only; the tracker loss is not emulated).</li></ul>")
