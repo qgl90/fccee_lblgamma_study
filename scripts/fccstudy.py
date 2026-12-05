@@ -180,12 +180,20 @@ class Study:
     def stage2_jobs(self, names):
         for name in names:
             s = self.samples[name]
-            for chunk, _ in self.stage1_inputs(name):
+            for chunk, files in self.stage1_inputs(name):
                 out = self.stage2_output(name, chunk)
-                yield {"id": f"{name}_chunk{chunk}",
+                job = {"id": f"{name}_chunk{chunk}",
                        "args": [name, s["stage2_label"], str(self.stage1_output(name, chunk)), str(out)],
                        "outputs": [str(out), str(out) + ".stage2.json"],
                        "meta": {"sample": name, "chunk": chunk}}
+                # Re-processing of a trained sample: key the BDT train/validation/test split
+                # on the production Stage-1 path of the same Stage-0 file, so held-out events
+                # stay held out (split key = sample label, Stage-1 path, Stage-1 row).
+                if s.get("split_source_root") and len(files) == 1:
+                    stem = Path(files[0]).name[:-len(".root")]
+                    job["env"] = {"V5_STAGE2_SPLIT_SOURCE":
+                                  str(Path(os.path.expandvars(s["split_source_root"])) / stem / "chunk_0.root")}
+                yield job
 
     # ---------------- tasks ----------------
     def task(self, stage, names):

@@ -39,7 +39,7 @@ fetch "$model_dir/training_summary.json" "$work/training_summary.json"
 # Keep the submitting shell's Key4hep Python environment out of the ROOT 6.36 job.
 env -u PYTHONPATH -u PYTHONHOME -u ROOTSYS -u LD_LIBRARY_PATH -u KEY4HEP_STACK \
   "$repo/myenv/run" python -u "$repo/studies/reconstruction/stage2_v5_filter.py" \
-  --input "$work/stage1.root" --source-file "$input" --sample "$label" \
+  --input "$work/stage1.root" --source-file "${V5_STAGE2_SPLIT_SOURCE:-$input}" --sample "$label" \
   --model "$work/v5_weighted_bdt_rbdt.root" \
   --features-json "$repo/studies/reconstruction/v5_bdt_feature_schema.json.in" \
   --training-summary "$work/training_summary.json" \
