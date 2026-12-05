@@ -27,6 +27,7 @@ analysis/studies folder
 """
 
 import json
+import zlib
 import math
 import os
 from pathlib import Path
@@ -45,7 +46,7 @@ nCPUS = 4
 includePaths = ["lb_event_selection.h", "lb_candidate_builder.h",
                 "lb_candidate_truth.h", "lb_candidate_observables.h",
                 "photon_pointing_v4.h", "flavour_tagging_v5.h",
-                "photon_smearing.h"]
+                "photon_smearing.h", "calo_emulation.h"]
 CONFIG_PATH = Path(os.environ.get("LB_RECO_CONFIG",Path(__file__).resolve().parents[2] / "config" / "lb_reco.json"))
 CONFIG = json.loads(CONFIG_PATH.read_text())
 # Keep this positional mapping synchronized with LbCandidateBuilder::Config.
@@ -127,15 +128,55 @@ def attach_smearing(df):
     return df
 
 
+# Calorimeter-design emulation (calo_emulation.h): per design, the candidate
+# neutral is rebuilt from all its MC links, with pi0/eta photon merging
+# decided by the design's cell size. Empty by default (nominal chain unchanged).
+CALO_DESIGNS = CONFIG.get("calo_designs", [])
+_MERGE_MODES = {"tower": 0, "distance": 1}
+for _d in CALO_DESIGNS:
+    if not isinstance(_d.get("name"), str) or not _d["name"].replace("_", "").isalnum():
+        raise ValueError(f"Invalid calo design name: {_d}")
+    if _d.get("merge_mode", "tower") not in _MERGE_MODES:
+        raise ValueError(f"merge_mode must be tower or distance: {_d}")
+_CALO_FIELDS = (("mass", "lb_mass_calo"), ("neutral_energy", "lb_gamma_e_calo"),
+                ("n_merged", "lb_gamma_nmerged_calo"), ("veto_mass", "lb_gamma_vetomass_calo"))
+
+
+def attach_calo(df):
+    if not CALO_DESIGNS:
+        return df
+    if "MCDaughters" not in [str(c) for c in df.GetColumnNames()]:
+        df = df.Alias("MCDaughters", "Particle#1.index")
+    for d in CALO_DESIGNS:
+        tag = zlib.crc32(d["name"].encode())
+        df = df.Define(
+            f"calo_{d['name']}",
+            "FCCAnalyses::CaloEmulation::emulate_lb(candidates, "
+            "ReconstructedParticles.size(), Particle, AssocReco, AssocMC, MCParents, "
+            f"MCDaughters, event_entry, {d.get('stochastic', 0.03)!r}, "
+            f"{d.get('constant', 0.005)!r}, {d.get('electronics', 0.002)!r}, "
+            f"{d.get('angular', -1.)!r}, {_MERGE_MODES[d.get('merge_mode', 'tower')]}, "
+            f"{float(d.get('merge_size', 0.02))!r}, {float(d.get('threshold_gev', 2.0))!r}, "
+            f"{tag}ULL)")
+        for field, branch in _CALO_FIELDS:
+            df = df.Define(f"{branch}_{d['name']}", f"calo_{d['name']}.{field}")
+    return df
+
+
+def calo_branches():
+    return [f"{branch}_{d['name']}" for d in CALO_DESIGNS for _, branch in _CALO_FIELDS]
+
+
 class RDFanalysis:
     @staticmethod
     def analysers(df):
         df = build_dataframe(df, CPP_CONFIG, with_vertices=True,
                              filter_min_photons=1,
                              filter_empty_candidates=True)
-        return attach_smearing(attach_observables(df))
+        return attach_calo(attach_smearing(attach_observables(df)))
 
     @staticmethod
     def output():
         return (Baseline.output() + _INPUT + list(OBS_BRANCHES) +
-                [f"lb_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS])
+                [f"lb_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS] +
+                calo_branches())

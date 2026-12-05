@@ -1,0 +1,29 @@
+# 1k-event pilot of the calorimeter-design emulation (calo_emulation.h) on the
+# v5 Lambda_b chain: Stage 1 v5 with config/lb_reco_v5_calo_designs.json on
+# the first 1,000 events of chunk 0 of each existing forced Stage 0 sample.
+study: lbgamma_v5_calo_pilot
+output_root: ${PWD}/outputs/studies/lbgamma_v5_calo_pilot
+task_root: ${PWD}/work/condor_tasks/lbgamma_v5_calo_pilot
+
+stage1:
+  module: analysis/studies/analysis_preselection_v5.py
+  reco_config: config/lb_reco_v5_calo_designs.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  signal_physics:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaGammaPhysics_nev1000000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+  lambda_pi0:
+    type: edm4hep
+    role: feeddown
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaPi0Physics_nev1000000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+  lambda_eta:
+    type: edm4hep
+    role: feeddown
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaEtaPhysics_nev1000000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
