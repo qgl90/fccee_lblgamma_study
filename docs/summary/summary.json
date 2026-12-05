@@ -60,12 +60,16 @@
    "area": "Backgrounds",
    "title": "γγ: Z→bb fakes by π0 topology per calorimeter design",
    "status": "run",
-   "updated": "2026-12-05",
+   "updated": "2026-12-06",
    "page": "mva.html",
    "bullets": [
-    "In progress: merged / lost-partner / resolved (vetoable) π0 per design, from the emulation rules on the BDT survivors"
+    "Z→bb candidates with γγ BDT > 0.4 in 4.9–5.7 GeV, 2.1×10⁸ Z→bb events (slice test split + 2,035 soft-cut files): ~4,200 per design",
+    "Fake photons: 55% are one photon of an asymmetric π0 whose partner is below the 2 GeV threshold (no veto possible), 14% resolved (vetoable), only 0–0.2% merged π0/η, 30% are not photons in the MC",
+    "Almost identical for all designs: with a common 2 GeV threshold the lever is the threshold for the veto partner, not the cell size; partner-threshold scan (0.2/0.5/1 GeV) next",
+    "Caveats: score from Delphes IDEA photons (mass per design); shows what survives the BDT, not the raw Z→bb mix"
    ],
    "sources": [
+    "docs/data/gg_design_breakdown_cut0p4_20261206.json",
     "studies/mva/gg_design_breakdown.py"
    ]
   },

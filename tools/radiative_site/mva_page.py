@@ -110,6 +110,20 @@ def page_html(h, repo):
                'see <a href="lb2lgamma.html">&Lambda;<sub>b</sub> page</a>) unchanged, with the v5 storage cut score &gt; 0.4 in the Stage 1 job: '
                "on the first Zbb file 3 of 368 candidates pass. The v5 model was trained on parts of these central files, so the rescored "
                "events carry split &minus;1; their v5 train/test membership is recovered from the v5 Stage 2 outputs before any yield.</p>")
+    gd = json.loads((Path(repo) / "docs/data/gg_design_breakdown_cut0p4_20261206.json").read_text())
+    cls = ["lost partner", "resolved (vetoable)", "merged", "no MC photon", "direct photons"]
+    rows = "".join(f"<tr><td>{dn}</td><td>{v['candidates']:,}</td>" + "".join(
+        f"<td>{100 * v['classes'].get(c, 0) / max(1, v['candidates']):.1f}</td>" for c in cls) + "</tr>" for dn, v in gd["designs"].items())
+    ggd = block("&gamma;&gamma;: Z&rarr;b&#772;b survivors by &pi;<sup>0</sup> topology per design",
+                f"<p>Candidates with &gamma;&gamma; BDT score &gt; {gd['cut']} and emulated m(&gamma;&gamma;) in {gd['window_gev'][0]}&ndash;{gd['window_gev'][1]} GeV; "
+                f"{gd['effective_zbb_events']:.2g} effective Z&rarr;b&#772;b events (slice test split + soft-cut files). "
+                "Per candidate photon, the MC photon(s) are read back and the &pi;<sup>0</sup>/&eta; sibling classified with the emulation rules "
+                "(<code>studies/mva/gg_design_breakdown.py</code>). Fractions in %.</p>"
+                "<table><tr><th>design</th><th>candidates</th><th>lost partner (&lt; 2 GeV)</th><th>resolved (vetoable)</th>"
+                "<th>merged &pi;<sup>0</sup>/&eta;</th><th>not a photon in MC</th><th>direct photons</th></tr>" + rows + "</table>"
+                "<p>The surviving fakes are asymmetric &pi;<sup>0</sup> decays whose soft partner is below the common 2 GeV threshold, plus "
+                "non-photon deposits; merged &pi;<sup>0</sup> are rare after the BDT. The design lever is the veto-partner threshold "
+                "(scan to follow). The score uses Delphes IDEA photons; only the mass is per design.</p>")
     lim = block("Assumptions and limitations", "<ul><li>&mu;&mu;&gamma;: only ~20 Zbb candidates per file survive Stage 1; the preliminary model "
                 "is overfit (train AUC 1.0) and tight-cut Zbb efficiencies rest on a few dozen candidates. All Zbb files are kept unfiltered for the final training.</li>"
                 "<li>After tight cuts the surviving Zbb candidates move to low mass (partially reconstructed b-hadron decays); statistics are small.</li>"
@@ -125,4 +139,4 @@ def page_html(h, repo):
                 "frozen: docs/data/mode_bdt_{mumu,kst,gg}_20261205.json</pre>")
     st = block("Status", "<p>&gamma;&gamma; final; &mu;&mu;&gamma; trained on the full slice (retrain on all files when they are processed); K<sup>*0</sup>&gamma; to be retrained on the complete slice; then a mixed-flavour "
                "training, working points by expected S/&radic;(S+B), and the K<sup>*0</sup>&gamma; displacement-preselection scan.</p>")
-    return page("mva.html", "Per-mode BDTs and the soft-cut background campaigns", q + inp + meth + var + perf + lb + lim + rep + st)
+    return page("mva.html", "Per-mode BDTs and the soft-cut background campaigns", q + inp + meth + var + perf + ggd + lb + lim + rep + st)
