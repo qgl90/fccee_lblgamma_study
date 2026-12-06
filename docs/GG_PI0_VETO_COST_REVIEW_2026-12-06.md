@@ -104,3 +104,55 @@ the granularity, which separate resolved from unresolved π0.
 - Fix the angular resolution per design, energy-dependent (the ALFA-card form already exists in
   `calo_emulation.h`), and add noise fake clusters.
 - Then adopt the veto as a named scenario and re-optimise the BDT cut with it.
+
+## Exploratory: energy-dependent angular term (PI 2026-12-06)
+
+These are exploratory ECAL models (truth-level emulation); full simulation may be needed. The
+sections above are unchanged.
+
+**Model.** σθ = √(a²/E + b²/E² + c²) mrad replaces the constant angular term:
+- idea_crystal: upstream IDEA card, a/b/c = 0.78 / 0.68 / 0.07;
+- grainita: ALFA card, 0.80 / 0.52 / 0.15 (Delphes PR #226 cards, barrel θ);
+- every design except idea_delphes is also scanned with a = 0.8, 2, 4 mrad;
+- idea_delphes keeps its tower model. Noise 2 MeV.
+- Output: `docs/data/gg_pi0_veto_designs_angular_20261206.json`.
+
+**π0 veto at t = 0.2 GeV, signal lost (mean of B0 and Bs):**
+- idea_crystal with the card term: 1.5% (15 MeV window). It was 10.6% with the constant 7.5 mrad.
+- best a0.8: 1.1%; allegro a0.8: 3.5%; grainita ALFA: 3.9%; cld a0.8: 5.6%.
+- The Z→bb removal stays 65–69% for all designs.
+- With an angular term near 1 mrad/√E, the energy resolution takes over (CLD 17%/√E is the most expensive).
+
+## Exploratory: cluster-based photon candidates with a π0/η mask (prototype)
+
+**PI concept.** Every ECAL cluster is a photon candidate a priori, unless it is masked as a member of a
+resolved π0/η pair. A merged π0 cluster is a photon candidate.
+
+**PI choices.**
+- Offline prototype first.
+- Neutral hadrons with the card fractions. That means K0L at 30%: K0S and Λ are decayed by the
+  generator, and neutrons have no ECAL fraction in the card.
+- Mask by exclusive best pairs.
+
+**Prototype** (`studies/mva/gg_cluster_builder.py`, output `docs/data/gg_cluster_builder_proto_20261206.json`):
+- **Events:** 1,000 per sample (bd2gammagamma chunk 0, bs2gammagamma chunk 0, central Z→bb file `events_000083138`).
+- **No BDT.**
+- **Rules:** same pair rules as the Stage 1 builder (4.0–6.5 GeV, same thrust hemisphere).
+- **Windows:** from the angular scan.
+
+**Result** (signal efficiency = events with a truth-matched candidate in 4.9–5.7 GeV):
+- **Baseline:** the Delphes Photon builder gives 84.6% (B0) and 82.7% (Bs). The emulated clusters
+  without a mask give 85–87%, with CLD at 82–84%.
+- **Mask π0 0.2 + η 1.0 GeV, signal cost:** 1.5 / 1.6% for idea_crystal (card) and 1.4 / 1.9% for best,
+  against 3.7–7.2% for the others.
+- **Z→bb:** the mask removes about 2.2 clusters above 2 GeV per event. But only 11 Z→bb candidates fall
+  in the window in 1,000 events, so the background reduction is not measured.
+
+**Limitations.**
+- Truth-level clusters: no hadronic or electron shower overlaps, conversions or cluster splitting.
+- No photon isolation and no BDT.
+- 1,000 events (the development rule).
+
+**Proposed next step (PI decision).**
+- A larger offline Z→bb run (20k–100k events) to measure the background reduction per design.
+- Then port to Stage 1 as a named builder, with isolation on clusters and the BDT retrained.

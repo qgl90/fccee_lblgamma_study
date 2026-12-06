@@ -230,6 +230,53 @@ def page_html(h, repo):
                 + "<p>Source: <code>docs/data/gg_pi0_veto_designs_20261206.json</code> (<code>studies/mva/gg_pi0_veto_designs.py</code>).</p>"
                 + "<p>Source: <code>docs/data/gg_pi0_followups_20261206.json</code> (<code>studies/mva/gg_pi0_records.py</code> &rarr; "
                 "<code>gg_pi0_followups.py</code>). The score uses Delphes IDEA photons; only the mass and the merge rule are per design.</p>")
+    va = json.loads((Path(repo) / "docs/data/gg_pi0_veto_designs_angular_20261206.json").read_text())["configs"]
+    arows = "".join(f"<tr><td>{r['design']}</td><td>{r['variant']}</td>"
+                    f"<td>{1000 * (r['windows_gev']['pi0'][1] - r['windows_gev']['pi0'][0]):.0f}</td>"
+                    + "".join(f"<td>{_sl(r, t):.1f} / {100 * r['pi0_veto'][t]['zbb_removed']:.0f}</td>" for t in ("0.1", "0.2", "0.5"))
+                    + "</tr>" for r in va.values())
+    pc = json.loads((Path(repo) / "docs/data/gg_cluster_builder_proto_20261206.json").read_text())
+    pres = pc["samples"]
+    mnames = [m[0] for m in pc["masks"]]
+    def _eff(smp, lab, m):
+        n = pres[smp]["results"][lab][m].get("events_with_signal_window", 0)
+        return n / pres[smp]["results"][lab][m]["events"]
+    prow = ""
+    for lab in pc["windows"]:
+        prow += f"<tr><td>{lab}</td>" + "".join(
+            f"<td>{100 * (_eff('bd2gammagamma', lab, m) + _eff('bs2gammagamma', lab, m)) / 2:.1f} / {pres['zbb']['results'][lab][m].get('cand_window', 0)}</td>"
+            for m in mnames) + "</tr>"
+    d0 = pres["bd2gammagamma"]["results"]["delphes_photons"]["none"]; s0 = pres["bs2gammagamma"]["results"]["delphes_photons"]["none"]
+    z0 = pres["zbb"]["results"]["delphes_photons"]["none"]
+    ggx = block("&gamma;&gamma;: exploratory ECAL studies (truth-level emulation; full simulation may be needed)",
+                "<p>These two studies are exploratory. The sections above are unchanged and keep their frozen inputs.</p>"
+                "<h3>Energy-dependent angular term (PI 2026-12-06)</h3><p>The constant angular terms of "
+                "<code>calo_designs_v1.json</code> are replaced by &sigma;<sub>&theta;</sub> = &radic;(a&sup2;/E + b&sup2;/E&sup2; + c&sup2;) mrad. "
+                "Card values: upstream IDEA (0.78, 0.68, 0.07) for idea_crystal and ALFA (0.80, 0.52, 0.15) for GRAiNITA (Delphes PR #226 cards). "
+                "The other designs are scanned with a = 0.8, 2 and 4 mrad (b = 0.6, 1, 2; c = 0.1, 0.3, 0.5). idea_delphes keeps its tower "
+                "model (closure). Noise 2 MeV. Entries: &pi;<sup>0</sup> veto signal lost (mean B<sup>0</sup>, B<sub>s</sub>) / Z&rarr;b&#772;b removed, in %.</p>"
+                "<table><tr><th>design</th><th>angular term</th><th>&pi;<sup>0</sup> window width [MeV]</th><th>t = 0.1</th><th>t = 0.2</th><th>t = 0.5</th></tr>"
+                + arows + "</table>"
+                "<p>With the card angular term the IDEA crystal ECAL goes from the most expensive design (10.6% at 0.2 GeV with a constant 7.5 mrad) "
+                "to one of the cheapest (1.5%, a 15 MeV window). With an angular term near 1 mrad/&radic;E the energy resolution takes over: "
+                "CLD (17%/&radic;E) stays highest at ~6%. The Z&rarr;b&#772;b rejection stays design-independent.</p>"
+                + img("plots/mva/gg_pi0_veto_designs_angular.png", "Signal cost and pi0 window width per design and angular term")
+                + "<p>Source: <code>docs/data/gg_pi0_veto_designs_angular_20261206.json</code> (<code>gg_pi0_veto_designs.py --scan angular</code>).</p>"
+                "<h3>Cluster-based photon candidates with a &pi;<sup>0</sup>/&eta; mask (prototype, 1,000 events per sample)</h3>"
+                "<p>PI concept: every ECAL cluster is a photon candidate unless masked as a member of a resolved &pi;<sup>0</sup>/&eta; pair; "
+                "a merged &pi;<sup>0</sup> cluster stays a photon candidate. Deposits are the final-state MC photons plus K0L at 30% of their "
+                "energy (card fraction; K0S and &Lambda; are decayed by the generator, and neutrons have no ECAL fraction in the card). "
+                "Clusters are built per design (angular term from the card, else a = 2). Mask: exclusive best pairs by |m &minus; m<sub>&pi;0</sub>|, "
+                "then &eta;, each cluster used once. Photons: unmasked clusters above 2 GeV. Pairs: 4.0&ndash;6.5 GeV, same thrust hemisphere. "
+                "No BDT. Entries: signal efficiency (events with a truth-matched candidate in 4.9&ndash;5.7 GeV, mean B<sup>0</sup>/B<sub>s</sub>, in %) / "
+                "Z&rarr;b&#772;b candidates in the window, out of 1,000 events each.</p>"
+                "<table><tr><th>configuration</th>" + "".join(f"<th>mask: {m}</th>" for m in mnames) + "</tr>" + prow + "</table>"
+                f"<p>Delphes Photon builder on the same events: {100 * (d0['events_with_signal_window'] + s0['events_with_signal_window']) / 2000:.1f}% / "
+                f"{z0['cand_window']} Z&rarr;b&#772;b. Without a mask the emulated clusters give 85.2&ndash;86.9% (CLD 81.9&ndash;83.6%: its 17%/&radic;E moves signal out of the window) against 83.7%. "
+                "The mask removes about 2.2 clusters above 2 GeV per Z&rarr;b&#772;b event. The signal cost of the &pi;<sup>0</sup> 0.2 + &eta; 1.0 GeV mask "
+                "before any BDT is 1.4&ndash;1.9% for idea_crystal and best, 3.7&ndash;7.2% for the others. "
+                "With 11 Z&rarr;b&#772;b candidates in 1,000 events, the background reduction is not measured yet (more events need PI approval).</p>"
+                "<p>Source: <code>docs/data/gg_cluster_builder_proto_20261206.json</code> (<code>studies/mva/gg_cluster_builder.py</code>).</p>")
     lim = block("Assumptions and limitations", "<ul><li>&mu;&mu;&gamma;: only ~20 Zbb candidates per file survive Stage 1; the preliminary model "
                 "is overfit (train AUC 1.0) and tight-cut Zbb efficiencies rest on a few dozen candidates. All Zbb files are kept unfiltered for the final training.</li>"
                 "<li>After tight cuts the surviving Zbb candidates move to low mass (partially reconstructed b-hadron decays); statistics are small.</li>"
@@ -245,4 +292,4 @@ def page_html(h, repo):
                 "frozen: docs/data/mode_bdt_{mumu,kst,gg}_20261205.json</pre>")
     st = block("Status", "<p>&gamma;&gamma; final; &mu;&mu;&gamma; trained on the full slice (retrain on all files when they are processed); K<sup>*0</sup>&gamma; final on the full slice (soft cut in the campaign from the preliminary model, final model applied offline); then a mixed-flavour "
                "training, working points by expected S/&radic;(S+B), and the K<sup>*0</sup>&gamma; displacement-preselection scan.</p>")
-    return page("mva.html", "Per-mode BDTs and the soft-cut background campaigns", q + inp + meth + var + perf + ggd + lb + lim + rep + st)
+    return page("mva.html", "Per-mode BDTs and the soft-cut background campaigns", q + inp + meth + var + perf + ggd + ggx + lb + lim + rep + st)

@@ -1,0 +1,1298 @@
+{
+ "exploratory": true,
+ "nevents_per_sample": 1000,
+ "angular": "card",
+ "windows_from": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/docs/data/gg_pi0_veto_designs_angular_20261206.json",
+ "configs": {
+  "idea_delphes|tower (closure)": {
+   "design": "idea_delphes",
+   "variant": "tower (closure)",
+   "stochastic": 0.03,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": -1.0,
+   "merge_mode": "tower",
+   "merge_size": 0.02
+  },
+  "idea_crystal|upstream IDEA card": {
+   "design": "idea_crystal",
+   "variant": "upstream IDEA card",
+   "stochastic": 0.03,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.0075,
+   "merge_mode": "distance",
+   "merge_size": 10.0,
+   "ang_a": 0.78,
+   "ang_b": 0.68,
+   "ang_c": 0.07
+  },
+  "cld|a2": {
+   "design": "cld",
+   "variant": "a2",
+   "stochastic": 0.17,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.002,
+   "merge_mode": "distance",
+   "merge_size": 5.0,
+   "ang_a": 2.0,
+   "ang_b": 1.0,
+   "ang_c": 0.3
+  },
+  "allegro|a2": {
+   "design": "allegro",
+   "variant": "a2",
+   "stochastic": 0.1,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.002,
+   "merge_mode": "distance",
+   "merge_size": 5.0,
+   "ang_a": 2.0,
+   "ang_b": 1.0,
+   "ang_c": 0.3
+  },
+  "grainita|ALFA card": {
+   "design": "grainita",
+   "variant": "ALFA card",
+   "stochastic": 0.11,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.003,
+   "merge_mode": "distance",
+   "merge_size": 10.0,
+   "ang_a": 0.8,
+   "ang_b": 0.52,
+   "ang_c": 0.15
+  },
+  "best|a2": {
+   "design": "best",
+   "variant": "a2",
+   "stochastic": 0.015,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.002,
+   "merge_mode": "distance",
+   "merge_size": 5.0,
+   "ang_a": 2.0,
+   "ang_b": 1.0,
+   "ang_c": 0.3
+  }
+ },
+ "windows": {
+  "idea_delphes|tower (closure)": {
+   "pi0": [
+    0.10127167754765241,
+    0.1866368652458493
+   ],
+   "eta": [
+    0.5034637601470298,
+    0.5920516954624857
+   ]
+  },
+  "idea_crystal|upstream IDEA card": {
+   "pi0": [
+    0.12755437744849882,
+    0.1428295680418011
+   ],
+   "eta": [
+    0.527821779158114,
+    0.5676299747677457
+   ]
+  },
+  "cld|a2": {
+   "pi0": [
+    0.10660852487212699,
+    0.16970688593412686
+   ],
+   "eta": [
+    0.45061484519424605,
+    0.6500443379724614
+   ]
+  },
+  "allegro|a2": {
+   "pi0": [
+    0.11643035365858322,
+    0.15714558543073803
+   ],
+   "eta": [
+    0.4862739637693906,
+    0.6147472863720419
+   ]
+  },
+  "grainita|ALFA card": {
+   "pi0": [
+    0.11716988517195213,
+    0.15566120195848085
+   ],
+   "eta": [
+    0.48086736312717904,
+    0.617182315516076
+   ]
+  },
+  "best|a2": {
+   "pi0": [
+    0.1236839248315344,
+    0.14648565079140968
+   ],
+   "eta": [
+    0.5331045181986572,
+    0.5627488112750021
+   ]
+  }
+ },
+ "masks": [
+  [
+   "none",
+   null,
+   null
+  ],
+  [
+   "pi0 0.1 + eta 0.5",
+   0.1,
+   0.5
+  ],
+  [
+   "pi0 0.2 + eta 1.0",
+   0.2,
+   1.0
+  ],
+  [
+   "pi0 0.5 + eta 1.0",
+   0.5,
+   1.0
+  ],
+  [
+   "pi0 0.2 only",
+   0.2,
+   null
+  ]
+ ],
+ "k0l_fraction": 0.3,
+ "samples": {
+  "bd2gammagamma": {
+   "input": "root://eoslhcb.cern.ch//eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/b2gammagamma_v5_calo_100k/stage0/bd2gammagamma/chunks/bd2gammagamma_nev100000_chunk0_IDEA_edm4hep.root",
+   "results": {
+    "idea_delphes|tower (closure)": {
+     "none": {
+      "events": 1000,
+      "cand_store": 976,
+      "cand_window": 896,
+      "signal_cand_window": 858,
+      "events_with_signal_window": 858,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 76
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1381,
+      "signal_photons_masked": 131,
+      "cand_store": 789,
+      "cand_window": 768,
+      "signal_cand_window": 756,
+      "events_with_signal_window": 756,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 24
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1281,
+      "signal_photons_masked": 70,
+      "cand_store": 841,
+      "cand_window": 814,
+      "signal_cand_window": 802,
+      "events_with_signal_window": 802,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 24
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1127,
+      "signal_photons_masked": 32,
+      "cand_store": 881,
+      "cand_window": 851,
+      "signal_cand_window": 835,
+      "events_with_signal_window": 835,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 32
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1193,
+      "signal_photons_masked": 63,
+      "cand_store": 854,
+      "cand_window": 823,
+      "signal_cand_window": 809,
+      "events_with_signal_window": 809,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 28
+     }
+    },
+    "idea_crystal|upstream IDEA card": {
+     "none": {
+      "events": 1000,
+      "cand_store": 973,
+      "cand_window": 904,
+      "signal_cand_window": 867,
+      "events_with_signal_window": 867,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 74
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1420,
+      "signal_photons_masked": 59,
+      "cand_store": 844,
+      "cand_window": 831,
+      "signal_cand_window": 825,
+      "events_with_signal_window": 825,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 12
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1329,
+      "signal_photons_masked": 20,
+      "cand_store": 881,
+      "cand_window": 862,
+      "signal_cand_window": 854,
+      "events_with_signal_window": 854,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 16
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1154,
+      "signal_photons_masked": 11,
+      "cand_store": 898,
+      "cand_window": 875,
+      "signal_cand_window": 861,
+      "events_with_signal_window": 861,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 28
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1208,
+      "signal_photons_masked": 16,
+      "cand_store": 888,
+      "cand_window": 868,
+      "signal_cand_window": 858,
+      "events_with_signal_window": 858,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 20
+     }
+    },
+    "cld|a2": {
+     "none": {
+      "events": 1000,
+      "cand_store": 988,
+      "cand_window": 874,
+      "signal_cand_window": 836,
+      "events_with_signal_window": 836,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 76
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1537,
+      "signal_photons_masked": 158,
+      "cand_store": 776,
+      "cand_window": 728,
+      "signal_cand_window": 720,
+      "events_with_signal_window": 720,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 16
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1420,
+      "signal_photons_masked": 71,
+      "cand_store": 857,
+      "cand_window": 803,
+      "signal_cand_window": 791,
+      "events_with_signal_window": 791,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 24
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1313,
+      "signal_photons_masked": 47,
+      "cand_store": 873,
+      "cand_window": 814,
+      "signal_cand_window": 801,
+      "events_with_signal_window": 801,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 26
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1268,
+      "signal_photons_masked": 53,
+      "cand_store": 875,
+      "cand_window": 818,
+      "signal_cand_window": 806,
+      "events_with_signal_window": 806,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 24
+     }
+    },
+    "allegro|a2": {
+     "none": {
+      "events": 1000,
+      "cand_store": 978,
+      "cand_window": 900,
+      "signal_cand_window": 863,
+      "events_with_signal_window": 863,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 74
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1473,
+      "signal_photons_masked": 132,
+      "cand_store": 795,
+      "cand_window": 768,
+      "signal_cand_window": 760,
+      "events_with_signal_window": 760,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 16
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1343,
+      "signal_photons_masked": 52,
+      "cand_store": 858,
+      "cand_window": 829,
+      "signal_cand_window": 821,
+      "events_with_signal_window": 821,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 16
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1223,
+      "signal_photons_masked": 32,
+      "cand_store": 880,
+      "cand_window": 848,
+      "signal_cand_window": 837,
+      "events_with_signal_window": 837,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 22
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1187,
+      "signal_photons_masked": 41,
+      "cand_store": 874,
+      "cand_window": 842,
+      "signal_cand_window": 831,
+      "events_with_signal_window": 831,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 22
+     }
+    },
+    "grainita|ALFA card": {
+     "none": {
+      "events": 1000,
+      "cand_store": 980,
+      "cand_window": 900,
+      "signal_cand_window": 863,
+      "events_with_signal_window": 863,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 74
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1459,
+      "signal_photons_masked": 124,
+      "cand_store": 808,
+      "cand_window": 783,
+      "signal_cand_window": 766,
+      "events_with_signal_window": 766,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 34
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1340,
+      "signal_photons_masked": 48,
+      "cand_store": 869,
+      "cand_window": 840,
+      "signal_cand_window": 826,
+      "events_with_signal_window": 826,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 28
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1235,
+      "signal_photons_masked": 30,
+      "cand_store": 887,
+      "cand_window": 854,
+      "signal_cand_window": 839,
+      "events_with_signal_window": 839,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 30
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1199,
+      "signal_photons_masked": 35,
+      "cand_store": 886,
+      "cand_window": 853,
+      "signal_cand_window": 837,
+      "events_with_signal_window": 837,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 32
+     }
+    },
+    "best|a2": {
+     "none": {
+      "events": 1000,
+      "cand_store": 974,
+      "cand_window": 905,
+      "signal_cand_window": 869,
+      "events_with_signal_window": 869,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 72
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1354,
+      "signal_photons_masked": 45,
+      "cand_store": 853,
+      "cand_window": 842,
+      "signal_cand_window": 835,
+      "events_with_signal_window": 835,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 14
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1266,
+      "signal_photons_masked": 16,
+      "cand_store": 881,
+      "cand_window": 865,
+      "signal_cand_window": 857,
+      "events_with_signal_window": 857,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 16
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1115,
+      "signal_photons_masked": 9,
+      "cand_store": 898,
+      "cand_window": 876,
+      "signal_cand_window": 863,
+      "events_with_signal_window": 863,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 26
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1173,
+      "signal_photons_masked": 16,
+      "cand_store": 884,
+      "cand_window": 867,
+      "signal_cand_window": 857,
+      "events_with_signal_window": 857,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 20
+     }
+    },
+    "delphes_photons": {
+     "none": {
+      "events": 1000,
+      "cand_store": 954,
+      "cand_window": 881,
+      "signal_cand_window": 846,
+      "events_with_signal_window": 846
+     }
+    }
+   }
+  },
+  "bs2gammagamma": {
+   "input": "root://eoslhcb.cern.ch//eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks/bs2gammagamma_phsp_nev100000_chunk0_IDEA_edm4hep.root",
+   "results": {
+    "idea_delphes|tower (closure)": {
+     "none": {
+      "events": 1000,
+      "cand_store": 980,
+      "cand_window": 896,
+      "signal_cand_window": 857,
+      "events_with_signal_window": 857,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 78
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1318,
+      "signal_photons_masked": 125,
+      "cand_store": 791,
+      "cand_window": 766,
+      "signal_cand_window": 754,
+      "events_with_signal_window": 754,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 24
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1210,
+      "signal_photons_masked": 76,
+      "cand_store": 845,
+      "cand_window": 811,
+      "signal_cand_window": 795,
+      "events_with_signal_window": 795,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 32
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1046,
+      "signal_photons_masked": 38,
+      "cand_store": 891,
+      "cand_window": 849,
+      "signal_cand_window": 827,
+      "events_with_signal_window": 827,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 44
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1146,
+      "signal_photons_masked": 70,
+      "cand_store": 853,
+      "cand_window": 816,
+      "signal_cand_window": 800,
+      "events_with_signal_window": 800,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 32
+     }
+    },
+    "idea_crystal|upstream IDEA card": {
+     "none": {
+      "events": 1000,
+      "cand_store": 979,
+      "cand_window": 900,
+      "signal_cand_window": 864,
+      "events_with_signal_window": 864,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 72
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1316,
+      "signal_photons_masked": 50,
+      "cand_store": 846,
+      "cand_window": 828,
+      "signal_cand_window": 818,
+      "events_with_signal_window": 818,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 20
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1216,
+      "signal_photons_masked": 14,
+      "cand_store": 888,
+      "cand_window": 864,
+      "signal_cand_window": 850,
+      "events_with_signal_window": 850,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 28
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1016,
+      "signal_photons_masked": 5,
+      "cand_store": 915,
+      "cand_window": 881,
+      "signal_cand_window": 860,
+      "events_with_signal_window": 860,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 42
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1158,
+      "signal_photons_masked": 13,
+      "cand_store": 892,
+      "cand_window": 866,
+      "signal_cand_window": 851,
+      "events_with_signal_window": 851,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 30
+     }
+    },
+    "cld|a2": {
+     "none": {
+      "events": 1000,
+      "cand_store": 970,
+      "cand_window": 858,
+      "signal_cand_window": 819,
+      "events_with_signal_window": 819,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 78
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1454,
+      "signal_photons_masked": 160,
+      "cand_store": 764,
+      "cand_window": 707,
+      "signal_cand_window": 699,
+      "events_with_signal_window": 699,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 16
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1328,
+      "signal_photons_masked": 76,
+      "cand_store": 840,
+      "cand_window": 777,
+      "signal_cand_window": 763,
+      "events_with_signal_window": 763,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 28
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1205,
+      "signal_photons_masked": 48,
+      "cand_store": 871,
+      "cand_window": 804,
+      "signal_cand_window": 786,
+      "events_with_signal_window": 786,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 36
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1176,
+      "signal_photons_masked": 52,
+      "cand_store": 862,
+      "cand_window": 792,
+      "signal_cand_window": 776,
+      "events_with_signal_window": 776,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 32
+     }
+    },
+    "allegro|a2": {
+     "none": {
+      "events": 1000,
+      "cand_store": 963,
+      "cand_window": 893,
+      "signal_cand_window": 854,
+      "events_with_signal_window": 854,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 78
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1370,
+      "signal_photons_masked": 118,
+      "cand_store": 798,
+      "cand_window": 777,
+      "signal_cand_window": 765,
+      "events_with_signal_window": 765,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 24
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1239,
+      "signal_photons_masked": 43,
+      "cand_store": 866,
+      "cand_window": 838,
+      "signal_cand_window": 822,
+      "events_with_signal_window": 822,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 32
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1121,
+      "signal_photons_masked": 25,
+      "cand_store": 886,
+      "cand_window": 853,
+      "signal_cand_window": 835,
+      "events_with_signal_window": 835,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 36
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1114,
+      "signal_photons_masked": 33,
+      "cand_store": 884,
+      "cand_window": 847,
+      "signal_cand_window": 829,
+      "events_with_signal_window": 829,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 36
+     }
+    },
+    "grainita|ALFA card": {
+     "none": {
+      "events": 1000,
+      "cand_store": 972,
+      "cand_window": 891,
+      "signal_cand_window": 852,
+      "events_with_signal_window": 852,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 78
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1418,
+      "signal_photons_masked": 124,
+      "cand_store": 797,
+      "cand_window": 757,
+      "signal_cand_window": 748,
+      "events_with_signal_window": 748,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 18
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1288,
+      "signal_photons_masked": 55,
+      "cand_store": 860,
+      "cand_window": 818,
+      "signal_cand_window": 809,
+      "events_with_signal_window": 809,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 18
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1144,
+      "signal_photons_masked": 32,
+      "cand_store": 889,
+      "cand_window": 843,
+      "signal_cand_window": 827,
+      "events_with_signal_window": 827,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 32
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1153,
+      "signal_photons_masked": 37,
+      "cand_store": 881,
+      "cand_window": 834,
+      "signal_cand_window": 821,
+      "events_with_signal_window": 821,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 26
+     }
+    },
+    "best|a2": {
+     "none": {
+      "events": 1000,
+      "cand_store": 982,
+      "cand_window": 900,
+      "signal_cand_window": 864,
+      "events_with_signal_window": 864,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 72
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1306,
+      "signal_photons_masked": 42,
+      "cand_store": 858,
+      "cand_window": 836,
+      "signal_cand_window": 828,
+      "events_with_signal_window": 828,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 16
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1203,
+      "signal_photons_masked": 20,
+      "cand_store": 887,
+      "cand_window": 859,
+      "signal_cand_window": 848,
+      "events_with_signal_window": 848,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 22
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1000,
+      "signal_photons_masked": 10,
+      "cand_store": 914,
+      "cand_window": 876,
+      "signal_cand_window": 857,
+      "events_with_signal_window": 857,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 38
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1149,
+      "signal_photons_masked": 17,
+      "cand_store": 891,
+      "cand_window": 862,
+      "signal_cand_window": 850,
+      "events_with_signal_window": 850,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 24
+     }
+    },
+    "delphes_photons": {
+     "none": {
+      "events": 1000,
+      "cand_store": 954,
+      "cand_window": 865,
+      "signal_cand_window": 827,
+      "events_with_signal_window": 827
+     }
+    }
+   }
+  },
+  "zbb": {
+   "input": "root://eospublic.cern.ch//eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root",
+   "results": {
+    "idea_delphes|tower (closure)": {
+     "none": {
+      "events": 1000,
+      "cand_store": 36,
+      "cand_window": 11,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 22
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2224,
+      "signal_photons_masked": 0,
+      "cand_store": 3,
+      "cand_window": 2,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 4
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2140,
+      "signal_photons_masked": 0,
+      "cand_store": 4,
+      "cand_window": 2,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 4
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1930,
+      "signal_photons_masked": 0,
+      "cand_store": 12,
+      "cand_window": 4,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 8
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2006,
+      "signal_photons_masked": 0,
+      "cand_store": 6,
+      "cand_window": 3,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 6
+     }
+    },
+    "idea_crystal|upstream IDEA card": {
+     "none": {
+      "events": 1000,
+      "cand_store": 38,
+      "cand_window": 12,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 24
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2296,
+      "signal_photons_masked": 0,
+      "cand_store": 3,
+      "cand_window": 1,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 2
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2203,
+      "signal_photons_masked": 0,
+      "cand_store": 4,
+      "cand_window": 2,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 4
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1932,
+      "signal_photons_masked": 0,
+      "cand_store": 9,
+      "cand_window": 4,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 8
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2053,
+      "signal_photons_masked": 0,
+      "cand_store": 4,
+      "cand_window": 2,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 4
+     }
+    },
+    "cld|a2": {
+     "none": {
+      "events": 1000,
+      "cand_store": 34,
+      "cand_window": 11,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 22
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2352,
+      "signal_photons_masked": 0,
+      "cand_store": 8,
+      "cand_window": 2,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 4
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2275,
+      "signal_photons_masked": 0,
+      "cand_store": 8,
+      "cand_window": 3,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 6
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2151,
+      "signal_photons_masked": 0,
+      "cand_store": 9,
+      "cand_window": 4,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 8
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2022,
+      "signal_photons_masked": 0,
+      "cand_store": 8,
+      "cand_window": 3,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 6
+     }
+    },
+    "allegro|a2": {
+     "none": {
+      "events": 1000,
+      "cand_store": 37,
+      "cand_window": 11,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 22
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2297,
+      "signal_photons_masked": 0,
+      "cand_store": 5,
+      "cand_window": 2,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 4
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2218,
+      "signal_photons_masked": 0,
+      "cand_store": 7,
+      "cand_window": 3,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 6
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2043,
+      "signal_photons_masked": 0,
+      "cand_store": 7,
+      "cand_window": 4,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 8
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2000,
+      "signal_photons_masked": 0,
+      "cand_store": 11,
+      "cand_window": 5,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 1,
+      "bkg_photons": 10
+     }
+    },
+    "grainita|ALFA card": {
+     "none": {
+      "events": 1000,
+      "cand_store": 35,
+      "cand_window": 11,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 22
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2334,
+      "signal_photons_masked": 0,
+      "cand_store": 3,
+      "cand_window": 1,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 2
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2235,
+      "signal_photons_masked": 0,
+      "cand_store": 5,
+      "cand_window": 2,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 4
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2048,
+      "signal_photons_masked": 0,
+      "cand_store": 10,
+      "cand_window": 4,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 8
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2032,
+      "signal_photons_masked": 0,
+      "cand_store": 9,
+      "cand_window": 4,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 8
+     }
+    },
+    "best|a2": {
+     "none": {
+      "events": 1000,
+      "cand_store": 36,
+      "cand_window": 12,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 24
+     },
+     "pi0 0.1 + eta 0.5": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2266,
+      "signal_photons_masked": 0,
+      "cand_store": 5,
+      "cand_window": 2,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 4
+     },
+     "pi0 0.2 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2157,
+      "signal_photons_masked": 0,
+      "cand_store": 9,
+      "cand_window": 4,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 8
+     },
+     "pi0 0.5 + eta 1.0": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 1878,
+      "signal_photons_masked": 0,
+      "cand_store": 15,
+      "cand_window": 6,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 12
+     },
+     "pi0 0.2 only": {
+      "events": 1000,
+      "masked_clusters_above_2gev": 2010,
+      "signal_photons_masked": 0,
+      "cand_store": 10,
+      "cand_window": 5,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0,
+      "bkg_photon_merged_pi0": 0,
+      "bkg_photon_with_K0L": 0,
+      "bkg_photons": 10
+     }
+    },
+    "delphes_photons": {
+     "none": {
+      "events": 1000,
+      "cand_store": 34,
+      "cand_window": 11,
+      "signal_cand_window": 0,
+      "events_with_signal_window": 0
+     }
+    }
+   }
+  }
+ },
+ "notes": "EXPLORATORY prototype (PI 2026-12-06): cluster-based B -> gamma gamma candidates with a pi0/eta cluster mask.\n\nConcept (PI): in a calorimeter every ECAL cluster is a photon candidate a priori, unless it can be masked as a\nmember of a resolved pi0/eta pair; a merged pi0 cluster IS a photon candidate; neutral hadrons that leave an\nECAL cluster also pass as photons. Truth-level ECAL emulation, not full simulation (full simulation may be\nneeded to settle the cluster model). Offline, <= 1,000 events per sample, no BDT; compared with the current\nDelphes-Photon builder on the same events. Nothing here changes the frozen studies.\n\nPer event and design (config/calo_designs_v1.json + the angular variant, as in gg_pi0_veto_designs.py):\n  deposits  final-state MC photons (generatorStatus 1) with |eta| <= 3, and K0L (status 1) with 30% of their\n            energy (IDEA card EnergyFraction {130} {0.3 0.7}; K0S/Lambda are decayed by the generator,\n            neutrons and other hadrons have no ECAL fraction in the card). Charged particles are not deposits\n            (track-matched; overlaps not modelled).\n  clusters  design granularity (tower or distance), smeared with the design terms (gg_pi0_veto_designs.py).\n  mask      exclusive best pairs (PI choice): clusters above the pi0 cutoff, pairs with m in the design's pi0\n            window, taken in order of |m - m_pi0| with each cluster used once; then the same for eta (own cutoff)\n            on the remaining clusters. Both clusters of a pair are masked. Windows: docs/data/gg_pi0_veto_designs_20261206.json.\n  photons   unmasked clusters with E > 2 GeV (the candidate threshold).\n  pairs     m in 4.0-6.5 GeV and both photons in the same thrust hemisphere (thrust from all reco particles),\n            as in the Stage 1 builder (b2gammagamma_candidate_builder.h); count in 4.9-5.7 GeV.\nBaseline: the Delphes Photon collection with the same pair rules (no mask). Truth labels after building only:\nsignal = both clusters contain a photon whose parent is the B0/Bs.\n\n"
+}

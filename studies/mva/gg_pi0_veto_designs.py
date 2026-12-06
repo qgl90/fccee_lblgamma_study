@@ -59,13 +59,35 @@ MC = {"pdg": "PDG", "st": "generatorStatus", "px": "momentum.x", "py": "momentum
       "vx": "vertex.x", "vy": "vertex.y", "vz": "vertex.z", "pb": "parents_begin", "pe": "parents_end"}
 
 
-def configs():
+# Energy-dependent photon angle, sigma_theta = 1e-3 sqrt(a^2/E + b^2/E^2 + c^2) rad (a, b, c in mrad), ALFA-card form.
+# Card values: upstream IDEA (Delphes PR #226 head 0f85523, config/delphes/card_IDEA_pr226_0f85523.tcl, barrel theta) for the
+# IDEA crystal ECAL; ALFA (card_ALFA_pr226_0f85523.tcl, GRAiNITA, theta) for GRAiNITA. Designs without a card: scan of a.
+ANG_CARD = {"idea_crystal": ("upstream IDEA card", 0.78, 0.68, 0.07), "grainita": ("ALFA card", 0.80, 0.52, 0.15)}
+ANG_SCAN = [("a0.8", 0.8, 0.6, 0.1), ("a2", 2.0, 1.0, 0.3), ("a4", 4.0, 2.0, 0.5)]
+SCAN = "noise"  # set by --scan
+
+
+def configs(scan=None):
+    scan = scan or SCAN
     cfg = {d["name"]: d for d in json.loads((REPO / "config/calo_designs_v1.json").read_text())["designs"]}
     out = []
     for d in DESIGNS:
-        for n in NOISE:
-            c = dict(cfg[d]); c["electronics"] = c["electronics"] if n is None else n
-            c["label"] = f"{d}|noise{int(round(c['electronics'] * 1000))}MeV"; c["design"] = d
+        if scan == "noise":
+            for n in NOISE:
+                c = dict(cfg[d]); c["electronics"] = c["electronics"] if n is None else n
+                c["variant"] = f"noise{int(round(c['electronics'] * 1000))}MeV"
+                c["label"] = f"{d}|{c['variant']}"; c["design"] = d
+                out.append(c)
+            continue
+        # angular scan (noise at the design value, 2 MeV)
+        variants = [("const", None)] if d == "idea_delphes" else \
+            ([(ANG_CARD[d][0], ANG_CARD[d][1:])] if d in ANG_CARD else []) + [(v[0], v[1:]) for v in ANG_SCAN]
+        for name, abc in variants:
+            c = dict(cfg[d]); c["design"] = d
+            c["variant"] = "tower (closure)" if d == "idea_delphes" else name
+            if abc is not None:
+                c["ang_a"], c["ang_b"], c["ang_c"] = abc
+            c["label"] = f"{d}|{c['variant']}"
             out.append(c)
     return out
 
@@ -148,6 +170,11 @@ class EventPhotons:
             eta = (np.floor(eta / s) + rng.random(n)) * s; phi = (np.floor(phi / s) + rng.random(n)) * s
             th = 2 * np.arctan(np.exp(-eta))
             u = np.stack([np.sin(th) * np.cos(phi), np.sin(th) * np.sin(phi), np.cos(th)], 1)
+        elif c.get("ang_a", -1) >= 0:
+            ee = np.maximum(Es, 0.01)
+            sa = 1e-3 * np.sqrt(c["ang_a"] ** 2 / ee + c["ang_b"] ** 2 / ee ** 2 + c["ang_c"] ** 2)
+            u = u + sa[:, None] * rng.standard_normal((n, 3))
+            u /= np.linalg.norm(u, axis=1, keepdims=True)
         elif c["angular"] > 0:
             u = u + c["angular"] * rng.standard_normal((n, 3))
             u /= np.linalg.norm(u, axis=1, keepdims=True)
@@ -165,6 +192,7 @@ def candidate_rows(ev, cands, cfgs, tag):
         for cand, a1, a2 in zip(cands, s1, s2):
             row = {k: v for k, v in cand.items() if k not in ("i1", "i2")}
             row["config"] = c["label"]; row["design"] = c["design"]; row["noise_mev"] = int(round(c["electronics"] * 1000))
+            row["variant"] = c["variant"]
             if a1 < 0 or a2 < 0:
                 row["status"] = "no MC seed"; out.append(row); continue
             k1, k2 = lab[a1], lab[a2]
@@ -215,8 +243,8 @@ def job(arg):
     import uproot
     import entry_map
     import train_mode_bdt as tm
-    kind, sample, stage1, central, model_dir, recs = arg
-    cfgs = configs()
+    kind, sample, stage1, central, model_dir, recs, scan = arg
+    cfgs = configs(scan)
     t = uproot.open(XRD + stage1)["events"]
     if t.num_entries == 0:
         return [], {}
@@ -269,7 +297,7 @@ def collect(a):
     jobs = []
     for (sample, stage1), (_, central) in sorted(gv.staged_map("sig_v5_mva_gg").items()):
         if sample in gv.SIGNALS:
-            jobs.append(("signal", sample, stage1, central, str(a.model_dir), None))
+            jobs.append(("signal", sample, stage1, central, str(a.model_dir), None, a.scan))
     recs = pd.concat([pd.read_parquet(p) for p in a.records], ignore_index=True)
     inwin = np.zeros(len(recs), bool)
     for d in DESIGNS:
@@ -280,7 +308,7 @@ def collect(a):
         if study not in sm:
             sm[study] = gv.staged_map(study)
         stage1, central = sm[study][f]
-        jobs.append(("zbb", study, stage1, central, None, g.to_dict("records")))
+        jobs.append(("zbb", study, stage1, central, None, g.to_dict("records"), a.scan))
     if a.max_files:
         jobs = [j for j in jobs if j[0] == "signal"][:a.max_files] + [j for j in jobs if j[0] == "zbb"][:a.max_files]
     print(f"jobs: signal {sum(j[0] == 'signal' for j in jobs)}, zbb {sum(j[0] == 'zbb' for j in jobs)} ({len(recs)} Zbb candidates)", flush=True)
@@ -293,7 +321,7 @@ def collect(a):
     df = pd.DataFrame(rows)
     df.to_parquet(a.out)
     Path(a.out + ".meta.json").write_text(json.dumps({"model_dir": str(a.model_dir), "records": a.records,
-                                                      "signal_entry_map": dict(emap), "configs": configs(),
+                                                      "signal_entry_map": dict(emap), "configs": configs(a.scan), "scan": a.scan,
                                                       "eta_max": ETA_MAX, "partner_emin": EMIN, "partner_mmax": MMAX,
                                                       "window_gev": WINDOW, "cut": 0.4}, indent=1) + "\n")
     print("wrote", a.out, df.groupby("role").size().to_dict(), df.status.value_counts().to_dict())
@@ -321,7 +349,8 @@ def analyze(a):
     df = pd.read_parquet(a.cands)
     meta = json.loads(Path(a.cands + ".meta.json").read_text())
     df = df[df.status == "ok"].copy()
-    res = {"inputs": {"cands": a.cands, "signal_entry_map": meta["signal_entry_map"]}, "configs": {}, "notes": __doc__.split("Usage")[0]}
+    res = {"inputs": {"cands": a.cands, "signal_entry_map": meta["signal_entry_map"]}, "scan": meta.get("scan", "noise"),
+           "configs": {}, "notes": __doc__.split("Usage")[0]}
     for lab, g in df.groupby("config", sort=False):
         d = g.design.iloc[0]
         g = g[(g[f"mass_{d}"] > WINDOW[0]) & (g[f"mass_{d}"] < WINDOW[1])]
@@ -334,7 +363,7 @@ def analyze(a):
                 tm[int(p)].append(m)
         wins = {p: [float(x) for x in np.quantile(tm[p], [0.05, 0.95])] for p in tm}
         ve = {nm: {"zbb": veto_emax(z, wins[p]), **{s: veto_emax(sg[s], wins[p]) for s in sg}} for nm, p in (("pi0", 111), ("eta", 221))}
-        r = {"design": d, "noise_mev": int(g.noise_mev.iloc[0]), "windows_gev": {"pi0": wins[111], "eta": wins[221]},
+        r = {"design": d, "noise_mev": int(g.noise_mev.iloc[0]), "variant": g.variant.iloc[0], "windows_gev": {"pi0": wins[111], "eta": wins[221]},
              "true_pairs": {"pi0": len(tm[111]), "eta": len(tm[221])},
              "n": {"zbb": int(len(z)), **{s: int(len(v)) for s, v in sg.items()}}, "classes": {}, "pi0_veto": {}, "combined": []}
         for t in THRESHOLDS:
@@ -361,7 +390,37 @@ def analyze(a):
             print(f"    t={t}: classes {r['classes'][str(t)]}  pi0 veto {r['pi0_veto'][str(t)]}")
     Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
     if a.fig:
-        plot(res, a.fig)
+        (plot_angular if res["scan"] == "angular" else plot)(res, a.fig)
+
+
+def plot_angular(res, fig_path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    vcol = {"tower (closure)": "#257de0", "upstream IDEA card": "#f47230", "ALFA card": "#ee7fac",
+            "a0.8": "#00b894", "a2": "#f2a600", "a4": "#7b5ea7"}
+    ds = list(dict.fromkeys(r["design"] for r in res["configs"].values()))
+    fig, axs = plt.subplots(1, 2, figsize=(13, 4.6))
+    seen = set()
+    for i, d in enumerate(ds):
+        rs = [r for r in res["configs"].values() if r["design"] == d]
+        w = 0.8 / len(rs)
+        for j, r in enumerate(rs):
+            x = i - 0.4 + (j + 0.5) * w
+            sl = 100 * np.mean([v for k, v in r["pi0_veto"]["0.2"].items() if k.startswith("signal")])
+            wd = 1000 * (r["windows_gev"]["pi0"][1] - r["windows_gev"]["pi0"][0])
+            lab = r["variant"] if r["variant"] not in seen else None; seen.add(r["variant"])
+            axs[0].bar(x, sl, w * 0.9, color=vcol[r["variant"]], edgecolor="white", linewidth=1, label=lab)
+            axs[1].bar(x, wd, w * 0.9, color=vcol[r["variant"]], edgecolor="white", linewidth=1)
+    for ax, yl, tt in ((axs[0], "signal lost [%] (mean B0, Bs)", "π0 veto at t = 0.2 GeV: signal cost"),
+                       (axs[1], "π0 window width [MeV] (5–95% of true pairs)", "π0 mass window width")):
+        ax.set_xticks(range(len(ds))); ax.set_xticklabels(ds, rotation=20, fontsize=8); ax.set_ylabel(yl)
+        ax.set_title(tt + " vs angular term σθ = √(a²/E + b²/E² + c²)", fontsize=10)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+    axs[0].legend(fontsize=7.5, frameon=False, title="angular term", title_fontsize=8)
+    fig.tight_layout(); fig.savefig(fig_path, dpi=130)
+    print("wrote", fig_path)
 
 
 def plot(res, fig_path):
@@ -414,6 +473,8 @@ def main():
     c.add_argument("--out", required=True)
     c.add_argument("--workers", type=int, default=16)
     c.add_argument("--max-files", type=int, default=0)
+    c.add_argument("--scan", choices=["noise", "angular"], default="noise",
+                   help="noise: design x noise 2/20/50 MeV; angular: design x energy-dependent angular term")
     n = sp.add_parser("analyze")
     n.add_argument("--cands", required=True)
     n.add_argument("--out", required=True)
