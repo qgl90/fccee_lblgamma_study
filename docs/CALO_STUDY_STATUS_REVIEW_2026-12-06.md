@@ -150,3 +150,45 @@ Consequences for this review:
   energy-dependent angular terms (D2). The upstream IDEA card is one source for the crystal row.
 - Background samples stay the central reference production. Variants change them only through
   emulation, or through private Delphes reruns.
+
+## Decision D2 (PI, 2026-12-06): design table v3
+
+**Table.** `config/calo_designs_v3.json` is a new file; v1 and v2 are unchanged.
+- **Reference** idea_delphes: unchanged.
+- **idea_crystal:** IDEA card energy terms (3%/√E + 0.5% + 2 MeV) and the upstream IDEA card photon
+  θ resolution √(0.78²/E + 0.68²/E² + 0.07²) mrad.
+- **cld:** 15%/√E (CLD note, arXiv:1911.12230).
+- **allegro:** 7.5%/√E LAr (FCC FSR Vol. 1, arXiv:2505.00272).
+- **CLD and ALLEGRO angular terms:** no published photon angular resolution was found. a = 2 mrad/√E is
+  an **assumption**, with a band in the extra rows `*_ang0p8` and `*_ang4`.
+- **grainita:** ALFA card (1.7%/√E + 1.5%, 0.01 towers, √(0.80²/E + 0.52²/E² + 0.15²) mrad).
+- **best:** 1.5%/√E with 0.8 mrad/√E.
+- **Threshold axis:** 0.2 / 0.5 / 1 / 2 GeV. Stage 1 can only emulate thresholds of 2 GeV and above
+  (candidates come from the Delphes Photon collection); lower thresholds go through the offline
+  whole-event emulation.
+- The merge-distance scan rows (scan_d*) stay v1 results.
+
+**Configs.**
+- Reco configs `config/*_reco_v5_mva_calo_v3.json` and `config/lb_reco_v5_calo_designs_v3.json`:
+  copies with only the design table changed. The Λb chain reads an inline list, so no shared code changed.
+- Studies `config/studies/sig_v5_calo_v3_{gg,kst,mumu}.yaml` and `lbgamma_v5_calo_v3_100k.yaml`,
+  with `input_entry: true` and outputs on EOS lbdt3 under the new names.
+
+**Validation** (1k events per sample, local `*_smoke` studies, `studies/calo_designs/compare_design_tables.py`,
+frozen in `docs/data/calo_designs_v3_validation_20261206.json`; widths v1 → v3 in MeV, truth-matched signal):
+
+| mode | nominal | idea_delphes | idea_crystal | cld | allegro | grainita | best |
+|---|---|---|---|---|---|---|---|
+| B0->gamma gamma | 132 → 132 | 126 → 126 | 158 → 38 | 183 → 157 | 115 → 82 | 139 → 58 | 46 → 25 |
+| B0->K*0 gamma | 92 → 92 | 82 → 82 | 102 → 27 | 124 → 105 | 76 → 54 | 92 → 44 | 35 → 21 |
+| Bs->mu mu gamma | 57 → 57 | 59 → 59 | 65 → 23 | 98 → 85 | 62 → 46 | 78 → 30 | 25 → 15 |
+| Lb->Lambda gamma (signal_physics) | 82 → 84 | 80 → 81 | 97 → 29 | 118 → 101 | 74 → 54 | 89 → 45 | 32 → 20 |
+
+- **Unchanged rows.** The nominal Delphes mass and the idea_delphes row are unchanged (identical on the
+  same events; Λb compared on different event sets).
+- **Cross-check.** The emulated crystal row reproduces the real upstream IDEA Delphes rerun: Λb 29 / 28,
+  μμγ 23 / 23, K*γ 27 / 32, γγ 38 / 43 MeV.
+- **Production.** The 100k v3 Stage 1 was submitted 2026-12-06: Condor clusters 13815229–13815232,
+  724 jobs (γγ 300, K*γ 184, μμγ 200, Λb 40).
+- **Next.** Refresh the per-design results from these outputs as new files (`*_v3`); the
+  2026-12-05 results stay.

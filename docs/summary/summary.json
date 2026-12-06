@@ -128,24 +128,26 @@
    "id": "calo",
    "area": "Detector",
    "title": "Calorimeter-design emulation with π0/η merging",
-   "status": "review",
+   "status": "run",
    "updated": "2026-12-06",
    "page": "calo_designs.html",
    "bullets": [
     "Truth-level emulation closes on Delphes IDEA; per-design lineshapes, Bs/B0 separation, vetoes and limit reach on the calorimeter-designs page (exploratory ECAL models; full simulation may be needed)",
     "Reference = our IDEA card, the card of the central Z→qq̄ samples (PI 2026-12-06); all other options are variants, by emulation on these samples or by rerunning Delphes with updated cards. Status review: the variant rows need sourced energy-dependent angular terms (the crystal row's 7.5 mrad constant is the superseded tower value; the upstream IDEA card term cuts its γγ veto cost from 10.6% to 1.5%); GRAiNITA ≠ ALFA card values",
     "Published per-design shapes: γγ from the 1k pilot, the B0→μμγ and Bs→K*γ twins from incomplete Stage 1; the complete 100k sig_v5_mva_* outputs (all designs) are not used yet",
-    "Missing: the photon-threshold axis (now possible with the whole-event emulation), per-design BDT inputs, per-design Z→qq̄ for Λb/K*γ/μμγ, one emulation code path for candidate and whole event"
+    "Missing: the photon-threshold axis (now possible with the whole-event emulation), per-design BDT inputs, per-design Z→qq̄ for Λb/K*γ/μμγ, one emulation code path for candidate and whole event",
+    "Design table v3 (PI 2026-12-06, config/calo_designs_v3.json): energy-dependent angular terms from the cards (crystal = upstream IDEA, GRAiNITA = ALFA), CLD 15% and ALLEGRO 7.5% stochastic from published notes (their angle an explicit assumption with a band). 1k validation: reference row unchanged; crystal B0→γγ width 159 → 38 MeV, matching the real upstream IDEA rerun (43 MeV); 100k v3 Stage 1 for all modes on Condor"
    ],
    "sources": [
     "docs/CALO_STUDY_STATUS_REVIEW_2026-12-06.md",
     "docs/CALO_EMULATION_REVIEW_2026-12-05.md",
-    "docs/DELPHES_SETUPS_REVIEW_2026-12-05.md"
+    "docs/DELPHES_SETUPS_REVIEW_2026-12-05.md",
+    "docs/data/calo_designs_v3_validation_20261206.json",
+    "config/calo_designs_v3.json"
    ]
   }
  ],
  "decisions": [
-  "Calorimeter study (status review 2026-12-06): design table v3 with energy-dependent angular terms and sources (crystal = upstream IDEA card, GRAiNITA = ALFA card, CLD/ALLEGRO from literature or a scan) plus a threshold axis; then refresh the per-design results with the 100k samples as new outputs",
   "10k-event samples for the upstream IDEA and ALFA variants (Λb sensitivity, m(pπ) width); private Z→bb with the new cards",
   "π→μ misID (0.5%) weighted pass for μμγ on B0→π+π−π0 and the Z→bb slice",
   "Permanent EOS location of the final BDT models",

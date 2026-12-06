@@ -1,0 +1,500 @@
+{
+ "what": "Design table v3 vs v1 on the same 1k signal events (Stage 1, truth-matched; width = IQR/1.35 in 4.5-6.5 GeV, MeV). Lambda_b: v1 from a 100k-chunk, v3 first 1k events.",
+ "checks": {
+  "B0->gamma gamma": {
+   "old": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/sig_v5_mva_gg/stage1/bd2gammagamma/chunk_0.root",
+   "new": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/sig_v5_calo_v3_gg_smoke/stage1/bd2gammagamma/*.root",
+   "rows": {
+    "nominal": {
+     "old": {
+      "n": 848,
+      "median_mev": 5273.0,
+      "width_mev": 131.9
+     },
+     "new": {
+      "n": 848,
+      "median_mev": 5273.0,
+      "width_mev": 131.9
+     }
+    },
+    "allegro": {
+     "old": {
+      "n": 844,
+      "median_mev": 5277.6,
+      "width_mev": 114.7
+     },
+     "new": {
+      "n": 846,
+      "median_mev": 5275.2,
+      "width_mev": 81.6
+     }
+    },
+    "allegro_ang0p8": {
+     "old": null,
+     "new": {
+      "n": 845,
+      "median_mev": 5282.7,
+      "width_mev": 78.3
+     }
+    },
+    "allegro_ang4": {
+     "old": null,
+     "new": {
+      "n": 847,
+      "median_mev": 5284.9,
+      "width_mev": 91.1
+     }
+    },
+    "best": {
+     "old": {
+      "n": 846,
+      "median_mev": 5279.9,
+      "width_mev": 45.8
+     },
+     "new": {
+      "n": 846,
+      "median_mev": 5280.8,
+      "width_mev": 25.1
+     }
+    },
+    "cld": {
+     "old": {
+      "n": 842,
+      "median_mev": 5273.7,
+      "width_mev": 182.8
+     },
+     "new": {
+      "n": 842,
+      "median_mev": 5277.0,
+      "width_mev": 157.4
+     }
+    },
+    "cld_ang0p8": {
+     "old": null,
+     "new": {
+      "n": 847,
+      "median_mev": 5276.4,
+      "width_mev": 148.0
+     }
+    },
+    "cld_ang4": {
+     "old": null,
+     "new": {
+      "n": 844,
+      "median_mev": 5267.4,
+      "width_mev": 167.6
+     }
+    },
+    "grainita": {
+     "old": {
+      "n": 844,
+      "median_mev": 5278.7,
+      "width_mev": 138.8
+     },
+     "new": {
+      "n": 845,
+      "median_mev": 5280.8,
+      "width_mev": 58.0
+     }
+    },
+    "idea_crystal": {
+     "old": {
+      "n": 846,
+      "median_mev": 5286.9,
+      "width_mev": 158.5
+     },
+     "new": {
+      "n": 846,
+      "median_mev": 5280.2,
+      "width_mev": 37.7
+     }
+    },
+    "idea_delphes": {
+     "old": {
+      "n": 846,
+      "median_mev": 5279.1,
+      "width_mev": 126.2
+     },
+     "new": {
+      "n": 846,
+      "median_mev": 5279.1,
+      "width_mev": 126.2
+     }
+    }
+   }
+  },
+  "B0->K*0 gamma": {
+   "old": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/sig_v5_mva_kst/stage1/bd2kstgamma/chunk_0.root",
+   "new": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/sig_v5_calo_v3_kst_smoke/stage1/bd2kstgamma/*.root",
+   "rows": {
+    "nominal": {
+     "old": {
+      "n": 978,
+      "median_mev": 5280.2,
+      "width_mev": 92.4
+     },
+     "new": {
+      "n": 978,
+      "median_mev": 5280.2,
+      "width_mev": 92.4
+     }
+    },
+    "allegro": {
+     "old": {
+      "n": 976,
+      "median_mev": 5287.3,
+      "width_mev": 75.5
+     },
+     "new": {
+      "n": 976,
+      "median_mev": 5284.2,
+      "width_mev": 53.7
+     }
+    },
+    "allegro_ang0p8": {
+     "old": null,
+     "new": {
+      "n": 976,
+      "median_mev": 5278.6,
+      "width_mev": 55.9
+     }
+    },
+    "allegro_ang4": {
+     "old": null,
+     "new": {
+      "n": 974,
+      "median_mev": 5273.7,
+      "width_mev": 58.2
+     }
+    },
+    "best": {
+     "old": {
+      "n": 978,
+      "median_mev": 5280.5,
+      "width_mev": 35.4
+     },
+     "new": {
+      "n": 978,
+      "median_mev": 5279.2,
+      "width_mev": 21.1
+     }
+    },
+    "cld": {
+     "old": {
+      "n": 978,
+      "median_mev": 5281.5,
+      "width_mev": 123.7
+     },
+     "new": {
+      "n": 978,
+      "median_mev": 5281.0,
+      "width_mev": 104.6
+     }
+    },
+    "cld_ang0p8": {
+     "old": null,
+     "new": {
+      "n": 972,
+      "median_mev": 5279.2,
+      "width_mev": 105.7
+     }
+    },
+    "cld_ang4": {
+     "old": null,
+     "new": {
+      "n": 975,
+      "median_mev": 5283.0,
+      "width_mev": 112.1
+     }
+    },
+    "grainita": {
+     "old": {
+      "n": 975,
+      "median_mev": 5274.8,
+      "width_mev": 91.8
+     },
+     "new": {
+      "n": 977,
+      "median_mev": 5277.3,
+      "width_mev": 44.3
+     }
+    },
+    "idea_crystal": {
+     "old": {
+      "n": 977,
+      "median_mev": 5276.0,
+      "width_mev": 102.0
+     },
+     "new": {
+      "n": 977,
+      "median_mev": 5280.0,
+      "width_mev": 27.4
+     }
+    },
+    "idea_delphes": {
+     "old": {
+      "n": 977,
+      "median_mev": 5280.8,
+      "width_mev": 82.4
+     },
+     "new": {
+      "n": 977,
+      "median_mev": 5280.8,
+      "width_mev": 82.4
+     }
+    }
+   }
+  },
+  "Bs->mu mu gamma": {
+   "old": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/sig_v5_mva_mumu/stage1/bs2mumugamma/chunk_0.root",
+   "new": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/sig_v5_calo_v3_mumu_smoke/stage1/bs2mumugamma/*.root",
+   "rows": {
+    "nominal": {
+     "old": {
+      "n": 581,
+      "median_mev": 5360.0,
+      "width_mev": 56.7
+     },
+     "new": {
+      "n": 581,
+      "median_mev": 5360.0,
+      "width_mev": 56.7
+     }
+    },
+    "allegro": {
+     "old": {
+      "n": 579,
+      "median_mev": 5362.6,
+      "width_mev": 62.1
+     },
+     "new": {
+      "n": 580,
+      "median_mev": 5363.1,
+      "width_mev": 45.5
+     }
+    },
+    "allegro_ang0p8": {
+     "old": null,
+     "new": {
+      "n": 579,
+      "median_mev": 5364.5,
+      "width_mev": 44.5
+     }
+    },
+    "allegro_ang4": {
+     "old": null,
+     "new": {
+      "n": 581,
+      "median_mev": 5363.6,
+      "width_mev": 49.1
+     }
+    },
+    "best": {
+     "old": {
+      "n": 579,
+      "median_mev": 5365.3,
+      "width_mev": 24.8
+     },
+     "new": {
+      "n": 580,
+      "median_mev": 5365.5,
+      "width_mev": 15.2
+     }
+    },
+    "cld": {
+     "old": {
+      "n": 573,
+      "median_mev": 5355.4,
+      "width_mev": 97.7
+     },
+     "new": {
+      "n": 573,
+      "median_mev": 5356.2,
+      "width_mev": 84.9
+     }
+    },
+    "cld_ang0p8": {
+     "old": null,
+     "new": {
+      "n": 575,
+      "median_mev": 5361.7,
+      "width_mev": 89.0
+     }
+    },
+    "cld_ang4": {
+     "old": null,
+     "new": {
+      "n": 579,
+      "median_mev": 5361.7,
+      "width_mev": 90.9
+     }
+    },
+    "grainita": {
+     "old": {
+      "n": 579,
+      "median_mev": 5361.2,
+      "width_mev": 77.8
+     },
+     "new": {
+      "n": 581,
+      "median_mev": 5363.2,
+      "width_mev": 30.0
+     }
+    },
+    "idea_crystal": {
+     "old": {
+      "n": 581,
+      "median_mev": 5364.0,
+      "width_mev": 65.2
+     },
+     "new": {
+      "n": 581,
+      "median_mev": 5365.1,
+      "width_mev": 23.1
+     }
+    },
+    "idea_delphes": {
+     "old": {
+      "n": 580,
+      "median_mev": 5363.2,
+      "width_mev": 58.7
+     },
+     "new": {
+      "n": 580,
+      "median_mev": 5363.2,
+      "width_mev": 58.7
+     }
+    }
+   }
+  },
+  "Lb->Lambda gamma (signal_physics)": {
+   "old": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/lbgamma_v5_calo_100k/stage1/signal_physics/chunk_0.root",
+   "new": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/lbgamma_v5_calo_v3_100k_smoke/stage1/signal_physics/*.root",
+   "rows": {
+    "nominal": {
+     "old": {
+      "n": 5441,
+      "median_mev": 5617.7,
+      "width_mev": 81.8
+     },
+     "new": {
+      "n": 520,
+      "median_mev": 5619.3,
+      "width_mev": 84.2
+     }
+    },
+    "allegro": {
+     "old": {
+      "n": 5432,
+      "median_mev": 5619.7,
+      "width_mev": 74.0
+     },
+     "new": {
+      "n": 519,
+      "median_mev": 5616.4,
+      "width_mev": 53.8
+     }
+    },
+    "allegro_ang0p8": {
+     "old": null,
+     "new": {
+      "n": 520,
+      "median_mev": 5623.2,
+      "width_mev": 56.7
+     }
+    },
+    "allegro_ang4": {
+     "old": null,
+     "new": {
+      "n": 517,
+      "median_mev": 5619.1,
+      "width_mev": 55.6
+     }
+    },
+    "best": {
+     "old": {
+      "n": 5437,
+      "median_mev": 5619.4,
+      "width_mev": 32.1
+     },
+     "new": {
+      "n": 520,
+      "median_mev": 5619.5,
+      "width_mev": 19.7
+     }
+    },
+    "cld": {
+     "old": {
+      "n": 5419,
+      "median_mev": 5620.8,
+      "width_mev": 117.5
+     },
+     "new": {
+      "n": 519,
+      "median_mev": 5616.8,
+      "width_mev": 101.4
+     }
+    },
+    "cld_ang0p8": {
+     "old": null,
+     "new": {
+      "n": 517,
+      "median_mev": 5619.4,
+      "width_mev": 99.6
+     }
+    },
+    "cld_ang4": {
+     "old": null,
+     "new": {
+      "n": 519,
+      "median_mev": 5623.8,
+      "width_mev": 107.5
+     }
+    },
+    "grainita": {
+     "old": {
+      "n": 5425,
+      "median_mev": 5617.1,
+      "width_mev": 88.8
+     },
+     "new": {
+      "n": 519,
+      "median_mev": 5618.0,
+      "width_mev": 45.2
+     }
+    },
+    "idea_crystal": {
+     "old": {
+      "n": 5438,
+      "median_mev": 5621.5,
+      "width_mev": 96.8
+     },
+     "new": {
+      "n": 520,
+      "median_mev": 5619.6,
+      "width_mev": 28.9
+     }
+    },
+    "idea_delphes": {
+     "old": {
+      "n": 5437,
+      "median_mev": 5618.5,
+      "width_mev": 79.7
+     },
+     "new": {
+      "n": 520,
+      "median_mev": 5618.4,
+      "width_mev": 81.1
+     }
+    }
+   }
+  }
+ },
+ "upstream_idea_delphes_rerun_width_mev": {
+  "Lb->Lambda gamma": 28,
+  "Bs->mu mu gamma": 23,
+  "B0->K*0 gamma": 32,
+  "B->gamma gamma": 43,
+  "source": "docs/DELPHES_SETUPS_REVIEW_2026-12-05.md"
+ }
+}

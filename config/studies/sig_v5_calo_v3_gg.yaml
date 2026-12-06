@@ -1,0 +1,34 @@
+# Design table v3 (config/calo_designs_v3.json; PI 2026-12-06): copy of sig_v5_mva_gg.yaml with only the calo design table changed
+# (reco configs *_calo_v3.json), new output names, input_entry on. 100k production.
+# Signal Stage 1 with MVA features (training input for the per-mode BDT, PI request 2026-12-05).
+# Re-uses the existing 100k Stage 0 samples; reco configs are the *_v5_mva.json supersets
+# (calo designs + perfect-PID flag + mva_features), so these also replace the calo_100k Stage 1.
+study: sig_v5_calo_v3_gg
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/sig_v5_calo_v3_gg
+task_root: ${PWD}/work/condor_tasks/sig_v5_calo_v3_gg
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  input_entry: true
+  module: analysis/studies/analysis_preselection_b2gammagamma.py
+  reco_config: config/bd2gammagamma_reco_v5_mva_calo_v3.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  bs2gammagamma:
+    type: edm4hep
+    role: signal
+    reco_config: config/b2gammagamma_reco_v5_mva_calo_v3.json
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks/*_IDEA_edm4hep.root
+  bd2gammagamma:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/b2gammagamma_v5_calo_100k/stage0/bd2gammagamma/chunks/*_IDEA_edm4hep.root
+  bd2pi0pi0:
+    type: edm4hep
+    role: feeddown
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/b2gammagamma_v5_calo_100k/stage0/bd2pi0pi0/chunks/*_IDEA_edm4hep.root
