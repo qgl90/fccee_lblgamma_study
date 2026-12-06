@@ -4,6 +4,8 @@ Numbers come only from the frozen training summaries docs/data/mode_bdt_<mode>_2
 (copies of training_summary.json written by studies/mva/train_mode_bdt.py) and config/mva_features_v1.json.
 """
 import json
+
+import numpy as np
 from pathlib import Path
 
 MODES = [("mumu", "B<sub>s</sub>, B<sup>0</sup>&rarr;&mu;&mu;&gamma;", "full 440-file slice (background-limited: retrain on all 4,398 unfiltered files)",
@@ -134,6 +136,20 @@ def page_html(h, repo):
                     f"<td>{100 * c['signal_kept']['bd2gammagamma']:.1f}</td><td>{100 * c['signal_kept']['bs2gammagamma']:.1f}</td>"
                     f"<td>{100 * c['zbb_kept']:.1f}</td><td>{c['fom_mean_signal']:.2f}</td></tr>" for c in vc["combined"])
     vw = vc["windows_gev"]
+    vd = json.loads((Path(repo) / "docs/data/gg_pi0_veto_designs_20261206.json").read_text())["configs"]
+    _sl = lambda r, t: 100 * (r["pi0_veto"][t]["signal_lost_bd2gammagamma"] + r["pi0_veto"][t]["signal_lost_bs2gammagamma"]) / 2  # noqa: E731
+    drows = ""
+    for lab, r in vd.items():
+        if r["noise_mev"] != 2:
+            continue
+        cz = r["classes"]["0.2"]; nz = sum(cz.values()); b = r["best"]
+        drows += (f"<tr><td>{r['design']}</td><td>{r['windows_gev']['pi0'][0]:.3f}&ndash;{r['windows_gev']['pi0'][1]:.3f}</td>"
+                  f"<td>{100 * cz['merged'] / nz:.1f}</td><td>{100 * cz['resolved'] / nz:.0f}</td>"
+                  + "".join(f"<td>{_sl(r, t):.1f} / {100 * r['pi0_veto'][t]['zbb_removed']:.0f}</td>" for t in ("0.1", "0.2", "0.5"))
+                  + f"<td>&pi;<sup>0</sup> {b['pi0_t']}, &eta; {b['eta_t']}: {100 * np.mean(list(b['signal_kept'].values())):.0f} / "
+                  f"{100 * b['zbb_kept']:.1f} ({b['fom']:.2f})</td></tr>")
+    nrows = "".join(f"<tr><td>{d}</td>" + "".join(f"<td>{_sl(vd[f'{d}|noise{n}MeV'], '0.2'):.1f}</td>" for n in (2, 20, 50)) + "</tr>"
+                    for d in dict.fromkeys(r["design"] for r in vd.values()))
     ggd = block("&gamma;&gamma;: Z&rarr;b&#772;b fakes by &pi;<sup>0</sup> topology per design",
                 "<p><b>Corrected 2026-12-06.</b> The first version of this table (with &ldquo;30% not a photon in MC&rdquo;) read the truth "
                 "from the wrong input events: <code>event_entry</code> is not the input entry in multithreaded Stage 1 jobs "
@@ -184,6 +200,34 @@ def page_html(h, repo):
                 "in a real calorimeter the noise threshold, soft-photon efficiency and resolution set the lowest usable t.</p>"
                 + img("plots/mva/gg_pi0_veto_cost.png", "Left: signal lost and Zbb fakes removed vs partner threshold (common threshold). Right: veto windows on the true pairs")
                 + "<p>Source: <code>docs/data/gg_pi0_veto_cost_20261206.json</code> (<code>studies/mva/gg_pi0_veto.py</code>).</p>"
+                + "<h3>&pi;<sup>0</sup>/&eta; veto per calorimeter design: soft-photon cutoff, resolution terms, granularity</h3>"
+                "<p>The whole photon content of the event is emulated per design with the candidate-photon model "
+                "(<code>config/calo_designs_v1.json</code>, as in <code>calo_emulation.h</code>):</p><ul>"
+                "<li>all final-state MC photons with |&eta;| &le; 3, clustered with the design granularity (same tower, or within the "
+                "merge distance at the ECAL face): this sets <i>merged</i> (partner in the candidate's own cluster) against "
+                "<i>resolved</i>;</li><li>each cluster smeared with the design's stochastic, constant and noise terms and its angular "
+                "resolution;</li><li>the soft-photon cutoff t on the smeared cluster energy is the scan handle;</li>"
+                "<li>windows per design from its own true pairs (5&ndash;95%);</li><li>every design also with 20 and 50 MeV noise "
+                "(the config has 2 MeV for all).</li></ul><p>Closure: idea_delphes reproduces the Delphes-partner signal loss "
+                "(13.8 / 8.9 / 2.6% against 13.2 / 9.2 / 3.2% at 0.1 / 0.2 / 0.5 GeV). Same selection per design (its own mass window). "
+                "Entries: signal lost (mean of B<sup>0</sup> and B<sub>s</sub>) / Z&rarr;b&#772;b removed, in %, for the &pi;<sup>0</sup> "
+                "veto; noise 2 MeV.</p>"
+                "<table><tr><th>design</th><th>&pi;<sup>0</sup> window [GeV]</th><th>merged at 0.2 [%]</th><th>resolved at 0.2 [%]</th>"
+                "<th>t = 0.1</th><th>t = 0.2</th><th>t = 0.5</th><th>best &pi;<sup>0</sup>+&eta; [GeV]: signal kept / Z&rarr;b&#772;b kept "
+                "(&epsilon;<sub>s</sub>/&radic;&epsilon;<sub>b</sub>)</th></tr>" + drows + "</table>"
+                "<p>The Z&rarr;b&#772;b rejection at a given cutoff is design-independent (the partner is resolved and above t in the "
+                "same events); the signal cost is not. It follows the &pi;<sup>0</sup> mass resolution, which for a soft partner at "
+                "small opening angle is set by the angular resolution more than by the energy resolution: idea_crystal "
+                "(3%/&radic;E, 7.5 mrad) has a wider window and a higher cost than cld (17%/&radic;E, 2 mrad). Merged partners stay "
+                "at most 2.2% for all granularities. The best &epsilon;<sub>s</sub>/&radic;&epsilon;<sub>b</sub> is at the lowest "
+                "cutoff scanned and is 2.3&ndash;2.5 for all designs, because the windows adapt.</p>"
+                "<p>Noise term: signal lost by the &pi;<sup>0</sup> veto at t = 0.2 GeV, in %.</p>"
+                "<table><tr><th>design</th><th>2 MeV</th><th>20 MeV</th><th>50 MeV</th></tr>" + nrows + "</table>"
+                "<p>Not modelled: fake clusters from noise (only smearing), charged-hadron and electron showers and their overlaps, "
+                "conversions, cluster splitting. With a 50 MeV noise term, a cutoff below ~0.15 GeV (3&sigma;) is therefore not "
+                "credible. The design angular terms are indicative (the crystal 7.5 mrad drives its result).</p>"
+                + img("plots/mva/gg_pi0_veto_designs.png", "Left: pi0 veto per design vs cutoff. Middle: partner resolved/merged. Right: signal cost at 0.2 GeV vs noise term")
+                + "<p>Source: <code>docs/data/gg_pi0_veto_designs_20261206.json</code> (<code>studies/mva/gg_pi0_veto_designs.py</code>).</p>"
                 + "<p>Source: <code>docs/data/gg_pi0_followups_20261206.json</code> (<code>studies/mva/gg_pi0_records.py</code> &rarr; "
                 "<code>gg_pi0_followups.py</code>). The score uses Delphes IDEA photons; only the mass and the merge rule are per design.</p>")
     lim = block("Assumptions and limitations", "<ul><li>&mu;&mu;&gamma;: only ~20 Zbb candidates per file survive Stage 1; the preliminary model "

@@ -53,3 +53,54 @@ signal does a π0/η veto lose to random soft photons, and how much Z→bb does 
 - Before quoting per-design numbers, add the per-design soft-photon response (threshold,
   efficiency, resolution) for the partners.
 - Then re-optimise the BDT cut with the veto applied.
+
+## Per-design emulation of the soft photons (PI request 2026-12-06)
+
+**Request.** The soft photons need a handle on the cutoff, together with the resolution terms and
+the granularity, which separate resolved from unresolved π0.
+
+**Method** (`studies/mva/gg_pi0_veto_designs.py`, output `docs/data/gg_pi0_veto_designs_20261206.json`):
+- **Photons.** All final-state MC photons with |η| ≤ 3, i.e. the whole event, not only the candidate
+  and its own siblings as in `calo_emulation.h`.
+- **Clustering** per design with the design granularity: same η–φ tower, or within merge_size at the
+  ECAL face, seeded in descending energy.
+- **Smearing** with the design's stochastic, constant, noise and angular terms (`config/calo_designs_v1.json`).
+- **Cutoff t** on the smeared cluster energy for the partners: scanned at 0.05, 0.1, 0.2, 0.3, 0.5, 1 and 2 GeV.
+- **Noise** 2 MeV (config), 20 MeV and 50 MeV for every design.
+- **Windows** per configuration from its own true pairs.
+- **Selection** per design: its own emulated mass window. 222,786 Z→bb and 758,772 signal
+  (candidate × configuration) rows.
+- **Closure.** idea_delphes reproduces the Delphes-partner signal loss: 13.8 / 8.9 / 2.6% against
+  13.2 / 9.2 / 3.2% at 0.1 / 0.2 / 0.5 GeV.
+
+**Result** (π0 veto, noise 2 MeV; signal lost = mean of B0 and Bs):
+
+| design | π0 window [GeV] | merged at 0.2 GeV | t = 0.1: signal lost / Z→bb removed | t = 0.2 | t = 0.5 |
+|---|---|---|---|---|---|
+| idea_delphes | 0.101–0.187 | 1.2% | 12.3 / 78% | 8.7 / 68% | 2.9 / 48% |
+| idea_crystal | 0.095–0.197 | 1.0% | 14.9 / 78% | 10.6 / 68% | 3.6 / 48% |
+| cld | 0.105–0.171 | 0.4% | 9.2 / 75% | 6.4 / 68% | 2.3 / 52% |
+| allegro | 0.115–0.160 | 0.4% | 6.6 / 74% | 4.6 / 67% | 1.5 / 49% |
+| grainita | 0.109–0.166 | 1.1% | 8.2 / 75% | 5.7 / 67% | 1.9 / 48% |
+| best | 0.121–0.150 | 0.4% | 4.1 / 73% | 2.9 / 64% | 1.0 / 45% |
+
+- **Rejection versus cost.** The Z→bb rejection at a given cutoff is design-independent; the signal
+  cost is not. The cost follows the π0 mass resolution, which for a soft partner at small opening
+  angle is driven by the angular term. So idea_crystal (3%/√E, 7.5 mrad) is worse than cld (17%/√E, 2 mrad).
+- **Noise 2 → 50 MeV:** +1 to +2 points of signal loss at 0.2 GeV (idea_delphes 8.7 → 10.1%,
+  best 2.9 → 5.1%).
+- **Merged partners:** at most 2.2% for all granularities.
+- **Best π0 + η combination:** εs/√εb = 2.3–2.5 for every design, at the lowest cutoff scanned (π0 0.05, η 0.5 GeV).
+  The windows adapt to the resolution, so the figure of merit does not separate the designs; the
+  signal cost at a fixed cutoff does.
+
+**Limitations.**
+- No fake clusters from noise (smearing only). With a 50 MeV noise term, cutoffs below ~0.15 GeV are not credible.
+- Not modelled: charged-hadron and electron showers and their overlaps, conversions, cluster splitting.
+- The design angular terms are indicative; the crystal 7.5 mrad drives its result.
+- BDT not re-optimised with the veto.
+
+**Proposed next step (PI decision).**
+- Fix the angular resolution per design, energy-dependent (the ALFA-card form already exists in
+  `calo_emulation.h`), and add noise fake clusters.
+- Then adopt the veto as a named scenario and re-optimise the BDT cut with it.

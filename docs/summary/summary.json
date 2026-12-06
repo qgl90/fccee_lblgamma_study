@@ -70,6 +70,8 @@
     "Design-independent; the lever is the veto-partner threshold: vetoable share 23% at 2 GeV → 63% at 0.5 GeV → 81% at 0.2 GeV for every design",
     "Real π0 veto (Delphes IDEA, window 0.10–0.18 GeV, partners = all reco neutral photons): signal lost 3% / Zbb removed 47% at 0.5 GeV; 9% / 67% at 0.2 GeV; 12% / 77% at 0.1 GeV",
     "η window (0.51–0.59 GeV) needs its own higher threshold (common 0.1 GeV costs 41–47% of signal); π0 at 0.1–0.2 GeV + η at 0.5–1 GeV: εs/√εb = 1.8–2.2 (BDT not re-optimised, not yet per design)",
+    "Per design (whole event emulated: design granularity for merged/resolved, resolution terms, soft-photon cutoff scanned; noise 2/20/50 MeV): the Zbb rejection at a cutoff is design-independent (π0 veto at 0.2 GeV removes 64–68%), the signal cost is not: 2.9% best, 4.6% ALLEGRO, 5.7% GRAiNITA, 6.4% CLD, 8.7% IDEA Delphes, 10.6% IDEA crystal",
+    "The signal cost follows the π0 mass resolution, which for soft partners is driven by the angular term (IDEA crystal 7.5 mrad, so a wider window than CLD's 17%/√E with 2 mrad); noise 2→50 MeV adds 1–2 points at 0.2 GeV; merged partners ≤ 2.2% for all granularities",
     "Merged π0 are rare already before the BDT (0.1%); the BDT removes the resolved topology preferentially (38% → 11% at 0.4, via photon isolation)",
     "Main sources of the faked photons: π0 from ρ±, fragmentation, D0, B decays; η from B/Ds decays"
    ],
@@ -77,6 +79,8 @@
     "docs/data/gg_pi0_followups_20261206.json",
     "docs/data/gg_pi0_veto_cost_20261206.json",
     "studies/mva/gg_pi0_veto.py",
+    "docs/data/gg_pi0_veto_designs_20261206.json",
+    "studies/mva/gg_pi0_veto_designs.py",
     "studies/mva/gg_pi0_followups.py",
     "docs/EVENT_ENTRY_MT_REVIEW_2026-12-06.md"
    ]
@@ -136,6 +140,6 @@
   "π→μ misID (0.5%) weighted pass for μμγ on B0→π+π−π0 and the Z→bb slice",
   "Permanent EOS location of the final BDT models",
   "Origin of the 2.4× genuine K*γ rate in the central Z→bb (Pythia vs EvtGen decay table)",
-  "γγ: adopt a π0 veto (partner threshold 0.1–0.5 GeV) and η veto (0.5–1 GeV) as a named scenario? Needs the per-design low-energy photon response first"
+  "γγ: adopt a π0 veto (cutoff 0.1–0.5 GeV) + η veto (0.5–1 GeV) as a named scenario? The per-design cost is set by the angular term: the design angular resolutions (indicative) and a realistic noise/fake-cluster model need to be fixed first"
  ]
 }
