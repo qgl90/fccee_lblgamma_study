@@ -187,7 +187,7 @@ PENDING = [
     ("Inputs to verify", "Z-pole f_d, f_s, f(Lambda_b) against PDG/HFLAV; GRAiNITA resolution targets with the GRAiNITA group; LHCb Upgrade II projections", "check", "inputs.html"),
     ("Inputs to verify", "Lambda_b residual background: confirm the Lambda* gamma (not Sigma0 gamma) origin from the stored ancestry; fix the label in the October material", "check", "inputs.html"),
     ("Physics models", "Physics decay model for B -> mu mu gamma (BTOSLLBALL-type) instead of phase space", "todo", "bmumugamma.html"),
-    ("Detector setups", "New Delphes (PR #226) stack built locally; 1k signal comparison of original / new Delphes / 3 T / upstream IDEA / ALFA done (preliminary). PI to decide: upstream IDEA as reference, 10k samples, private Zbb with the new cards", "run", "detector_setups.html"),
+    ("Detector setups", "New Delphes (PR #226) stack built locally; 1k signal comparison of original / new Delphes / 3 T / upstream IDEA / ALFA done (preliminary). reference = our IDEA card (central samples, PI 2026-12-06); upstream IDEA and ALFA are rerun-Delphes variants. PI to decide: 10k samples, private Zbb with the new cards", "run", "detector_setups.html"),
     ("Inputs to verify", "GRAiNITA emulation row (11%/sqrt(E), 3 mrad) vs the ALFA card: an ALFA-card row now exists (config/calo_designs_v2.json, closes 47 vs 44 MeV on Lambda_b); revise the GRAiNITA row; re-base the design table on the upstream IDEA photon pointing", "check", "calo_designs.html"),
     ("Delivery", "Rebuild the deck and the site from the 100k outputs; then a presentation of inputs and assumptions from the site blocks", "todo", "index.html"),
 ]

@@ -101,7 +101,8 @@
     "New Delphes code alone: no change; the existing production stays a valid baseline at 2 T",
     "Upstream IDEA: photon direction 8.5 → 0.4 mrad; B peaks ~3× narrower (Λb 89→28, Bs→μμγ 69→23, K*γ 96→32, γγ 127→43 MeV)",
     "ALFA: Λb efficiency −25% (no tracking layers at 4–77 cm), worse photon energy resolution above a few GeV, 0.2 GeV threshold: γγ efficiency 0.86→0.95",
-    "K*γ efficiency drop with upstream IDEA (0.76→0.71) is the flight-significance cut: K*0 flight σ 53 → 79 μm"
+    "K*γ efficiency drop with upstream IDEA (0.76→0.71) is the flight-significance cut: K*0 flight σ 53 → 79 μm",
+    "Reference stays our IDEA card (central samples); upstream IDEA and ALFA are rerun-Delphes variants (PI 2026-12-06)"
    ],
    "sources": [
     "docs/data/delphes_setups_compare_20261205.json",
@@ -132,7 +133,7 @@
    "page": "calo_designs.html",
    "bullets": [
     "Truth-level emulation closes on Delphes IDEA; per-design lineshapes, Bs/B0 separation, vetoes and limit reach on the calorimeter-designs page (exploratory ECAL models; full simulation may be needed)",
-    "Status review 2026-12-06: the IDEA rows describe our old card (8.5 mrad photon direction vs 0.4 mrad upstream); the crystal row's 7.5 mrad constant is the superseded tower value (the card term cuts its γγ veto cost from 10.6% to 1.5%); GRAiNITA ≠ ALFA card values",
+    "Reference = our IDEA card, the card of the central Z→qq̄ samples (PI 2026-12-06); all other options are variants, by emulation on these samples or by rerunning Delphes with updated cards. Status review: the variant rows need sourced energy-dependent angular terms (the crystal row's 7.5 mrad constant is the superseded tower value; the upstream IDEA card term cuts its γγ veto cost from 10.6% to 1.5%); GRAiNITA ≠ ALFA card values",
     "Published per-design shapes: γγ from the 1k pilot, the B0→μμγ and Bs→K*γ twins from incomplete Stage 1; the complete 100k sig_v5_mva_* outputs (all designs) are not used yet",
     "Missing: the photon-threshold axis (now possible with the whole-event emulation), per-design BDT inputs, per-design Z→qq̄ for Λb/K*γ/μμγ, one emulation code path for candidate and whole event"
    ],
@@ -145,8 +146,7 @@
  ],
  "decisions": [
   "Calorimeter study (status review 2026-12-06): design table v3 with energy-dependent angular terms and sources (crystal = upstream IDEA card, GRAiNITA = ALFA card, CLD/ALLEGRO from literature or a scan) plus a threshold axis; then refresh the per-design results with the 100k samples as new outputs",
-  "Adopt upstream IDEA (new Delphes) as the reference card? Re-base the design table on its photon pointing",
-  "10k-event samples for upstream IDEA and ALFA (Λb sensitivity, m(pπ) width); private Z→bb with the new cards",
+  "10k-event samples for the upstream IDEA and ALFA variants (Λb sensitivity, m(pπ) width); private Z→bb with the new cards",
   "π→μ misID (0.5%) weighted pass for μμγ on B0→π+π−π0 and the Z→bb slice",
   "Permanent EOS location of the final BDT models",
   "Origin of the 2.4× genuine K*γ rate in the central Z→bb (Pythia vs EvtGen decay table)",

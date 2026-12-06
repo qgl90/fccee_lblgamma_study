@@ -133,3 +133,20 @@ Stage 1 port of the cluster builder must replace both with a single definition.
    per-design Z→bb with the v3 table.
 
 The full-simulation caveat applies to every step: these are truth-level ECAL models.
+
+## Decision D1 (PI, 2026-12-06): reference card
+
+**The reference is our IDEA card** (`cards/card_IDEA.tcl`), the card of the central winter2023
+Z→qq̄, bb̄, cc̄, ss̄ samples. Every other calorimeter option is a variant, evaluated in one of two ways:
+- **emulation** on the pre-produced samples (the design tables, `calo_emulation.h`, the offline whole-event emulation);
+- **a Delphes rerun by us** with updated cards (upstream IDEA, ALFA, the scenario cards in `config/delphes/`).
+
+Consequences for this review:
+- The idea_delphes row is the reference, not a "pessimistic old card". Item 4.1 is resolved: its
+  0.02-tower photon direction (8.5 mrad) is the reference behaviour, and the design emulation closes on it.
+- Upstream IDEA (0.4 mrad photon direction) and ALFA are rerun-Delphes variants, compared with the
+  reference on the same generator events (`DELPHES_SETUPS_REVIEW`).
+- Item 4.2 stands: the variant rows (crystal, CLD, ALLEGRO, GRAiNITA, best) need sourced,
+  energy-dependent angular terms (D2). The upstream IDEA card is one source for the crystal row.
+- Background samples stay the central reference production. Variants change them only through
+  emulation, or through private Delphes reruns.
