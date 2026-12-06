@@ -1,0 +1,914 @@
+{
+ "inputs": {
+  "high": {
+   "files": 12,
+   "records": 12377,
+   "effective_zbb_events": 405769249.0,
+   "entry_map": {
+    "unique": 11911
+   },
+   "cut": 0.4,
+   "model_dir": "/tmp/rquaglia@cern.ch/fcc_bdt_20261205/gg"
+  },
+  "nocut": {
+   "records": 7511,
+   "effective_zbb_events": 500000.0,
+   "entry_map": {
+    "unique": 5910
+   },
+   "slice_files": 20
+  }
+ },
+ "window_gev": [
+  4.9,
+  5.7
+ ],
+ "n_zbb_reference": 900000000000.0,
+ "classes_order": [
+  "resolved",
+  "merged",
+  "lost",
+  "partner not reconstructed",
+  "Dalitz",
+  "direct",
+  "not a photon"
+ ],
+ "nominal_2gev": {
+  "idea_delphes": {
+   "candidates": 8068,
+   "classes": {
+    "resolved": 1799,
+    "merged": 177,
+    "lost": 5755,
+    "partner not reconstructed": 2,
+    "Dalitz": 26,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "expected_zbb": {
+    "resolved": 3990198.8728574156,
+    "merged": 392587.6600865829,
+    "lost": 12764643.976261495,
+    "partner not reconstructed": 4436.0187580404845,
+    "Dalitz": 57668.2438545263,
+    "direct": 685364.8981172548,
+    "not a photon": 0.0
+   }
+  },
+  "idea_crystal": {
+   "candidates": 8078,
+   "classes": {
+    "resolved": 1845,
+    "merged": 89,
+    "lost": 5796,
+    "partner not reconstructed": 2,
+    "Dalitz": 28,
+    "direct": 318,
+    "not a photon": 0
+   },
+   "expected_zbb": {
+    "resolved": 4092227.304292347,
+    "merged": 197402.83473280157,
+    "lost": 12855582.360801324,
+    "partner not reconstructed": 4436.0187580404845,
+    "Dalitz": 62104.26261256678,
+    "direct": 705326.982528437,
+    "not a photon": 0.0
+   }
+  },
+  "cld": {
+   "candidates": 7813,
+   "classes": {
+    "resolved": 1827,
+    "merged": 37,
+    "lost": 5610,
+    "partner not reconstructed": 3,
+    "Dalitz": 27,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "expected_zbb": {
+    "resolved": 4052303.1354699824,
+    "merged": 82066.34702374897,
+    "lost": 12443032.61630356,
+    "partner not reconstructed": 6654.028137060726,
+    "Dalitz": 59886.253233546544,
+    "direct": 685364.8981172548,
+    "not a photon": 0.0
+   }
+  },
+  "allegro": {
+   "candidates": 7792,
+   "classes": {
+    "resolved": 1834,
+    "merged": 37,
+    "lost": 5600,
+    "partner not reconstructed": 2,
+    "Dalitz": 23,
+    "direct": 296,
+    "not a photon": 0
+   },
+   "expected_zbb": {
+    "resolved": 4067829.2011231245,
+    "merged": 82066.34702374897,
+    "lost": 12420852.522513356,
+    "partner not reconstructed": 4436.0187580404845,
+    "Dalitz": 51014.21571746557,
+    "direct": 656530.7761899917,
+    "not a photon": 0.0
+   }
+  },
+  "grainita": {
+   "candidates": 7945,
+   "classes": {
+    "resolved": 1831,
+    "merged": 93,
+    "lost": 5682,
+    "partner not reconstructed": 3,
+    "Dalitz": 23,
+    "direct": 313,
+    "not a photon": 0
+   },
+   "expected_zbb": {
+    "resolved": 4061175.1729860636,
+    "merged": 206274.87224888252,
+    "lost": 12602729.291593017,
+    "partner not reconstructed": 6654.028137060726,
+    "Dalitz": 51014.21571746557,
+    "direct": 694236.9356333358,
+    "not a photon": 0.0
+   }
+  },
+  "best": {
+   "candidates": 8018,
+   "classes": {
+    "resolved": 1880,
+    "merged": 35,
+    "lost": 5747,
+    "partner not reconstructed": 2,
+    "Dalitz": 28,
+    "direct": 326,
+    "not a photon": 0
+   },
+   "expected_zbb": {
+    "resolved": 4169857.632558055,
+    "merged": 77630.32826570848,
+    "lost": 12746899.901229333,
+    "partner not reconstructed": 4436.0187580404845,
+    "Dalitz": 62104.26261256678,
+    "direct": 723071.057560599,
+    "not a photon": 0.0
+   }
+  }
+ },
+ "threshold_scan": {
+  "idea_delphes": {
+   "0.1": {
+    "resolved": 7081,
+    "merged": 74,
+    "lost": 548,
+    "partner not reconstructed": 30,
+    "Dalitz": 26,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "0.2": {
+    "resolved": 6500,
+    "merged": 100,
+    "lost": 1104,
+    "partner not reconstructed": 29,
+    "Dalitz": 26,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "0.3": {
+    "resolved": 5960,
+    "merged": 113,
+    "lost": 1633,
+    "partner not reconstructed": 27,
+    "Dalitz": 26,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "0.5": {
+    "resolved": 5084,
+    "merged": 135,
+    "lost": 2490,
+    "partner not reconstructed": 24,
+    "Dalitz": 26,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "1.0": {
+    "resolved": 3488,
+    "merged": 163,
+    "lost": 4076,
+    "partner not reconstructed": 6,
+    "Dalitz": 26,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "2.0": {
+    "resolved": 1799,
+    "merged": 177,
+    "lost": 5755,
+    "partner not reconstructed": 2,
+    "Dalitz": 26,
+    "direct": 309,
+    "not a photon": 0
+   }
+  },
+  "idea_crystal": {
+   "0.1": {
+    "resolved": 7046,
+    "merged": 80,
+    "lost": 574,
+    "partner not reconstructed": 32,
+    "Dalitz": 28,
+    "direct": 318,
+    "not a photon": 0
+   },
+   "0.2": {
+    "resolved": 6488,
+    "merged": 81,
+    "lost": 1133,
+    "partner not reconstructed": 30,
+    "Dalitz": 28,
+    "direct": 318,
+    "not a photon": 0
+   },
+   "0.3": {
+    "resolved": 5974,
+    "merged": 82,
+    "lost": 1648,
+    "partner not reconstructed": 28,
+    "Dalitz": 28,
+    "direct": 318,
+    "not a photon": 0
+   },
+   "0.5": {
+    "resolved": 5098,
+    "merged": 84,
+    "lost": 2525,
+    "partner not reconstructed": 25,
+    "Dalitz": 28,
+    "direct": 318,
+    "not a photon": 0
+   },
+   "1.0": {
+    "resolved": 3538,
+    "merged": 87,
+    "lost": 4099,
+    "partner not reconstructed": 8,
+    "Dalitz": 28,
+    "direct": 318,
+    "not a photon": 0
+   },
+   "2.0": {
+    "resolved": 1845,
+    "merged": 89,
+    "lost": 5796,
+    "partner not reconstructed": 2,
+    "Dalitz": 28,
+    "direct": 318,
+    "not a photon": 0
+   }
+  },
+  "cld": {
+   "0.1": {
+    "resolved": 6895,
+    "merged": 33,
+    "lost": 519,
+    "partner not reconstructed": 30,
+    "Dalitz": 27,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "0.2": {
+    "resolved": 6392,
+    "merged": 34,
+    "lost": 1027,
+    "partner not reconstructed": 24,
+    "Dalitz": 27,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "0.3": {
+    "resolved": 5870,
+    "merged": 35,
+    "lost": 1549,
+    "partner not reconstructed": 23,
+    "Dalitz": 27,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "0.5": {
+    "resolved": 4985,
+    "merged": 36,
+    "lost": 2436,
+    "partner not reconstructed": 20,
+    "Dalitz": 27,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "1.0": {
+    "resolved": 3496,
+    "merged": 36,
+    "lost": 3938,
+    "partner not reconstructed": 7,
+    "Dalitz": 27,
+    "direct": 309,
+    "not a photon": 0
+   },
+   "2.0": {
+    "resolved": 1827,
+    "merged": 37,
+    "lost": 5610,
+    "partner not reconstructed": 3,
+    "Dalitz": 27,
+    "direct": 309,
+    "not a photon": 0
+   }
+  },
+  "allegro": {
+   "0.1": {
+    "resolved": 6868,
+    "merged": 34,
+    "lost": 539,
+    "partner not reconstructed": 32,
+    "Dalitz": 23,
+    "direct": 296,
+    "not a photon": 0
+   },
+   "0.2": {
+    "resolved": 6334,
+    "merged": 35,
+    "lost": 1075,
+    "partner not reconstructed": 29,
+    "Dalitz": 23,
+    "direct": 296,
+    "not a photon": 0
+   },
+   "0.3": {
+    "resolved": 5820,
+    "merged": 36,
+    "lost": 1590,
+    "partner not reconstructed": 27,
+    "Dalitz": 23,
+    "direct": 296,
+    "not a photon": 0
+   },
+   "0.5": {
+    "resolved": 4979,
+    "merged": 36,
+    "lost": 2434,
+    "partner not reconstructed": 24,
+    "Dalitz": 23,
+    "direct": 296,
+    "not a photon": 0
+   },
+   "1.0": {
+    "resolved": 3486,
+    "merged": 36,
+    "lost": 3942,
+    "partner not reconstructed": 9,
+    "Dalitz": 23,
+    "direct": 296,
+    "not a photon": 0
+   },
+   "2.0": {
+    "resolved": 1834,
+    "merged": 37,
+    "lost": 5600,
+    "partner not reconstructed": 2,
+    "Dalitz": 23,
+    "direct": 296,
+    "not a photon": 0
+   }
+  },
+  "grainita": {
+   "0.1": {
+    "resolved": 6942,
+    "merged": 86,
+    "lost": 550,
+    "partner not reconstructed": 31,
+    "Dalitz": 23,
+    "direct": 313,
+    "not a photon": 0
+   },
+   "0.2": {
+    "resolved": 6385,
+    "merged": 87,
+    "lost": 1108,
+    "partner not reconstructed": 29,
+    "Dalitz": 23,
+    "direct": 313,
+    "not a photon": 0
+   },
+   "0.3": {
+    "resolved": 5872,
+    "merged": 89,
+    "lost": 1623,
+    "partner not reconstructed": 25,
+    "Dalitz": 23,
+    "direct": 313,
+    "not a photon": 0
+   },
+   "0.5": {
+    "resolved": 5004,
+    "merged": 91,
+    "lost": 2492,
+    "partner not reconstructed": 22,
+    "Dalitz": 23,
+    "direct": 313,
+    "not a photon": 0
+   },
+   "1.0": {
+    "resolved": 3501,
+    "merged": 91,
+    "lost": 4009,
+    "partner not reconstructed": 8,
+    "Dalitz": 23,
+    "direct": 313,
+    "not a photon": 0
+   },
+   "2.0": {
+    "resolved": 1831,
+    "merged": 93,
+    "lost": 5682,
+    "partner not reconstructed": 3,
+    "Dalitz": 23,
+    "direct": 313,
+    "not a photon": 0
+   }
+  },
+  "best": {
+   "0.1": {
+    "resolved": 7059,
+    "merged": 32,
+    "lost": 542,
+    "partner not reconstructed": 31,
+    "Dalitz": 28,
+    "direct": 326,
+    "not a photon": 0
+   },
+   "0.2": {
+    "resolved": 6501,
+    "merged": 33,
+    "lost": 1101,
+    "partner not reconstructed": 29,
+    "Dalitz": 28,
+    "direct": 326,
+    "not a photon": 0
+   },
+   "0.3": {
+    "resolved": 5980,
+    "merged": 34,
+    "lost": 1624,
+    "partner not reconstructed": 26,
+    "Dalitz": 28,
+    "direct": 326,
+    "not a photon": 0
+   },
+   "0.5": {
+    "resolved": 5110,
+    "merged": 34,
+    "lost": 2497,
+    "partner not reconstructed": 23,
+    "Dalitz": 28,
+    "direct": 326,
+    "not a photon": 0
+   },
+   "1.0": {
+    "resolved": 3549,
+    "merged": 35,
+    "lost": 4074,
+    "partner not reconstructed": 6,
+    "Dalitz": 28,
+    "direct": 326,
+    "not a photon": 0
+   },
+   "2.0": {
+    "resolved": 1880,
+    "merged": 35,
+    "lost": 5747,
+    "partner not reconstructed": 2,
+    "Dalitz": 28,
+    "direct": 326,
+    "not a photon": 0
+   }
+  }
+ },
+ "bdt_cut_scan": {
+  "idea_delphes": {
+   "-1.0": {
+    "candidates": 4676,
+    "classes": {
+     "resolved": 1778,
+     "merged": 3,
+     "lost": 2877,
+     "partner not reconstructed": 0,
+     "Dalitz": 3,
+     "direct": 15,
+     "not a photon": 0
+    }
+   },
+   "0.05": {
+    "candidates": 30,
+    "classes": {
+     "resolved": 6,
+     "merged": 0,
+     "lost": 24,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.4": {
+    "candidates": 9,
+    "classes": {
+     "resolved": 1,
+     "merged": 0,
+     "lost": 8,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.9": {
+    "candidates": 2,
+    "classes": {
+     "resolved": 0,
+     "merged": 0,
+     "lost": 2,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   }
+  },
+  "idea_crystal": {
+   "-1.0": {
+    "candidates": 4700,
+    "classes": {
+     "resolved": 1795,
+     "merged": 1,
+     "lost": 2887,
+     "partner not reconstructed": 0,
+     "Dalitz": 3,
+     "direct": 14,
+     "not a photon": 0
+    }
+   },
+   "0.05": {
+    "candidates": 36,
+    "classes": {
+     "resolved": 6,
+     "merged": 0,
+     "lost": 30,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.4": {
+    "candidates": 12,
+    "classes": {
+     "resolved": 1,
+     "merged": 0,
+     "lost": 11,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.9": {
+    "candidates": 3,
+    "classes": {
+     "resolved": 0,
+     "merged": 0,
+     "lost": 3,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   }
+  },
+  "cld": {
+   "-1.0": {
+    "candidates": 4465,
+    "classes": {
+     "resolved": 1729,
+     "merged": 0,
+     "lost": 2724,
+     "partner not reconstructed": 0,
+     "Dalitz": 2,
+     "direct": 10,
+     "not a photon": 0
+    }
+   },
+   "0.05": {
+    "candidates": 37,
+    "classes": {
+     "resolved": 9,
+     "merged": 0,
+     "lost": 28,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.4": {
+    "candidates": 9,
+    "classes": {
+     "resolved": 1,
+     "merged": 0,
+     "lost": 8,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.9": {
+    "candidates": 3,
+    "classes": {
+     "resolved": 0,
+     "merged": 0,
+     "lost": 3,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   }
+  },
+  "allegro": {
+   "-1.0": {
+    "candidates": 4523,
+    "classes": {
+     "resolved": 1757,
+     "merged": 0,
+     "lost": 2753,
+     "partner not reconstructed": 0,
+     "Dalitz": 1,
+     "direct": 12,
+     "not a photon": 0
+    }
+   },
+   "0.05": {
+    "candidates": 33,
+    "classes": {
+     "resolved": 4,
+     "merged": 0,
+     "lost": 29,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.4": {
+    "candidates": 11,
+    "classes": {
+     "resolved": 1,
+     "merged": 0,
+     "lost": 10,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.9": {
+    "candidates": 3,
+    "classes": {
+     "resolved": 0,
+     "merged": 0,
+     "lost": 3,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   }
+  },
+  "grainita": {
+   "-1.0": {
+    "candidates": 4543,
+    "classes": {
+     "resolved": 1757,
+     "merged": 0,
+     "lost": 2776,
+     "partner not reconstructed": 0,
+     "Dalitz": 1,
+     "direct": 9,
+     "not a photon": 0
+    }
+   },
+   "0.05": {
+    "candidates": 30,
+    "classes": {
+     "resolved": 6,
+     "merged": 0,
+     "lost": 24,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.4": {
+    "candidates": 7,
+    "classes": {
+     "resolved": 1,
+     "merged": 0,
+     "lost": 6,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.9": {
+    "candidates": 1,
+    "classes": {
+     "resolved": 0,
+     "merged": 0,
+     "lost": 1,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   }
+  },
+  "best": {
+   "-1.0": {
+    "candidates": 4689,
+    "classes": {
+     "resolved": 1770,
+     "merged": 0,
+     "lost": 2900,
+     "partner not reconstructed": 0,
+     "Dalitz": 3,
+     "direct": 16,
+     "not a photon": 0
+    }
+   },
+   "0.05": {
+    "candidates": 34,
+    "classes": {
+     "resolved": 6,
+     "merged": 0,
+     "lost": 28,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.4": {
+    "candidates": 10,
+    "classes": {
+     "resolved": 1,
+     "merged": 0,
+     "lost": 9,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   },
+   "0.9": {
+    "candidates": 2,
+    "classes": {
+     "resolved": 0,
+     "merged": 0,
+     "lost": 2,
+     "partner not reconstructed": 0,
+     "Dalitz": 0,
+     "direct": 0,
+     "not a photon": 0
+    }
+   }
+  }
+ },
+ "origin": {
+  "not_a_photon_pdg": {},
+  "direct_parent": {
+   "b quark": 2339,
+   "B0": 511,
+   "gamma": 473,
+   "e": 369,
+   "omega": 318,
+   "B+": 175,
+   "2": 126,
+   "Bs": 90,
+   "c quark": 71,
+   "eta'": 69,
+   "Lb": 42,
+   "20213": 26,
+   "1": 26,
+   "3": 22,
+   "phi": 9
+  },
+  "pi0_eta_grandparent": {
+   "pi0 <- 213": 2248,
+   "pi0 <- b quark": 1821,
+   "pi0 <- 421": 830,
+   "pi0 <- B0": 805,
+   "eta <- b quark": 645,
+   "pi0 <- B+": 620,
+   "pi0 <- 2": 530,
+   "pi0 <- 1": 479,
+   "pi0 <- K0S": 406,
+   "eta <- 431": 247,
+   "eta <- B0": 231,
+   "pi0 <- 3": 195,
+   "eta <- 1": 186,
+   "eta <- 421": 184,
+   "pi0 <- omega": 184
+  },
+  "photon_parent": {
+   "pi0": 9205,
+   "b quark": 2339,
+   "eta": 2236,
+   "B0": 511,
+   "gamma": 473,
+   "e": 369,
+   "omega": 318,
+   "B+": 175,
+   "2": 126,
+   "Bs": 90,
+   "c quark": 71,
+   "eta'": 69,
+   "Lb": 42,
+   "20213": 26,
+   "1": 26
+  },
+  "design": "idea_delphes"
+ },
+ "unrelated_overlap": {
+  "idea_delphes": {
+   "photon1_stored_merged": 232,
+   "of_which_unrelated": 53,
+   "candidates": 8068,
+   "classes_of_overlap_candidates": {
+    "resolved": 16,
+    "lost": 36,
+    "Dalitz": 1
+   }
+  },
+  "idea_crystal": {
+   "photon1_stored_merged": 95,
+   "of_which_unrelated": 9,
+   "candidates": 8078,
+   "classes_of_overlap_candidates": {
+    "lost": 9
+   }
+  },
+  "cld": {
+   "photon1_stored_merged": 39,
+   "of_which_unrelated": 3,
+   "candidates": 7813,
+   "classes_of_overlap_candidates": {
+    "lost": 3
+   }
+  },
+  "allegro": {
+   "photon1_stored_merged": 38,
+   "of_which_unrelated": 2,
+   "candidates": 7792,
+   "classes_of_overlap_candidates": {
+    "lost": 1,
+    "resolved": 1
+   }
+  },
+  "grainita": {
+   "photon1_stored_merged": 99,
+   "of_which_unrelated": 10,
+   "candidates": 7945,
+   "classes_of_overlap_candidates": {
+    "lost": 8,
+    "resolved": 2
+   }
+  },
+  "best": {
+   "photon1_stored_merged": 39,
+   "of_which_unrelated": 4,
+   "candidates": 8018,
+   "classes_of_overlap_candidates": {
+    "lost": 4
+   }
+  }
+ },
+ "notes": "Truth read back after selection via entry_map (fixes the rdfentry_ mismatch that invalidated gg_design_breakdown_cut0p4_20261206.json). Score from Delphes IDEA photons; only the mass is per design. 'resolved' = partner reconstructed above the veto threshold: upper bound on a pi0/eta veto. Slice events: test split only."
+}

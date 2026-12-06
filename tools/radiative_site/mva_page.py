@@ -9,9 +9,9 @@ from pathlib import Path
 MODES = [("mumu", "B<sub>s</sub>, B<sup>0</sup>&rarr;&mu;&mu;&gamma;", "full 440-file slice (background-limited: retrain on all 4,398 unfiltered files)",
           "B<sub>s</sub>&rarr;&mu;&mu;&gamma; and B<sup>0</sup>&rarr;&mu;&mu;&gamma; (phase space), 100 &times; 1,000 events each",
           "none: all Zbb files are stored unfiltered (0.3 MB per file) so the model can be retrained on ~10&times; more background"),
-         ("kst", "B<sup>0</sup>, B<sub>s</sub>&rarr;K<sup>*0</sup>&gamma;", "preliminary (41 of 440 slice files)",
+         ("kst", "B<sup>0</sup>, B<sub>s</sub>&rarr;K<sup>*0</sup>&gamma;", "final on the full 440-file slice (2026-12-06)",
           "B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma; 100 &times; 1,000 events; B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; 84 &times; 1,000 (16 chunks lost to the AFS quota)",
-          "score &gt; 0.05 in the Stage 1 job for Zbb files 440&ndash;4397 and the light-flavour 10% (this preliminary model)"),
+          "score &gt; 0.05 in the Stage 1 job for Zbb files 440&ndash;4397 and the light-flavour 10%, applied with the <i>preliminary</i> 41-file model (the campaign had started; that cut keeps 99.98% of signal). The final model (<code>.../zbb_v5_bdt_kst/model_full_slice_20261206</code>) is applied offline on top"),
          ("gg", "B<sub>s</sub>, B<sup>0</sup>&rarr;&gamma;&gamma;", "final on the full 440-file slice",
           "B<sub>s</sub>&rarr;&gamma;&gamma; and B<sup>0</sup>&rarr;&gamma;&gamma; (phase space), 100 &times; 1,000 events each",
           "score &gt; 0.05 in the Stage 1 job for Zbb files 440&ndash;4397 and the light-flavour 10%")]
@@ -110,20 +110,50 @@ def page_html(h, repo):
                'see <a href="lb2lgamma.html">&Lambda;<sub>b</sub> page</a>) unchanged, with the v5 storage cut score &gt; 0.4 in the Stage 1 job: '
                "on the first Zbb file 3 of 368 candidates pass. The v5 model was trained on parts of these central files, so the rescored "
                "events carry split &minus;1; their v5 train/test membership is recovered from the v5 Stage 2 outputs before any yield.</p>")
-    gd = json.loads((Path(repo) / "docs/data/gg_design_breakdown_cut0p4_20261206.json").read_text())
-    cls = ["lost partner", "resolved (vetoable)", "merged", "no MC photon", "direct photons"]
+    gd = json.loads((Path(repo) / "docs/data/gg_pi0_followups_20261206.json").read_text())
+    cls = ["lost", "resolved", "merged", "direct", "Dalitz"]
     rows = "".join(f"<tr><td>{dn}</td><td>{v['candidates']:,}</td>" + "".join(
-        f"<td>{100 * v['classes'].get(c, 0) / max(1, v['candidates']):.1f}</td>" for c in cls) + "</tr>" for dn, v in gd["designs"].items())
-    ggd = block("&gamma;&gamma;: Z&rarr;b&#772;b survivors by &pi;<sup>0</sup> topology per design",
-                f"<p>Candidates with &gamma;&gamma; BDT score &gt; {gd['cut']} and emulated m(&gamma;&gamma;) in {gd['window_gev'][0]}&ndash;{gd['window_gev'][1]} GeV; "
-                f"{gd['effective_zbb_events']:.2g} effective Z&rarr;b&#772;b events (slice test split + soft-cut files). "
-                "Per candidate photon, the MC photon(s) are read back and the &pi;<sup>0</sup>/&eta; sibling classified with the emulation rules "
-                "(<code>studies/mva/gg_design_breakdown.py</code>). Fractions in %.</p>"
-                "<table><tr><th>design</th><th>candidates</th><th>lost partner (&lt; 2 GeV)</th><th>resolved (vetoable)</th>"
-                "<th>merged &pi;<sup>0</sup>/&eta;</th><th>not a photon in MC</th><th>direct photons</th></tr>" + rows + "</table>"
-                "<p>The surviving fakes are asymmetric &pi;<sup>0</sup> decays whose soft partner is below the common 2 GeV threshold, plus "
-                "non-photon deposits; merged &pi;<sup>0</sup> are rare after the BDT. The design lever is the veto-partner threshold "
-                "(scan to follow). The score uses Delphes IDEA photons; only the mass is per design.</p>")
+        f"<td>{100 * v['classes'].get(c, 0) / max(1, v['candidates']):.1f}</td>" for c in cls)
+        + f"<td>{100 * gd['unrelated_overlap'][dn]['of_which_unrelated'] / max(1, v['candidates']):.2f}</td></tr>"
+        for dn, v in gd["nominal_2gev"].items())
+    ts = list(gd["threshold_scan"]["idea_delphes"])
+    trows = "".join(f"<tr><td>{dn}</td>" + "".join(
+        f"<td>{100 * sc[t]['resolved'] / max(1, sum(sc[t].values())):.0f} / {100 * sc[t]['lost'] / max(1, sum(sc[t].values())):.0f}</td>" for t in ts)
+        + "</tr>" for dn, sc in gd["threshold_scan"].items())
+    bc = gd["bdt_cut_scan"]["idea_delphes"]
+    brows = "".join(f"<tr><td>{'none' if float(c) < 0 else '&gt; ' + c}</td><td>{v['candidates']:,}</td>" + "".join(
+        f"<td>{100 * v['classes'][k] / max(1, v['candidates']):.1f}</td>" for k in ("resolved", "lost", "merged")) + "</tr>"
+        for c, v in bc.items())
+    hi = gd["inputs"]["high"]
+    ggd = block("&gamma;&gamma;: Z&rarr;b&#772;b fakes by &pi;<sup>0</sup> topology per design",
+                "<p><b>Corrected 2026-12-06.</b> The first version of this table (with &ldquo;30% not a photon in MC&rdquo;) read the truth "
+                "from the wrong input events: <code>event_entry</code> is not the input entry in multithreaded Stage 1 jobs "
+                "(<code>docs/EVENT_ENTRY_MT_REVIEW_2026-12-06.md</code>). The truth is now read through <code>studies/mva/entry_map.py</code> "
+                f"({hi['entry_map'].get('unique', 0):,} of {hi['entry_map'].get('unique', 0):,} events matched uniquely and validated).</p>"
+                f"<p>Candidates with &gamma;&gamma; BDT &gt; {hi['cut']} and emulated m(&gamma;&gamma;) in 4.9&ndash;5.7 GeV, "
+                f"{hi['effective_zbb_events']:.2g} effective Z&rarr;b&#772;b events (slice test split + all soft-cut files). "
+                "Per photon: <i>lost</i> = the &pi;<sup>0</sup>/&eta; partner is below the veto threshold t (2 GeV, the common photon threshold); "
+                "<i>resolved</i> = the partner is separate and above t (upper bound on what a &pi;<sup>0</sup>/&eta; veto removes); "
+                "<i>merged</i> = same cell or within the merge distance of the design; <i>direct</i> = the photon's parent is not a "
+                "&pi;<sup>0</sup>/&eta; (shower photons, radiative hadron decays such as &omega;&rarr;&pi;<sup>0</sup>&gamma;, B decays); "
+                "<i>Dalitz</i> = no partner photon. Candidate priority: resolved &gt; merged &gt; lost &gt; Dalitz &gt; direct. Fractions in %.</p>"
+                "<table><tr><th>design</th><th>candidates</th><th>lost partner</th><th>resolved</th><th>merged</th><th>direct</th>"
+                "<th>Dalitz</th><th>unrelated overlap (photon 1)</th></tr>" + rows + "</table>"
+                "<p>No candidate photon lacks an MC photon. Merged &pi;<sup>0</sup> are 0.4&ndash;2.2% (largest for the 0.02 Delphes towers); "
+                "the classes are almost design-independent.</p>"
+                "<h3>Veto-partner threshold scan (BDT &gt; 0.4)</h3><p>Candidate photons keep 2 GeV; the &pi;<sup>0</sup>/&eta; partner counts "
+                "as resolved above t. Entries: resolved / lost, in %.</p><table><tr><th>design</th>"
+                + "".join(f"<th>t = {t} GeV</th>" for t in ts) + "</tr>" + trows + "</table>"
+                "<p>Lowering the partner threshold from 2 to 0.5 GeV moves the vetoable share from ~23% to ~63%, and to ~81% at 0.2 GeV, "
+                "for all designs. The cost on signal (random veto from soft photons) is not yet measured.</p>"
+                "<h3>Before and after the BDT (idea_delphes, t = 2 GeV, first 20 slice files, test split)</h3>"
+                "<table><tr><th>BDT cut</th><th>candidates</th><th>resolved</th><th>lost</th><th>merged</th></tr>" + brows + "</table>"
+                "<p>Already before the BDT merged &pi;<sup>0</sup> are 0.1%: at 2&ndash;10 GeV photon energies the two photons are rarely "
+                "closer than one cell. The BDT removes the resolved topology preferentially (photon isolation sees the partner): "
+                "38% &rarr; 11% at 0.4 (small statistics after the cut).</p>"
+                + img("plots/mva/gg_pi0_followups.png", "Left: resolved and lost fractions vs veto-partner threshold. Right: classes vs BDT cut")
+                + "<p>Source: <code>docs/data/gg_pi0_followups_20261206.json</code> (<code>studies/mva/gg_pi0_records.py</code> &rarr; "
+                "<code>gg_pi0_followups.py</code>). The score uses Delphes IDEA photons; only the mass and the merge rule are per design.</p>")
     lim = block("Assumptions and limitations", "<ul><li>&mu;&mu;&gamma;: only ~20 Zbb candidates per file survive Stage 1; the preliminary model "
                 "is overfit (train AUC 1.0) and tight-cut Zbb efficiencies rest on a few dozen candidates. All Zbb files are kept unfiltered for the final training.</li>"
                 "<li>After tight cuts the surviving Zbb candidates move to low mass (partially reconstructed b-hadron decays); statistics are small.</li>"
@@ -137,6 +167,6 @@ def page_html(h, repo):
                 "config/studies/zbb_v5_bdt_{kst,gg,lb}.yaml       Zbb files 440-4397 with the soft cut (models in .../zbb_v5_bdt_&lt;mode&gt;/model)\n"
                 "config/studies/zqq_v5_{lb,mumu,kst,gg}.yaml      Zcc, Zss, Zud, 500 files each\n"
                 "frozen: docs/data/mode_bdt_{mumu,kst,gg}_20261205.json</pre>")
-    st = block("Status", "<p>&gamma;&gamma; final; &mu;&mu;&gamma; trained on the full slice (retrain on all files when they are processed); K<sup>*0</sup>&gamma; to be retrained on the complete slice; then a mixed-flavour "
+    st = block("Status", "<p>&gamma;&gamma; final; &mu;&mu;&gamma; trained on the full slice (retrain on all files when they are processed); K<sup>*0</sup>&gamma; final on the full slice (soft cut in the campaign from the preliminary model, final model applied offline); then a mixed-flavour "
                "training, working points by expected S/&radic;(S+B), and the K<sup>*0</sup>&gamma; displacement-preselection scan.</p>")
     return page("mva.html", "Per-mode BDTs and the soft-cut background campaigns", q + inp + meth + var + perf + ggd + lb + lim + rep + st)

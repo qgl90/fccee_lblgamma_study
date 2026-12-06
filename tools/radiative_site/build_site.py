@@ -648,7 +648,7 @@ def main():
                                               "mumugamma_bs_b0_designs.png", "gammagamma_bs_b0_designs.png", "kstgamma_bs_b0_designs.png",
                                               "merging_scan.png", "veto_designs.png", "limit_reach_gammagamma.png", "limit_reach_kstgamma.png"]),
             "plots/mumu": (DECK / "figures", ["zbb_mumugamma_background.png"]),
-            "plots/mva": (REPO / "studies/mva/figures", ["mode_bdt_mumu.png", "mode_bdt_kst.png", "mode_bdt_gg.png"]),
+            "plots/mva": (REPO / "studies/mva/figures", ["mode_bdt_mumu.png", "mode_bdt_kst.png", "mode_bdt_gg.png", "gg_pi0_followups.png"]),
             "plots/lb": (TALK / "figures", ["fom_lambda3_arm_narrow_mass_with_feeddown.png", "toy_fit_example.png",
                                             "sigma_vs_dataset_size.png", "feeddown_model_components.png"])}
     slides = {"slides/calo_designs_20261205.pdf": DECK / "calo_designs_20261205.pdf",

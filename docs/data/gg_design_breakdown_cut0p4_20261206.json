@@ -1,4 +1,5 @@
 {
+ "SUPERSEDED": "2026-12-06: truth read from the wrong input events (event_entry is not the input entry under MT); see docs/EVENT_ENTRY_MT_REVIEW_2026-12-06.md and docs/data/gg_pi0_followups_20261206.json",
  "cut": 0.4,
  "window_gev": [
   4.9,

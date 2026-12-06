@@ -11,7 +11,7 @@
    "bullets": [
     "One XGBoost per mode (800 trees, depth 4); signal = truth-matched 100k samples, background = Z→bb training slice (files 0–439); no mass inputs",
     "γγ (final, 440 files): test AUC 0.99994; score > 0.05 keeps 99.96% of signal and 0.66% of Z→bb candidates",
-    "K*γ (preliminary, 41 files): AUC 0.99995; > 0.05 keeps 99.98% / 0.30%",
+    "K*γ (final, 440 files, 3.8M Z→bb training candidates): test AUC 0.99996; > 0.05 keeps 99.97% / 0.25%, > 0.9 keeps 99.4% of signal and 0.042% of Z→bb; the running soft-cut campaign uses the preliminary model at 0.05 (99.98% signal), the final model is applied offline",
     "μμγ (full 440-file slice, 8.6k Z→bb candidates): test AUC 0.9962; > 0.05 keeps 99.93% of signal and 8.1% of Z→bb; > 0.9: 98.8% / 2.4%; background-limited (train AUC 1.0): retrain on all 4,398 unfiltered files",
     "Strongest inputs: B pointing and momentum (μμγ, K*γ); photon energy, Z energy balance, flavour-tag light-quark score (γγ)"
    ],
@@ -43,16 +43,16 @@
    "area": "Backgrounds",
    "title": "What survives the BDT in inclusive Z→bb (truth read back after selection)",
    "status": "run",
-   "updated": "2026-12-05",
+   "updated": "2026-12-06",
    "page": "mva.html",
    "bullets": [
-    "Training-slice test split (~4.4×10⁷ events per mode), score > 0.9, B window",
+    "Training-slice test split (~4.4×10⁷ Z→bb events per mode), score > 0.9, 5.0–5.6 GeV (μμγ 4.9–5.6); truth read through the corrected entry map",
     "μμγ: 0 candidates after the φ, J/ψ, ψ(2S) m(μμ) vetoes (51 J/ψ, 4 ψ(2S) removed); π→μ misID is not in Delphes: B→πππ0 needs a weighted pass",
-    "γγ: 38 candidates, all combinatorial; 35 of the photons are single π0 photons, 2 are Delphes-merged π0",
-    "K*γ: 541 genuine B0→K*0γ (2.4× the PDG-based expectation: open), plus partially reconstructed B decays (K*0η with a lost photon, K0γ, Kπγ, πππ0)"
+    "γγ: 38 candidates: 2 signal, 5 B0→K0γ (K0S lost), the rest mostly a b-hadron photon with a fragmentation π0/η photon",
+    "K*γ (final BDT): 778 candidates, 557 genuine B0→K*0γ (2.4× the PDG-based expectation: open); same-b backgrounds B0→K*0η (lost γ), Bs→φγ (K→π), B→Kπγ, Λb→Λ(1520)γ (p→K), B→a1π0"
    ],
    "sources": [
-    "studies/mva/survivor_ancestry.py (outputs in /tmp, to be frozen)"
+    "docs/data/survivors_gg_cut0p9_20261206.json", "docs/data/survivors_kst_cut0p9_20261206.json", "studies/mva/survivor_ancestry.py"
    ]
   },
   {
@@ -63,14 +63,16 @@
    "updated": "2026-12-06",
    "page": "mva.html",
    "bullets": [
-    "Z→bb candidates with γγ BDT > 0.4 in 4.9–5.7 GeV, 2.1×10⁸ Z→bb events (slice test split + 2,035 soft-cut files): ~4,200 per design",
-    "Fake photons: 55% are one photon of an asymmetric π0 whose partner is below the 2 GeV threshold (no veto possible), 14% resolved (vetoable), only 0–0.2% merged π0/η, 30% are not photons in the MC",
-    "Almost identical for all designs: with a common 2 GeV threshold the lever is the threshold for the veto partner, not the cell size; partner-threshold scan (0.2/0.5/1 GeV) next",
-    "Caveats: score from Delphes IDEA photons (mass per design); shows what survives the BDT, not the raw Z→bb mix"
+    "Z→bb candidates with γγ BDT > 0.4 in 4.9–5.7 GeV, 4.1×10⁸ effective Z→bb events: ~8,000 per design (truth read through the corrected entry map; the first version with \"30% not a photon\" is withdrawn)",
+    "Fake photons are π0/η photons: 71% have the partner below the 2 GeV threshold (lost), 23% have it resolved (vetoable), merged π0 only 0.4–2.2% (largest for the 0.02 Delphes towers), 4% are direct photons; no candidate photon lacks an MC photon",
+    "Design-independent; the lever is the veto-partner threshold: vetoable share 23% at 2 GeV → 63% at 0.5 GeV → 81% at 0.2 GeV for every design (signal random-veto cost still to measure)",
+    "Merged π0 are rare already before the BDT (0.1%); the BDT removes the resolved topology preferentially (38% → 11% at 0.4, via photon isolation)",
+    "Main sources of the faked photons: π0 from ρ±, fragmentation, D0, B decays; η from B/Ds decays"
    ],
    "sources": [
-    "docs/data/gg_design_breakdown_cut0p4_20261206.json",
-    "studies/mva/gg_design_breakdown.py"
+    "docs/data/gg_pi0_followups_20261206.json",
+    "studies/mva/gg_pi0_followups.py",
+    "docs/EVENT_ENTRY_MT_REVIEW_2026-12-06.md"
    ]
   },
   {

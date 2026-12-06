@@ -1,0 +1,1303 @@
+{
+ "mode": "gg",
+ "study": "zbb_v5_mva_gg",
+ "cut": 0.9,
+ "mass_window": [
+  5.0,
+  5.6
+ ],
+ "split": "test",
+ "files": 440,
+ "events_processed": 43959184,
+ "candidates": 38,
+ "classes": {
+  "b + non-b": 26,
+  "same b hadron": 5,
+  "no b": 5,
+  "signal": 2
+ },
+ "top_decays": {
+  "same b hadron: B~0 -> K0 gamma  [missing: K(S)0]": 2,
+  "same b hadron: B0 -> K0 gamma  [missing: K(S)0]": 2,
+  "same b hadron: B~0 -> K~0 gamma  [missing: K(S)0]": 1
+ },
+ "photon_origin": {
+  "pi0 (n_mc=1)": 34,
+  "eta (n_mc=1)": 7,
+  "b~ (n_mc=1)": 6,
+  "B~0 (n_mc=1)": 4,
+  "b (n_mc=1)": 4,
+  "pi0 (n_mc=3)": 3,
+  "B0 (n_mc=1)": 3,
+  "pi0 (n_mc=2)": 3,
+  "pi0 (n_mc=4)": 2,
+  "u (n_mc=1)": 2,
+  "gamma (n_mc=1)": 1,
+  "omega(782) (n_mc=1)": 1,
+  "Lambda(b)~0 (n_mc=1)": 1
+ },
+ "dimuon_vetoed": {},
+ "records": [
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_16.root",
+   "event_entry": 79090,
+   "central_entry": 42150,
+   "slot": 0,
+   "mass": 5.227798938751221,
+   "score": 0.9595794677734375,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 54,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -5
+     ],
+     "parent": "b~"
+    },
+    {
+     "reco": 53,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_50.root",
+   "event_entry": 38813,
+   "central_entry": 20403,
+   "slot": 0,
+   "mass": 5.530757427215576,
+   "score": 0.9887098670005798,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 61,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -5
+     ],
+     "parent": "b~"
+    },
+    {
+     "reco": 55,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_78.root",
+   "event_entry": 8068,
+   "central_entry": 26573,
+   "slot": 0,
+   "mass": 5.497157096862793,
+   "score": 0.9216873049736023,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 12,
+     "mc_pdg": [
+      -11
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      521
+     ],
+     "parent": "B+"
+    },
+    {
+     "reco": 30,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_82.root",
+   "event_entry": 70156,
+   "central_entry": 15001,
+   "slot": 0,
+   "mass": 5.0259904861450195,
+   "score": 0.9658551216125488,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 50,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 41,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_84.root",
+   "event_entry": 86545,
+   "central_entry": 42060,
+   "slot": 0,
+   "mass": 5.25897216796875,
+   "score": 0.9990049004554749,
+   "class": "same b hadron: B~0 -> K0 gamma",
+   "daughters": [
+    {
+     "reco": 17,
+     "mc_pdg": [
+      22,
+      22,
+      22
+     ],
+     "n_mc": 3,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 15,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -511
+     ],
+     "parent": "B~0"
+    }
+   ],
+   "b": "B~0",
+   "direct": [
+    "K0",
+    "gamma"
+   ],
+   "missing": [
+    "K(S)0"
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_100.root",
+   "event_entry": 30611,
+   "central_entry": 60123,
+   "slot": 0,
+   "mass": 5.410399436950684,
+   "score": 0.9945870637893677,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 24,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      5
+     ],
+     "parent": "b"
+    },
+    {
+     "reco": 28,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_109.root",
+   "event_entry": 92697,
+   "central_entry": 48153,
+   "slot": 0,
+   "mass": 5.195840835571289,
+   "score": 0.999683141708374,
+   "class": "same b hadron: B0 -> K0 gamma",
+   "daughters": [
+    {
+     "reco": 24,
+     "mc_pdg": [
+      22,
+      22,
+      22,
+      22
+     ],
+     "n_mc": 4,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 18,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      511
+     ],
+     "parent": "B0"
+    }
+   ],
+   "b": "B0",
+   "direct": [
+    "K0",
+    "gamma"
+   ],
+   "missing": [
+    "K(S)0"
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_122.root",
+   "event_entry": 11200,
+   "central_entry": 36834,
+   "slot": 0,
+   "mass": 5.489147186279297,
+   "score": 0.999437153339386,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 24,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      511
+     ],
+     "parent": "B0"
+    },
+    {
+     "reco": 27,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_129.root",
+   "event_entry": 79674,
+   "central_entry": 98154,
+   "slot": 0,
+   "mass": 5.249704837799072,
+   "score": 0.9998897314071655,
+   "class": "signal"
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_137.root",
+   "event_entry": 66156,
+   "central_entry": 95780,
+   "slot": 0,
+   "mass": 5.4578657150268555,
+   "score": 0.9390157461166382,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 32,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      2
+     ],
+     "parent": "u"
+    },
+    {
+     "reco": 18,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_141.root",
+   "event_entry": 52348,
+   "central_entry": 19282,
+   "slot": 0,
+   "mass": 5.440698146820068,
+   "score": 0.9020866751670837,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 48,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 50,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      221
+     ],
+     "parent": "eta"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_146.root",
+   "event_entry": 46457,
+   "central_entry": 27527,
+   "slot": 0,
+   "mass": 5.456958293914795,
+   "score": 0.9125176668167114,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 32,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      221
+     ],
+     "parent": "eta"
+    },
+    {
+     "reco": 40,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      221
+     ],
+     "parent": "eta"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_149.root",
+   "event_entry": 67447,
+   "central_entry": 48977,
+   "slot": 0,
+   "mass": 5.458367347717285,
+   "score": 0.914766788482666,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 25,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      221
+     ],
+     "parent": "eta"
+    },
+    {
+     "reco": 30,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_150.root",
+   "event_entry": 1238,
+   "central_entry": 1238,
+   "slot": 0,
+   "mass": 5.348715305328369,
+   "score": 0.9490887522697449,
+   "class": "no b",
+   "daughters": [
+    {
+     "reco": 34,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      221
+     ],
+     "parent": "eta"
+    },
+    {
+     "reco": 32,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      2
+     ],
+     "parent": "u"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_156.root",
+   "event_entry": 18136,
+   "central_entry": 84466,
+   "slot": 0,
+   "mass": 5.239417552947998,
+   "score": 0.9998581409454346,
+   "class": "same b hadron: B~0 -> K0 gamma",
+   "daughters": [
+    {
+     "reco": 15,
+     "mc_pdg": [
+      22,
+      22,
+      22
+     ],
+     "n_mc": 3,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 16,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -511
+     ],
+     "parent": "B~0"
+    }
+   ],
+   "b": "B~0",
+   "direct": [
+    "K0",
+    "gamma"
+   ],
+   "missing": [
+    "K(S)0"
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_162.root",
+   "event_entry": 74450,
+   "central_entry": 89178,
+   "slot": 0,
+   "mass": 5.484417915344238,
+   "score": 0.9691147804260254,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 44,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 21,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_163.root",
+   "event_entry": 86607,
+   "central_entry": 82926,
+   "slot": 0,
+   "mass": 5.1220011711120605,
+   "score": 0.9895232319831848,
+   "class": "no b",
+   "daughters": [
+    {
+     "reco": 31,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      22
+     ],
+     "parent": "gamma"
+    },
+    {
+     "reco": 34,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_180.root",
+   "event_entry": 97578,
+   "central_entry": 19808,
+   "slot": 0,
+   "mass": 5.584503173828125,
+   "score": 0.9799559116363525,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 14,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 19,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_225.root",
+   "event_entry": 30381,
+   "central_entry": 34076,
+   "slot": 1,
+   "mass": 5.1785736083984375,
+   "score": 0.9870470762252808,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 31,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -511
+     ],
+     "parent": "B~0"
+    },
+    {
+     "reco": 17,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_233.root",
+   "event_entry": 90061,
+   "central_entry": 93759,
+   "slot": 0,
+   "mass": 5.407302379608154,
+   "score": 0.9206861257553101,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 23,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -5
+     ],
+     "parent": "b~"
+    },
+    {
+     "reco": 14,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_246.root",
+   "event_entry": 89139,
+   "central_entry": 22385,
+   "slot": 0,
+   "mass": 5.110479831695557,
+   "score": 0.9999648332595825,
+   "class": "same b hadron: B0 -> K0 gamma",
+   "daughters": [
+    {
+     "reco": 14,
+     "mc_pdg": [
+      22,
+      22,
+      22
+     ],
+     "n_mc": 3,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 17,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      511
+     ],
+     "parent": "B0"
+    }
+   ],
+   "b": "B0",
+   "direct": [
+    "K0",
+    "gamma"
+   ],
+   "missing": [
+    "K(S)0"
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_272.root",
+   "event_entry": 1658,
+   "central_entry": 1658,
+   "slot": 0,
+   "mass": 5.302030086517334,
+   "score": 0.9478921890258789,
+   "class": "no b",
+   "daughters": [
+    {
+     "reco": 23,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -5
+     ],
+     "parent": "b~"
+    },
+    {
+     "reco": 20,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_295.root",
+   "event_entry": 32763,
+   "central_entry": 10527,
+   "slot": 0,
+   "mass": 5.28679084777832,
+   "score": 0.9997971653938293,
+   "class": "signal"
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_296.root",
+   "event_entry": 82453,
+   "central_entry": 34366,
+   "slot": 0,
+   "mass": 5.1431803703308105,
+   "score": 0.9476494193077087,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 29,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -5
+     ],
+     "parent": "b~"
+    },
+    {
+     "reco": 33,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_300.root",
+   "event_entry": 31239,
+   "central_entry": 34916,
+   "slot": 0,
+   "mass": 5.379603385925293,
+   "score": 0.9638710021972656,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 29,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 23,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      221
+     ],
+     "parent": "eta"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_307.root",
+   "event_entry": 93147,
+   "central_entry": 45045,
+   "slot": 0,
+   "mass": 5.176351070404053,
+   "score": 0.9788538217544556,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 49,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      5
+     ],
+     "parent": "b"
+    },
+    {
+     "reco": 55,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_311.root",
+   "event_entry": 95596,
+   "central_entry": 95596,
+   "slot": 0,
+   "mass": 5.442241191864014,
+   "score": 0.9174538254737854,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 37,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      223
+     ],
+     "parent": "omega(782)"
+    },
+    {
+     "reco": 46,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_332.root",
+   "event_entry": 75113,
+   "central_entry": 82501,
+   "slot": 0,
+   "mass": 5.285134792327881,
+   "score": 0.9968186616897583,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 15,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      5
+     ],
+     "parent": "b"
+    },
+    {
+     "reco": 18,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_336.root",
+   "event_entry": 50405,
+   "central_entry": 13315,
+   "slot": 1,
+   "mass": 5.118024826049805,
+   "score": 0.9554378986358643,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 29,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 25,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      221
+     ],
+     "parent": "eta"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_337.root",
+   "event_entry": 53233,
+   "central_entry": 97633,
+   "slot": 0,
+   "mass": 5.027011394500732,
+   "score": 0.9999285936355591,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 10,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -5
+     ],
+     "parent": "b~"
+    },
+    {
+     "reco": 22,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -5122
+     ],
+     "parent": "Lambda(b)~0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_337.root",
+   "event_entry": 56830,
+   "central_entry": 60530,
+   "slot": 0,
+   "mass": 5.598136901855469,
+   "score": 0.9257551431655884,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 31,
+     "mc_pdg": [
+      22,
+      22
+     ],
+     "n_mc": 2,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 33,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_345.root",
+   "event_entry": 1018,
+   "central_entry": 1018,
+   "slot": 0,
+   "mass": 5.333443641662598,
+   "score": 0.972044050693512,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 15,
+     "mc_pdg": [
+      22,
+      22
+     ],
+     "n_mc": 2,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 11,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_361.root",
+   "event_entry": 91875,
+   "central_entry": 95588,
+   "slot": 0,
+   "mass": 5.557446479797363,
+   "score": 0.9644955992698669,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 23,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 26,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_377.root",
+   "event_entry": 84390,
+   "central_entry": 95490,
+   "slot": 0,
+   "mass": 5.238725662231445,
+   "score": 0.9867745637893677,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 21,
+     "mc_pdg": [
+      22,
+      22
+     ],
+     "n_mc": 2,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 35,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_391.root",
+   "event_entry": 40834,
+   "central_entry": 33466,
+   "slot": 0,
+   "mass": 5.3507399559021,
+   "score": 0.9997615218162537,
+   "class": "same b hadron: B~0 -> K~0 gamma",
+   "daughters": [
+    {
+     "reco": 32,
+     "mc_pdg": [
+      11,
+      -11,
+      22,
+      22
+     ],
+     "n_mc": 4,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 28,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      -511
+     ],
+     "parent": "B~0"
+    }
+   ],
+   "b": "B~0",
+   "direct": [
+    "K~0",
+    "gamma"
+   ],
+   "missing": [
+    "K(S)0"
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_413.root",
+   "event_entry": 51469,
+   "central_entry": 14409,
+   "slot": 0,
+   "mass": 5.147700309753418,
+   "score": 0.9747450351715088,
+   "class": "no b",
+   "daughters": [
+    {
+     "reco": 28,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 32,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_415.root",
+   "event_entry": 3307,
+   "central_entry": 3307,
+   "slot": 0,
+   "mass": 5.056768894195557,
+   "score": 0.9390213489532471,
+   "class": "no b",
+   "daughters": [
+    {
+     "reco": 37,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    },
+    {
+     "reco": 23,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  },
+  {
+   "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_gg/stage1/zbb/chunk_422.root",
+   "event_entry": 42724,
+   "central_entry": 35418,
+   "slot": 0,
+   "mass": 5.015242576599121,
+   "score": 0.9533519744873047,
+   "class": "b + non-b",
+   "daughters": [
+    {
+     "reco": 37,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      5
+     ],
+     "parent": "b"
+    },
+    {
+     "reco": 26,
+     "mc_pdg": [
+      22
+     ],
+     "n_mc": 1,
+     "parent_pdg": [
+      111
+     ],
+     "parent": "pi0"
+    }
+   ]
+  }
+ ]
+}
