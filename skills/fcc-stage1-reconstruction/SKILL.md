@@ -25,6 +25,14 @@ E(Λb) ≥ 10.5 GeV gate, then truth and Weaver flavour tagging). Run it through
   branches; `eventsProcessed` parameter = denominator. Downstream tables keep
   one row per candidate with source file, `event_entry`/`stage1_entry`,
   `candidate_slot`, `candidates_in_event`.
+- `event_entry` is `rdfentry_`: with `--ncpus > 1` (all Condor jobs) it is
+  **not** the entry of the input EDM4hep file. Every new production sets
+  `stage1.input_entry: true` in the study YAML (PI 2026-12-06). This adds
+  `input_entry` (exact input entry, MT-safe) and `input_file_hash`
+  (`analysis/studies/input_entry.py`). Read truth back from the input with
+  `input_entry`. For older outputs use `studies/mva/entry_map.py`
+  (`docs/EVENT_ENTRY_MT_REVIEW_2026-12-06.md`). `event_entry` itself is
+  unchanged: it seeds the photon smearing and labels the BDT split.
 
 ## Running
 

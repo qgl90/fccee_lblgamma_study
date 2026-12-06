@@ -5,7 +5,8 @@ find the exclusive backgrounds from the inclusive sample, then study them with t
 For each Stage 1 file of a study, candidates with score > --cut inside --mass-window are kept. The score is
 the stored <p>_bdt_score / v5_bdt_score of soft-cut files, or is computed with --model-dir (XGBoost) for the
 unfiltered training slice. For each survivor the central EDM4hep input event (from the job status) is read
-back and every candidate daughter is followed through MCRecoAssociations to its MC particle(s) and up to its
+back (entry found with entry_map: event_entry = rdfentry_ is not the input entry in multithreaded
+jobs; fixed 2026-12-06) and every candidate daughter is followed through MCRecoAssociations to its MC particle(s) and up to its
 nearest b hadron. Truth is read only after the selection, as a label.
 
 Per candidate it records: the daughters' MC PDG and parent PDG (photon: pi0/eta/b-hadron/other, and the number
@@ -31,6 +32,9 @@ import uproot
 REPO = Path(__file__).resolve().parents[2]
 EOS = "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies"
 XRD = "root://eoslhcb.cern.ch/"
+# photon daughter used to find the central entry (entry_map): (index column, energy column)
+FINGERPRINT = {"mumu": ("bs_photon_index", "bs_photon_energy"), "kst": ("bk_photon_index", "bk_photon_energy"),
+               "gg": ("gg_photon1_index", "gg_photon1_energy"), "lb": ("lb_photon_index", "lb_photon_energy")}
 VETO = {"phi": (0.98, 1.06), "jpsi": (2.9, 3.2), "psi2s": (3.55, 3.80)}
 SPEC = {"mumu": ("bs", ["bs_muplus_index", "bs_muminus_index", "bs_photon_index"]),
         "kst": ("bk", ["bk_kaon_index", "bk_pion_index", "bk_photon_index"]),
@@ -176,7 +180,9 @@ def main():
         if t.num_entries == 0:
             continue
         keys = t.keys()
-        cols = [f"{p}_mass", f"{p}_truth_matched", "event_entry"] + idx + (["bs_dimuon_mass"] if a.mode == "mumu" else [])
+        fx, fe = FINGERPRINT[a.mode]
+        cols = [f"{p}_mass", f"{p}_truth_matched", "event_entry", "reco_mc_index", fe] + idx + \
+            (["bs_dimuon_mass"] if a.mode == "mumu" else [])
         sc = f"{p}_bdt_score" if f"{p}_bdt_score" in keys else ("v5_bdt_score" if "v5_bdt_score" in keys else None)
         arr = t.arrays(cols + ([sc] if sc else []) + (feats if (sc is None and feats) else []))
         s = arr[sc] if sc else scores(arr, p, feats, booster)
@@ -195,9 +201,16 @@ def main():
         if not len(rows):
             continue
         ct = uproot.open(central)["events"]
+        ci = entry_map.CentralIndex(ct)
         for r in rows:
-            ev = Event(ct, int(arr.event_entry[r]))
-            for c in np.flatnonzero(ak.to_numpy(sel[r])):
+            cs = np.flatnonzero(ak.to_numpy(sel[r]))
+            ix = int(arr[fx][r][cs[0]])
+            j = ci.find(len(arr.reco_mc_index[r]), ix, arr[fe][r][cs[0]], arr.reco_mc_index[r][ix])
+            if j < 0:
+                counts["entry not found"] += len(cs)
+                continue
+            ev = Event(ct, j)
+            for c in cs:
                 tmatch = int(arr[f"{p}_truth_matched"][r][c]) == 1
                 cls, info = ("signal", {}) if tmatch else label(ev, [arr[x][r][c] for x in idx])
                 key = cls if not cls.startswith("same b") else "same b hadron"
@@ -207,7 +220,7 @@ def main():
                 for d in info.get("daughters", []):
                     if d.get("mc_pdg") and 22 in d["mc_pdg"]:
                         photon_parent[f"{d.get('parent')} (n_mc={d['n_mc']})"] += 1
-                records.append({"file": out, "event_entry": int(arr.event_entry[r]), "slot": int(c),
+                records.append({"file": out, "event_entry": int(arr.event_entry[r]), "central_entry": j, "slot": int(c),
                                 "mass": float(m[r][c]), "score": float(s[r][c]), "class": cls, **info})
     res = {"mode": a.mode, "study": a.study, "cut": a.cut, "mass_window": a.mass_window, "split": a.split,
            "files": n_files, "events_processed": n_events, "candidates": sum(counts.values()),
@@ -223,4 +236,5 @@ def main():
 if __name__ == "__main__":
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import entry_map  # noqa: E402
     main()

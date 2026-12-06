@@ -176,6 +176,10 @@ class Study:
                     env["FCCANA_DIR"] = os.path.expandvars(str(fdir))
                 if bz is not None:
                     env["FCCANA_BZ"] = str(float(bz))
+                # exact input-file entry columns input_entry / input_file_hash (analysis/studies/input_entry.py);
+                # PI 2026-12-06: on for every new production (event_entry = rdfentry_ is wrong under MT)
+                if s.get("input_entry", st.get("input_entry", False)):
+                    env["STAGE1_INPUT_ENTRY"] = "1"
                 stage_out, outputs = [["stage1_v5.root", str(out)]], [str(out)]
                 # soft BDT storage cut in the job (stage1.bdt_filter: {kind: mode|lb_v5, cut, model_dir})
                 bf = s.get("bdt_filter", st.get("bdt_filter"))

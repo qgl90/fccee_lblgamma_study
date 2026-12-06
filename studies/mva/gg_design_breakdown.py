@@ -18,6 +18,10 @@ Candidate class: "resolved (vetoable)" if any photon is resolved; else "merged" 
 else "lost partner" if any is lost; else "direct photons". Closure: for photon 1 the offline
 "merged" decision is compared with the stored gg_gamma_nmerged_calo_<design> >= 2.
 
+2026-12-06: the central entry is now found with entry_map (event_entry = rdfentry_ is not the input
+entry in the multithreaded Condor jobs). docs/data/gg_design_breakdown_cut0p4_20261206.json was made
+before this fix and is superseded by gg_pi0_records.py + gg_pi0_followups.py.
+
 Usage: myenv/run python studies/mva/gg_design_breakdown.py --model-dir <gg model> --cut 0.4 --out <json>
 """
 import argparse
@@ -34,6 +38,7 @@ import uproot
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import entry_map  # noqa: E402
 import train_mode_bdt as tm  # noqa: E402
 
 XRD = "root://eoslhcb.cern.ch/"
@@ -162,7 +167,7 @@ def main():
             t = f["events"]
             if t.num_entries == 0:
                 continue
-            cols = ["event_entry", "gg_mass", "gg_photon1_index", "gg_photon2_index"] + \
+            cols = ["event_entry", "gg_mass", "gg_photon1_index", "gg_photon2_index", "gg_photon1_energy", "reco_mc_index"] + \
                    [f"gg_mass_calo_{d}" for d in DESIGNS] + [f"gg_gamma_nmerged_calo_{d}" for d in DESIGNS]
             arr = t.arrays(cols + (feats if slice_ else ["gg_bdt_score"]))
             if slice_:
@@ -184,8 +189,13 @@ def main():
             if not len(rows):
                 continue
             ct = uproot.open(central)["events"]
+            ci = entry_map.CentralIndex(ct)
             for r in rows:
-                ev = Event(ct, int(arr.event_entry[r]))
+                c0 = int(np.flatnonzero(ak.to_numpy(base[r]))[0]); i1 = int(arr.gg_photon1_index[r][c0])
+                j = ci.find(len(arr.reco_mc_index[r]), i1, arr.gg_photon1_energy[r][c0], arr.reco_mc_index[r][i1])
+                if j < 0:
+                    continue
+                ev = Event(ct, j)
                 for c in np.flatnonzero(ak.to_numpy(base[r])):
                     k1, p1 = classify_photon(ev, arr.gg_photon1_index[r][c], designs)
                     k2, p2 = classify_photon(ev, arr.gg_photon2_index[r][c], designs)
