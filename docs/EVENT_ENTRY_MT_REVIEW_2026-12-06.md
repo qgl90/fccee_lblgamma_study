@@ -69,9 +69,9 @@ Older scripts checked:
 | Standalone RDF, 4 threads, full central Z→bb file (100k events, downstream filter) | 51,841 | 51,841 (set equal to the expected entries, unique) | 1,876 |
 | Same, 1 thread | 51,841 | 51,841 | 51,841 |
 | Real job script (γγ module, 1,000 events; FCCAnalyses runs single-threaded with `--nevents`) | 27 | 27 | 27 (single-threaded) |
+| Real job script, γγ module, full file (100k events), 4 threads (PI-approved check) | 2,401 | 2,401 (unique) | 87 (same as the production file) |
 
 The photon-energy fingerprint at `gg_photon1_index` was used for the real-job test.
 
-**Still to check.** The real job in multithreaded mode on a full file. Proposed: compare
-`input_entry` against `entry_map` on the first finished file of the next production before the
-rest of the production is used.
+The real multithreaded job is validated (last row). As a routine check, compare `input_entry`
+against `entry_map` on the first finished file of each new production.
