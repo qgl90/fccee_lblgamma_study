@@ -1,0 +1,21 @@
+# FCC-ee B0 -> omega(-> pi0 gamma) mu+ mu- (partially reconstructed background; PHSP)
+# Forced 1.0 fraction, both charge conjugates; not a physical branching fraction (R(pi0) LFU study, 2026-12-06).
+# Production: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd (Z -> b bbar). References: config/b2pill_reference.json.
+
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+Alias omega_SIGNAL omega
+ChargeConj omega_SIGNAL omega_SIGNAL
+
+Decay B0_SIGNAL
+  1.000 omega_SIGNAL mu+ mu- PHOTOS PHSP;
+Enddecay
+CDecay aB0_SIGNAL
+
+Decay omega_SIGNAL
+  1.000 pi0 gamma VSP_PWAVE;
+Enddecay
+
+
+End

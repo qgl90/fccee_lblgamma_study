@@ -1,0 +1,99 @@
+{
+ "comment": "B -> pi l+ l- inputs for the R(pi0) LFU study (PI request 2026-12-06). Verify every value against the PDG before quoting a final number.",
+ "measurements": {
+  "Bu_pimumu_LHCb": {
+   "value": 1.83e-08,
+   "stat": 2.4e-09,
+   "syst": 5e-10,
+   "source": "LHCb, JHEP 10 (2015) 034, arXiv:1509.00414 (3 fb-1)",
+   "url": "https://arxiv.org/abs/1509.00414"
+  }
+ },
+ "limits_90cl": {
+  "BaBar_2013": {
+   "dataset": "471e6 BBbar (428 fb-1)",
+   "source": "BaBar, PRD 88, 032012 (2013), arXiv:1303.6010, Table III",
+   "url": "https://arxiv.org/abs/1303.6010",
+   "B0_pi0ee": 8.4e-08,
+   "B0_pi0mumu": 6.9e-08,
+   "B0_pi0ll": 5.3e-08,
+   "Bu_piee": 1.25e-07,
+   "Bu_pimumu": 5.5e-08,
+   "Bu_pill": 6.6e-08,
+   "B_pill_isospin_avg": 5.9e-08,
+   "efficiency": {
+    "B0_pi0ee": 0.163,
+    "B0_pi0mumu": 0.115
+   },
+   "note": "current best limits on B0 -> pi0 l l (per the paper: the lowest to date)"
+  },
+  "Belle_2008": {
+   "dataset": "657e6 BBbar",
+   "source": "Belle (Wei et al.), PRD 78, 011101(R) (2008), arXiv:0804.3656, Table 1",
+   "url": "https://arxiv.org/abs/0804.3656",
+   "B0_pi0mumu": 1.84e-07,
+   "B0_pi0ee": 2.27e-07,
+   "B0_pi0ll": 1.54e-07,
+   "Bu_pimumu": 6.9e-08,
+   "Bu_piee": 8e-08,
+   "Bu_pill": 4.9e-08,
+   "B_pill_isospin_avg": 6.2e-08,
+   "efficiency": {
+    "B0_pi0mumu": 0.096,
+    "B0_pi0ee": 0.074
+   },
+   "vetoes": "J/psi, psi(2S) rejected in the (Delta E, M(ll)) plane; M(ee) > 0.14 GeV (conversions, Dalitz)"
+  },
+  "BaBar_2006": {
+   "dataset": "230e6 BBbar (209 fb-1)",
+   "source": "BaBar, arXiv:hep-ex/0607048 (ICHEP 2006), superseded by BaBar 2013",
+   "url": "https://arxiv.org/abs/hep-ex/0607048"
+  },
+  "Belle_II": "no published B0 -> pi0 l l result found (search 2026-12-06)"
+ },
+ "theory": {
+  "Bu_pimumu_SM": {
+   "value": 2.04e-08,
+   "error": 2.1e-09,
+   "q2_range_gev2": [
+    0.0112,
+    26.4
+   ],
+   "source": "Fermilab/MILC, PRL 115, 152002 (2015), arXiv:1507.01618",
+   "url": "https://arxiv.org/abs/1507.01618"
+  },
+  "B0_over_Bu_factor": {
+   "value": 0.463,
+   "definition": "(tau_B0/tau_B+)/2",
+   "source": "arXiv:1507.01618 Table 4 caption"
+  },
+  "B0_pi0mumu_SM_derived": {
+   "value": 9.44e-09,
+   "note": "0.463 x 2.04e-8; derived here, not quoted by the paper"
+  },
+  "Bu_pill_partial_SM_1e-9": {
+   "q2_1_6": 4.78,
+   "q2_15_22": 5.05,
+   "q2_0p1_2": 1.81,
+   "q2_2_4": 1.92,
+   "q2_4_6": 1.91,
+   "q2_6_8": 1.89,
+   "source": "arXiv:1507.01618 Table 4 (B+ -> pi+ l l, l = e or mu)"
+  },
+  "R_pi_SM": "1 up to lepton-mass effects at low q2 (not quoted in the sources read; to be computed or sourced)"
+ },
+ "control": {
+  "B0_Jpsipi0": {
+   "value": 1.76e-05,
+   "source": "evtgen/DECAY.DEC (PDG2011 reconstruction); update to the current PDG"
+  }
+ },
+ "evtgen": {
+  "physics_model": "PHOTOS BTOSLLBALL (Ali-Ball form factors, hep-ph/9910221); EvtbTosllBallFF::getScalarFF has a pi+/pi-/pi0/eta/eta' daughter branch (source snapshot read 2026-12-06); the generated q2 spectrum is to be checked against PHSP on the pilot",
+  "phsp": "PHOTOS PHSP"
+ },
+ "yield_estimate_teraz": {
+  "N_B0": "N_Z 6e12 x B_Zbb 0.15 x 2 x f_d 0.4 = 7.2e11",
+  "B0_pi0ll_per_flavour": "7.2e11 x 0.94e-8 ~ 6.8e3 decays (before efficiency)"
+ }
+}

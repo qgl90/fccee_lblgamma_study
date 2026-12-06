@@ -1,0 +1,184 @@
+# B -> pi l+ l- for R(pi0) lepton-flavour-universality tests (PI request 2026-12-06): Stage 0 pilot,
+# 1,000 events per sample (development rule). Plan and references: docs/B2PILL_STUDY_PLAN_2026-12-06.md,
+# config/b2pill_reference.json. Reference card: our IDEA card (central samples). PHSP and the physics model
+# (PHOTOS BTOSLLBALL) are generated in parallel (PI). Forced samples are conditional: no physical yield.
+# Stage 1 (new pi l l builder) is added once it exists.
+#   env -u PYTHONPATH -u PYTHONHOME myenv/bin/python scripts/fccstudy.py config/studies/b2pill_pilot.yaml plan
+#   ... stage0 local -j 6     (or stage0 submit)
+study: b2pill_pilot
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/b2pill_pilot
+task_root: ${PWD}/work/condor_tasks/b2pill_pilot
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+generation:
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+samples:
+  bd2pi0mumu_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bd2Pi0MuMuPHSP.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 86101
+  bd2pi0ee_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bd2Pi0EEPHSP.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 86201
+  bd2pi0mumu_ball:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bd2Pi0MuMuBall.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 86301
+  bd2pi0ee_ball:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bd2Pi0EEBall.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 86401
+  bu2pimumu_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bu2PiMuMuPHSP.dec
+    signal_pdg: 521
+    signal_alias: Bu_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 86501
+  bu2piee_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bu2PiEEPHSP.dec
+    signal_pdg: 521
+    signal_alias: Bu_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 86601
+  bu2pimumu_ball:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bu2PiMuMuBall.dec
+    signal_pdg: 521
+    signal_alias: Bu_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 86701
+  bu2piee_ball:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bu2PiEEBall.dec
+    signal_pdg: 521
+    signal_alias: Bu_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 86801
+  bd2jpsipi0_mumu:
+    type: forced
+    role: control
+    decay_file: evtgen/Bd2JpsiPi0_MuMu.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 86901
+  bd2jpsipi0_ee:
+    type: forced
+    role: control
+    decay_file: evtgen/Bd2JpsiPi0_EE.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 87001
+  bu2rhoplus_mumu:
+    type: forced
+    role: feeddown
+    decay_file: evtgen/Bu2RhoPlusMuMu.dec
+    signal_pdg: 521
+    signal_alias: Bu_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 87101
+  bu2rhoplus_ee:
+    type: forced
+    role: feeddown
+    decay_file: evtgen/Bu2RhoPlusEE.dec
+    signal_pdg: 521
+    signal_alias: Bu_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 87201
+  bd2k0s_pi0pi0_mumu:
+    type: forced
+    role: feeddown
+    decay_file: evtgen/Bd2K0SMuMu_Pi0Pi0.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 87301
+  bd2k0s_pi0pi0_ee:
+    type: forced
+    role: feeddown
+    decay_file: evtgen/Bd2K0SEE_Pi0Pi0.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 87401
+  bd2kst_k0spi0_mumu:
+    type: forced
+    role: feeddown
+    decay_file: evtgen/Bd2KstK0SPi0MuMu.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 87501
+  bd2kst_k0spi0_ee:
+    type: forced
+    role: feeddown
+    decay_file: evtgen/Bd2KstK0SPi0EE.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 87601
+  bd2omega_mumu:
+    type: forced
+    role: feeddown
+    decay_file: evtgen/Bd2OmegaMuMu.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 87701
+  bd2omega_ee:
+    type: forced
+    role: feeddown
+    decay_file: evtgen/Bd2OmegaEE.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 87801

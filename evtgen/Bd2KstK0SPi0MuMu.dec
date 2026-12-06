@@ -1,0 +1,23 @@
+# FCC-ee B0 -> K*0(-> K0S pi0) mu+ mu- (peaking/partial background, BTOSLLBALL)
+# Forced 1.0 fraction, both charge conjugates; not a physical branching fraction (R(pi0) LFU study, 2026-12-06).
+# Production: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd (Z -> b bbar). References: config/b2pill_reference.json.
+
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+Alias Kst0_SIGNAL K*0
+Alias aKst0_SIGNAL anti-K*0
+ChargeConj Kst0_SIGNAL aKst0_SIGNAL
+
+Decay B0_SIGNAL
+  1.000 Kst0_SIGNAL mu+ mu- PHOTOS BTOSLLBALL;
+Enddecay
+CDecay aB0_SIGNAL
+
+Decay Kst0_SIGNAL
+  1.000 K_S0 pi0 VSS;
+Enddecay
+CDecay aKst0_SIGNAL
+
+
+End
