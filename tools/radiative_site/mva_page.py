@@ -125,6 +125,15 @@ def page_html(h, repo):
         f"<td>{100 * v['classes'][k] / max(1, v['candidates']):.1f}</td>" for k in ("resolved", "lost", "merged")) + "</tr>"
         for c, v in bc.items())
     hi = gd["inputs"]["high"]
+    vc = json.loads((Path(repo) / "docs/data/gg_pi0_veto_cost_20261206.json").read_text())
+    vrows = "".join(f"<tr><td>{t}</td>" + "".join(
+        f"<td>{100 * r[k]:.1f}</td>" for lab in ("pi0", "pi0+eta") for r in [row[lab]]
+        for k in ("signal_vetoed_bd2gammagamma", "signal_vetoed_bs2gammagamma", "zbb_vetoed"))
+        + f"<td>{100 * row['pi0']['zbb_true_partner_reco_above_t']:.0f}</td></tr>" for t, row in vc["scan"].items())
+    crows = "".join(f"<tr><td>{c['pi0_t']}</td><td>{c['eta_t'] if c['eta_t'] else 'none'}</td>"
+                    f"<td>{100 * c['signal_kept']['bd2gammagamma']:.1f}</td><td>{100 * c['signal_kept']['bs2gammagamma']:.1f}</td>"
+                    f"<td>{100 * c['zbb_kept']:.1f}</td><td>{c['fom_mean_signal']:.2f}</td></tr>" for c in vc["combined"])
+    vw = vc["windows_gev"]
     ggd = block("&gamma;&gamma;: Z&rarr;b&#772;b fakes by &pi;<sup>0</sup> topology per design",
                 "<p><b>Corrected 2026-12-06.</b> The first version of this table (with &ldquo;30% not a photon in MC&rdquo;) read the truth "
                 "from the wrong input events: <code>event_entry</code> is not the input entry in multithreaded Stage 1 jobs "
@@ -145,13 +154,36 @@ def page_html(h, repo):
                 "as resolved above t. Entries: resolved / lost, in %.</p><table><tr><th>design</th>"
                 + "".join(f"<th>t = {t} GeV</th>" for t in ts) + "</tr>" + trows + "</table>"
                 "<p>Lowering the partner threshold from 2 to 0.5 GeV moves the vetoable share from ~23% to ~63%, and to ~81% at 0.2 GeV, "
-                "for all designs. The cost on signal (random veto from soft photons) is not yet measured.</p>"
+                "for all designs. The signal cost of a real veto is measured below.</p>"
                 "<h3>Before and after the BDT (idea_delphes, t = 2 GeV, first 20 slice files, test split)</h3>"
                 "<table><tr><th>BDT cut</th><th>candidates</th><th>resolved</th><th>lost</th><th>merged</th></tr>" + brows + "</table>"
                 "<p>Already before the BDT merged &pi;<sup>0</sup> are 0.1%: at 2&ndash;10 GeV photon energies the two photons are rarely "
                 "closer than one cell. The BDT removes the resolved topology preferentially (photon isolation sees the partner): "
                 "38% &rarr; 11% at 0.4 (small statistics after the cut).</p>"
                 + img("plots/mva/gg_pi0_followups.png", "Left: resolved and lost fractions vs veto-partner threshold. Right: classes vs BDT cut")
+                + "<h3>&pi;<sup>0</sup>/&eta; veto: signal cost vs partner threshold (Delphes IDEA)</h3>"
+                f"<p>Veto: the candidate is removed if either photon forms m(&gamma;, partner) in the &pi;<sup>0</sup> window "
+                f"{vw['pi0'][0]:.3f}&ndash;{vw['pi0'][1]:.3f} GeV or the &eta; window {vw['eta'][0]:.3f}&ndash;{vw['eta'][1]:.3f} GeV "
+                "(5&ndash;95% of the true pairs in Z&rarr;b&#772;b) with a partner above t. Partners are all type-22 reconstructed neutrals "
+                "(the Delphes Photon collection stops at 2 GeV; the neutrals below are MC photons). Same selection as above (BDT &gt; 0.4, "
+                f"idea_delphes mass 4.9&ndash;5.7 GeV, test split): {vc['inputs']['n_signal']['bd2gammagamma']:,} truth-matched "
+                f"B<sup>0</sup>&rarr;&gamma;&gamma; and {vc['inputs']['n_signal']['bs2gammagamma']:,} B<sub>s</sub>&rarr;&gamma;&gamma; "
+                f"candidates, {vc['inputs']['n_zbb']:,} Z&rarr;b&#772;b candidates. Vetoed fractions in %.</p>"
+                "<table><tr><th rowspan=2>t [GeV]</th><th colspan=3>&pi;<sup>0</sup> veto</th><th colspan=3>&pi;<sup>0</sup> + &eta; veto</th>"
+                "<th rowspan=2>Z&rarr;b&#772;b bound (true partner reco above t)</th></tr><tr>"
+                + "<th>B<sup>0</sup> lost</th><th>B<sub>s</sub> lost</th><th>Z&rarr;b&#772;b removed</th>" * 2 + "</tr>" + vrows + "</table>"
+                "<p>The &pi;<sup>0</sup> veto is cheap: 3% signal loss at 0.5 GeV (removing 47% of the fakes), 9% at 0.2 GeV (67%), "
+                "12% at 0.1 GeV (77%). The &eta; window costs much more signal at a low threshold (random pairs near 0.55 GeV), "
+                "so it should keep its own, higher threshold:</p>"
+                "<table><tr><th>&pi;<sup>0</sup> t</th><th>&eta; t</th><th>B<sup>0</sup> kept</th><th>B<sub>s</sub> kept</th>"
+                "<th>Z&rarr;b&#772;b kept</th><th>&epsilon;<sub>s</sub>/&radic;&epsilon;<sub>b</sub></th></tr>" + crows + "</table>"
+                "<p>&epsilon;<sub>s</sub>/&radic;&epsilon;<sub>b</sub> (mean of B<sup>0</sup> and B<sub>s</sub>) keeps rising down to 0.1 GeV; "
+                "a &pi;<sup>0</sup> veto at 0.1&ndash;0.2 GeV with an &eta; veto at 0.5&ndash;1 GeV gives 1.8&ndash;2.2. The BDT cut was not "
+                "re-optimised together with the veto. Not per design: partner energies and pair masses are Delphes IDEA, and the "
+                "Delphes neutral photons go down to 0.05 GeV with full efficiency and no noise, so below ~0.5 GeV the result is optimistic: "
+                "in a real calorimeter the noise threshold, soft-photon efficiency and resolution set the lowest usable t.</p>"
+                + img("plots/mva/gg_pi0_veto_cost.png", "Left: signal lost and Zbb fakes removed vs partner threshold (common threshold). Right: veto windows on the true pairs")
+                + "<p>Source: <code>docs/data/gg_pi0_veto_cost_20261206.json</code> (<code>studies/mva/gg_pi0_veto.py</code>).</p>"
                 + "<p>Source: <code>docs/data/gg_pi0_followups_20261206.json</code> (<code>studies/mva/gg_pi0_records.py</code> &rarr; "
                 "<code>gg_pi0_followups.py</code>). The score uses Delphes IDEA photons; only the mass and the merge rule are per design.</p>")
     lim = block("Assumptions and limitations", "<ul><li>&mu;&mu;&gamma;: only ~20 Zbb candidates per file survive Stage 1; the preliminary model "

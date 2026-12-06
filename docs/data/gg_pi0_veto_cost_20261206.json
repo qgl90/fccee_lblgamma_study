@@ -1,0 +1,367 @@
+{
+ "inputs": {
+  "cands": "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/veto_cands.parquet",
+  "meta": {
+   "model_dir": "/tmp/rquaglia@cern.ch/fcc_bdt_20261205/gg",
+   "records": [
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s0.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s10.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s11.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s1.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s2.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s3.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s4.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s5.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s6.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s7.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s8.parquet",
+    "/tmp/rquaglia@cern.ch/fcc_bdt_20261206/gg_pi0/cut0p4_s9.parquet"
+   ],
+   "signal_entry_map": {
+    "unique": 41565
+   },
+   "partner_min_gev": 0.05,
+   "window_gev": [
+    4.9,
+    5.7
+   ],
+   "cut": 0.4
+  },
+  "n_signal": {
+   "bd2gammagamma": 20871,
+   "bs2gammagamma": 20694
+  },
+  "n_zbb": 8068
+ },
+ "selection": "gg BDT > 0.4, idea_delphes emulated mass 4.9-5.7 GeV, test split; signal truth-matched",
+ "partners": "type-22 reco neutrals except the candidate photons, Delphes IDEA 4-momenta",
+ "windows_gev": {
+  "pi0": [
+   0.10120410621166229,
+   0.1824693351984024
+  ],
+  "eta": [
+   0.5069695264101028,
+   0.5943648815155029
+  ]
+ },
+ "true_pairs": {
+  "pi0": 8133,
+  "eta": 2136,
+  "pi0_median_mass": 0.13595278561115265,
+  "eta_median_mass": 0.5492309033870697
+ },
+ "scan": {
+  "0.1": {
+   "pi0": {
+    "signal_vetoed_bd2gammagamma": 0.12380815485602031,
+    "signal_vetoed_bs2gammagamma": 0.1096936310041558,
+    "zbb_vetoed": 0.7708230044620724,
+    "zbb_vetoed_n": 6219,
+    "zbb_true_partner_reco_above_t": 0.876797223599405,
+    "zbb_vetoed_without_true_partner": 0.03272186415468518
+   },
+   "pi0+eta": {
+    "signal_vetoed_bd2gammagamma": 0.47012601216999667,
+    "signal_vetoed_bs2gammagamma": 0.41094036918913696,
+    "zbb_vetoed": 0.9251363411006446,
+    "zbb_vetoed_n": 7464,
+    "zbb_true_partner_reco_above_t": 0.876797223599405,
+    "zbb_vetoed_without_true_partner": 0.07436787307882994
+   }
+  },
+  "0.2": {
+   "pi0": {
+    "signal_vetoed_bd2gammagamma": 0.08811269225240764,
+    "signal_vetoed_bs2gammagamma": 0.07615734029187204,
+    "zbb_vetoed": 0.6738968765493307,
+    "zbb_vetoed_n": 5437,
+    "zbb_true_partner_reco_above_t": 0.8045364402578086,
+    "zbb_vetoed_without_true_partner": 0.03433316807139316
+   },
+   "pi0+eta": {
+    "signal_vetoed_bd2gammagamma": 0.364381198792583,
+    "signal_vetoed_bs2gammagamma": 0.315260461969653,
+    "zbb_vetoed": 0.8624194348041646,
+    "zbb_vetoed_n": 6958,
+    "zbb_true_partner_reco_above_t": 0.8045364402578086,
+    "zbb_vetoed_without_true_partner": 0.09395141298958849
+   }
+  },
+  "0.3": {
+   "pi0": {
+    "signal_vetoed_bd2gammagamma": 0.0642997460591251,
+    "signal_vetoed_bs2gammagamma": 0.0551850778003286,
+    "zbb_vetoed": 0.5929598413485374,
+    "zbb_vetoed_n": 4784,
+    "zbb_true_partner_reco_above_t": 0.7376053544868617,
+    "zbb_vetoed_without_true_partner": 0.03619236489836391
+   },
+   "pi0+eta": {
+    "signal_vetoed_bd2gammagamma": 0.2828326385894303,
+    "signal_vetoed_bs2gammagamma": 0.2387648593795303,
+    "zbb_vetoed": 0.7979672781358453,
+    "zbb_vetoed_n": 6438,
+    "zbb_true_partner_reco_above_t": 0.7376053544868617,
+    "zbb_vetoed_without_true_partner": 0.10845314823996034
+   }
+  },
+  "0.5": {
+   "pi0": {
+    "signal_vetoed_bd2gammagamma": 0.030377078242537492,
+    "signal_vetoed_bs2gammagamma": 0.02527302599787378,
+    "zbb_vetoed": 0.47136836886465044,
+    "zbb_vetoed_n": 3803,
+    "zbb_true_partner_reco_above_t": 0.6286564204263758,
+    "zbb_vetoed_without_true_partner": 0.030366881507188893
+   },
+   "pi0+eta": {
+    "signal_vetoed_bd2gammagamma": 0.1451296056729433,
+    "signal_vetoed_bs2gammagamma": 0.11974485358074805,
+    "zbb_vetoed": 0.6711700545364403,
+    "zbb_vetoed_n": 5415,
+    "zbb_true_partner_reco_above_t": 0.6286564204263758,
+    "zbb_vetoed_without_true_partner": 0.10597421913733267
+   }
+  },
+  "1.0": {
+   "pi0": {
+    "signal_vetoed_bd2gammagamma": 0.007857793110057017,
+    "signal_vetoed_bs2gammagamma": 0.005460519957475597,
+    "zbb_vetoed": 0.2869360436291522,
+    "zbb_vetoed_n": 2315,
+    "zbb_true_partner_reco_above_t": 0.43083787803668816,
+    "zbb_vetoed_without_true_partner": 0.020946950917203767
+   },
+   "pi0+eta": {
+    "signal_vetoed_bd2gammagamma": 0.03742034401801543,
+    "signal_vetoed_bs2gammagamma": 0.022035372571759932,
+    "zbb_vetoed": 0.4354238968765493,
+    "zbb_vetoed_n": 3513,
+    "zbb_true_partner_reco_above_t": 0.43083787803668816,
+    "zbb_vetoed_without_true_partner": 0.08019335647000496
+   }
+  },
+  "2.0": {
+   "pi0": {
+    "signal_vetoed_bd2gammagamma": 0.0015811412965358632,
+    "signal_vetoed_bs2gammagamma": 0.0006765245965014014,
+    "zbb_vetoed": 0.12741695587506197,
+    "zbb_vetoed_n": 1028,
+    "zbb_true_partner_reco_above_t": 0.22161626177491323,
+    "zbb_vetoed_without_true_partner": 0.01028755577590481
+   },
+   "pi0+eta": {
+    "signal_vetoed_bd2gammagamma": 0.008911887307747592,
+    "signal_vetoed_bs2gammagamma": 0.004059147579008408,
+    "zbb_vetoed": 0.19521566683192862,
+    "zbb_vetoed_n": 1575,
+    "zbb_true_partner_reco_above_t": 0.22161626177491323,
+    "zbb_vetoed_without_true_partner": 0.03780366881507189
+   }
+  }
+ },
+ "combined": [
+  {
+   "pi0_t": 0.1,
+   "eta_t": null,
+   "signal_kept": {
+    "bd2gammagamma": 0.8761918451439796,
+    "bs2gammagamma": 0.8903063689958441
+   },
+   "zbb_kept": 0.22917699553792759,
+   "fom_mean_signal": 1.8450056321441208
+  },
+  {
+   "pi0_t": 0.1,
+   "eta_t": 0.5,
+   "signal_kept": {
+    "bd2gammagamma": 0.7740884480858607,
+    "bs2gammagamma": 0.8040011597564511
+   },
+   "zbb_kept": 0.13411006445215667,
+   "fom_mean_signal": 2.1546214476679433
+  },
+  {
+   "pi0_t": 0.1,
+   "eta_t": 1.0,
+   "signal_kept": {
+    "bd2gammagamma": 0.8519476785970964,
+    "bs2gammagamma": 0.8765342611384943
+   },
+   "zbb_kept": 0.16931085770946952,
+   "fom_mean_signal": 2.1003537453671832
+  },
+  {
+   "pi0_t": 0.1,
+   "eta_t": 2.0,
+   "signal_kept": {
+    "bd2gammagamma": 0.870298500311437,
+    "bs2gammagamma": 0.8876969169807674
+   },
+   "zbb_kept": 0.20376797223599408,
+   "fom_mean_signal": 1.9472413402815318
+  },
+  {
+   "pi0_t": 0.2,
+   "eta_t": null,
+   "signal_kept": {
+    "bd2gammagamma": 0.9118873077475924,
+    "bs2gammagamma": 0.923842659708128
+   },
+   "zbb_kept": 0.3261031234506693,
+   "fom_mean_signal": 1.6073162027848493
+  },
+  {
+   "pi0_t": 0.2,
+   "eta_t": 0.5,
+   "signal_kept": {
+    "bd2gammagamma": 0.8054717071534665,
+    "bs2gammagamma": 0.834299797042621
+   },
+   "zbb_kept": 0.1955875061973228,
+   "fom_mean_signal": 1.8538849750121391
+  },
+  {
+   "pi0_t": 0.2,
+   "eta_t": 1.0,
+   "signal_kept": {
+    "bd2gammagamma": 0.8859182597863063,
+    "bs2gammagamma": 0.9093940272542766
+   },
+   "zbb_kept": 0.24727317798710957,
+   "fom_mean_signal": 1.8051841110962241
+  },
+  {
+   "pi0_t": 0.2,
+   "eta_t": 2.0,
+   "signal_kept": {
+    "bd2gammagamma": 0.9056585693066935,
+    "bs2gammagamma": 0.9211365613221223
+   },
+   "zbb_kept": 0.29362915220624686,
+   "fom_mean_signal": 1.6856222841087285
+  },
+  {
+   "pi0_t": 0.3,
+   "eta_t": null,
+   "signal_kept": {
+    "bd2gammagamma": 0.9357002539408749,
+    "bs2gammagamma": 0.9448149221996714
+   },
+   "zbb_kept": 0.4070401586514626,
+   "fom_mean_signal": 1.4737649291425254
+  },
+  {
+   "pi0_t": 0.3,
+   "eta_t": 0.5,
+   "signal_kept": {
+    "bd2gammagamma": 0.8257869771453212,
+    "bs2gammagamma": 0.8531458393737315
+   },
+   "zbb_kept": 0.24665344571145265,
+   "fom_mean_signal": 1.6902841880841533
+  },
+  {
+   "pi0_t": 0.3,
+   "eta_t": 1.0,
+   "signal_kept": {
+    "bd2gammagamma": 0.908629198409276,
+    "bs2gammagamma": 0.9296897651493187
+   },
+   "zbb_kept": 0.31098165592464055,
+   "fom_mean_signal": 1.6482515230642423
+  },
+  {
+   "pi0_t": 0.3,
+   "eta_t": 2.0,
+   "signal_kept": {
+    "bd2gammagamma": 0.9291840352642422,
+    "bs2gammagamma": 0.9419638542572726
+   },
+   "zbb_kept": 0.3688646504709965,
+   "fom_mean_signal": 1.5404393349964347
+  },
+  {
+   "pi0_t": 0.5,
+   "eta_t": null,
+   "signal_kept": {
+    "bd2gammagamma": 0.9696229217574626,
+    "bs2gammagamma": 0.9747269740021263
+   },
+   "zbb_kept": 0.5286316311353496,
+   "fom_mean_signal": 1.3371122034315372
+  },
+  {
+   "pi0_t": 0.5,
+   "eta_t": 0.5,
+   "signal_kept": {
+    "bd2gammagamma": 0.8548703943270567,
+    "bs2gammagamma": 0.880255146419252
+   },
+   "zbb_kept": 0.3288299454635597,
+   "fom_mean_signal": 1.5129174312796843
+  },
+  {
+   "pi0_t": 0.5,
+   "eta_t": 1.0,
+   "signal_kept": {
+    "bd2gammagamma": 0.941162378419817,
+    "bs2gammagamma": 0.9586836764279502
+   },
+   "zbb_kept": 0.4122459097669806,
+   "fom_mean_signal": 1.4794838814797608
+  },
+  {
+   "pi0_t": 0.5,
+   "eta_t": 2.0,
+   "signal_kept": {
+    "bd2gammagamma": 0.962819222845096,
+    "bs2gammagamma": 0.9714893205760123
+   },
+   "zbb_kept": 0.48314328210213187,
+   "fom_mean_signal": 1.3914185268294912
+  },
+  {
+   "pi0_t": 1.0,
+   "eta_t": null,
+   "signal_kept": {
+    "bd2gammagamma": 0.992142206889943,
+    "bs2gammagamma": 0.9945394800425243
+   },
+   "zbb_kept": 0.7130639563708479,
+   "fom_mean_signal": 1.1763432115604322
+  },
+  {
+   "pi0_t": 1.0,
+   "eta_t": 0.5,
+   "signal_kept": {
+    "bd2gammagamma": 0.873508696277131,
+    "bs2gammagamma": 0.8983763409683967
+   },
+   "zbb_kept": 0.4561229548834903,
+   "fom_mean_signal": 1.3117907993234381
+  },
+  {
+   "pi0_t": 1.0,
+   "eta_t": 1.0,
+   "signal_kept": {
+    "bd2gammagamma": 0.9625796559819846,
+    "bs2gammagamma": 0.9779646274282401
+   },
+   "zbb_kept": 0.5645761031234506,
+   "fom_mean_signal": 1.2913153580962884
+  },
+  {
+   "pi0_t": 1.0,
+   "eta_t": 2.0,
+   "signal_kept": {
+    "bd2gammagamma": 0.9850510277418427,
+    "bs2gammagamma": 0.9912535034309462
+   },
+   "zbb_kept": 0.6551809618244918,
+   "fom_mean_signal": 1.2207963892013582
+  }
+ ],
+ "notes": "Signal loss is random-coincidence loss (signal photons are direct). Zbb 'vetoed_without_true_partner' is the same random coincidence on background. Not emulated per design: pair masses and partner energies are Delphes IDEA. Window from the 5-95% quantiles of true pairs (all partner energies > 0.05 GeV)."
+}

@@ -52,7 +52,9 @@
     "K*γ (final BDT): 778 candidates, 557 genuine B0→K*0γ (2.4× the PDG-based expectation: open); same-b backgrounds B0→K*0η (lost γ), Bs→φγ (K→π), B→Kπγ, Λb→Λ(1520)γ (p→K), B→a1π0"
    ],
    "sources": [
-    "docs/data/survivors_gg_cut0p9_20261206.json", "docs/data/survivors_kst_cut0p9_20261206.json", "studies/mva/survivor_ancestry.py"
+    "docs/data/survivors_gg_cut0p9_20261206.json",
+    "docs/data/survivors_kst_cut0p9_20261206.json",
+    "studies/mva/survivor_ancestry.py"
    ]
   },
   {
@@ -65,12 +67,16 @@
    "bullets": [
     "Z→bb candidates with γγ BDT > 0.4 in 4.9–5.7 GeV, 4.1×10⁸ effective Z→bb events: ~8,000 per design (truth read through the corrected entry map; the first version with \"30% not a photon\" is withdrawn)",
     "Fake photons are π0/η photons: 71% have the partner below the 2 GeV threshold (lost), 23% have it resolved (vetoable), merged π0 only 0.4–2.2% (largest for the 0.02 Delphes towers), 4% are direct photons; no candidate photon lacks an MC photon",
-    "Design-independent; the lever is the veto-partner threshold: vetoable share 23% at 2 GeV → 63% at 0.5 GeV → 81% at 0.2 GeV for every design (signal random-veto cost still to measure)",
+    "Design-independent; the lever is the veto-partner threshold: vetoable share 23% at 2 GeV → 63% at 0.5 GeV → 81% at 0.2 GeV for every design",
+    "Real π0 veto (Delphes IDEA, window 0.10–0.18 GeV, partners = all reco neutral photons): signal lost 3% / Zbb removed 47% at 0.5 GeV; 9% / 67% at 0.2 GeV; 12% / 77% at 0.1 GeV",
+    "η window (0.51–0.59 GeV) needs its own higher threshold (common 0.1 GeV costs 41–47% of signal); π0 at 0.1–0.2 GeV + η at 0.5–1 GeV: εs/√εb = 1.8–2.2 (BDT not re-optimised, not yet per design)",
     "Merged π0 are rare already before the BDT (0.1%); the BDT removes the resolved topology preferentially (38% → 11% at 0.4, via photon isolation)",
     "Main sources of the faked photons: π0 from ρ±, fragmentation, D0, B decays; η from B/Ds decays"
    ],
    "sources": [
     "docs/data/gg_pi0_followups_20261206.json",
+    "docs/data/gg_pi0_veto_cost_20261206.json",
+    "studies/mva/gg_pi0_veto.py",
     "studies/mva/gg_pi0_followups.py",
     "docs/EVENT_ENTRY_MT_REVIEW_2026-12-06.md"
    ]
@@ -129,6 +135,7 @@
   "10k-event samples for upstream IDEA and ALFA (Λb sensitivity, m(pπ) width); private Z→bb with the new cards",
   "π→μ misID (0.5%) weighted pass for μμγ on B0→π+π−π0 and the Z→bb slice",
   "Permanent EOS location of the final BDT models",
-  "Origin of the 2.4× genuine K*γ rate in the central Z→bb (Pythia vs EvtGen decay table)"
+  "Origin of the 2.4× genuine K*γ rate in the central Z→bb (Pythia vs EvtGen decay table)",
+  "γγ: adopt a π0 veto (partner threshold 0.1–0.5 GeV) and η veto (0.5–1 GeV) as a named scenario? Needs the per-design low-energy photon response first"
  ]
 }
