@@ -39,11 +39,37 @@ SCAN_MM = [int(d[len("scan_d"):]) for d in SCAN]
 LABEL = {"nominal": "Delphes IDEA (nominal reco)", "idea_delphes": "IDEA, Delphes towers (emulated)",
          "idea_crystal": "IDEA crystal, 10 mm", "cld": "CLD Si-W, 5 mm", "allegro": "ALLEGRO LAr, 5 mm",
          "grainita": "GRAiNITA, 10 mm", "best": "best case, 5 mm"}
+# study names per mode (100k study, 1k fallback); --table v3 switches to the v3 design table and its studies
+STUDY = {"lb": ("lbgamma_v5_calo_100k", "lbgamma_v5_calo_pilot"), "mumu": ("bmumugamma_v5_calo_100k", None),
+         "gg": ("b2gammagamma_v5_calo_100k", "b2gammagamma_v5_calo_pilot"), "kst": ("bkstgamma_v5_calo_100k", "bkstgamma_v5_calo_pilot")}
+EXTRA_PANEL = "scan_d45"
+TABLE = "v1"
 COL = {"nominal": "black", "idea_delphes": "#555555", "idea_crystal": "#1f5fa8", "cld": "#e6a23c",
        "allegro": "#3a9d5d", "grainita": "#8e44ad", "best": "#c0392b"}
 
 
+def configure(table, smoke=False):
+    """Switch to a design table: v1 (default, the 2026-12-05 results) or v3 (config/calo_designs_v3.json, PI 2026-12-06)."""
+    global DESIGNS, SCAN, SCAN_MM, STUDY, EXTRA_PANEL, TABLE
+    TABLE = table
+    if table == "v1":
+        return
+    DESIGNS = [d["name"] for d in json.loads((REPO / "config/calo_designs_v3.json").read_text())["designs"]]
+    SCAN, SCAN_MM = [], []
+    STUDY = {"lb": ("lbgamma_v5_calo_v3_100k", None), "mumu": ("sig_v5_calo_v3_mumu", None),
+             "gg": ("sig_v5_calo_v3_gg", None), "kst": ("sig_v5_calo_v3_kst", None)}
+    EXTRA_PANEL = "cld_ang4"
+    if smoke:  # development: the 1k validation studies (*_smoke)
+        STUDY = {k: (v[0] + "_smoke", None) for k, v in STUDY.items()}
+    LABEL.update({"idea_crystal": "IDEA crystal, 10 mm, card angle", "cld": "CLD Si-W 15%, 5 mm", "allegro": "ALLEGRO LAr 7.5%, 5 mm",
+                  "grainita": "GRAiNITA (ALFA card)", "best": "best case, 5 mm", "cld_ang4": "CLD, 4 mrad/sqrt(E)",
+                  "cld_ang0p8": "CLD, 0.8 mrad/sqrt(E)", "allegro_ang4": "ALLEGRO, 4 mrad/sqrt(E)", "allegro_ang0p8": "ALLEGRO, 0.8 mrad/sqrt(E)"})
+    COL.update({"cld_ang4": "#f0c987", "cld_ang0p8": "#b07a1a", "allegro_ang4": "#8fd1a6", "allegro_ang0p8": "#1f6b3a"})
+
+
 def files(study, sample, stage="stage1"):
+    if study is None:
+        return []
     f = sorted(glob.glob(str(OUT / study / stage / sample / "*.root")))
     return f
 
@@ -80,7 +106,7 @@ def mode_masses(study, sample, prefix, fallback_study=None, extra_mask=None):
 
 def lb_signal_selected():
     """Lambda_b signal after the v5 selection from Stage 2 (None if Stage 2 is missing)."""
-    s2 = OUT / "lbgamma_v5_calo_100k/stage2"
+    s2 = OUT / STUDY["lb"][0] / "stage2"
     if not list((s2 / "signal_physics").glob("*.root.stage2.json")):
         return None
     sys.path.insert(0, str(REPO / "studies/reconstruction"))
@@ -137,7 +163,7 @@ def kstgamma_section(summary, out):
     """
     sig = {}
     for s in ("bd2kstgamma", "bs2kstgamma"):
-        d_ = mode_masses("bkstgamma_v5_calo_100k", s, "bk", "bkstgamma_v5_calo_pilot")
+        d_ = mode_masses(STUDY["kst"][0], s, "bk", STUDY["kst"][1])
         if d_ is None:
             return
         a = d_["arr"]
@@ -156,7 +182,7 @@ def kstgamma_section(summary, out):
     lo, hi = 4.8, 5.8
     fig, axs = plt.subplots(2, 4, figsize=(15, 7.2), sharex=True)
     sep = summary["separation_kstgamma"]
-    for ax, d in zip(axs.flat, ["nominal"] + MAIN + ["scan_d45"]):
+    for ax, d in zip(axs.flat, ["nominal"] + MAIN + [EXTRA_PANEL]):
         e = np.linspace(lo, hi, 61)
         for s, c, lab in (("bs2kstgamma", ts.COLORS["signal"], r"$B_s^0\to\bar K^{*0}\gamma$"),
                           ("bd2kstgamma", ts.COLORS["zbb"], r"$B^0\to K^{*0}\gamma$")):
@@ -178,14 +204,19 @@ def kstgamma_section(summary, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--output-dir", type=Path, default=REPO / "presentations/calo_designs_20261205/figures")
+    ap.add_argument("--table", choices=["v1", "v3"], default="v1", help="design table (v1: the 2026-12-05 results)")
+    ap.add_argument("--output-dir", type=Path)
+    ap.add_argument("--smoke", action="store_true", help="v3 only: run on the 1k *_smoke validation studies (development)")
     args = ap.parse_args()
-    out = args.output_dir; out.mkdir(parents=True, exist_ok=True)
-    summary = {"designs": json.loads((REPO / "config/calo_designs_v1.json").read_text())["designs"], "modes": {}}
+    configure(args.table, args.smoke)
+    out = args.output_dir or REPO / ("presentations/calo_designs_20261205/figures" if args.table == "v1"
+                                     else "presentations/calo_designs_v3_20261206/figures")
+    out.mkdir(parents=True, exist_ok=True)
+    summary = {"designs": json.loads((REPO / f"config/calo_designs_{args.table}.json").read_text())["designs"], "modes": {}, "table": args.table}
 
     # ---------- Lambda_b ----------
     lbsel = lb_signal_selected()
-    lb1 = mode_masses("lbgamma_v5_calo_100k", "signal_physics", "lb", "lbgamma_v5_calo_pilot")
+    lb1 = mode_masses(STUDY["lb"][0], "signal_physics", "lb", STUDY["lb"][1])
     if lbsel:
         lb_m = {d: 1. * v for d, v in lbsel["signal"]["m"].items()}
         lb_note = f"after v5 selection (BDT, $\\Lambda$ window, Armenteros), {lbsel['signal']['n']:,} cand."
@@ -199,8 +230,8 @@ def main():
                                                                   for d, m in lb_m.items()}}
 
     # ---------- mu mu gamma / gamma gamma ----------
-    mm = {s: mode_masses("bmumugamma_v5_calo_100k", s, "bs") for s in ("bs2mumugamma", "bd2mumugamma")}
-    gg = {s: mode_masses("b2gammagamma_v5_calo_100k", s, "gg", "b2gammagamma_v5_calo_pilot") for s in
+    mm = {s: mode_masses(STUDY["mumu"][0], s, "bs", STUDY["mumu"][1]) for s in ("bs2mumugamma", "bd2mumugamma")}
+    gg = {s: mode_masses(STUDY["gg"][0], s, "gg", STUDY["gg"][1]) for s in
           ("bs2gammagamma", "bd2gammagamma", "bd2pi0pi0")}
     sig = {}
     for name, d_ in (("bs2mumugamma", mm["bs2mumugamma"]), ("bd2mumugamma", mm["bd2mumugamma"]),
@@ -230,7 +261,7 @@ def main():
     # ---------- Lambda pi0 / Lambda eta: merging and vetoes (Stage 1) ----------
     fd = {}
     for s in ("lambda_pi0", "lambda_eta"):
-        d_ = mode_masses("lbgamma_v5_calo_100k", s, "lb", "lbgamma_v5_calo_pilot")
+        d_ = mode_masses(STUDY["lb"][0], s, "lb", STUDY["lb"][1])
         if d_ is None:
             continue
         r = {}
@@ -268,7 +299,7 @@ def main():
             continue
         fig, axs = plt.subplots(2, 4, figsize=(15, 7.2), sharex=True)
         sep = summary[f"separation_{pair}"]
-        for ax, d in zip(axs.flat, ["nominal"] + MAIN + ["scan_d45"]):
+        for ax, d in zip(axs.flat, ["nominal"] + MAIN + [EXTRA_PANEL]):
             e = np.linspace(lo, hi, 61)
             for s, c, lab in ((a, ts.COLORS["signal"], r"$B_s^0$"), (b, ts.COLORS["zbb"], r"$B^0$")):
                 m = sig[s][d]; m = m[(m > lo) & (m < hi)]
@@ -300,9 +331,11 @@ def main():
     ax.legend(ncol=4, fontsize=9, loc="upper left"); ts.headroom(ax, 1.4)
     ts.save(fig, "summary_width_designs.png", out)
 
-    # 4. merging scan: Lambda pi0 and B0 -> pi0 pi0
+    # 4. merging scan: Lambda pi0 and B0 -> pi0 pi0 (v1 only: the scan_d* rows are not in v3)
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.5, 4.8))
-    if "lambda_pi0" in fd:
+    if not SCAN:
+        plt.close(fig); fig = None
+    if fig is not None and "lambda_pi0" in fd:
         r = fd["lambda_pi0"]
         a1.plot(SCAN_MM, [r[d]["merged"] for d in SCAN], "o-", ms=6, color=ts.COLORS["lambda_pi0"], label=r"$\Lambda\pi^0$: candidate neutral is a merged $\pi^0$")
         a1.plot(SCAN_MM, [r[d]["pi0_veto"] for d in SCAN], "s--", ms=6, color=ts.COLORS["lambda_pi0"], mfc="white", label=r"$\pi^0$ veto on own resolved sibling ($\pm$20 MeV)")
@@ -311,14 +344,15 @@ def main():
         a1b.set_ylabel(r"$\Lambda\pi^0$ median mass [MeV]", color=ts.COLORS["signal"]); a1b.tick_params(axis="y", colors=ts.COLORS["signal"])
         a1.set(xlabel="merge distance at ECAL [mm]", ylabel="fraction of candidates"); a1.set_ylim(0, 0.75); a1.set_xlim(0, 48)
         a1.legend(loc="upper left", fontsize=9, bbox_to_anchor=(0, 0.86)); ts.label(a1, sub=r"$\Lambda_b\to\Lambda\pi^0$, Stage 1, all candidates")
-    if "bd2pi0pi0_fake_rate_per_generated" in summary:
+    if fig is not None and "bd2pi0pi0_fake_rate_per_generated" in summary:
         fk = summary["bd2pi0pi0_fake_rate_per_generated"]["designs"]
         a2.plot(SCAN_MM, [100 * fk[d]["bs_window"] for d in SCAN], "o-", ms=6, color=ts.COLORS["signal"], label=r"in $B_s$ window ($\pm$100 MeV)")
         a2.plot(SCAN_MM, [100 * fk[d]["b0_window"] for d in SCAN], "s-", ms=6, color=ts.COLORS["zbb"], label=r"in $B^0$ window ($\pm$100 MeV)")
         a2.set(xlabel="merge distance at ECAL [mm]", ylabel=r"$\pi^0\pi^0$ faking $\gamma\gamma$ [% of gen.]")
         a2.set_ylim(0, None); ts.headroom(a2, 1.5); a2.set_xlim(0, 48); a2.legend(loc="upper left", fontsize=10, bbox_to_anchor=(0, 0.86))
         ts.label(a2, sub=rf"$B^0\to\pi^0\pi^0$ ($\pi^0\to\gamma\gamma$ forced), {summary['bd2pi0pi0_fake_rate_per_generated']['generated']:,} generated")
-    ts.save(fig, "merging_scan.png", out)
+    if fig is not None:
+        ts.save(fig, "merging_scan.png", out)
 
     # 5. vetoes per design (Lambda pi0, Lambda eta)
     if fd:

@@ -205,11 +205,17 @@ def plot_pair(name, res, cfg, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--output-dir", type=Path, default=REPO / "presentations/calo_designs_20261205/figures")
+    ap.add_argument("--table", choices=["v1", "v3"], default="v1", help="design table (v1: the 2026-12-05 results)")
+    ap.add_argument("--output-dir", type=Path)
+    ap.add_argument("--smoke", action="store_true", help="v3 only: the 1k *_smoke validation studies (development)")
     args = ap.parse_args()
+    sd.configure(args.table, args.smoke)
+    args.output_dir = args.output_dir or REPO / ("presentations/calo_designs_20261205/figures" if args.table == "v1"
+                                                 else "presentations/calo_designs_v3_20261206/figures")
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     m = REF["modes"]
     pairs = {
-        "gammagamma": {"study": "b2gammagamma_v5_calo_100k", "fallback": "b2gammagamma_v5_calo_pilot", "prefix": "gg",
+        "gammagamma": {"study": sd.STUDY["gg"][0], "fallback": sd.STUDY["gg"][1], "prefix": "gg",
                        "rare": "bd2gammagamma", "twin": "bs2gammagamma", "peak": "bd2pi0pi0",
                        "n_rare": NB0, "n_twin": NBS, "range": (4.9, 5.8),
                        "peak_rate": NB0 * m["B0_pi0pi0"]["value"] * REF["B_pi0_gg"]["value"] ** 2,
@@ -219,7 +225,7 @@ def main():
                        "twin_label": r"$\sigma(N_{B_s\to\gamma\gamma})/N$ [%]",
                        "sub": r"$\mathcal{B}(B_s\to\gamma\gamma)=3\times10^{-7}$ (assumed), $B^0\to\pi^0\pi^0$ at PDG",
                        "sub2": r"$B_s\to\gamma\gamma$ yield precision, same fit"},
-        "kstgamma": {"study": "bkstgamma_v5_calo_100k", "fallback": "bkstgamma_v5_calo_pilot", "prefix": "bk",
+        "kstgamma": {"study": sd.STUDY["kst"][0], "fallback": sd.STUDY["kst"][1], "prefix": "bk",
                      "rare": "bs2kstgamma", "twin": "bd2kstgamma", "peak": None,
                      "n_rare": NBS * REF["B_Kst0_Kpi"]["value"], "n_twin": NB0 * REF["B_Kst0_Kpi"]["value"], "range": (4.9, 5.8),
                      "twin_bf_scan": [m["B0_Kst0gamma"]["value"]], "twin_bf_ref": m["B0_Kst0gamma"]["value"],
