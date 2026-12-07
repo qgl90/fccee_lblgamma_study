@@ -7,6 +7,12 @@
    "syst": 5e-10,
    "source": "LHCb, JHEP 10 (2015) 034, arXiv:1509.00414 (3 fb-1)",
    "url": "https://arxiv.org/abs/1509.00414"
+  },
+  "Bu_pimumu_ACP_LHCb": {
+   "value": -0.11,
+   "stat": 0.12,
+   "syst": 0.01,
+   "source": "LHCb, arXiv:1509.00414 (q2-integrated)"
   }
  },
  "limits_90cl": {
@@ -80,7 +86,105 @@
    "q2_6_8": 1.89,
    "source": "arXiv:1507.01618 Table 4 (B+ -> pi+ l l, l = e or mu)"
   },
-  "R_pi_SM": "1 up to lepton-mass effects at low q2 (not quoted in the sources read; to be computed or sourced)"
+  "R_pi_SM": "1 up to lepton-mass effects at low q2 (not quoted in the sources read; to be computed or sourced)",
+  "ACP_HKR2015": {
+   "source": "Hambrock, Khodjamirian, Rusov, PRD 92, 074020 (2015), arXiv:1506.07760, Table 4 (verified against the PDF 2026-12-07)",
+   "url": "https://arxiv.org/abs/1506.07760",
+   "bins_gev2": [
+    "[0.05,2]",
+    "[2,4]",
+    "[4,6]",
+    "[6,8]",
+    "[1,6]"
+   ],
+   "ACP_charged": [
+    [
+     -0.171,
+     0.027,
+     -0.045
+    ],
+    [
+     -0.156,
+     0.027,
+     -0.024
+    ],
+    [
+     -0.099,
+     0.047,
+     -0.025
+    ],
+    [
+     -0.091,
+     0.093,
+     -0.053
+    ],
+    [
+     -0.143,
+     0.035,
+     -0.029
+    ]
+   ],
+   "ACP_neutral": [
+    [
+     0.063,
+     0.014,
+     -0.015
+    ],
+    [
+     -0.028,
+     0.01,
+     -0.01
+    ],
+    [
+     -0.028,
+     0.015,
+     -0.015
+    ],
+    [
+     -0.047,
+     0.023,
+     -0.023
+    ],
+    [
+     -0.008,
+     0.013,
+     -0.013
+    ]
+   ],
+   "A_isospin": [
+    [
+     -0.195,
+     0.033,
+     -0.035
+    ],
+    [
+     -0.02,
+     0.031,
+     -0.032
+    ],
+    [
+     -0.021,
+     0.035,
+     -0.053
+    ],
+    [
+     -0.021,
+     0.06,
+     -0.1
+    ],
+    [
+     -0.063,
+     0.033,
+     -0.04
+    ]
+   ],
+   "definition": "A_CP = (dB(B- or B0bar) - dB(B+ or B0))/(sum); neutral mode with B- -> B0bar, B+ -> B0 (Eq. 46-47)"
+  },
+  "ACP_KrugerSehgal1997": {
+   "source": "Kruger, Sehgal, PRD 56, 5452 (1997), hep-ph/9706247",
+   "value": "B -> pi e e partial-width asymmetry -6% (rho=0.3) to -2% (rho=-0.3), 1 GeV < sqrt(q2) < M_J/psi (old CKM inputs)"
+  },
+  "S_B0_pi0ll": "no SM prediction of the mixing-induced asymmetry found (searched 2026-12-07)"
  },
  "control": {
   "B0_Jpsipi0": {
