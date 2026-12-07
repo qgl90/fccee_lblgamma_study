@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import primer  # noqa: E402
 import detector_setups  # noqa: E402
 import mva_page  # noqa: E402
+import b2pill_page  # noqa: E402
 import summary_page  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
@@ -72,7 +73,7 @@ CSS = """
 """
 NAV = [("index.html", "Overview"), ("summary.html", "Summary"), ("inputs.html", "Inputs & assumptions"), ("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"),
        ("bmumugamma.html", "B<sub>q</sub>&rarr;&mu;&mu;&gamma;"), ("bgammagamma.html", "B<sub>q</sub>&rarr;&gamma;&gamma;"),
-       ("bkstgamma.html", "B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma;"), ("calo_primer.html", "Calorimetry primer"),
+       ("bkstgamma.html", "B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma;"), ("b2pill.html", "B&rarr;&pi;&ell;&ell;"), ("calo_primer.html", "Calorimetry primer"),
        ("calo_designs.html", "Calorimeter designs"), ("detector_setups.html", "Detector setups"), ("mva.html", "BDTs"), ("status.html", "Status log")]
 MAIN = ["idea_delphes", "idea_crystal", "cld", "allegro", "grainita", "best"]
 LAB = {"nominal": "Delphes IDEA (nominal)", "idea_delphes": "IDEA towers (emulated)", "idea_crystal": "IDEA crystal, 10 mm",
@@ -100,7 +101,7 @@ def block(title, html, anchor=None):
 
 def img(path, cap, width=None):
     src = {"plots/calo": DECK / "figures", "plots/mumu": DECK / "figures", "plots/lb": TALK / "figures",
-           "plots/mva": REPO / "studies/mva/figures"}.get(str(Path(path).parent))
+           "plots/mva": REPO / "studies/mva/figures", "plots/b2pill": REPO / "studies/b2pill/figures"}.get(str(Path(path).parent))
     if src is not None and not (src / Path(path).name).exists():
         return f'<p class="upd"><i>{cap} &mdash; pending: the study outputs for this figure are not complete yet.</i></p>'
     w = f' style="max-width:{width}px"' if width else ""
@@ -147,6 +148,10 @@ def index(cal, lr, ref, fom):
          "Chains validated, 100k q&sup2; scans: 59% efficiency, peak 106 MeV RMS; SM B<sub>s</sub> yield ~32 events. Measured Zbb background: 2&times;10<sup>&minus;4</sup> fakes per Z&rarr;b&#772;b event, ~10<sup>6</sup> more rejection needed (BDT next)."),
         ("bgammagamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;&gamma;&gamma;", "run", gg_txt + "."),
         ("bkstgamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;", "run", ks_txt + "."),
+        ("b2pill.html", "B<sup>0</sup>&rarr;&pi;<sup>0</sup>&ell;&ell;, B<sup>+</sup>&rarr;&pi;<sup>+</sup>&ell;&ell;: R(&pi;) and CP", "run",
+         "New mode (2026-12-06). Best limits B(&pi;<sup>0</sup>&mu;&mu;) &lt; 6.9&times;10<sup>&minus;8</sup> (BaBar); SM &asymp; 0.94&times;10<sup>&minus;8</sup>. "
+         "Rough look (1k pilots, no selection): ~4.4k &mu;&mu; + 4.2k ee reconstructable at Tera-Z, R(&pi;<sup>0</sup>) stat ~2% overall, ~5% per wide q&sup2; bin; "
+         "B<sup>+</sup> A<sub>CP</sub> to &plusmn;0.015 against SM &minus;0.14."),
         ("calo_designs.html", "Calorimeter designs across the modes", "run",
          "Truth-level emulation incl. &pi;<sup>0</sup> merging, closes on Delphes IDEA (79 vs 79 MeV); signal widths, separation, vetoes per design."),
         ("mva.html", "Per-mode BDTs vs Z&rarr;b&#772;b", "run",
@@ -608,6 +613,7 @@ This replaces the 2026-11-30 partial estimate (1,198 chunks) quoted in the log; 
 
 def status_page(orig):
     new = f"""<ul class="upd">
+<li><b>2026-12-07</b>: new mode B&rarr;&pi;&ell;&ell; for R(&pi;<sup>0</sup>) and CP (<a href="b2pill.html">page</a>): references (BaBar/Belle limits, LHCb, lattice and HKR SM), 18 decay files and 1k pilots, rough efficiency and yields per q&sup2; bin, CP sensitivity. Calorimeter design table v3 with 100k signal production and limit reach.</li>
 <li><b>2026-12-05 (night)</b>: per-mode BDTs: &gamma;&gamma; final, &mu;&mu;&gamma; and K<sup>*0</sup>&gamma; preliminary (<a href="mva.html">BDT page</a>); full Zbb statistics and the 10% Zcc/Zss/Zud campaigns submitted with soft BDT storage cuts. K<sup>*0</sup>&gamma; efficiency drop with upstream IDEA traced to the flight-significance cut.</li>
 <li><b>2026-12-05 (evening)</b>: Zbb campaign restructured (PI): files 0&ndash;439 unfiltered as BDT training slice for all modes; the remaining 3,958 files per mode run with a soft BDT cut in the Stage 1 job. &Lambda;<sub>b</sub> (frozen v5 BDT &gt; 0.4) submitted; on a test file 3 of 368 Zbb candidates pass. Signal Stage 1 with MVA features submitted; per-mode BDT trainer and in-job filter committed and tested.</li>
 <li><b>2026-12-05</b>: <a href="detector_setups.html">detector setups</a> (preliminary, 1k signal): new Delphes PR #226 built; old Delphes ignores the card field in the tracking; upstream IDEA narrows the B peaks ~3&times;; ALFA &minus;25% &Lambda;<sub>b</sub> efficiency.</li>
@@ -642,6 +648,7 @@ def main():
              "calo_designs.html": calo_page(orig, cal), "status.html": status_page(orig),
              "detector_setups.html": detector_setups.page_html(dict(page=page, block=block, load=load), REPO),
              "mva.html": mva_page.page_html(dict(page=page, block=block, img=img), REPO),
+             "b2pill.html": b2pill_page.page_html(dict(page=page, block=block, img=img), REPO),
              "summary.html": summary_page.page_html(dict(page=page, block=block), REPO),
              "calo_primer.html": primer.primer_page(dict(page=page, block=block, img=img, load=load, DECK=DECK, LAB=LAB, MAIN=MAIN), cal, design_toys())}
     figs = {"plots/calo": (DECK / "figures", ["primer_energy_resolution.png", "primer_pi0_merging.png", "primer_mass_budget.png", "closure_idea_delphes.png", "summary_width_designs.png", "lb_signal_designs.png",
@@ -649,6 +656,7 @@ def main():
                                               "merging_scan.png", "veto_designs.png", "limit_reach_gammagamma.png", "limit_reach_kstgamma.png"]),
             "plots/mumu": (DECK / "figures", ["zbb_mumugamma_background.png"]),
             "plots/mva": (REPO / "studies/mva/figures", ["mode_bdt_mumu.png", "mode_bdt_kst.png", "mode_bdt_gg.png", "gg_pi0_followups.png", "gg_pi0_veto_cost.png", "gg_pi0_veto_designs.png", "gg_pi0_veto_designs_angular.png"]),
+            "plots/b2pill": (REPO / "studies/b2pill/figures", ["b2pill_truth_acceptance.png"]),
             "plots/lb": (TALK / "figures", ["fom_lambda3_arm_narrow_mass_with_feeddown.png", "toy_fit_example.png",
                                             "sigma_vs_dataset_size.png", "feeddown_model_components.png"])}
     slides = {"slides/calo_designs_20261205.pdf": DECK / "calo_designs_20261205.pdf",
