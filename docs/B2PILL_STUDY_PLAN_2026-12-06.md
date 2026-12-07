@@ -108,3 +108,42 @@ emulation (v3 table, whole-event clusters) follows once the builder works.
 2. Stage 1 builder `b2pill_v1`. Validate on the pilot (efficiency per q² bin, π0 topology, mass widths) and on 1k central Z→bb̄ events.
 3. PI review, then 100k samples, the Z→bb̄ campaign and a BDT.
 4. Calorimeter variants (v3) and the electron bremsstrahlung scenario.
+
+## First rough look (2026-12-07): reconstructable efficiency and expected signal per q² bin
+
+**Script:** `studies/b2pill/truth_acceptance.py`. **Frozen output:** `docs/data/b2pill_truth_acceptance_20261207.json`
+and `studies/b2pill/figures/b2pill_truth_acceptance.png`.
+
+**Inputs.** The 1k pilots. No builder and no selection: a decay counts if both leptons are in the
+Delphes Muon or Electron collection (MC link), the π⁺ is a track or the π0 photons are reco neutrals
+(merged, or resolved with the softer photon above the cutoff), and m(reco) is in 4.9–5.6 GeV.
+
+**Expected yield.** N(B) = 7.2×10¹¹ per species × B_SM, with the B_SM bin fractions from the
+BTOSLLBALL sample. Check against the lattice partial rates (B⁺): [1.1, 6] 4.4 against 4.8 ×10⁻⁹,
+and [15, 22] 4.2 against 5.1 ×10⁻⁹.
+
+| | B0→π0μμ | B0→π0ee | B⁺→π⁺μμ | B⁺→π⁺ee |
+|---|---|---|---|---|
+| lepton pair reconstructed | 75% | 75% | 77% | 75% |
+| π0 resolved / merged / Dalitz / photon lost | 95 / 2.7 / 1.3 / 1.0% | 95.5 / 2.0 / 1.5 / 1.0% | track 98.6% | 97.5% |
+| reconstructable, full q², cutoff 0.1 / 0.2 / 0.5 / 1 / 2 GeV | 67 / 64 / 56 / 44 / 30% | 64 / 62 / 54 / 45 / 30% | 74% | 70% |
+| m(reco) width (IQR/1.35) | 49 MeV | 58 MeV | 7 MeV | 10 MeV |
+
+**R statistical precision** (background-free, cutoff 0.2 GeV; N(μμ) / N(ee)):
+
+| q² [GeV²] | B0→π0ℓℓ: R(π0) | B⁺→π⁺ℓℓ: R(π⁺) |
+|---|---|---|
+| [0.1, 1.1] | 211 / 211, 9.7% | 294 / 382, 7.8% |
+| [1.1, 6] | 823 / 864, 4.9% | 2,335 / 2,159, 3.0% |
+| [6, 8] | 537 / 401, 6.6% | 1,043 / 999, 4.4% |
+| [11, 12.5] | 394 / 476, 6.8% | 969 / 955, 4.6% |
+| [15, 22] | 925 / 904, 4.7% | 2,233 / 2,189, 3.0% |
+| full | 4,366 / 4,203, 2.2% | 10,884 / 10,326, 1.4% |
+
+**Caveats.**
+- These are upper bounds: no vertexing, BDT, charmonium vetoes, or Z→bb̄ and peaking backgrounds.
+- The ee numbers are the optimistic limit (no bremsstrahlung in Delphes).
+- The per-bin efficiencies carry a 3–7% absolute statistical error (40–210 decays per bin).
+- With only the Delphes Photon collection (2 GeV), the π0 efficiency halves (64% → 30%). Using the
+  soft reco neutrals is essential.
+- f_u = f_d = 0.4 is assumed.

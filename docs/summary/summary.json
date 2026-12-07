@@ -6,15 +6,18 @@
    "area": "New mode",
    "title": "B0→π0ℓℓ (μμ, ee) in q² bins for R(π0) lepton-universality tests",
    "status": "run",
-   "updated": "2026-12-06",
+   "updated": "2026-12-07",
    "page": "summary.html",
    "bullets": [
     "Best limits today: B0→π0μμ < 6.9×10⁻⁸, π0ee < 8.4×10⁻⁸, π0ℓℓ < 5.3×10⁻⁸ (BaBar 2013, 90% CL); Belle 2008: 18.4 / 22.7 / 15.4 ×10⁻⁸; not observed, no Belle II result",
     "SM: B(B⁺→π⁺μμ) = 2.04(21)×10⁻⁸ (lattice), measured 1.83(25)×10⁻⁸ (LHCb); B0→π0μμ ≈ 0.94×10⁻⁸ ⇒ ≈ 6.8k decays per lepton flavour at Tera-Z before efficiency",
     "Plan (PI): B0→π0ℓℓ signal, J/ψ(ℓℓ)π0 control (double ratio), B⁺→π⁺ℓℓ companion, peaking (ρ⁺ℓℓ, K0S(π0π0)ℓℓ, K*0(K0Sπ0)ℓℓ, ωℓℓ); PHSP and BTOSLLBALL in parallel; π0 from all reco neutral photons; Delphes electrons without bremsstrahlung (optimistic, flagged)",
-    "Stage 0 pilot: 18 samples × 1k events on Condor; next: Stage 1 builder b2pill_v1 (q² bins [0.1,1.1], [1.1,6], [15,22] GeV²)"
+    "First rough look (1k pilots, no selection: leptons in the Delphes Muon/Electron collections, π0 photons as reco neutrals, 4.9–5.6 GeV): reconstructable 64% (π0μμ) / 62% (π0ee) at a 0.2 GeV π0-photon cutoff, 30% with the 2 GeV Photon collection; lepton pair reco 75% is the main loss; π0 resolved 95%, merged 2–3%; m(π0ℓℓ) width 49 (μμ) / 58 (ee) MeV, π⁺ℓℓ 7 / 10 MeV",
+    "Tera-Z, SM (BTOSLLBALL q² shape), before selection and background: B0→π0ℓℓ ≈ 4,400 μμ + 4,200 ee ⇒ R(π0) stat ≈ 2.2% overall, 4.7–4.9% in [1.1,6] and [15,22] GeV², 9.7% in [0.1,1.1]; R(π⁺) 1.4% overall (B⁺: ~10.9k + 10.3k). Upper bounds: the BDT, vetoes and backgrounds come next; ee optimistic (no bremsstrahlung)"
    ],
    "sources": [
+    "docs/data/b2pill_truth_acceptance_20261207.json",
+    "studies/b2pill/truth_acceptance.py",
     "docs/B2PILL_STUDY_PLAN_2026-12-06.md",
     "config/b2pill_reference.json",
     "config/studies/b2pill_pilot.yaml"
