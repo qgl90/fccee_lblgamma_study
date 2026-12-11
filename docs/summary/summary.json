@@ -37,7 +37,9 @@
     "γγ (final, 440 files): test AUC 0.99994; score > 0.05 keeps 99.96% of signal and 0.66% of Z→bb candidates",
     "K*γ (final, 440 files, 3.8M Z→bb training candidates): test AUC 0.99996; > 0.05 keeps 99.97% / 0.25%, > 0.9 keeps 99.4% of signal and 0.042% of Z→bb; the running soft-cut campaign uses the preliminary model at 0.05 (99.98% signal), the final model is applied offline",
     "μμγ (full 440-file slice, 8.6k Z→bb candidates): test AUC 0.9962; > 0.05 keeps 99.93% of signal and 8.1% of Z→bb; > 0.9: 98.8% / 2.4%; background-limited (train AUC 1.0): retrain on all 4,398 unfiltered files",
-    "Strongest inputs: B pointing and momentum (μμγ, K*γ); photon energy, Z energy balance, flavour-tag light-quark score (γγ)"
+    "Strongest inputs: B pointing and momentum (μμγ, K*γ); photon energy, Z energy balance, flavour-tag light-quark score (γγ)",
+    "γγ tagging and π0 separation are distinct: the 25 BDT inputs include five associated-jet and five other-jet (normally opposite-hemisphere) Weaver scores (23.9% of total gain), plus opposite-hemisphere energy/momentum balance and multiplicity. There is no explicit b-jet requirement or rectangular b-tag veto: the scores are BDT inputs and the classifier was trained against Z→bb candidates only, so Z→cc/ss/ud are not removed as b-tagged. No π0/η mass, opening-angle, merged-cluster or veto feature: there is no explicit π0→γγ versus γ classifier; photon isolation rejects resolved fakes indirectly",
+    "Per-design π0 separation enters through truth-level calorimeter emulation (tower/distance merging, energy and angular smearing, resolved partner clusters), not through a per-design BDT. The named veto scenario uses these per-design signal and Zbb factors; light-flavour veto efficiency is factorised from Zbb"
    ],
    "sources": [
     "docs/data/mode_bdt_gg_20261205.json",
@@ -46,16 +48,54 @@
    ]
   },
   {
+   "id": "gg_sm_reach",
+   "area": "Reach",
+   "title": "B→γγ SM reach with measured Z→bb and Z→cc/ss/ud backgrounds",
+   "status": "done",
+   "updated": "2026-12-11",
+   "page": "bgammagamma.html",
+   "bullets": [
+    "Measured Z→bb (4,698 files) plus 500 files per Z→cc/ss/ud flavour; per-flavour weights and one exponential background template per flavour, normalisation free in a 20 MeV binned Poisson fit over 4.6–6.0 GeV; scan through BDT > 0.99998, all profile fits converged",
+    "Best BDT working point 0.9999 (nominal/IDEA/GRAiNITA/best) or 0.99995 (crystal/CLD/ALLEGRO). No veto → with named veto scenario pi0_0p2_eta_1p0: B0 significance 0.55→0.98 nominal, 2.53→4.73 crystal, 1.23→2.35 ALLEGRO, 1.69→3.23 GRAiNITA, 3.14→5.89 best; Bs significance at best 16.8→31.6, σ(Bs)/Bs 6.0%→3.2%",
+    "With the veto, B0 95% CL UL: 2.69e-8 nominal, 5.59e-9 crystal, 1.13e-8 ALLEGRO, 8.20e-9 GRAiNITA, 4.49e-9 best. Light flavours dominate: at best BDT 0.9999 the expected background is Zbb 0.475M, Zcc 1.242M, Zss 1.633M, Zud 25.254M",
+    "Direct comparison: Zbb-only gives best B0 Z = 24.9 (no veto), 43.1 (veto) and UL 5.70e-10; full Zbb+Zcc/Zss/Zud gives 3.14, 5.89 and 4.49e-9. Light flavours are the dominant background, not a correction",
+    "Z branching weights: Zcc 0.1203, Zss 0.156, Zud 0.272 (uubar + ddbar, equal-down-type assumption). Veto scenario pi0_0p2_eta_1p0 has measured signal and Zbb efficiencies; Zcc/Zss/Zud efficiency assumed equal to Zbb by factorisation; PI endorsement pending",
+    "Limitations: nominal Delphes fake mass shape and BDT inputs for every design; signal sample shares the BDT-training production; no systematics. Tight-cut MC statistics (at 0.9999: Zbb/Zcc/Zss/Zud = 199/86/87/771 raw; at 0.99995: 104/33/39/351) limit the shape extrapolation; 0.99998 is MC-limited and not quoted",
+    "Review package (2026-12-11): self-contained 22-frame deck and accessible website section with generation, candidate/truth ordering, selection, physical weights, fit, Z-flavour composition and B0→π0π0 treatment; only idealised best crosses 5σ (5.89 with the named, unendorsed veto scenario; crystal 4.73). Outer fit = 70 × 20 MeV bins; DSCB template construction = internal 5 MeV fit bins and 1 MeV integration grid"
+   ],
+   "sources": [
+    "docs/data/gg_sm_reach_20261210.json",
+    "docs/data/gg_pi0_veto_designs_angular_20261206.json",
+    "config/radiative_bf_reference.json",
+    "studies/calo_designs/gg_sm_reach.py",
+    "docs/GG_SM_REACH_REVIEW_2026-12-10.md",
+    "docs/data/gg_sm_reach_zbb_only_20261210.json",
+    "docs/data/gg_sm_reach_comparison_20261210.json",
+    "docs/GG_B0_FEASIBILITY_REVIEW_2026-12-11.md",
+    "presentations/b0_gammagamma_feasibility_20261211/b0_gammagamma_feasibility_20261211.pdf",
+    "presentations/b0_gammagamma_feasibility_20261211/figures/gg_b0_feasibility_summary.json",
+    "studies/calo_designs/gg_b0_feasibility.py",
+    "studies/calo_designs/figures/gg_feas_significance_scan.png",
+    "studies/calo_designs/figures/gg_feas_component_yields.png",
+    "studies/calo_designs/figures/gg_feas_zflavour.png",
+    "studies/calo_designs/figures/gg_feas_mass_and_fakes.png",
+    "studies/calo_designs/figures/gg_feas_veto_factors.png"
+   ]
+  },
+  {
    "id": "campaign",
    "area": "Samples",
    "title": "Full Z→bb and 10% Z→cc/ss/ud with a soft BDT cut in Stage 1",
-   "status": "run",
    "updated": "2026-12-05",
-   "page": "mva.html",
+   "status": "done",
+   "updated": "2026-12-10",
+   "page": "bgammagamma.html",
    "bullets": [
     "All 4,398 central Z→bb files for the four modes (4.4×10⁸ events); Z→cc, ss, ud: 500 files each (~5×10⁷ events per flavour)",
+    "All 4,398 central Z→bb files for the four modes (4.4×10⁸ events): done",
+    "Z→cc/ss/ud 10%: 6,000 jobs (500 files per flavour, 3 flavours, 4 modes) all done 2026-12-07/08; outputs on EOS lbdt3 calo_designs/studies/zqq_v5_* (500/500 files per flavour and mode). Used in the γγ SM reach with per-flavour weights and exponential shapes",
     "Soft storage cut in the job: Λb v5 BDT > 0.4, K*γ and γγ > 0.05; μμγ unfiltered (0.3 MB per file)",
-    "On Condor: a γγ file keeps 0.6% of its candidates (63 kB instead of 4.3 MB); estimated total ~15 GB instead of ~110 GB"
+    "γγ collection (2026-12-10): 4,698 Zbb files, 438,738,637 raw input events (43,959,184 slice + 394,779,453 soft) = 405,769,249 effective events after the slice test-split ×4 weighting; 500 files per Zcc/Zss/Zud flavour (~50M events each)"
    ],
    "sources": [
     "config/studies/zbb_v5_bdt_{lb,kst,gg}.yaml",
@@ -153,26 +193,29 @@
    "area": "Detector",
    "title": "Calorimeter-design emulation with π0/η merging",
    "status": "run",
-   "updated": "2026-12-06",
+   "updated": "2026-12-10",
    "page": "calo_designs.html",
    "bullets": [
     "Truth-level emulation closes on Delphes IDEA; per-design lineshapes, Bs/B0 separation, vetoes and limit reach on the calorimeter-designs page (exploratory ECAL models; full simulation may be needed)",
     "Reference = our IDEA card, the card of the central Z→qq̄ samples (PI 2026-12-06); all other options are variants, by emulation on these samples or by rerunning Delphes with updated cards. Status review: the variant rows need sourced energy-dependent angular terms (the crystal row's 7.5 mrad constant is the superseded tower value; the upstream IDEA card term cuts its γγ veto cost from 10.6% to 1.5%); GRAiNITA ≠ ALFA card values",
-    "Published per-design shapes: γγ from the 1k pilot, the B0→μμγ and Bs→K*γ twins from incomplete Stage 1; the complete 100k sig_v5_mva_* outputs (all designs) are not used yet",
+    "Published per-design shapes are the complete v3 100k outputs for all modes and designs (Λb, μμγ, γγ, K*γ); the v1 figures and tables are frozen separately under plots/calo and are not overwritten",
     "Missing: the photon-threshold axis (now possible with the whole-event emulation), per-design BDT inputs, per-design Z→qq̄ for Λb/K*γ/μμγ, one emulation code path for candidate and whole event",
-    "Design table v3 (PI 2026-12-06, config/calo_designs_v3.json): energy-dependent angular terms from the cards (crystal = upstream IDEA, GRAiNITA = ALFA), CLD 15% and ALLEGRO 7.5% stochastic from published notes (their angle an explicit assumption with a band). 1k validation: reference row unchanged; crystal B0→γγ width 159 → 38 MeV, matching the real upstream IDEA rerun (43 MeV); 100k v3 Stage 1 for all modes on Condor"
+    "Design table v3 (PI 2026-12-06, config/calo_designs_v3.json): energy-dependent angular terms from the cards (crystal = upstream IDEA, GRAiNITA = ALFA), CLD 15% and ALLEGRO 7.5% stochastic from published notes (their angle an explicit assumption with a band). 100k v3 refresh done 2026-12-10 and published on the mode pages: Bs→γγ width (MeV) 121.7 reference, 38.5 crystal, 166.3 CLD, 87.0 ALLEGRO, 60.3 GRAiNITA, 26.3 best; Bs/B0 separation Δμ/σ 0.72 / 2.27 / 0.53 / 1.01 / 1.44 / 3.37. v3 limit reach (B0→γγ UL at flat 1/100 MeV): reference 1.99e-9, crystal 4.18e-10, best 2.66e-10"
    ],
    "sources": [
     "docs/CALO_STUDY_STATUS_REVIEW_2026-12-06.md",
     "docs/CALO_EMULATION_REVIEW_2026-12-05.md",
     "docs/DELPHES_SETUPS_REVIEW_2026-12-05.md",
     "docs/data/calo_designs_v3_validation_20261206.json",
-    "config/calo_designs_v3.json"
+    "presentations/calo_designs_v3_20261206/signal_designs_summary.json",
+    "presentations/calo_designs_v3_20261206/limit_reach_summary.json",
+    "docs/data/gg_sm_reach_20261210.json"
    ]
   }
  ],
  "decisions": [
   "10k-event samples for the upstream IDEA and ALFA variants (Λb sensitivity, m(pπ) width); private Z→bb with the new cards",
+  "γγ SM reach: endorse the named veto scenario pi0_0p2_eta_1p0 (signal and Zbb measured; Zcc/Zss/Zud = Zbb by factorisation) and the 0.9999/0.99995 BDT working-point family, or request direct light-flavour veto measurement and larger tight-cut background production before quoting numbers",
   "π→μ misID (0.5%) weighted pass for μμγ on B0→π+π−π0 and the Z→bb slice",
   "Permanent EOS location of the final BDT models",
   "Origin of the 2.4× genuine K*γ rate in the central Z→bb (Pythia vs EvtGen decay table)",

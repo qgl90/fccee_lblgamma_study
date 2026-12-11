@@ -75,8 +75,9 @@ def page_html(h, repo):
               "<li><b>Training</b>: truth-matched signal candidates from the 100k signal samples vs all Zbb slice candidates without a truth match.</li>"
               "<li><b>Soft cut</b>: files 440&ndash;4397 (and the light-flavour samples) run with the BDT applied in the Stage 1 job "
               "(<code>stage1.bdt_filter</code>); kept events retain all their candidates and the score.</li></ol>"
-              '<p class="warn"><b>Preliminary</b>: the K<sup>*0</sup>&gamma; model is trained on 41 slice files and the &mu;&mu;&gamma; model is background-limited; '
-              "only Zbb is in the training (Zcc, Zss, Zud are being processed); no working point is chosen.</p>")
+              '<p class="warn"><b>Scope.</b> The &mu;&mu;&gamma; model is background-limited. Only Z&rarr;bb is used in BDT training; '
+              "Zcc, Zss and Zud are not training inputs. Their 10% samples are stored with soft BDT cuts and enter the measured-background "
+              "&gamma;&gamma; reach. The working points are mode-specific: the &gamma;&gamma; reach selects BDT &gt; 0.9999 or 0.99995 per design.</p>")
     samples = "".join(f"<tr><td>{t}</td><td style='text-align:left'>{sig}</td><td>{s['inputs']['zbb_files']}</td>"
                       f"<td>{s['counts']['train']['signal']:,} / {s['counts']['train']['zbb']:,}</td>"
                       f"<td>{s['counts']['validation']['signal']:,} / {s['counts']['validation']['zbb']:,}</td>"
@@ -97,10 +98,25 @@ def page_html(h, repo):
                  "Exported to ROOT TMVA RBDT (agrees with XGBoost to 6&times;10<sup>&minus;8</sup>). Missing values are &minus;999, as in Stage 1.</p>"
                  "<p><b>Excluded on purpose</b>: the candidate mass, the dimuon and K&pi; masses, and any set that rebuilds the mass "
                  "(B energy together with |p|; for &gamma;&gamma; both photon energies with |p| or the opening angle); the perfect-PID flag "
-                 "is a scenario, not an input. The mass-sculpting check compares the Zbb mass shape before and after the cut.</p>")
+                 "is a scenario, not an input. The mass-sculpting check compares the Zbb mass shape before and after the cut.</p>"
+                 "<p><b>&gamma;&gamma; inputs and &pi;<sup>0</sup> separation.</b> The 25 trained inputs contain ten Weaver scores: "
+                 "<code>associated</code> is the nearest jet to the candidate; <code>other</code> is the maximum score among all other jets, "
+                 "normally the opposite jet with two exclusive jets. The five <code>other</code> scores are therefore genuine "
+                 "opposite-hemisphere flavour-tagging inputs. The opposite hemisphere also enters through <code>delta_e</code>, "
+                 "<code>delta_p</code> and <code>n_opp_hemi</code>. <b>There is no explicit b-jet requirement or rectangular b-tag veto.</b> "
+                 "These scores are classifier inputs, and the &gamma;&gamma; classifier was trained against Z&rarr;bb candidates only; "
+                 "Z&rarr;cc/ss/ud are not removed as b-tagged. There is no &pi;<sup>0</sup>/&eta; mass, opening angle, merged-cluster "
+                 "label or veto observable among the inputs, and no dedicated &pi;<sup>0</sup>&rarr;&gamma;&gamma;/&gamma; classifier. "
+                 "Resolved fakes can be rejected indirectly through photon isolation. Explicit merged/resolved &pi;<sup>0</sup> separation "
+                 "is instead emulated per calorimeter design and applied through the offline &pi;<sup>0</sup>/&eta; veto below; the BDT "
+                 "inputs are not recomputed per design.</p>")
     var = "".join(f"<h3>{t}</h3>{_feature_table(S[m], defs)}" for m, t, *_ in MODES)
     var = block("Input variables (ranked by gain)", "<p>Definitions from <code>config/mva_features_v1.json</code>; "
-                "selection in <code>config/mode_bdt_features.json</code>.</p>" + var)
+                "selection in <code>config/mode_bdt_features.json</code>. Gain is the frozen training-summary share of total gain. "
+                "For &gamma;&gamma;, the ten flavour-tagging inputs together carry "
+                f"{100 * sum(v for k, v in S['gg']['gain'].items() if '_ft_' in k) / sum(S['gg']['gain'].values()):.1f}% of the gain; "
+                f"<code>gg_ft_Q_associated</code> alone carries "
+                f"{100 * S['gg']['gain']['gg_ft_Q_associated'] / sum(S['gg']['gain'].values()):.1f}%.</p>" + var)
     perf = ""
     for m, t, st, _, cut in MODES:
         s = S[m]
@@ -282,7 +298,7 @@ def page_html(h, repo):
                 "<li>After tight cuts the surviving Zbb candidates move to low mass (partially reconstructed b-hadron decays); statistics are small.</li>"
                 "<li>Signal is private production (key4hep 2023-04-08, our IDEA card), Zbb the central winter2023 production: the card "
                 "equivalence is to be confirmed (the same pairing is used by the &Lambda;<sub>b</sub> v5 BDT).</li>"
-                "<li>Only Zbb in the training; Zcc, Zss and Zud 10% samples are in production for the background mixture.</li></ul>")
+                "<li>Only Zbb is in the training; Zcc, Zss and Zud are not training inputs. Their completed 10% samples are used in the measured-background &gamma;&gamma; reach.</li></ul>")
     rep = block("Reproduce", "<pre>config/studies/sig_v5_mva_{mumu,kst,gg}.yaml      signal Stage 1 (Condor)\n"
                 "config/studies/zbb_v5_mva_{mumu,kst,gg,lb}.yaml  Zbb training slice (files 0-439) [mumu: all files]\n"
                 "myenv/run python studies/mva/train_mode_bdt.py --mode &lt;mode&gt; --out /tmp/...   (--max-bkg-chunk 439)\n"
@@ -290,6 +306,6 @@ def page_html(h, repo):
                 "config/studies/zbb_v5_bdt_{kst,gg,lb}.yaml       Zbb files 440-4397 with the soft cut (models in .../zbb_v5_bdt_&lt;mode&gt;/model)\n"
                 "config/studies/zqq_v5_{lb,mumu,kst,gg}.yaml      Zcc, Zss, Zud, 500 files each\n"
                 "frozen: docs/data/mode_bdt_{mumu,kst,gg}_20261205.json</pre>")
-    st = block("Status", "<p>&gamma;&gamma; final; &mu;&mu;&gamma; trained on the full slice (retrain on all files when they are processed); K<sup>*0</sup>&gamma; final on the full slice (soft cut in the campaign from the preliminary model, final model applied offline); then a mixed-flavour "
-               "training, working points by expected S/&radic;(S+B), and the K<sup>*0</sup>&gamma; displacement-preselection scan.</p>")
+    st = block("Status", "<p>&gamma;&gamma; final; &mu;&mu;&gamma; trained on the full slice (retrain on all files when they are processed); K<sup>*0</sup>&gamma; final on the full slice (soft cut in the campaign from the preliminary model, final model applied offline). "
+               "The &gamma;&gamma; SM reach selects 0.9999/0.99995 per calorimeter design with measured Z&rarr;bb, Z&rarr;cc, Z&rarr;ss and Z&rarr;ud; other mode working points, mixed-flavour training, and the K<sup>*0</sup>&gamma; displacement-preselection scan remain open.</p>")
     return page("mva.html", "Per-mode BDTs and the soft-cut background campaigns", q + inp + meth + var + perf + ggd + ggx + lb + lim + rep + st)
