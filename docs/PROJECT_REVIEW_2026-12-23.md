@@ -1,0 +1,116 @@
+# From simulation to sensitivity: what each mode does today, and one common chain
+
+2026-12-23. For the PI. Nothing described here has been changed: published numbers and frozen outputs are as they were.
+
+**Goal.** Every mode follows the same tracked path, so that detector scenarios can be compared fairly:
+
+> simulated sample → Stage 1 candidates → preselection → BDT → scaled dataset (signal + every background) → sensitivity or search reach
+
+**How this was checked.** Code, configs and notes were read, not rerun. Items marked ✔ were checked a second time directly in the code. File sizes and light-flavour rates come from a few files only.
+
+## 1. Where each mode stands
+
+| Mode | Combiner | Rectangular preselection | BDT | Scaled dataset | Final result |
+|---|---|---|---|---|---|
+| Λb→Λγ | yes | spread over a JSON, an environment variable and offline scripts | yes, optimised cut | **`fccstudy.py yields`** | α_γ toy fit |
+| B0, Bs→K*γ | yes | none defined | generic and per design | one-off scripts, Z→bb̄ only | projections; per-design fit blocked by lack of simulated events |
+| Bs, B0→γγ | yes | proposed (`config/gg_preselection_v1.json`), not in production | all flavours | one-off script | SM significance and limits |
+| Bs, B0→μμγ | yes | none defined | trained, no working point | in a plotting script | none |
+| B→πℓℓ | none | none | none | truth acceptance only | rough CP precision |
+| B⁺→ℓνγ | separate Python chain | flags in the code | yes | one-off scripts | rate fit |
+| Bs, B0→φγ and K*0(K_Sπ0)γ | none | none | none | none | none |
+
+Only Λb→Λγ goes from a config file to a yield table. No mode writes a per-cut efficiency table, and in no mode are signal, background, BDT and vetoes **all** evaluated in the emulated calorimeter.
+
+## 2. Preselections in use today
+
+Common to the first four modes: Delphes `Photon` collection (E ≥ 2 GeV, |η| ≤ 3, 99% efficient), candidate and photon in the same thrust hemisphere. No builder uses PID.
+
+| | Λb→Λγ | K*γ | μμγ | γγ |
+|---|---|---|---|---|
+| Tracks | opposite charge, not from the PV | opposite charge | opposite-charge Delphes muons | – |
+| Mass assignment | closest to m(Λ) ¹ | both Kπ and πK kept | – | – |
+| Intermediate mass | 1.1032–1.1282 GeV | 0.896 ± 0.100 GeV | none | – |
+| Vertex χ²/ndf | ≤ 9 | ≤ 25 | ≤ 25 | – |
+| Displacement | L ≥ 0.3 mm, L/σ ≥ 2, d0/σ ≥ 3 | L/σ ≥ 3 | L/σ ≥ 3 | – |
+| b-hadron mass | 4.5–6.5 GeV | 4.5–6.5 GeV | 4.5–6.5 GeV | 4.0–6.5 GeV |
+| Other | E(Λb) ≥ 10.5 GeV ² | – | – | proposed: 4.6–6.0 GeV, E ≥ 8.0/2.2 GeV, angle ≤ 1.2, ΔE ≥ −30 GeV, isolation ≤ 10 GeV |
+| Soft BDT storage cut | > 0.4 | > 0.05 | none | > 0.05 |
+| Signal kept at Stage 1 | 56% of decays | 73% ³ | 59% | about 86% of events |
+
+¹ The December Z→qq̄ campaigns keep both assignments instead ✔. The effect has not been measured.
+² Set by an environment variable, not in any reco JSON ✔.
+³ From a 1k test of the reference card.
+
+## 3. Problems, most important first
+
+**Could change published or quoted numbers**
+
+1. **f(Λb) = 0.10 exceeds the measured fraction of all b baryons at the Z**, 0.084 ± 0.011 (HFLAV, already in `config/gg_b0_bs_theory_20261211.json`) ✔. With 0.084, Λb signal and feed-down fall by at least 16%.
+2. **γγ: the Z→bb̄ background is about 8–10% too high** ✔. In `gg_sm_reach.py:255-262` the test candidates get weight 4 and the same events are also counted as a quarter in the exposure. The same pattern was reported in four other γγ scripts. It makes the published reach conservative.
+3. **γγ preselection table: light flavours are not comparable with Z→bb̄** ✔. The Z→cc̄/ss̄/ud files already have the BDT > 0.05 cut, the Z→bb̄ files do not.
+4. **Λb design comparison uses the reference-detector background in every design** ✔ (`lb_design_yields.py`). In γγ, the background mass and the BDT score are also those of the reference detector.
+5. **Very few simulated background events survive.** Λb: 15 Z→bb̄, 3 Z→cc̄, 1 Z→ss̄. K*γ per design: 2–19 in the Bs window. The statistical precision of the background estimate is the limit, not the detector model.
+6. **Central Z→bb̄ contains the signal decays.** The central B0→K*γ peak is about 2.4 times the exclusive expectation (documented in the flavour tracker), so signal must be removed by truth, and peaking modes taken from the exclusive samples only.
+7. **Soft BDT cuts were trained on Z→bb̄ alone.** For γγ they pass 13–25% of light-flavour events but 0.9% of Z→bb̄. Any later BDT inherits this.
+
+**Bookkeeping**
+
+8. The losses at each event filter are not recorded, only events in and out.
+9. Zero or few surviving events are treated in four different ways (floor of 3 events, 2.3 × weight, 95% and 90% limits).
+10. γγ and K*γ reach assume 1,000 generated events per file instead of reading the counter.
+11. Z→uū/dd̄ is missing from the Λb yields.
+12. The L/σ ≥ 3 cut for K*γ loses 7% with our card and 13% with the upstream IDEA card, so a fixed cut mixes tracker and calorimeter effects.
+
+## 4. External inputs with more than one value
+
+| Quantity | Values in use | Spread |
+|---|---|---|
+| N_Z | 6×10¹² (standard), 5×10¹² (`yield_projection.json`), 1×10¹² (K*γ per design) | ×6 |
+| f(Λb) | 0.10, 0.084 (all b baryons) | 19% |
+| B(Λb→Λγ) | 7.1×10⁻⁶, 1×10⁻⁵ | 41% |
+| B(Z→bb̄) | 0.15, 0.1512 | 0.8% |
+| f_d | 0.40, 0.408 | 2% |
+| B(B0→K*γ) | 4.14, 4.18, 4.21 ×10⁻⁵ | 1.7% |
+| B(Bs→φγ) | 3.4, 3.5 ×10⁻⁵ | 3% |
+| B(Λ→pπ) | 0.639, 0.641 | 0.3% |
+| α_Λ | 0.754 (fit), 0.642 (generator); known, handled in the closure test | 17% |
+
+The μμγ SM branching fractions exist only inside a plotting script. No Z cross-section or luminosity is used anywhere: N_Z is the only exposure input.
+
+## 5. Proposed common chain
+
+**One card per mode**, `config/modes/<mode>.json`, is the only place where a mode is defined:
+
+| Block | Content |
+|---|---|
+| `decay` | signal, charge conjugates, parent, decay file, peaking and feed-down modes |
+| `combiner` | inputs, PID assumption, mass assignment, mass windows, vertex and displacement cuts |
+| `preselection` | rectangular cuts in order, applied before the BDT to signal and all backgrounds alike |
+| `selection` | BDT model and cut, vetoes, final mass window |
+| `normalisation` | the names of the factors that multiply to the expected yield |
+| `result` | fit or counting experiment, observable |
+
+Existing configs stay as they are; the first version of each card reproduces today's selection exactly.
+
+**One file of external inputs**, `config/physics_inputs.json`: value, uncertainty, source and date for every quantity in section 4, as named sets. `published_v5` freezes today's numbers so old results still reproduce. `sourced_2026` holds the PDG/HFLAV values. Scripts read names, never numbers.
+
+**Tables produced for every mode, sample and calorimeter design**
+
+1. *Cutflow*: generated → each event filter → each combiner cut → each preselection cut → BDT → final window, with per-step and cumulative efficiency, for events and for candidates.
+2. *Expected dataset*: signal, feed-down, and Z→bb̄/cc̄/ss̄/ud with raw simulated events, weight, expected yield, statistical uncertainty, and one common rule for few or no surviving events.
+3. *Result*: sensitivity or reach per design, listing which inputs come from the emulated design and which from the reference detector.
+
+`fccstudy.py` gets the steps `cutflow`, `yields` (generalised from Λb) and `reach`, all driven by the mode card.
+
+**Rectangular cuts before the BDT.** Stage 1 is smaller than expected: without any BDT cut, all of Z→bb̄ takes about 69 GB for K*γ (157 bytes per input event) and about 19 GB for γγ. So the proposal is to store Stage 1 after the rectangular preselection only, and drop the soft BDT cut. Backgrounds then stay valid when a BDT is retrained, and the efficiency of every cut is known. The preselection is chosen on signal efficiency against each Z→qq̄ flavour, with 95–99% signal efficiency per cut as a starting point.
+
+**New modes** start from a mode card: φγ (K⁺K⁻ in a φ window) and K*0(K_Sπ0)γ (displaced K_S, soft π0, decay time, tagging power 23.6 / 37.4 / 50%).
+
+## 6. Order of work
+
+1. Mode cards and tables for K*γ first, together with its move to the whole-event emulation. K*γ is the test case because φγ and K_Sπ0γ reuse most of it.
+2. External inputs file, with `published_v5` checked against the published Λb yields.
+3. Λb, μμγ, γγ on the same cards.
+4. φγ and K_Sπ0γ.
+5. Large Z→qq̄ production only once the preselections are approved.
