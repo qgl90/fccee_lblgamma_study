@@ -18,6 +18,7 @@
     "config/b2gammagamma_reco_v6_calo.json",
     "config/bkstgamma_reco_v6.json",
     "config/bs2phigamma_reco_v6.json",
+    "config/bs2phigamma_reco_v7.json",
     "config/bs2mumugamma_reco_v6.json",
     "config/lb_reco_v6.json"
    ],

@@ -1,0 +1,75 @@
+{
+ "events": 1000,
+ "input": "central Z->bb events_000083138",
+ "machine": "shared 40-core node at load ~35; user CPU time, start-up subtracted",
+ "startup_s": [
+  36.25,
+  37.06
+ ],
+ "v6": {
+  "cpu_s": [
+   157.04,
+   178.03,
+   158.41
+  ],
+  "ms_per_event": [
+   120.38,
+   141.38,
+   121.75
+  ],
+  "events_kept": 65,
+  "candidates": 104,
+  "bytes_per_kept_event": 1615
+ },
+ "v6_without_bdt_features_s": 146.2,
+ "v7": {
+  "cpu_s": [
+   37.84,
+   38.5,
+   39.71
+  ],
+  "ms_per_event": [
+   1.19,
+   1.84,
+   3.05
+  ],
+  "events_kept": 6,
+  "candidates": 16,
+  "bytes_per_kept_event": 2429
+ },
+ "signal": {
+  "generated": 1000,
+  "v6_matched": 835,
+  "v7_matched": 820,
+  "efficiency_vs_time_ratio": [
+   0.975,
+   0.978,
+   0.985,
+   0.994,
+   0.981
+  ],
+  "time_bins_ps": [
+   0,
+   0.5,
+   1,
+   2,
+   4,
+   20
+  ]
+ },
+ "earlier_kst_campaign_cpu_hours_per_100k_events": [
+  2.03,
+  2.58
+ ],
+ "full_sample": {
+  "files": 4398,
+  "events": 439800000.0,
+  "v6_cpu_hours": 15600.0,
+  "v7_cpu_hours": [
+   150.0,
+   550.0
+  ],
+  "v6_disk_gb": 46,
+  "v7_disk_gb": 6.4
+ }
+}

@@ -29,9 +29,15 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = Path(os.environ.get("LB_RECO_CONFIG", REPO_ROOT / "config" / "bs2phigamma_reco_v6.json"))
 CONFIG = json.loads(CONFIG_PATH.read_text())
 SCENARIO = calo_stage1.scenario(CONFIG)
+# Preselection (v7): minimum candidate energy, with a cheap event filter before the slow steps, and event-shape variables.
+B_ENERGY_MIN = float(CONFIG.get("b_energy_min_gev", 0.))
+TOPOLOGY = bool(CONFIG.get("event_topology", False))
+_TOP = ("cos_thrust_b", "cos_thrust_hh", "cos_thrust_gamma", "angle_hh_gamma", "cos_helicity", "e_same_rest",
+        "e_same_rest_charged", "e_opp", "e_opp_charged", "b_energy_fraction", "e_cone03", "e_cone05", "e_cone10",
+        "n_cone03", "n_cone05", "n_cone10", "n_displaced_same", "n_displaced_opp")
 includePaths = (["bs_candidate_builder.h", "bs_candidate_truth.h", "bkstgamma_candidate_builder.h",
                  "bkstgamma_candidate_truth.h", "truth_pid.h", b_decay_time.HEADER]
-                + mva_features.includes(CONFIG) + calo_stage1.includes(SCENARIO))
+                + (["event_topology.h"] if TOPOLOGY or B_ENERGY_MIN > 0 else []) + mva_features.includes(CONFIG) + calo_stage1.includes(SCENARIO))
 
 # Order of BKstGammaBuilder::Config; the K* fields hold the phi window and both track masses are the kaon mass.
 _KEYS = ("kaon_mass_gev", "kaon_mass_gev", "phi_mass_gev", "phi_half_window_gev", "vertex_max_chi2",
@@ -40,7 +46,7 @@ VALUES = [float(CONFIG[k]) for k in _KEYS]
 if not (all(math.isfinite(v) for v in VALUES) and VALUES[8] < VALUES[9] and VALUES[3] > 0.):
     raise ValueError(f"Invalid Bs -> phi gamma reconstruction config: {CONFIG_PATH}")
 CPP_CONFIG = ("FCCAnalyses::BKstGammaBuilder::Config{" + ", ".join(repr(v) for v in VALUES) +
-              f", {'true' if CONFIG['require_same_hemisphere'] else 'false'}, false}}")
+              f", {'true' if CONFIG['require_same_hemisphere'] else 'false'}, false, {B_ENERGY_MIN!r}}}")
 B_MASS = float(CONFIG["b_mass_gev"])
 TRUTH_PARENT_PDG = int(CONFIG["truth_parent_pdg_abs"])
 PHOTON_RESOLUTION = b_decay_time.photon_resolution(SCENARIO.design and SCENARIO.design["name"],
@@ -67,6 +73,12 @@ _TRUTH = {**{n: n for n in ("reco_mc_index", "reco_mc_pdg", "reco_mc_parent_inde
 def build_dataframe(df, config_expression, filter_empty_candidates=True):
     """Same PV/thrust/association plumbing as bkstgamma_reco.build_dataframe."""
     df, view = calo_stage1.attach(df, SCENARIO)
+    if B_ENERGY_MIN > 0:
+        cuts = ", ".join(repr(float(CONFIG[k])) for k in ("kaon_mass_gev", "kaon_mass_gev", "phi_mass_gev", "phi_half_window_gev",
+                                                          "b_mass_min_gev", "b_mass_max_gev"))
+        df = (df.Define("may_have_candidate", "FCCAnalyses::EventTopology::may_have_candidate("
+                        f"{view.particles}, {view.photons}, {cuts}, {B_ENERGY_MIN!r})")
+                .Filter("may_have_candidate", "pair and photon near the candidate cuts"))
     df = (df.Define("PrimaryTracks", "VertexFitterSimple::get_PrimaryTracks("
                     "EFlowTrack_1, true, 4.5, 20e-3, 300, 0., 0., 0.)")
             .Define("PrimaryVertexObject", "VertexFitterSimple::VertexFitter_Tk("
@@ -100,6 +112,11 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
     df = b_decay_time.attach_truth(df, "bp", "candidate_truth.bk_mc_index", "candidates.bk_kaon_index",
                                    "candidate_truth.reco_mc_index", B_MASS)
     df = truth_pid.attach(df, CONFIG, "bp", view)
+    if TOPOLOGY:
+        df = df.Define("bp_topology", f"FCCAnalyses::EventTopology::compute({view.particles}, PrimaryTrackMask, EventThrust, "
+                       f"candidates.bk_kaon_index, candidates.bk_pion_index, candidates.bk_photon_index, {VALUES[0]!r})")
+        for name in _TOP:
+            df = df.Define(f"bp_top_{name}", f"bp_topology.{name}")
     return mva_features.attach(df, CONFIG, "bp", particles=view.particles,
                                tag_particles=calo_stage1.tag_particles(SCENARIO, view))
 
@@ -112,4 +129,5 @@ class RDFanalysis:
     @staticmethod
     def output():
         return (["event_entry"] + [*_COUNTS, *_PHI, *_BP, *_TRUTH] + b_decay_time.branches("bp")
+                + ([f"bp_top_{n}" for n in _TOP] if TOPOLOGY else [])
                 + truth_pid.branches(CONFIG, "bp") + mva_features.branches(CONFIG, "bp") + calo_stage1.branches(SCENARIO))

@@ -299,7 +299,7 @@ def main():
         errors.append(f"whole-event design table is not {whole['version']}")
     listed_v6 = set(whole["reco_configs"])
     frozen_v6 = set(whole["frozen_reco_configs"])
-    found_v6 = {str(p.relative_to(ROOT)) for p in (ROOT / "config").glob("*reco_v6*.json")} - frozen_v6
+    found_v6 = {str(p.relative_to(ROOT)) for p in (ROOT / "config").glob("*reco_v[67]*.json")} - frozen_v6
     if listed_v6 != found_v6:
         errors.append(f"v6 reco config list mismatch: unlisted={sorted(found_v6 - listed_v6)} missing={sorted(listed_v6 - found_v6)}")
     for rel in sorted(listed_v6 & found_v6):

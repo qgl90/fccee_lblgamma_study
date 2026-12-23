@@ -46,6 +46,7 @@ struct Config {
   bool require_same_hemisphere = true;
   // false: only "positive track = kaon", for two identical masses (phi -> K+ K-), where both would be the same pair
   bool both_mass_assignments = true;
+  double b_energy_min_gev = 0.;  // 0: no cut
 };
 
 struct InputCounts {
@@ -181,6 +182,7 @@ inline Result build(
           const float bmass = mass(b);
           ++out.n_bk_before_mass_window;
           if (!std::isfinite(bmass) || bmass < config.b_mass_min_gev || bmass > config.b_mass_max_gev) continue;
+          if (b.energy < config.b_energy_min_gev) continue;
           ++out.n_bk_before_hemisphere;
           // Sign-invariant same-hemisphere rule, as in the Bs builder.
           const float kc = cos_to_thrust(kst, thrust), gc = cos_to_thrust(photon, thrust);
