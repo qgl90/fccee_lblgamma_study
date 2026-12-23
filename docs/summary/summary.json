@@ -10,6 +10,7 @@
    "bullets": [
     "σ(α_γ) = 0.0042, statistical, 6e12 Z, reference detector, f(Λb) = 0.10, generated at α_γ = 0.82 (64 toys, pull width 1.06 ± 0.09); 0.0040–0.0044 for α_γ between 0 and 1; 0.0044 with a floating Λη feed-down",
     "With f(Λb) = 0.084: 0.0047 without the Λη background and 0.0049 with Λη left free in the fit (128 toys each). The same toys at 0.10 reproduce 0.0042 and 0.0044. Ignoring Λη shifts α_γ by −0.049",
+    "Calorimeter effect at f(Λb) = 0.084, Λη free: 0.0051 (CLD, 97 MeV mass width), 0.0049 (reference, 82), 0.0046 (ALLEGRO), 0.0044 (GRAiNITA), 0.0042 (crystal, 30), 0.0040 (best, 20). Only the mass shape changes; selection and background are those of the reference",
     "Comparison: LHCb today 0.82 +0.17 −0.26 (stat.), projection 0.038 with 300 fb⁻¹. |C7′/C7| of about 0.05 shifts α_γ by one σ",
     "Not included: the α_Λ uncertainty (about 0.004 on α_γ, as large as the statistical error), cos θp resolution, Λb polarisation, model systematics. Only 15 + 3 + 1 simulated Z→bb/cc/ss events survive the selection"
    ],
@@ -18,6 +19,7 @@
     "docs/data/lbgamma_v5_flb0084_yields_20261223.json",
     "docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md",
     "docs/data/lb_alpha_gamma_toys_flb0084_20261223.json",
+    "docs/data/lb_alpha_vs_mass_resolution_20261223.json",
     "docs/NEW_PHYSICS_REVIEW_2026-12-23.md"
    ]
   },
@@ -32,12 +34,16 @@
     "Constraining the B to fly from the primary vertex along the measured momentum gives 29 fs (reference), 18 fs (best) to 46 fs (CLD); the oscillation amplitude kept rises from 37% to 80% for the reference",
     "Selection chain on 1,000 decays: 83–84% efficiency in every design, B mass width 83 MeV (reference), 17 (best) to 99 (CLD); the decay-time resolution holds. No flight cut: a significance cut at 3 removes more than half of the decays below 0.5 ps",
     "Before any BDT: 14 of 1,000 Z→bb events have a candidate in the B peak (reference); B0→K*0γ taken as φγ is about 3% of the signal and disappears with a ±10 MeV φ window (small samples)",
-    "Reference tracker in every design; no BDT or tagging yet; needs a full-simulation check of the two close kaon tracks"
+    "Statistical reach at 6e12 Z without background, 23.6% tagging power: σ(S) ≈ σ(C) ≈ 0.0023 (reference), 0.0021 (best) to 0.0028 (CLD); 0.0046 with the vertex-only time. Up to 1.9 times worse with CEPC-like efficiency and background",
+    "σ(A_ΔΓ) is the same in all designs and set by the Bs lifetime inputs: 0.063 with today's Γs and ΔΓs, 0.023 with CEPC-era errors",
+    "Reference tracker in every design; no BDT yet, tagging power assumed; needs a full-simulation check of the two close kaon tracks"
    ],
    "sources": [
     "docs/PHIGAMMA_DECAY_TIME_2026-12-23.md",
     "docs/BS2PHIGAMMA_CHAIN_2026-12-23.md",
     "docs/data/bs2phigamma_chain_20261223.json",
+    "docs/BS2PHIGAMMA_CP_PROJECTION_2026-12-23.md",
+    "docs/data/bs2phigamma_cp_projection_20261223.json",
     "docs/data/phigamma_decay_time_20261223.json",
     "studies/phigamma/decay_time_resolution.py",
     "docs/NEW_PHYSICS_REVIEW_2026-12-23.md"
