@@ -1,0 +1,21 @@
+# 1k pilot of Bs -> phi gamma (phi -> K+ K- forced), reference IDEA card, for the decay-time resolution
+# (docs/PROJECT_REVIEW_2026-12-23.md, section 6). Generation only: the phi gamma builder does not exist yet.
+study: bs2phigamma_v6_pilot
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bs2phigamma_v6_pilot
+task_root: ${PWD}/work/condor_tasks/bs2phigamma_v6_pilot
+
+generation:
+  signal_pdg: 531
+  signal_alias: Bs0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+
+samples:
+  bs2phigamma:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bs2PhiGamma.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 84301
