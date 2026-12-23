@@ -1,0 +1,61 @@
+{
+  "job_coverage": [
+    4360,
+    4382
+  ],
+  "processed": 436000000,
+  "bins_with_central_mc": 62,
+  "excluded_unusable_count": 22,
+  "jobs_pending_or_unresolved": 0,
+  "jobs_pending_or_unresolved_ids": [],
+  "signal_bf_benchmark": {
+    "e": 1.2340236998312685e-06,
+    "mu": 1.2304712991243958e-06
+  },
+  "expected_sigma_mu": {
+    "fixed_mc": [
+      0.032595625031127264,
+      0.02666561016904964
+    ],
+    "finite_central_mc": [
+      1.4787689644827464,
+      1.208627417553134
+    ]
+  },
+  "tight_band": {
+    "e": {
+      "signal": 60158.32739426194,
+      "signal_mc": 21,
+      "central": 10238532.110091744,
+      "central_by_component": {
+        "same_B_neutral": 4187,
+        "fragmentation": 604,
+        "other_central": 169
+      },
+      "signal_fraction": 0.005841356991884405
+    },
+    "mu": {
+      "signal": 85018.81942104774,
+      "signal_mc": 31,
+      "central": 10333486.238532111,
+      "central_by_component": {
+        "same_B_neutral": 4278,
+        "fragmentation": 625,
+        "other_central": 103
+      },
+      "signal_fraction": 0.0081603664775444
+    }
+  },
+  "injection_closure_max_abs_deviation": {
+    "fixed_mc": 1.015452166797104e-09,
+    "finite_central_mc": 4.130097819299294e-09
+  },
+  "coverage_fraction_of_usable": 1.0,
+  "note": "Complete Asimov rate-only fit over all usable inclusive Z->bb inputs. 22 failed inputs have no EDM4hep metadata and are excluded. No observed data. The finite-MC covariance is the expected Fisher result at the SM Asimov point.",
+  "fit_snapshot": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/final_fit_4360_20261213/first_rate_fit.json",
+  "fit_snapshot_sha256": "b93e2feab1359780e93a00e523e68f2ff8ad0807ab54f50a852cdc0be0a998cc",
+  "central_snapshot": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/final_fit_4360_20261213/central.json",
+  "central_snapshot_sha256": "007483a5964414f71974e59a5c5470469460840fbfa9c92dc1d3e8e67cfe0dfa",
+  "unusable_snapshot": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/final_fit_4360_20261213/unusable.json",
+  "unusable_snapshot_sha256": "3ca128c83d8fe5c076fd14f8587dbcc3e5eb43f6ba0737e1a56673f705b4f657"
+}

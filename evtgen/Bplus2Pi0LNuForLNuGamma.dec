@@ -1,0 +1,13 @@
+# B+ -> pi0 l+ nu_l, l=e,mu, and charge conjugates; generated 1:1 by flavour.
+# Model and PHOTOS as in the generic DECAY.DEC B+ block. No forced pi0 decay.
+# Forced fractions are proposal fractions, not BFs; normalize e and mu separately.
+Alias Bu_SIGNAL B+
+Alias aBu_SIGNAL B-
+ChargeConj Bu_SIGNAL aBu_SIGNAL
+
+Decay Bu_SIGNAL
+  0.500 pi0 e+ nu_e PHOTOS ISGW2;
+  0.500 pi0 mu+ nu_mu PHOTOS ISGW2;
+Enddecay
+CDecay aBu_SIGNAL
+End

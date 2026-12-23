@@ -1,0 +1,11 @@
+# Stock DECAY.DEC HQET2 model; 50:50 e/mu is a proposal, not a rate.
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+
+Decay B0_SIGNAL
+  0.500 D*- e+ nu_e PHOTOS HQET2 1.207 0.920 1.406 0.853;
+  0.500 D*- mu+ nu_mu PHOTOS HQET2 1.207 0.920 1.406 0.853;
+Enddecay
+CDecay aB0_SIGNAL
+End

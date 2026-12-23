@@ -1,0 +1,425 @@
+{
+  "note": "Paired truth-level ECAL scan. Photon energy and direction are smeared with the named design parameters; lepton, signed reconstructed thrust axis and true B rest frame are fixed. No shower merging, photon efficiency, reconstruction or BDT retraining. Neutral windows use resolved truth pairs only. Not a detector simulation or a ranking.",
+  "seed": 20261213,
+  "toys": 100,
+  "inputs": {
+    "outputs/studies/bplus_lnugamma_phsp_veto500_validation/truth/kinematics_table.csv": "9ccfc4ff516f6f5de9c2243c0a6686d4afa741f97b1a6b9566307d906c46b23f",
+    "outputs/studies/bplus_lnugamma/corrected_mass500_v4/independent/bplus2enugamma_phsp/events.csv": "b26a7b38c441efaf52ac957b3f1d51e86f664009d99403d10e2eb7e5397c45ae",
+    "outputs/studies/bplus_lnugamma/corrected_mass500_v4/independent/bplus2munugamma_phsp/events.csv": "37c2606eaa80157b639fde623d343b364113576b42524b0e4e8ee75be46f2da3",
+    "outputs/studies/bplus_lnugamma_neutral_controls_pilot/stage0/bplus2pi0lnu/chunks/bplus2pi0lnu_nev500_chunk0_IDEA_edm4hep.root": "7cd780455cf8e224cda7db27d857d8e0ce3db1c2ddf4555c3e21213956db1d41",
+    "outputs/studies/bplus_lnugamma_neutral_controls_pilot/stage0/bplus2etalnu/chunks/bplus2etalnu_nev500_chunk0_IDEA_edm4hep.root": "c2dbad8a4a5db97e989d93da95d7298370b3db3cae2d066355fc66f7b0ae9bc2",
+    "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/config/calo_designs_v3.json": "df074458863ac90a687f77dfd3c76575405653de83b02e9abd2bac085eefc1a3"
+  },
+  "designs": {
+    "idea_delphes": {
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": -1.0,
+      "angular_a": null,
+      "angular_b": null,
+      "angular_c": null,
+      "merge_mode": "tower",
+      "merge_size": 0.02,
+      "threshold_gev": 2.0,
+      "note": "REFERENCE: our IDEA card (central winter2023 samples; PI 2026-12-06). 0.02 eta-phi towers, direction uniform in the tower as Delphes (closure). Unchanged from v1."
+    },
+    "idea_crystal": {
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0,
+      "angular_a": 0.78,
+      "angular_b": 0.68,
+      "angular_c": 0.07,
+      "merge_mode": "distance",
+      "merge_size": 10.0,
+      "threshold_gev": 2.0,
+      "note": "IDEA crystal ECAL. Energy terms: IDEA card ECalResolutionFormula (3%/sqrt(E) + 0.5% + 2 MeV; same in the upstream card). Angle: upstream IDEA card PhotonThetaResolutionFormula, barrel (Delphes PR #226 head 0f85523, config/delphes/card_IDEA_pr226_0f85523.tcl). 1x1 cm2 crystals -> 10 mm merge (indicative). v1 used a constant 7.5 mrad (superseded tower value)."
+    },
+    "cld": {
+      "stochastic": 0.15,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0,
+      "angular_a": 2.0,
+      "angular_b": 1.0,
+      "angular_c": 0.3,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "CLD Si-W ECAL. Stochastic 15%/sqrt(E) from the CLD note (arXiv:1911.12230); constant and noise as v1 (not sourced). 5x5 mm2 pixels -> 5 mm merge. Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in cld_ang0p8 / cld_ang4."
+    },
+    "allegro": {
+      "stochastic": 0.075,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0,
+      "angular_a": 2.0,
+      "angular_b": 1.0,
+      "angular_c": 0.3,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "ALLEGRO noble-liquid (LAr) ECAL. Stochastic ~7.5%/sqrt(E) from the FCC Feasibility Study Report Vol. 1 (arXiv:2505.00272; LKr < 5%); constant and noise as v1 (not sourced). 5 mm effective merge (fine theta strips; indicative, v1). Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in allegro_ang0p8 / allegro_ang4."
+    },
+    "grainita": {
+      "stochastic": 0.017,
+      "constant": 0.015,
+      "electronics": 0.0,
+      "angular": 0.0,
+      "angular_a": 0.8,
+      "angular_b": 0.52,
+      "angular_c": 0.15,
+      "merge_mode": "tower",
+      "merge_size": 0.01,
+      "threshold_gev": 2.0,
+      "note": "GRAiNITA ECAL as in the ALFA card (Delphes PR #226 head 0f85523, config/delphes/card_ALFA_pr226_0f85523.tcl): ECalResolutionFormula 1.7%/sqrt(E) + 1.5%, 0.01 eta-phi towers, PhotonThetaResolutionFormula (barrel). Same as the v2 alfa_card row. The card's 0.2 GeV photon threshold is not applied here (see threshold_axis)."
+    },
+    "best": {
+      "stochastic": 0.015,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0,
+      "angular_a": 0.8,
+      "angular_b": 0.6,
+      "angular_c": 0.1,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "Best case (idealised): 1.5%/sqrt(E), 5 mm cells, angle 0.8 mrad/sqrt(E) (card-like)."
+    }
+  },
+  "signal": {
+    "idea_delphes": {
+      "events": 853,
+      "toys": 100,
+      "egstar_residual_gev": {
+        "median": 0.0014242466355713912,
+        "half68": 0.058669651415114404
+      },
+      "egstar_fiducial_efficiency": 0.9939624853458382,
+      "corrected_mass_gev": {
+        "median": 5.870259934300083,
+        "half68": 3.440494803560144
+      },
+      "corrected_mass_4p8_5p6_fraction": 0.16114888628370458,
+      "truth_corrected_mass_gev": {
+        "median": 5.847963777716221,
+        "half68": 3.422330105767028
+      }
+    },
+    "idea_crystal": {
+      "events": 853,
+      "toys": 100,
+      "egstar_residual_gev": {
+        "median": -2.777380356489001e-05,
+        "half68": 0.02130892473883092
+      },
+      "egstar_fiducial_efficiency": 0.9965298944900352,
+      "corrected_mass_gev": {
+        "median": 5.853149675847274,
+        "half68": 3.437266169071416
+      },
+      "corrected_mass_4p8_5p6_fraction": 0.16357561547479485,
+      "truth_corrected_mass_gev": {
+        "median": 5.847963777716221,
+        "half68": 3.422330105767028
+      }
+    },
+    "cld": {
+      "events": 853,
+      "toys": 100,
+      "egstar_residual_gev": {
+        "median": -0.00047155472890680894,
+        "half68": 0.09152040638358051
+      },
+      "egstar_fiducial_efficiency": 0.9872684642438453,
+      "corrected_mass_gev": {
+        "median": 5.853483616269576,
+        "half68": 3.427692478697134
+      },
+      "corrected_mass_4p8_5p6_fraction": 0.1597538100820633,
+      "truth_corrected_mass_gev": {
+        "median": 5.847963777716221,
+        "half68": 3.422330105767028
+      }
+    },
+    "allegro": {
+      "events": 853,
+      "toys": 100,
+      "egstar_residual_gev": {
+        "median": 0.0003277033271440466,
+        "half68": 0.047791920804188405
+      },
+      "egstar_fiducial_efficiency": 0.9930011723329426,
+      "corrected_mass_gev": {
+        "median": 5.857295385410345,
+        "half68": 3.4284197034793626
+      },
+      "corrected_mass_4p8_5p6_fraction": 0.162168815943728,
+      "truth_corrected_mass_gev": {
+        "median": 5.847963777716221,
+        "half68": 3.422330105767028
+      }
+    },
+    "grainita": {
+      "events": 853,
+      "toys": 100,
+      "egstar_residual_gev": {
+        "median": -1.6243813463323598e-05,
+        "half68": 0.030877336316664408
+      },
+      "egstar_fiducial_efficiency": 0.9966588511137163,
+      "corrected_mass_gev": {
+        "median": 5.854932559667633,
+        "half68": 3.427253639785047
+      },
+      "corrected_mass_4p8_5p6_fraction": 0.162168815943728,
+      "truth_corrected_mass_gev": {
+        "median": 5.847963777716221,
+        "half68": 3.422330105767028
+      }
+    },
+    "best": {
+      "events": 853,
+      "toys": 100,
+      "egstar_residual_gev": {
+        "median": 6.964896013950117e-05,
+        "half68": 0.014046279050685034
+      },
+      "egstar_fiducial_efficiency": 0.997643610785463,
+      "corrected_mass_gev": {
+        "median": 5.851512448486644,
+        "half68": 3.4403656480581293
+      },
+      "corrected_mass_4p8_5p6_fraction": 0.16444314185228606,
+      "truth_corrected_mass_gev": {
+        "median": 5.847963777716221,
+        "half68": 3.422330105767028
+      }
+    }
+  },
+  "neutral": {
+    "pi0": {
+      "idea_delphes": {
+        "pairs": 4439,
+        "window_gev": [
+          0.1013,
+          0.1866
+        ],
+        "truth_window_fraction": 1.0,
+        "window_fraction": 0.9652309078621311,
+        "window_fraction_truth_inside": 0.9652309078621311,
+        "mass_gev": {
+          "median": 0.13508496039097895,
+          "half68": 0.009478059839556921
+        },
+        "truth_mass_gev": {
+          "median": 0.1349799961448037,
+          "half68": 1.702403110204198e-06
+        }
+      },
+      "idea_crystal": {
+        "pairs": 4439,
+        "window_gev": [
+          0.1013,
+          0.1866
+        ],
+        "truth_window_fraction": 1.0,
+        "window_fraction": 0.9967087181797702,
+        "window_fraction_truth_inside": 0.9967087181797702,
+        "mass_gev": {
+          "median": 0.13491109970934947,
+          "half68": 0.005604615322798753
+        },
+        "truth_mass_gev": {
+          "median": 0.1349799961448037,
+          "half68": 1.702403110204198e-06
+        }
+      },
+      "cld": {
+        "pairs": 4439,
+        "window_gev": [
+          0.1013,
+          0.1866
+        ],
+        "truth_window_fraction": 1.0,
+        "window_fraction": 0.8250642036494706,
+        "window_fraction_truth_inside": 0.8250642036494706,
+        "mass_gev": {
+          "median": 0.13361908580136359,
+          "half68": 0.0259114949206056
+        },
+        "truth_mass_gev": {
+          "median": 0.1349799961448037,
+          "half68": 1.702403110204198e-06
+        }
+      },
+      "allegro": {
+        "pairs": 4439,
+        "window_gev": [
+          0.1013,
+          0.1866
+        ],
+        "truth_window_fraction": 1.0,
+        "window_fraction": 0.9583442216715476,
+        "window_fraction_truth_inside": 0.9583442216715476,
+        "mass_gev": {
+          "median": 0.13460373091585223,
+          "half68": 0.013509933361515805
+        },
+        "truth_mass_gev": {
+          "median": 0.1349799961448037,
+          "half68": 1.702403110204198e-06
+        }
+      },
+      "grainita": {
+        "pairs": 4439,
+        "window_gev": [
+          0.1013,
+          0.1866
+        ],
+        "truth_window_fraction": 1.0,
+        "window_fraction": 0.9996643388150485,
+        "window_fraction_truth_inside": 0.9996643388150485,
+        "mass_gev": {
+          "median": 0.13494381747154227,
+          "half68": 0.0038431989759078466
+        },
+        "truth_mass_gev": {
+          "median": 0.1349799961448037,
+          "half68": 1.702403110204198e-06
+        }
+      },
+      "best": {
+        "pairs": 4439,
+        "window_gev": [
+          0.1013,
+          0.1866
+        ],
+        "truth_window_fraction": 1.0,
+        "window_fraction": 0.9987835097995044,
+        "window_fraction_truth_inside": 0.9987835097995044,
+        "mass_gev": {
+          "median": 0.13496282084205852,
+          "half68": 0.0034650375982935577
+        },
+        "truth_mass_gev": {
+          "median": 0.1349799961448037,
+          "half68": 1.702403110204198e-06
+        }
+      }
+    },
+    "eta": {
+      "idea_delphes": {
+        "pairs": 358,
+        "window_gev": [
+          0.5035,
+          0.5921
+        ],
+        "truth_window_fraction": 0.9888268156424581,
+        "window_fraction": 0.8335754189944135,
+        "window_fraction_truth_inside": 0.8429943502824859,
+        "mass_gev": {
+          "median": 0.5478225206056073,
+          "half68": 0.027067577708086654
+        },
+        "truth_mass_gev": {
+          "median": 0.5478619443222875,
+          "half68": 6.015910610945863e-06
+        }
+      },
+      "idea_crystal": {
+        "pairs": 358,
+        "window_gev": [
+          0.5035,
+          0.5921
+        ],
+        "truth_window_fraction": 0.9888268156424581,
+        "window_fraction": 0.9720111731843576,
+        "window_fraction_truth_inside": 0.9829943502824858,
+        "mass_gev": {
+          "median": 0.5477886952208001,
+          "half68": 0.011326874691348132
+        },
+        "truth_mass_gev": {
+          "median": 0.5478619443222875,
+          "half68": 6.015910610945863e-06
+        }
+      },
+      "cld": {
+        "pairs": 358,
+        "window_gev": [
+          0.5035,
+          0.5921
+        ],
+        "truth_window_fraction": 0.9888268156424581,
+        "window_fraction": 0.6123743016759776,
+        "window_fraction_truth_inside": 0.6192937853107344,
+        "mass_gev": {
+          "median": 0.5457048064135241,
+          "half68": 0.05361438559094353
+        },
+        "truth_mass_gev": {
+          "median": 0.5478619443222875,
+          "half68": 6.015910610945863e-06
+        }
+      },
+      "allegro": {
+        "pairs": 358,
+        "window_gev": [
+          0.5035,
+          0.5921
+        ],
+        "truth_window_fraction": 0.9888268156424581,
+        "window_fraction": 0.8289385474860336,
+        "window_fraction_truth_inside": 0.8383050847457627,
+        "mass_gev": {
+          "median": 0.5470893250081301,
+          "half68": 0.02790559670020154
+        },
+        "truth_mass_gev": {
+          "median": 0.5478619443222875,
+          "half68": 6.015910610945863e-06
+        }
+      },
+      "grainita": {
+        "pairs": 358,
+        "window_gev": [
+          0.5035,
+          0.5921
+        ],
+        "truth_window_fraction": 0.9888268156424581,
+        "window_fraction": 0.9864804469273744,
+        "window_fraction_truth_inside": 0.9976271186440678,
+        "mass_gev": {
+          "median": 0.5477318689741809,
+          "half68": 0.00937364356007353
+        },
+        "truth_mass_gev": {
+          "median": 0.5478619443222875,
+          "half68": 6.015910610945863e-06
+        }
+      },
+      "best": {
+        "pairs": 358,
+        "window_gev": [
+          0.5035,
+          0.5921
+        ],
+        "truth_window_fraction": 0.9888268156424581,
+        "window_fraction": 0.9866480446927375,
+        "window_fraction_truth_inside": 0.9977966101694915,
+        "mass_gev": {
+          "median": 0.5477226316396897,
+          "half68": 0.0067195993527652265
+        },
+        "truth_mass_gev": {
+          "median": 0.5478619443222875,
+          "half68": 6.015910610945863e-06
+        }
+      }
+    }
+  }
+}

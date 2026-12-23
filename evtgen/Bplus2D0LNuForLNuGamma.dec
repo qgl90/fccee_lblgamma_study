@@ -1,0 +1,12 @@
+# B+ -> anti-D0 l+ nu_l with stock HQET2 and PHOTOS, including charge conjugates.
+# Both lepton fractions are proposal fractions. Keep the charm decay inclusive.
+Alias Bu_SIGNAL B+
+Alias aBu_SIGNAL B-
+ChargeConj Bu_SIGNAL aBu_SIGNAL
+
+Decay Bu_SIGNAL
+  0.500 anti-D0 e+ nu_e PHOTOS HQET2 1.185 1.081;
+  0.500 anti-D0 mu+ nu_mu PHOTOS HQET2 1.185 1.081;
+Enddecay
+CDecay aBu_SIGNAL
+End

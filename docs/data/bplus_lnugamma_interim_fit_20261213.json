@@ -1,0 +1,47 @@
+{
+  "job_coverage": [
+    2895,
+    4382
+  ],
+  "processed": 289500000,
+  "bins_with_central_mc": 62,
+  "excluded_unusable_count": 16,
+  "signal_bf_benchmark": {
+    "e": 0.0000012340236998312685,
+    "mu": 0.0000012304712991243958
+  },
+  "expected_sigma_mu": {
+    "fixed_mc": [
+      0.03267652677026112,
+      0.02658247948314741
+    ],
+    "finite_central_mc": [
+      1.8191457807694207,
+      1.478447466272473
+    ]
+  },
+  "tight_band": {
+    "e": {
+      "signal": 60158.32739426194,
+      "signal_mc": 21,
+      "central": 10336787.56476684,
+      "central_by_component": {
+        "same_B_neutral": 2819,
+        "fragmentation": 396,
+        "other_central": 110
+      },
+      "signal_fraction": 0.005786153743439121
+    },
+    "mu": {
+      "signal": 85018.81942104774,
+      "signal_mc": 31,
+      "central": 10209326.424870465,
+      "central_by_component": {
+        "same_B_neutral": 2809,
+        "fragmentation": 417,
+        "other_central": 58
+      },
+      "signal_fraction": 0.008258788432240791
+    }
+  }
+}

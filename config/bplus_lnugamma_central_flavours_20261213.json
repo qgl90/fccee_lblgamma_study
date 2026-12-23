@@ -1,0 +1,62 @@
+{
+  "study": "bplus_lnugamma",
+  "purpose": "Central Winter2023 IDEA Z-flavour samples for the B+ -> l nu gamma inclusive/semi-inclusive tag comparison",
+  "generated_utc": "2026-12-13",
+  "base": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA",
+  "format": "EDM4hep events tree; ReconstructedParticles, Electron, Muon, Photon, MCRecoAssociations",
+  "N_Z": 6000000000000.0,
+  "samples": {
+    "zbb": {
+      "path": "p8_ee_Zbb_ecm91",
+      "files_present": 4398,
+      "files_metadata_usable": 4360,
+      "events_per_file": 100000,
+      "BF": 0.15,
+      "status": "usable; 22 files lack podio_metadata and are excluded by the existing audit"
+    },
+    "zcc": {
+      "path": "p8_ee_Zcc_ecm91",
+      "files_present": 5018,
+      "events_per_file": 100000,
+      "BF": 0.1203,
+      "status": "same EDM4hep schema; first file verified"
+    },
+    "zss": {
+      "path": "p8_ee_Zss_ecm91",
+      "files_present": 5015,
+      "events_per_file": 100000,
+      "BF": 0.156,
+      "status": "same EDM4hep schema; first file verified"
+    },
+    "zud": {
+      "path": "p8_ee_Zud_ecm91",
+      "files_present": 4995,
+      "events_per_file": 100000,
+      "BF": 0.272,
+      "status": "same EDM4hep schema; first file verified; covers uubar+ddbar under the repository equal-down-type assumption, no separate Zdd/Zuu sample"
+    },
+    "ztautau": {
+      "path": "p8_ee_Ztautau_ecm91",
+      "files_present": 1000,
+      "events_per_file": 100000,
+      "BF": 0.03363,
+      "status": "same EDM4hep schema; first file verified; smaller sample than the quark flavours but 100M events"
+    }
+  },
+  "pilot": {
+    "output": "outputs/studies/bplus_lnugamma/tag_definition_pilot_10k",
+    "selection": "central_loose.py",
+    "max_events_per_flavour": 10000,
+    "signal_files": [
+      "outputs/studies/bplus_lnugamma_phsp_pilot_v2/stage0/bplus2enugamma_phsp/chunks/bplus2enugamma_phsp_nev500_chunk0_IDEA_edm4hep.root",
+      "outputs/studies/bplus_lnugamma_phsp_pilot_v2/stage0/bplus2munugamma_phsp/chunks/bplus2munugamma_phsp_nev500_chunk0_IDEA_edm4hep.root"
+    ],
+    "tag_comparison": "outputs/studies/bplus_lnugamma/tag_definition_pilot_10k/tag_comparison.json"
+  },
+  "caveats": [
+    "The 10k pilot is a rate diagnostic, not a physical yield or a fit.",
+    "The signal acceptance uses truth-matched same-B direct candidates; backgrounds are not truth-filtered.",
+    "Zud has only a few loose base events in the pilot; its expected yield and upper bound need the full sample or a larger pilot.",
+    "A full metadata audit of Zcc/Zss/Zud/Ztautau is still required before production merging."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "mass_band_gev": [
+    4.8,
+    5.6
+  ],
+  "score_min": 0.9869818091392517,
+  "processed": 436000000,
+  "job_coverage": [
+    4360,
+    4382
+  ],
+  "weight": 2064.2201834862385,
+  "channels": {
+    "e": {
+      "pass": {
+        "signal": 60158.32739426194,
+        "background_total": 10238532.110091744,
+        "background_by_component": {
+          "same_B_neutral": 8642889.908256881,
+          "fragmentation": 1246788.990825688,
+          "other_central": 348853.2110091743
+        },
+        "signal_fraction": 0.005841356991884405
+      },
+      "neutral_tag": {
+        "signal": 0.0,
+        "background_total": 538761.4678899082,
+        "background_by_component": {
+          "same_B_neutral": 478899.08256880735,
+          "fragmentation": 51605.50458715596,
+          "other_central": 8256.880733944954
+        },
+        "signal_fraction": 0.0
+      }
+    },
+    "mu": {
+      "pass": {
+        "signal": 85018.81942104774,
+        "background_total": 10333486.238532111,
+        "background_by_component": {
+          "same_B_neutral": 8830733.944954129,
+          "fragmentation": 1290137.614678899,
+          "other_central": 212614.67889908256
+        },
+        "signal_fraction": 0.0081603664775444
+      },
+      "neutral_tag": {
+        "signal": 0.0,
+        "background_total": 532568.8073394495,
+        "background_by_component": {
+          "same_B_neutral": 472706.42201834865,
+          "fragmentation": 55733.94495412844,
+          "other_central": 4128.440366972477
+        },
+        "signal_fraction": 0.0
+      }
+    }
+  },
+  "transfer_neutral_tag_over_pass": {
+    "e": {
+      "signal": 0.0,
+      "background": 0.052620967741935476
+    },
+    "mu": {
+      "signal": 0.0,
+      "background": 0.05153815421494207
+    }
+  },
+  "note": "Expected Asimov yields in the tight corrected-mass and BDT band. No observed data. The neutral-tag region is the mixed control sample; component fractions are truth-level labels."
+}

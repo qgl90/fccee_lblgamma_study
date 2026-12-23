@@ -1,0 +1,348 @@
+{
+  "note": "Reconstructed-signal response closure. The same nominal B+ candidates are used in every design; only the photon energy and direction response changes. Photon-dependent BDT inputs are recomputed and the frozen BDT and 500 MeV selection are reapplied. Neutral-partner veto, photon efficiency, shower merging and full per-design reconstruction are not modelled. Not a detector ranking.",
+  "threshold": 0.9869818091392517,
+  "seed": 20261213,
+  "toys": 20,
+  "truth_file": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/bplus_lnugamma_phsp_veto500_validation/truth/kinematics_table.csv",
+  "inputs": {
+    "outputs/studies/bplus_lnugamma/corrected_mass500_v4/independent/bplus2enugamma_phsp": "b2f62e6d7e6142c64a6432c9b739a4b366860ae3e3a82507f35259b46e861f7a",
+    "outputs/studies/bplus_lnugamma/corrected_mass500_v4/independent/bplus2munugamma_phsp": "6abdf8107885fa046e6e767b54a6c33bf2c256a0cbafce2f97139c175a38db3f"
+  },
+  "designs": {
+    "idea_delphes": {
+      "parameters": {
+        "stochastic": 0.03,
+        "constant": 0.005,
+        "electronics": 0.002,
+        "angular": -1.0,
+        "angular_a": null,
+        "note": "REFERENCE: our IDEA card (central winter2023 samples; PI 2026-12-06). 0.02 eta-phi towers, direction uniform in the tower as Delphes (closure). Unchanged from v1."
+      },
+      "generated_events": 853,
+      "fiducial_definition": "generator-level E_gamma* > 1 GeV from the truth kinematics table",
+      "toys": 20,
+      "baseline_efficiency": 0.2577960140679953,
+      "baseline_efficiency_std": 0.004817988883478204,
+      "bdt_efficiency": 0.25152403282532243,
+      "bdt_efficiency_std": 0.0019075193546627118,
+      "tight_bdt_efficiency": 0.058792497069167636,
+      "tight_bdt_efficiency_std": 0.0035995585270443236,
+      "selected_mcorr_gev": {
+        "median": 6.142280674840828,
+        "half68": 2.8121822704916606,
+        "n": 4291
+      },
+      "selected_egstar_gev": {
+        "median": 1.9378938405326738,
+        "half68": 0.3190076875190019,
+        "n": 1487
+      },
+      "per_flavour": {
+        "e": {
+          "events": 429,
+          "baseline_mean": 0.24102564102564097,
+          "baseline_std": 0.005233087254229285,
+          "bdt_mean": 0.22261072261072265,
+          "bdt_std": 0.0029020744983656735,
+          "tight_mean": 0.04965034965034966,
+          "tight_std": 0.00390747193805133
+        },
+        "mu": {
+          "events": 424,
+          "baseline_mean": 0.27476415094339623,
+          "baseline_std": 0.005801119752947565,
+          "bdt_mean": 0.2807783018867924,
+          "bdt_std": 0.002837549390451879,
+          "tight_mean": 0.0680424528301887,
+          "tight_std": 0.005644385822535056
+        }
+      }
+    },
+    "idea_crystal": {
+      "parameters": {
+        "stochastic": 0.03,
+        "constant": 0.005,
+        "electronics": 0.002,
+        "angular": 0.0,
+        "angular_a": 0.78,
+        "note": "IDEA crystal ECAL. Energy terms: IDEA card ECalResolutionFormula (3%/sqrt(E) + 0.5% + 2 MeV; same in the upstream card). Angle: upstream IDEA card PhotonThetaResolutionFormula, barrel (Delphes PR #226 head 0f85523, config/delphes/card_IDEA_pr226_0f85523.tcl). 1x1 cm2 crystals -> 10 mm merge (indicative). v1 used a constant 7.5 mrad (superseded tower value)."
+      },
+      "generated_events": 853,
+      "fiducial_definition": "generator-level E_gamma* > 1 GeV from the truth kinematics table",
+      "toys": 20,
+      "baseline_efficiency": 0.2587924970691676,
+      "baseline_efficiency_std": 0.002670115351449092,
+      "bdt_efficiency": 0.25181711606096135,
+      "bdt_efficiency_std": 0.0010220161649567732,
+      "tight_bdt_efficiency": 0.06096131301289566,
+      "tight_bdt_efficiency_std": 0.001890330069941042,
+      "selected_mcorr_gev": {
+        "median": 6.029932844119966,
+        "half68": 2.8344631583584903,
+        "n": 4296
+      },
+      "selected_egstar_gev": {
+        "median": 1.961747222124297,
+        "half68": 0.3122734219648986,
+        "n": 1517
+      },
+      "per_flavour": {
+        "e": {
+          "events": 429,
+          "baseline_mean": 0.24324009324009324,
+          "baseline_std": 0.003151166861211137,
+          "bdt_mean": 0.22342657342657346,
+          "bdt_std": 0.0019881960500270413,
+          "tight_mean": 0.04918414918414918,
+          "tight_std": 0.003369890977809081
+        },
+        "mu": {
+          "events": 424,
+          "baseline_mean": 0.2745283018867925,
+          "baseline_std": 0.0037588154364408565,
+          "bdt_mean": 0.28054245283018864,
+          "bdt_std": 0.0005140211018326326,
+          "tight_mean": 0.07287735849056604,
+          "tight_std": 0.001028042203665253
+        }
+      }
+    },
+    "cld": {
+      "parameters": {
+        "stochastic": 0.15,
+        "constant": 0.005,
+        "electronics": 0.002,
+        "angular": 0.0,
+        "angular_a": 2.0,
+        "note": "CLD Si-W ECAL. Stochastic 15%/sqrt(E) from the CLD note (arXiv:1911.12230); constant and noise as v1 (not sourced). 5x5 mm2 pixels -> 5 mm merge. Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in cld_ang0p8 / cld_ang4."
+      },
+      "generated_events": 853,
+      "fiducial_definition": "generator-level E_gamma* > 1 GeV from the truth kinematics table",
+      "toys": 20,
+      "baseline_efficiency": 0.25685814771395077,
+      "baseline_efficiency_std": 0.004760595663363878,
+      "bdt_efficiency": 0.2511137162954279,
+      "bdt_efficiency_std": 0.002148921779580697,
+      "tight_bdt_efficiency": 0.06055099648300116,
+      "tight_bdt_efficiency_std": 0.003195010568560759,
+      "selected_mcorr_gev": {
+        "median": 6.1018100843452,
+        "half68": 2.8383210699502444,
+        "n": 4284
+      },
+      "selected_egstar_gev": {
+        "median": 1.9558366131475196,
+        "half68": 0.3193417292041212,
+        "n": 1499
+      },
+      "per_flavour": {
+        "e": {
+          "events": 429,
+          "baseline_mean": 0.23986013986013982,
+          "baseline_std": 0.00602914552744875,
+          "bdt_mean": 0.22272727272727272,
+          "bdt_std": 0.00333545175320611,
+          "tight_mean": 0.049650349650349646,
+          "tight_std": 0.004240887039314745
+        },
+        "mu": {
+          "events": 424,
+          "baseline_mean": 0.27405660377358493,
+          "baseline_std": 0.0058536196443353065,
+          "bdt_mean": 0.27983490566037733,
+          "bdt_std": 0.0031883268477820225,
+          "tight_mean": 0.07158018867924527,
+          "tight_std": 0.00549457441378384
+        }
+      }
+    },
+    "allegro": {
+      "parameters": {
+        "stochastic": 0.075,
+        "constant": 0.005,
+        "electronics": 0.002,
+        "angular": 0.0,
+        "angular_a": 2.0,
+        "note": "ALLEGRO noble-liquid (LAr) ECAL. Stochastic ~7.5%/sqrt(E) from the FCC Feasibility Study Report Vol. 1 (arXiv:2505.00272; LKr < 5%); constant and noise as v1 (not sourced). 5 mm effective merge (fine theta strips; indicative, v1). Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in allegro_ang0p8 / allegro_ang4."
+      },
+      "generated_events": 853,
+      "fiducial_definition": "generator-level E_gamma* > 1 GeV from the truth kinematics table",
+      "toys": 20,
+      "baseline_efficiency": 0.26025791324736225,
+      "baseline_efficiency_std": 0.003613372803616049,
+      "bdt_efficiency": 0.25169988276670574,
+      "bdt_efficiency_std": 0.0019651881142133854,
+      "tight_bdt_efficiency": 0.06055099648300118,
+      "tight_bdt_efficiency_std": 0.0022935518811856783,
+      "selected_mcorr_gev": {
+        "median": 6.062195147983507,
+        "half68": 2.8191261517937565,
+        "n": 4294
+      },
+      "selected_egstar_gev": {
+        "median": 1.9614988269267384,
+        "half68": 0.31390925781893786,
+        "n": 1510
+      },
+      "per_flavour": {
+        "e": {
+          "events": 429,
+          "baseline_mean": 0.24405594405594408,
+          "baseline_std": 0.00442890442890443,
+          "bdt_mean": 0.22284382284382284,
+          "bdt_std": 0.003161925400058406,
+          "tight_mean": 0.04906759906759907,
+          "tight_std": 0.0034945604546771447
+        },
+        "mu": {
+          "events": 424,
+          "baseline_mean": 0.2766509433962264,
+          "baseline_std": 0.0048963536537798774,
+          "bdt_mean": 0.2808962264150943,
+          "bdt_std": 0.0022249955500133504,
+          "tight_mean": 0.07216981132075473,
+          "tight_std": 0.003199212256191164
+        }
+      }
+    },
+    "grainita": {
+      "parameters": {
+        "stochastic": 0.017,
+        "constant": 0.015,
+        "electronics": 0.0,
+        "angular": 0.0,
+        "angular_a": 0.8,
+        "note": "GRAiNITA ECAL as in the ALFA card (Delphes PR #226 head 0f85523, config/delphes/card_ALFA_pr226_0f85523.tcl): ECalResolutionFormula 1.7%/sqrt(E) + 1.5%, 0.01 eta-phi towers, PhotonThetaResolutionFormula (barrel). Same as the v2 alfa_card row. The card's 0.2 GeV photon threshold is not applied here (see threshold_axis)."
+      },
+      "generated_events": 853,
+      "fiducial_definition": "generator-level E_gamma* > 1 GeV from the truth kinematics table",
+      "toys": 20,
+      "baseline_efficiency": 0.25838218053927314,
+      "baseline_efficiency_std": 0.0030883798059365753,
+      "bdt_efficiency": 0.25175849941383355,
+      "bdt_efficiency_std": 0.0012225471051942613,
+      "tight_bdt_efficiency": 0.06096131301289566,
+      "tight_bdt_efficiency_std": 0.0022852976189470004,
+      "selected_mcorr_gev": {
+        "median": 6.047578227096073,
+        "half68": 2.8262108727711044,
+        "n": 4295
+      },
+      "selected_egstar_gev": {
+        "median": 1.9605124280540034,
+        "half68": 0.31107093794695084,
+        "n": 1516
+      },
+      "per_flavour": {
+        "e": {
+          "events": 429,
+          "baseline_mean": 0.2418414918414918,
+          "baseline_std": 0.0038917967032783226,
+          "bdt_mean": 0.22354312354312356,
+          "bdt_std": 0.0021990632009455994,
+          "tight_mean": 0.04976689976689976,
+          "tight_std": 0.004122316826066993
+        },
+        "mu": {
+          "events": 424,
+          "baseline_mean": 0.2751179245283019,
+          "baseline_std": 0.004302225553527049,
+          "bdt_mean": 0.2803066037735849,
+          "bdt_std": 0.0008421495788376098,
+          "tight_mean": 0.07228773584905661,
+          "tight_std": 0.002613032996009473
+        }
+      }
+    },
+    "best": {
+      "parameters": {
+        "stochastic": 0.015,
+        "constant": 0.005,
+        "electronics": 0.002,
+        "angular": 0.0,
+        "angular_a": 0.8,
+        "note": "Best case (idealised): 1.5%/sqrt(E), 5 mm cells, angle 0.8 mrad/sqrt(E) (card-like)."
+      },
+      "generated_events": 853,
+      "fiducial_definition": "generator-level E_gamma* > 1 GeV from the truth kinematics table",
+      "toys": 20,
+      "baseline_efficiency": 0.25767878077373974,
+      "baseline_efficiency_std": 0.0024479030501548768,
+      "bdt_efficiency": 0.25181711606096135,
+      "bdt_efficiency_std": 0.0007951148866500838,
+      "tight_bdt_efficiency": 0.061078546307151226,
+      "tight_bdt_efficiency_std": 0.0015684745791629138,
+      "selected_mcorr_gev": {
+        "median": 6.017102570004705,
+        "half68": 2.8356717128739195,
+        "n": 4296
+      },
+      "selected_egstar_gev": {
+        "median": 1.961185613793043,
+        "half68": 0.3111010452290748,
+        "n": 1524
+      },
+      "per_flavour": {
+        "e": {
+          "events": 429,
+          "baseline_mean": 0.24195804195804196,
+          "baseline_std": 0.0028165608330057304,
+          "bdt_mean": 0.22331002331002336,
+          "bdt_std": 0.0015809627000292028,
+          "tight_mean": 0.04941724941724942,
+          "tight_std": 0.002911420978274311
+        },
+        "mu": {
+          "events": 424,
+          "baseline_mean": 0.27358490566037735,
+          "baseline_std": 0.0031642471379713976,
+          "bdt_mean": 0.28066037735849053,
+          "bdt_std": 5.551115123125783e-17,
+          "tight_mean": 0.07287735849056604,
+          "tight_std": 0.0007075471698113206
+        }
+      }
+    }
+  },
+  "identity_zero_response": {
+    "generated_events": 853,
+    "fiducial_definition": "generator-level E_gamma* > 1 GeV from the truth kinematics table",
+    "toys": 1,
+    "baseline_efficiency": 0.26025791324736225,
+    "baseline_efficiency_std": 0.0,
+    "bdt_efficiency": 0.25205158264947247,
+    "bdt_efficiency_std": 0.0,
+    "tight_bdt_efficiency": 0.06096131301289566,
+    "tight_bdt_efficiency_std": 0.0,
+    "selected_mcorr_gev": {
+      "median": 6.013526088760877,
+      "half68": 2.8064811252556803,
+      "n": 215
+    },
+    "selected_egstar_gev": {
+      "median": 1.9574840011112857,
+      "half68": 0.30336481817843886,
+      "n": 77
+    },
+    "per_flavour": {
+      "e": {
+        "events": 429,
+        "baseline_mean": 0.24242424242424243,
+        "baseline_std": 0.0,
+        "bdt_mean": 0.22377622377622378,
+        "bdt_std": 0.0,
+        "tight_mean": 0.04895104895104895,
+        "tight_std": 0.0
+      },
+      "mu": {
+        "events": 424,
+        "baseline_mean": 0.2783018867924528,
+        "baseline_std": 0.0,
+        "bdt_mean": 0.2806603773584906,
+        "bdt_std": 0.0,
+        "tight_mean": 0.07311320754716981,
+        "tight_std": 0.0
+      }
+    }
+  }
+}

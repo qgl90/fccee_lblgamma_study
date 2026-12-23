@@ -1,0 +1,342 @@
+{
+  "n_bu": 720000000000.0,
+  "generated_per_mode": 1000,
+  "bdt_threshold": 0.9869818,
+  "normalisation_scenario": "equal e/mu proposal; PDG BF is the lepton-summed value",
+  "note": "Forced-decay MC is a background-shape and efficiency probe, not a physical yield by itself.",
+  "overlap": "D0 and D*0 are reported separately; D*0 -> D0 pi0/gamma overlaps the exclusive D0 sample.",
+  "missing_channels": [
+    "B+ -> tau+ nu_tau",
+    "B+ -> pi+ pi- l+ nu (nonresonant)",
+    "D** and D(*) pi l nu feed-down",
+    "inclusive charmless semileptonic"
+  ],
+  "modes": {
+    "bplus2pi0lnu": {
+      "label": "$\\pi^0\\ell\\nu$",
+      "pdg_id": "S041.417",
+      "bf": 7.8e-05,
+      "bf_text": "(7.80+-0.27)E-5",
+      "generated": 1000,
+      "pass_veto": 112,
+      "tight_e": 7,
+      "tight_mu": 4,
+      "tight_total": 11,
+      "efficiency": 0.011,
+      "expected_yield": 617760.0,
+      "expected_mc_sigma": 186261.64822635925,
+      "expected_upper95": 1022534.0003307494,
+      "zero_selected": false
+    },
+    "bplus2etalnu": {
+      "label": "$\\eta\\ell\\nu$",
+      "pdg_id": "S041.327",
+      "bf": 3.5e-05,
+      "bf_text": "(3.5+-0.4)E-5",
+      "generated": 1000,
+      "pass_veto": 80,
+      "tight_e": 2,
+      "tight_mu": 2,
+      "tight_total": 4,
+      "efficiency": 0.004,
+      "expected_yield": 100799.99999999999,
+      "expected_mc_sigma": 50399.99999999999,
+      "expected_upper95": 230668.6794712668,
+      "zero_selected": false
+    },
+    "bplus2rho0lnu": {
+      "label": "$\\rho^0\\ell\\nu$",
+      "pdg_id": "S041.174",
+      "bf": 0.000158,
+      "bf_text": "(1.58+-0.11)E-4",
+      "generated": 1000,
+      "pass_veto": 25,
+      "tight_e": 0,
+      "tight_mu": 0,
+      "tight_total": 0,
+      "efficiency": 0.0,
+      "expected_yield": 0.0,
+      "expected_mc_sigma": 0.0,
+      "expected_upper95": 340794.5034395018,
+      "zero_selected": true
+    },
+    "bplus2omegalnu": {
+      "label": "$\\omega\\ell\\nu$",
+      "pdg_id": "S041.173",
+      "bf": 0.000119,
+      "bf_text": "(1.19+-0.09)E-4",
+      "generated": 1000,
+      "pass_veto": 35,
+      "tight_e": 0,
+      "tight_mu": 0,
+      "tight_total": 0,
+      "efficiency": 0.0,
+      "expected_yield": 0.0,
+      "expected_mc_sigma": 0.0,
+      "expected_upper95": 256674.3411981058,
+      "zero_selected": true
+    },
+    "bplus2d0lnu": {
+      "label": "$D^0\\ell\\nu$",
+      "pdg_id": "S041.145",
+      "bf": 0.0221,
+      "bf_text": "(2.21+-0.06)E-2",
+      "generated": 1000,
+      "pass_veto": 42,
+      "tight_e": 0,
+      "tight_mu": 0,
+      "tight_total": 0,
+      "efficiency": 0.0,
+      "expected_yield": 0.0,
+      "expected_mc_sigma": 0.0,
+      "expected_upper95": 47668091.936791085,
+      "zero_selected": true
+    },
+    "bplus2dst0lnu": {
+      "label": "$D^{*0}\\ell\\nu$",
+      "pdg_id": "S041.146",
+      "bf": 0.0553,
+      "bf_text": "(5.53+-0.22)E-2",
+      "generated": 1000,
+      "pass_veto": 28,
+      "tight_e": 0,
+      "tight_mu": 0,
+      "tight_total": 0,
+      "efficiency": 0.0,
+      "expected_yield": 0.0,
+      "expected_mc_sigma": 0.0,
+      "expected_upper95": 119278076.20382565,
+      "zero_selected": true
+    }
+  },
+  "score_curves": {
+    "bplus2pi0lnu": [
+      {
+        "threshold": 0.5,
+        "selected": 93
+      },
+      {
+        "threshold": 0.9,
+        "selected": 56
+      },
+      {
+        "threshold": 0.95,
+        "selected": 43
+      },
+      {
+        "threshold": 0.98,
+        "selected": 16
+      },
+      {
+        "threshold": 0.9869818,
+        "selected": 11
+      },
+      {
+        "threshold": 0.995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.999,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9999,
+        "selected": 0
+      }
+    ],
+    "bplus2etalnu": [
+      {
+        "threshold": 0.5,
+        "selected": 50
+      },
+      {
+        "threshold": 0.9,
+        "selected": 33
+      },
+      {
+        "threshold": 0.95,
+        "selected": 30
+      },
+      {
+        "threshold": 0.98,
+        "selected": 15
+      },
+      {
+        "threshold": 0.9869818,
+        "selected": 4
+      },
+      {
+        "threshold": 0.995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.999,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9999,
+        "selected": 0
+      }
+    ],
+    "bplus2rho0lnu": [
+      {
+        "threshold": 0.5,
+        "selected": 2
+      },
+      {
+        "threshold": 0.9,
+        "selected": 0
+      },
+      {
+        "threshold": 0.95,
+        "selected": 0
+      },
+      {
+        "threshold": 0.98,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9869818,
+        "selected": 0
+      },
+      {
+        "threshold": 0.995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.999,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9999,
+        "selected": 0
+      }
+    ],
+    "bplus2omegalnu": [
+      {
+        "threshold": 0.5,
+        "selected": 10
+      },
+      {
+        "threshold": 0.9,
+        "selected": 3
+      },
+      {
+        "threshold": 0.95,
+        "selected": 0
+      },
+      {
+        "threshold": 0.98,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9869818,
+        "selected": 0
+      },
+      {
+        "threshold": 0.995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.999,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9999,
+        "selected": 0
+      }
+    ],
+    "bplus2d0lnu": [
+      {
+        "threshold": 0.5,
+        "selected": 8
+      },
+      {
+        "threshold": 0.9,
+        "selected": 2
+      },
+      {
+        "threshold": 0.95,
+        "selected": 2
+      },
+      {
+        "threshold": 0.98,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9869818,
+        "selected": 0
+      },
+      {
+        "threshold": 0.995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.999,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9999,
+        "selected": 0
+      }
+    ],
+    "bplus2dst0lnu": [
+      {
+        "threshold": 0.5,
+        "selected": 5
+      },
+      {
+        "threshold": 0.9,
+        "selected": 2
+      },
+      {
+        "threshold": 0.95,
+        "selected": 1
+      },
+      {
+        "threshold": 0.98,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9869818,
+        "selected": 0
+      },
+      {
+        "threshold": 0.995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.999,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9995,
+        "selected": 0
+      },
+      {
+        "threshold": 0.9999,
+        "selected": 0
+      }
+    ]
+  }
+}

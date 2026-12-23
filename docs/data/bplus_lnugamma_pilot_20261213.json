@@ -1,0 +1,102 @@
+{
+  "zbb_exposure": 900000000000.0,
+  "fu_assumption": 0.4,
+  "denominators": {
+    "central_input": 128000,
+    "e_input": 500,
+    "e_fiducial": 429,
+    "mu_input": 500,
+    "mu_fiducial": 424
+  },
+  "bdt_threshold": 0.9869818091392517,
+  "regions": {
+    "e": [
+      {
+        "mass_gev": [
+          0.0,
+          "inf"
+        ],
+        "signal_mc": 96,
+        "central_mc": 13,
+        "signal": 224917.54955606424,
+        "central": 91406250.0,
+        "signal_fraction": 0.002454596569823517
+      },
+      {
+        "mass_gev": [
+          4.8,
+          5.6
+        ],
+        "signal_mc": 21,
+        "central_mc": 2,
+        "signal": 60158.327394261934,
+        "central": 14062500.0,
+        "signal_fraction": 0.0042597028122935265
+      }
+    ],
+    "mu": [
+      {
+        "mass_gev": [
+          0.0,
+          "inf"
+        ],
+        "signal_mc": 119,
+        "central_mc": 12,
+        "signal": 270002.69165387313,
+        "central": 84375000.0,
+        "signal_fraction": 0.0031898243613677126
+      },
+      {
+        "mass_gev": [
+          4.8,
+          5.6
+        ],
+        "signal_mc": 31,
+        "central_mc": 2,
+        "signal": 85018.81942104775,
+        "central": 14062500.0,
+        "signal_fraction": 0.00600945088013157
+      }
+    ]
+  },
+  "theory": {
+    "e": {
+      "partial_br_common_support": 0.0000012340236998312685,
+      "threshold_gev": 1.0,
+      "lambda_B_1gev": 0.35,
+      "Vub": 0.0037
+    },
+    "mu": {
+      "partial_br_common_support": 0.0000012304712991243958,
+      "threshold_gev": 1.0,
+      "lambda_B_1gev": 0.35,
+      "Vub": 0.0037
+    }
+  },
+  "tight_background": {
+    "b_jet_fragmentation": 11,
+    "other_central": 1,
+    "same_B_eta_other_neutral": 0,
+    "same_B_pi0": 13
+  },
+  "direction": {
+    "e": {
+      "thrust_mcorr_median": 5.8736235,
+      "true_axis_mcorr_median": 5.073448520284456,
+      "angle_available": 28,
+      "tight_total": 96
+    },
+    "mu": {
+      "thrust_mcorr_median": 5.874865,
+      "true_axis_mcorr_median": 4.98064630156433,
+      "angle_available": 49,
+      "tight_total": 119
+    }
+  },
+  "sources": [
+    "mass_template_pilot/mass_templates.json",
+    "first_pass_purity.json",
+    "mass_template_pilot/fit_regions.json",
+    "hemisphere_balance_cv.json"
+  ]
+}

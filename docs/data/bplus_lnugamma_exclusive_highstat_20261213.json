@@ -1,0 +1,61 @@
+{
+  "source": "docs/data/bplus_lnugamma_exclusive_highstat_templates_20261213.json",
+  "bdt_threshold": 0.9869818091392517,
+  "mass_window": [
+    4.8,
+    5.6
+  ],
+  "n_bu": 720000000000.0,
+  "normalisation": "N_Bu * BF * n_bin / generated; forced e/mu 1:1 proposal",
+  "note": "Expected yields under the equal-flavour proposal; raw counts are kept for the finite-MC check.",
+  "samples": {
+    "bplus2pi0lnu": {
+      "label": "$\\pi^0\\ell\\nu$",
+      "generated": 50000,
+      "bf": 7.8e-05,
+      "pdg_id": "S041.417",
+      "selected_all": 9430,
+      "tight_counts": 116,
+      "expected_yield": 130291.2,
+      "mc_sigma": 12097.234222746949,
+      "upper95": 152016.06021623628,
+      "zero_selected": false
+    },
+    "bplus2etalnu": {
+      "label": "$\\eta\\ell\\nu$",
+      "generated": 50000,
+      "bf": 3.5e-05,
+      "pdg_id": "S041.327",
+      "selected_all": 7181,
+      "tight_counts": 56,
+      "expected_yield": 28224.0,
+      "mc_sigma": 3771.590645868132,
+      "upper95": 35260.03502241084,
+      "zero_selected": false
+    },
+    "bplus2d0lnu": {
+      "label": "$D^0\\ell\\nu$",
+      "generated": 100000,
+      "bf": 0.0221,
+      "pdg_id": "S041.145",
+      "selected_all": 6098,
+      "tight_counts": 5,
+      "expected_yield": 795600.0000000002,
+      "mc_sigma": 355803.13657976664,
+      "upper95": 1672834.1146789533,
+      "zero_selected": false
+    },
+    "bplus2dst0lnu": {
+      "label": "$D^{*0}\\ell\\nu$",
+      "generated": 100000,
+      "bf": 0.0553,
+      "pdg_id": "S041.146",
+      "selected_all": 5710,
+      "tight_counts": 0,
+      "expected_yield": 0.0,
+      "mc_sigma": 0.0,
+      "upper95": 1192780.7620382565,
+      "zero_selected": true
+    }
+  }
+}
