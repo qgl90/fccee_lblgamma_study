@@ -90,6 +90,9 @@ keeps `threshold_gev = 2.0`; exact card closure uses the separate
 `config/calo_designs_card_closure.json` rows (`threshold_gev = 0.2` for ALFA,
 `eta_max = 2.4`, 0.01 towers).
 
+> 2026-12-23: superseded by `analysis/emulation/` (see its README), which reproduces this engine bit for bit
+> with the v3 settings. The files named below are frozen.
+
 ## 2. What the container emulator reads and writes
 
 Implementation: `analysis/studies/calo_container_emulation.h` (C++ event
@@ -142,9 +145,10 @@ link to all merged truth photons.
 
 1. Remove input photon entries (`type == 22` or in `Photon#0.index`) from the
    copied collection.
-2. Build the truth photon pool from final-state photons linked to input reco
-   photons, plus final-state photon siblings of a pi0/eta parent of a linked
-   photon. This lets the emulator either resolve or re-merge pi0/eta
+2. Build the truth photon pool. Default since 2026-12-18 (`truth_pool: all`):
+   every final-state photon in the design acceptance. Legacy `linked` mode:
+   photons linked to input reco photons, plus final-state photon siblings of a
+   pi0/eta parent of a linked photon. This lets the emulator either resolve or re-merge pi0/eta
    showers according to the design.
 3. Order the pool by true energy (descending; ties by MC index) and cluster
    it:
