@@ -1,6 +1,6 @@
 # PI review 2: all four decay chains on the new calorimeter engine
 
-2026-12-23. Status: **for review**. Nothing published changes.
+2026-12-23. Status: **accepted by the PI**. Nothing published changes.
 
 ## Question
 
@@ -53,7 +53,7 @@ Same first 1,000 generated events in every column, full reconstruction, photons 
 ## New possibilities
 
 - **Photon threshold for μμγ:** 659 signal events with a photon above 0.2 GeV, 584 above 2 GeV (+13%, emulated reference). No Z→bb̄ candidate passes in 1,000 events, so the background at low threshold is still unknown.
-- **Flavour tagging on the emulated event:** works after a fix found in this validation (rebuilt photons pointed to the first track of the event). Other jet, B score > 0.5, K*γ: 93.6% in Delphes, 93.1% emulated. Tagging reads the original event by default.
+- **Flavour tagging on the emulated event:** works after a fix found in this validation (rebuilt photons pointed to the first track of the event). Other jet, B score > 0.5, K*γ: 93.6% in Delphes, 93.1% emulated. It is now the default (decision 2).
 
 ## Limits
 
@@ -62,11 +62,12 @@ Same first 1,000 generated events in every column, full reconstruction, photons 
 - BDT scores and vetoes were not compared, and no BDT was retrained.
 - Tracker, vertex and PID are those of the reference detector in every design.
 
-## For the PI to decide
+## PI decisions (2026-12-23)
 
-1. Accept the new engine for all chains?
-2. Flavour tagging input: keep the original event, or switch to the emulated one, now that it works? Proposal: switch, because the photon response of the design then enters everywhere.
-3. Next step. Proposal: α_γ toys with f(Λb) = 0.084, and the φγ candidate builder.
+1. **The whole-event engine with design table v4 is accepted for all chains.** The per-candidate engine is only for reproducing published numbers.
+2. **Flavour tagging reads the emulated event** when a design is emulated (now the default). BDTs trained before this date used the original tags: recheck them before applying them to emulated samples.
+3. **Bs→φγ: the direction-constrained decay time is the reference**; the vertex-only time is kept for comparison with CEPC and LHCb. Full simulation still has to confirm it.
+4. Next: α_γ toys with f(Λb) = 0.084 (`docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md`), then the φγ chain (`docs/BS2PHIGAMMA_CHAIN_2026-12-23.md`).
 
 ## Reproduce
 

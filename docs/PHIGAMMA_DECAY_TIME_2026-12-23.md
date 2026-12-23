@@ -73,7 +73,7 @@ Scaling the CEPC statistical error on S (0.010) by the amplitude kept and to 6×
 3. Exclusive backgrounds: K*γ with a misidentified pion, φπ0, B0→φγ.
 4. Same study for B0→K*0(K_Sπ0)γ, where the same constraint is needed because the K_S flies.
 
-**For the PI to decide:** should the direction-constrained decay time become the reference method, with the vertex-only one kept for comparison with CEPC and LHCb?
+**PI decision (2026-12-23):** the direction-constrained decay time is the reference method; the vertex-only one is kept for comparison with CEPC and LHCb.
 
 ## Reproduce
 

@@ -9,29 +9,35 @@
    "updated": "2026-12-23",
    "bullets": [
     "σ(α_γ) = 0.0042, statistical, 6e12 Z, reference detector, f(Λb) = 0.10, generated at α_γ = 0.82 (64 toys, pull width 1.06 ± 0.09); 0.0040–0.0044 for α_γ between 0 and 1; 0.0044 with a floating Λη feed-down",
-    "With f(Λb) = 0.084: about 0.0047, scaled with S/√(S+B) (490.6 → 438.6). New toys are needed; the original toy outputs were lost",
+    "With f(Λb) = 0.084: 0.0047 without the Λη background and 0.0049 with Λη left free in the fit (128 toys each). The same toys at 0.10 reproduce 0.0042 and 0.0044. Ignoring Λη shifts α_γ by −0.049",
     "Comparison: LHCb today 0.82 +0.17 −0.26 (stat.), projection 0.038 with 300 fb⁻¹. |C7′/C7| of about 0.05 shifts α_γ by one σ",
     "Not included: the α_Λ uncertainty (about 0.004 on α_γ, as large as the statistical error), cos θp resolution, Λb polarisation, model systematics. Only 15 + 3 + 1 simulated Z→bb/cc/ss events survive the selection"
    ],
    "sources": [
     "docs/agents/V5_NOMINAL_CHAIN.md",
     "docs/data/lbgamma_v5_flb0084_yields_20261223.json",
+    "docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md",
+    "docs/data/lb_alpha_gamma_toys_flb0084_20261223.json",
     "docs/NEW_PHYSICS_REVIEW_2026-12-23.md"
    ]
   },
   {
    "id": "phigamma_time",
    "area": "Reach",
-   "title": "Bs→φγ: decay-time resolution for the C7/C7′ photon-polarisation measurement",
+   "title": "Bs→φγ: selection and decay-time resolution for the C7/C7′ photon-polarisation measurement",
    "status": "run",
    "updated": "2026-12-23",
    "bullets": [
     "Vertex-only σ_t is 83 fs for the reference and alike in all designs: the close K+K- pair limits it, not the calorimeter (CEPC 2512.23992: 76 fs)",
     "Constraining the B to fly from the primary vertex along the measured momentum gives 29 fs (reference), 18 fs (best) to 46 fs (CLD); the oscillation amplitude kept rises from 37% to 80% for the reference",
-    "Pilot: 1,000 decays, truth-matched, reference tracker in every design; no background, selection or tagging yet"
+    "Selection chain on 1,000 decays: 83–84% efficiency in every design, B mass width 83 MeV (reference), 17 (best) to 99 (CLD); the decay-time resolution holds. No flight cut: a significance cut at 3 removes more than half of the decays below 0.5 ps",
+    "Before any BDT: 14 of 1,000 Z→bb events have a candidate in the B peak (reference); B0→K*0γ taken as φγ is about 3% of the signal and disappears with a ±10 MeV φ window (small samples)",
+    "Reference tracker in every design; no BDT or tagging yet; needs a full-simulation check of the two close kaon tracks"
    ],
    "sources": [
     "docs/PHIGAMMA_DECAY_TIME_2026-12-23.md",
+    "docs/BS2PHIGAMMA_CHAIN_2026-12-23.md",
+    "docs/data/bs2phigamma_chain_20261223.json",
     "docs/data/phigamma_decay_time_20261223.json",
     "studies/phigamma/decay_time_resolution.py",
     "docs/NEW_PHYSICS_REVIEW_2026-12-23.md"

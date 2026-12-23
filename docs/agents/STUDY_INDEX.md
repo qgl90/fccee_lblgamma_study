@@ -28,12 +28,15 @@ term and the design-aware veto remain open.
 ## Whole-event calorimeter emulation and common chain (2026-12-23)
 
 - Review of every mode from simulation to sensitivity: `docs/PROJECT_REVIEW_2026-12-23.md`.
-- PI review 2, all four chains on the whole-event engine against the old one: `docs/WHOLE_EVENT_CHAINS_2026-12-23.md`.
+- PI review 2 (accepted; tagging reads the emulated event), all four chains on the whole-event engine against the old one: `docs/WHOLE_EVENT_CHAINS_2026-12-23.md`.
 - New-physics reach and literature inputs per mode, Bs→φγ first: `docs/NEW_PHYSICS_REVIEW_2026-12-23.md`.
 - Bs→φγ decay-time resolution, 1k pilot: `docs/PHIGAMMA_DECAY_TIME_2026-12-23.md`, `studies/phigamma/`.
+- Bs→φγ Stage 1 chain (candidates, truth, decay times, six emulated designs): `docs/BS2PHIGAMMA_CHAIN_2026-12-23.md`,
+  `config/bs2phigamma_reco_v6.json`, `analysis/studies/bs2phigamma_reco.py`, `docs/data/bs2phigamma_chain_20261223.json`.
 - Standard detector table: `config/calo_designs_v4.json`. All four chains run on it with `config/*_reco_v6.json` and
   `config/b2gammagamma_reco_v6_calo.json` (`analysis/emulation/README.md`).
 - f(Λb) = 0.084 yields: `config/studies/lbgamma_v5_flb0084.yaml`, `docs/data/lbgamma_v5_flb0084_yields_20261223.json`.
+- α_γ toys with f(Λb) = 0.084: `docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md`, `docs/data/lb_alpha_gamma_toys_flb0084_20261223.json`.
 - γγ with the corrected Z→bb̄ weight: `docs/data/gg_sm_reach_20261223.json`,
   `docs/data/gg_pi0pi0_requirement_slicefix_20261223.json` (replaces `gg_pi0pi0_requirement_20261223.json`).
 - Package: `analysis/emulation/README.md`. Table v4 against v3, and the PI decision for v4: `docs/CALO_V4_REVIEW.md`.
