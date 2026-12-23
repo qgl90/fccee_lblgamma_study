@@ -1,0 +1,5431 @@
+{
+  "scope": "Conditional shape comparison only, not a sensitivity at a validated selection. Separate forced Stage-1 Bd/Bs shapes, ranked without truth, labelled afterwards. No calorimeter-specific selected backgrounds or BDT efficiencies. One physical Bd rate, with only its exclusive-route response predicted for all variants. No overlaid generator-inclusive route or separate inclusive rate.",
+  "normalization": {
+    "n_z": 1000000000000,
+    "n_zbb": 151200000000.0,
+    "test_labels": 10989335,
+    "split_fraction_proxy": 0.2499895129991494,
+    "archive_counts": {
+      "photon_first": 242,
+      "Kstar_first": 184,
+      "other": 166,
+      "phi_like": 17
+    },
+    "full_visible_bd_by_route": {
+      "Kstar_first": 1042,
+      "photon_first": 1416
+    },
+    "bd_selected_efficiency_proxy": 0.7063636036714489,
+    "bs_over_bd_efficiency_assumption": 1.0,
+    "mc_selected_exclusive_fraction": 0.431924882629108,
+    "mc_generated_exclusive_fraction": 0.4239218877135883,
+    "bd_generated_charged": 3330500.3020800003,
+    "bs_generated_charged_proxy": 30807.12779424,
+    "bs_over_bd_fiducial_ratio": {
+      "value": 0.037,
+      "stat": [
+        0.012,
+        0.012
+      ],
+      "syst": [
+        0.004,
+        0.004
+      ],
+      "m_kpi_mev": [
+        796,
+        996
+      ],
+      "source": "lhcb_kpig"
+    },
+    "bs_generated_ratio": 0.00925,
+    "bd_selected_once": 2352544.1954060784,
+    "bs_selected_proxy": 21761.03380750622,
+    "bd_exclusive_response_share": 1016122.3754805597,
+    "bd_inclusive_response_share": 1336421.8199255187,
+    "archive_zbb_event_weight": 13758.794321949417,
+    "continuum_proxy": 2283959.857443603,
+    "phi_like_proxy": 233899.5034731401,
+    "bs_selected_proxy_rate_uncertainty_only": 7439.397953691435
+  },
+  "yields_bd_bs_continuum_phi_like": [
+    2352544.1954060784,
+    21761.03380750622,
+    2283959.857443603,
+    233899.5034731401
+  ],
+  "edges_gev": [
+    5.0,
+    5.02,
+    5.04,
+    5.06,
+    5.08,
+    5.1,
+    5.12,
+    5.14,
+    5.16,
+    5.18,
+    5.2,
+    5.22,
+    5.24,
+    5.26,
+    5.279999999999999,
+    5.3,
+    5.319999999999999,
+    5.34,
+    5.359999999999999,
+    5.38,
+    5.3999999999999995,
+    5.42,
+    5.4399999999999995,
+    5.46,
+    5.4799999999999995,
+    5.5,
+    5.52,
+    5.539999999999999,
+    5.56,
+    5.58,
+    5.6
+  ],
+  "coarse_edges_gev": [
+    5.0,
+    5.04,
+    5.08,
+    5.12,
+    5.16,
+    5.2,
+    5.24,
+    5.279999999999999,
+    5.319999999999999,
+    5.359999999999999,
+    5.3999999999999995,
+    5.4399999999999995,
+    5.4799999999999995,
+    5.52,
+    5.56,
+    5.6
+  ],
+  "stage1_directory": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/sig_v5_calo_v3_kst/stage1",
+  "stage1_samples": {
+    "bd2kstgamma": {
+      "input_events": 100000,
+      "candidate_events": 75964,
+      "files": [
+        {
+          "file": "chunk_0.root",
+          "uuid": "623def72-f1cd-11f1-bc46-30d2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 762
+        },
+        {
+          "file": "chunk_1.root",
+          "uuid": "58c88970-f1cd-11f1-97af-e4cfb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 770
+        },
+        {
+          "file": "chunk_10.root",
+          "uuid": "6efee086-f1cd-11f1-b674-89c08e80beef",
+          "events_processed": 1000,
+          "candidate_events": 771
+        },
+        {
+          "file": "chunk_11.root",
+          "uuid": "6fb149a6-f1cd-11f1-a6a1-19c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 766
+        },
+        {
+          "file": "chunk_12.root",
+          "uuid": "67501ecc-f1cd-11f1-9e9c-4bd6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 758
+        },
+        {
+          "file": "chunk_13.root",
+          "uuid": "76e1a3ce-f1cd-11f1-b0ce-3af88e80beef",
+          "events_processed": 1000,
+          "candidate_events": 764
+        },
+        {
+          "file": "chunk_14.root",
+          "uuid": "57a21b7e-f1cd-11f1-9e9c-2ecbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 759
+        },
+        {
+          "file": "chunk_15.root",
+          "uuid": "67511192-f1cd-11f1-a741-22d1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 764
+        },
+        {
+          "file": "chunk_16.root",
+          "uuid": "602e02a8-f1cd-11f1-8cfa-aacab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 777
+        },
+        {
+          "file": "chunk_17.root",
+          "uuid": "78f86a12-f1cd-11f1-b364-a3ccb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 758
+        },
+        {
+          "file": "chunk_18.root",
+          "uuid": "6ff88d2a-f1cd-11f1-b364-e0d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 742
+        },
+        {
+          "file": "chunk_19.root",
+          "uuid": "77edec0a-f1cd-11f1-999b-6ec3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 743
+        },
+        {
+          "file": "chunk_2.root",
+          "uuid": "5f5e08aa-f1cd-11f1-97af-95d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 769
+        },
+        {
+          "file": "chunk_20.root",
+          "uuid": "73c49016-f1cd-11f1-9046-b6d0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 755
+        },
+        {
+          "file": "chunk_21.root",
+          "uuid": "6dae1bac-f1cd-11f1-9e75-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 764
+        },
+        {
+          "file": "chunk_22.root",
+          "uuid": "70124a30-f1cd-11f1-8059-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 774
+        },
+        {
+          "file": "chunk_23.root",
+          "uuid": "695e6f98-f1cd-11f1-9c57-4ccfb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 757
+        },
+        {
+          "file": "chunk_24.root",
+          "uuid": "6f9cd67e-f1cd-11f1-8059-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 777
+        },
+        {
+          "file": "chunk_25.root",
+          "uuid": "7d6406b0-f1cd-11f1-ab3b-18d6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 763
+        },
+        {
+          "file": "chunk_26.root",
+          "uuid": "9227ca14-f1cd-11f1-9c6f-dfcdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 778
+        },
+        {
+          "file": "chunk_27.root",
+          "uuid": "bbee53a4-f1cd-11f1-b1fc-d1d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 761
+        },
+        {
+          "file": "chunk_28.root",
+          "uuid": "8ffbd0d2-f1cd-11f1-8176-bbcdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 749
+        },
+        {
+          "file": "chunk_29.root",
+          "uuid": "8eba78b8-f1cd-11f1-9411-c1cdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 771
+        },
+        {
+          "file": "chunk_3.root",
+          "uuid": "5e09207a-f1cd-11f1-b32b-25d6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 744
+        },
+        {
+          "file": "chunk_30.root",
+          "uuid": "908cf2c4-f1cd-11f1-a609-98ceb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 759
+        },
+        {
+          "file": "chunk_31.root",
+          "uuid": "89443018-f1cd-11f1-8bac-c1d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 775
+        },
+        {
+          "file": "chunk_32.root",
+          "uuid": "8d3e479e-f1cd-11f1-8245-8dd5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 765
+        },
+        {
+          "file": "chunk_33.root",
+          "uuid": "90e5cc3c-f1cd-11f1-9570-a3ccb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 765
+        },
+        {
+          "file": "chunk_34.root",
+          "uuid": "7de9ae1e-f1cd-11f1-b1fc-a5cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 772
+        },
+        {
+          "file": "chunk_35.root",
+          "uuid": "aa258d2c-f1cd-11f1-91b6-dad1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 751
+        },
+        {
+          "file": "chunk_36.root",
+          "uuid": "9bb06302-f1cd-11f1-a2fe-e8d3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 765
+        },
+        {
+          "file": "chunk_37.root",
+          "uuid": "84c65584-f1cd-11f1-9a59-2ecbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 752
+        },
+        {
+          "file": "chunk_38.root",
+          "uuid": "a4d55d98-f1cd-11f1-a6ce-c7d1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 748
+        },
+        {
+          "file": "chunk_39.root",
+          "uuid": "ac558728-f1cd-11f1-84b8-09c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 754
+        },
+        {
+          "file": "chunk_4.root",
+          "uuid": "4c28e2b4-f1cd-11f1-bc46-a5cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 763
+        },
+        {
+          "file": "chunk_40.root",
+          "uuid": "afa9e7c0-f1cd-11f1-8423-29c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 770
+        },
+        {
+          "file": "chunk_41.root",
+          "uuid": "b0893efc-f1cd-11f1-b3ed-2fc3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 752
+        },
+        {
+          "file": "chunk_42.root",
+          "uuid": "b3c0b492-f1cd-11f1-a43d-61c0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 756
+        },
+        {
+          "file": "chunk_43.root",
+          "uuid": "b860e86e-f1cd-11f1-9241-6ac2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 767
+        },
+        {
+          "file": "chunk_44.root",
+          "uuid": "a571944c-f1cd-11f1-826a-aacab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 744
+        },
+        {
+          "file": "chunk_45.root",
+          "uuid": "a2f20670-f1cd-11f1-bb30-4ccfb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 748
+        },
+        {
+          "file": "chunk_46.root",
+          "uuid": "e18d37a6-f1cd-11f1-b52b-e1d2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 760
+        },
+        {
+          "file": "chunk_47.root",
+          "uuid": "b14b231e-f1cd-11f1-999c-e4cfb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 742
+        },
+        {
+          "file": "chunk_48.root",
+          "uuid": "a8cd9a46-f1cd-11f1-a1af-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 741
+        },
+        {
+          "file": "chunk_49.root",
+          "uuid": "ae596198-f1cd-11f1-b89b-a5cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 767
+        },
+        {
+          "file": "chunk_5.root",
+          "uuid": "634fe87a-f1cd-11f1-bd2c-1dd4b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 765
+        },
+        {
+          "file": "chunk_50.root",
+          "uuid": "bd58655e-f1cd-11f1-8446-32d7b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 758
+        },
+        {
+          "file": "chunk_51.root",
+          "uuid": "c0fa5a78-f1cd-11f1-bbef-22d1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 780
+        },
+        {
+          "file": "chunk_52.root",
+          "uuid": "b56adff2-f1cd-11f1-aa8c-2ecbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 743
+        },
+        {
+          "file": "chunk_53.root",
+          "uuid": "c81873d0-f1cd-11f1-9306-b6d0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 771
+        },
+        {
+          "file": "chunk_54.root",
+          "uuid": "cd04d0b4-f1cd-11f1-ae3f-95d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 744
+        },
+        {
+          "file": "chunk_55.root",
+          "uuid": "c42c749c-f1cd-11f1-9d84-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 762
+        },
+        {
+          "file": "chunk_56.root",
+          "uuid": "d3c1556c-f1cd-11f1-8c04-1dd4b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 783
+        },
+        {
+          "file": "chunk_57.root",
+          "uuid": "cebc85be-f1cd-11f1-b26e-4bd6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 764
+        },
+        {
+          "file": "chunk_58.root",
+          "uuid": "c43cf15a-f1cd-11f1-b26e-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 752
+        },
+        {
+          "file": "chunk_59.root",
+          "uuid": "dc6b6f18-f1cd-11f1-aa35-30d2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 754
+        },
+        {
+          "file": "chunk_6.root",
+          "uuid": "6497df9e-f1cd-11f1-8f8d-b0c0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 763
+        },
+        {
+          "file": "chunk_60.root",
+          "uuid": "cf326f90-f1cd-11f1-b546-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 761
+        },
+        {
+          "file": "chunk_61.root",
+          "uuid": "d8b8b862-f1cd-11f1-886d-e0d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 757
+        },
+        {
+          "file": "chunk_62.root",
+          "uuid": "dc3fd57e-f1cd-11f1-81db-18d6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 743
+        },
+        {
+          "file": "chunk_63.root",
+          "uuid": "ef0a918a-f1cd-11f1-94c7-89c08e80beef",
+          "events_processed": 1000,
+          "candidate_events": 746
+        },
+        {
+          "file": "chunk_64.root",
+          "uuid": "ea01a3d6-f1cd-11f1-bcb4-b0c0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 764
+        },
+        {
+          "file": "chunk_65.root",
+          "uuid": "eafd3084-f1cd-11f1-b367-19c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 758
+        },
+        {
+          "file": "chunk_66.root",
+          "uuid": "ddd12d3e-f1cd-11f1-bd77-4ccfb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 761
+        },
+        {
+          "file": "chunk_67.root",
+          "uuid": "fffbc298-f1cd-11f1-ba4f-a3ccb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 749
+        },
+        {
+          "file": "chunk_68.root",
+          "uuid": "dfc6c158-f1cd-11f1-9c19-a5cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 769
+        },
+        {
+          "file": "chunk_69.root",
+          "uuid": "e37e1ab2-f1cd-11f1-b72b-aacab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 759
+        },
+        {
+          "file": "chunk_7.root",
+          "uuid": "721ebd86-f1cd-11f1-a4ee-54c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 770
+        },
+        {
+          "file": "chunk_70.root",
+          "uuid": "e6639054-f1cd-11f1-af71-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 754
+        },
+        {
+          "file": "chunk_71.root",
+          "uuid": "e64052e2-f1cd-11f1-8e24-2ecbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 752
+        },
+        {
+          "file": "chunk_72.root",
+          "uuid": "f9180cac-f1cd-11f1-8f55-c1d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 746
+        },
+        {
+          "file": "chunk_73.root",
+          "uuid": "087912ea-f1ce-11f1-ad73-6ec3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 743
+        },
+        {
+          "file": "chunk_74.root",
+          "uuid": "05e5a32c-f1ce-11f1-b9fe-8dd5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 782
+        },
+        {
+          "file": "chunk_75.root",
+          "uuid": "1517ab74-f1ce-11f1-a969-c1cdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 766
+        },
+        {
+          "file": "chunk_76.root",
+          "uuid": "12721d14-f1ce-11f1-baab-98ceb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 756
+        },
+        {
+          "file": "chunk_77.root",
+          "uuid": "0dd21ad4-f1ce-11f1-bc8e-e8d3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 761
+        },
+        {
+          "file": "chunk_78.root",
+          "uuid": "1a3b4700-f1ce-11f1-ab67-dfcdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 751
+        },
+        {
+          "file": "chunk_79.root",
+          "uuid": "150e8706-f1ce-11f1-ab67-19c3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 757
+        },
+        {
+          "file": "chunk_8.root",
+          "uuid": "5ee15dd2-f1cd-11f1-a4ee-32d7b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 768
+        },
+        {
+          "file": "chunk_80.root",
+          "uuid": "11a99948-f1ce-11f1-be14-bbcdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 783
+        },
+        {
+          "file": "chunk_81.root",
+          "uuid": "2df2af5e-f1ce-11f1-b02c-b4f88e80beef",
+          "events_processed": 1000,
+          "candidate_events": 760
+        },
+        {
+          "file": "chunk_82.root",
+          "uuid": "2555ecee-f1ce-11f1-9d91-b9c3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 764
+        },
+        {
+          "file": "chunk_83.root",
+          "uuid": "1cfd8926-f1ce-11f1-b02c-a3ccb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 751
+        },
+        {
+          "file": "chunk_84.root",
+          "uuid": "28e96bec-f1ce-11f1-9d91-46c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 755
+        },
+        {
+          "file": "chunk_85.root",
+          "uuid": "2149a58c-f1ce-11f1-9d91-82c4b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 758
+        },
+        {
+          "file": "chunk_86.root",
+          "uuid": "089085c4-f1ce-11f1-9d91-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 751
+        },
+        {
+          "file": "chunk_87.root",
+          "uuid": "08554680-f1ce-11f1-9d91-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 762
+        },
+        {
+          "file": "chunk_88.root",
+          "uuid": "2c0695f2-f1ce-11f1-8f1b-c7d1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 755
+        },
+        {
+          "file": "chunk_89.root",
+          "uuid": "1c215262-f1ce-11f1-b4f8-22d1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 759
+        },
+        {
+          "file": "chunk_9.root",
+          "uuid": "73cc1264-f1cd-11f1-9b94-19c3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 784
+        },
+        {
+          "file": "chunk_90.root",
+          "uuid": "199e37d0-f1ce-11f1-bf1a-b6d0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 746
+        },
+        {
+          "file": "chunk_91.root",
+          "uuid": "14fea732-f1ce-11f1-87b0-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 762
+        },
+        {
+          "file": "chunk_92.root",
+          "uuid": "10a29fcc-f1ce-11f1-a473-a5cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 746
+        },
+        {
+          "file": "chunk_93.root",
+          "uuid": "1e0337c6-f1ce-11f1-b6ea-32d7b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 779
+        },
+        {
+          "file": "chunk_94.root",
+          "uuid": "1696d4fc-f1ce-11f1-b9c0-4ccfb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 744
+        },
+        {
+          "file": "chunk_95.root",
+          "uuid": "34b6c5a0-f1ce-11f1-970c-dad1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 768
+        },
+        {
+          "file": "chunk_96.root",
+          "uuid": "18fb9764-f1ce-11f1-95eb-2ecbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 763
+        },
+        {
+          "file": "chunk_97.root",
+          "uuid": "1c40d84e-f1ce-11f1-ba42-aacab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 757
+        },
+        {
+          "file": "chunk_98.root",
+          "uuid": "369da604-f1ce-11f1-b539-2fc3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 735
+        },
+        {
+          "file": "chunk_99.root",
+          "uuid": "2cec9d18-f1ce-11f1-b539-4bd6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 758
+        }
+      ],
+      "counts": {
+        "nominal": [
+          214,
+          316,
+          427,
+          625,
+          791,
+          1051,
+          1550,
+          1933,
+          2562,
+          3329,
+          4242,
+          5264,
+          6519,
+          7137,
+          7005,
+          6276,
+          5107,
+          4060,
+          3050,
+          2279,
+          1776,
+          1371,
+          996,
+          715,
+          548,
+          313,
+          226,
+          185,
+          112,
+          69
+        ],
+        "idea_delphes": [
+          190,
+          303,
+          415,
+          522,
+          785,
+          1107,
+          1526,
+          1907,
+          2499,
+          3216,
+          4055,
+          5336,
+          6283,
+          7150,
+          7212,
+          6288,
+          5170,
+          4009,
+          3132,
+          2482,
+          1900,
+          1392,
+          934,
+          707,
+          568,
+          368,
+          246,
+          164,
+          97,
+          67
+        ],
+        "idea_crystal": [
+          27,
+          25,
+          38,
+          38,
+          52,
+          61,
+          74,
+          145,
+          218,
+          507,
+          1252,
+          3644,
+          10529,
+          19616,
+          19238,
+          9764,
+          3369,
+          1050,
+          382,
+          136,
+          73,
+          35,
+          24,
+          14,
+          8,
+          10,
+          14,
+          9,
+          5,
+          7
+        ],
+        "cld": [
+          381,
+          448,
+          609,
+          716,
+          1083,
+          1289,
+          1687,
+          2283,
+          2702,
+          3469,
+          4165,
+          4669,
+          5264,
+          5678,
+          5414,
+          5135,
+          4713,
+          4094,
+          3385,
+          2869,
+          2135,
+          1653,
+          1213,
+          953,
+          689,
+          511,
+          389,
+          323,
+          267,
+          210
+        ],
+        "cld_ang0p8": [
+          353,
+          445,
+          557,
+          753,
+          999,
+          1349,
+          1663,
+          2198,
+          2764,
+          3433,
+          4207,
+          4962,
+          5288,
+          5487,
+          5606,
+          5318,
+          4734,
+          4206,
+          3444,
+          2716,
+          2084,
+          1668,
+          1208,
+          810,
+          690,
+          505,
+          374,
+          286,
+          208,
+          186
+        ],
+        "cld_ang4": [
+          407,
+          482,
+          611,
+          746,
+          1051,
+          1362,
+          1722,
+          2233,
+          2783,
+          3411,
+          4065,
+          4654,
+          5166,
+          5304,
+          5333,
+          5216,
+          4759,
+          4230,
+          3405,
+          2797,
+          2209,
+          1757,
+          1325,
+          918,
+          706,
+          549,
+          428,
+          312,
+          244,
+          216
+        ],
+        "allegro": [
+          60,
+          78,
+          117,
+          151,
+          205,
+          345,
+          577,
+          983,
+          1455,
+          2420,
+          4096,
+          6130,
+          8519,
+          10086,
+          10339,
+          8757,
+          6268,
+          3945,
+          2336,
+          1400,
+          731,
+          473,
+          294,
+          176,
+          124,
+          63,
+          54,
+          29,
+          24,
+          15
+        ],
+        "allegro_ang0p8": [
+          61,
+          70,
+          111,
+          166,
+          230,
+          380,
+          523,
+          897,
+          1498,
+          2554,
+          4133,
+          6314,
+          8745,
+          10411,
+          10205,
+          8497,
+          5953,
+          3817,
+          2300,
+          1321,
+          777,
+          504,
+          311,
+          196,
+          106,
+          70,
+          42,
+          27,
+          26,
+          17
+        ],
+        "allegro_ang4": [
+          48,
+          77,
+          124,
+          150,
+          243,
+          403,
+          619,
+          914,
+          1577,
+          2644,
+          4158,
+          6132,
+          8411,
+          9971,
+          9935,
+          8394,
+          6337,
+          4046,
+          2405,
+          1417,
+          853,
+          514,
+          337,
+          201,
+          134,
+          92,
+          51,
+          41,
+          22,
+          12
+        ],
+        "grainita": [
+          33,
+          34,
+          37,
+          38,
+          50,
+          70,
+          111,
+          231,
+          580,
+          1533,
+          3654,
+          6753,
+          10052,
+          12702,
+          12832,
+          9995,
+          6478,
+          3176,
+          1258,
+          454,
+          139,
+          62,
+          30,
+          13,
+          17,
+          10,
+          12,
+          4,
+          8,
+          5
+        ],
+        "best": [
+          24,
+          30,
+          34,
+          40,
+          43,
+          65,
+          72,
+          103,
+          139,
+          226,
+          394,
+          1553,
+          8637,
+          25250,
+          24425,
+          7427,
+          1297,
+          285,
+          108,
+          63,
+          52,
+          27,
+          20,
+          16,
+          7,
+          10,
+          13,
+          9,
+          4,
+          7
+        ]
+      },
+      "winners_in_window": {
+        "nominal": 73394,
+        "idea_delphes": 73379,
+        "idea_crystal": 73696,
+        "cld": 71772,
+        "cld_ang0p8": 71846,
+        "cld_ang4": 71745,
+        "allegro": 73607,
+        "allegro_ang0p8": 73586,
+        "allegro_ang4": 73586,
+        "grainita": 73708,
+        "best": 73725
+      },
+      "matched_winners": {
+        "nominal": 70048,
+        "idea_delphes": 70030,
+        "idea_crystal": 70364,
+        "cld": 68396,
+        "cld_ang0p8": 68501,
+        "cld_ang4": 68401,
+        "allegro": 70250,
+        "allegro_ang0p8": 70262,
+        "allegro_ang4": 70262,
+        "grainita": 70371,
+        "best": 70380
+      },
+      "wrong_assignment_winners": {
+        "nominal": 7399,
+        "idea_delphes": 7399,
+        "idea_crystal": 7444,
+        "cld": 7207,
+        "cld_ang0p8": 7252,
+        "cld_ang4": 7232,
+        "allegro": 7429,
+        "allegro_ang0p8": 7427,
+        "allegro_ang4": 7426,
+        "grainita": 7440,
+        "best": 7451
+      }
+    },
+    "bs2kstgamma": {
+      "input_events": 84000,
+      "candidate_events": 63543,
+      "files": [
+        {
+          "file": "chunk_0.root",
+          "uuid": "31d40708-f1ce-11f1-8b26-95d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 749
+        },
+        {
+          "file": "chunk_1.root",
+          "uuid": "2d135a0c-f1ce-11f1-8bdf-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 762
+        },
+        {
+          "file": "chunk_10.root",
+          "uuid": "66172658-f1ce-11f1-a6fa-09c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 762
+        },
+        {
+          "file": "chunk_11.root",
+          "uuid": "64d4a93c-f1ce-11f1-a6fa-61c0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 760
+        },
+        {
+          "file": "chunk_12.root",
+          "uuid": "4fcb7066-f1ce-11f1-af54-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 757
+        },
+        {
+          "file": "chunk_13.root",
+          "uuid": "632c92d4-f1ce-11f1-a8d2-e1d2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 763
+        },
+        {
+          "file": "chunk_14.root",
+          "uuid": "4d211852-f1ce-11f1-b15e-2ecbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 769
+        },
+        {
+          "file": "chunk_15.root",
+          "uuid": "4b7886fc-f1ce-11f1-b15e-4ccfb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 745
+        },
+        {
+          "file": "chunk_16.root",
+          "uuid": "5e1ceadc-f1ce-11f1-b4c0-c1d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 748
+        },
+        {
+          "file": "chunk_17.root",
+          "uuid": "678e3e72-f1ce-11f1-ab0d-89c08e80beef",
+          "events_processed": 1000,
+          "candidate_events": 751
+        },
+        {
+          "file": "chunk_18.root",
+          "uuid": "5279f346-f1ce-11f1-ab0d-aacab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 786
+        },
+        {
+          "file": "chunk_19.root",
+          "uuid": "55a42a14-f1ce-11f1-868c-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 758
+        },
+        {
+          "file": "chunk_2.root",
+          "uuid": "3a878438-f1ce-11f1-8675-18d6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 743
+        },
+        {
+          "file": "chunk_20.root",
+          "uuid": "68a546a2-f1ce-11f1-ae9f-19c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 774
+        },
+        {
+          "file": "chunk_21.root",
+          "uuid": "6ccd5468-f1ce-11f1-801f-b0c0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 740
+        },
+        {
+          "file": "chunk_22.root",
+          "uuid": "7f0a11de-f1ce-11f1-8b4d-6ac2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 726
+        },
+        {
+          "file": "chunk_23.root",
+          "uuid": "6a3c9858-f1ce-11f1-ba8f-b6d0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 748
+        },
+        {
+          "file": "chunk_24.root",
+          "uuid": "6faf3d86-f1ce-11f1-8e6e-8dd5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 755
+        },
+        {
+          "file": "chunk_25.root",
+          "uuid": "6e7bc826-f1ce-11f1-b3d7-22d1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 774
+        },
+        {
+          "file": "chunk_26.root",
+          "uuid": "68bf1c8a-f1ce-11f1-b75d-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 742
+        },
+        {
+          "file": "chunk_27.root",
+          "uuid": "7933b5f8-f1ce-11f1-ae77-6ec3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 747
+        },
+        {
+          "file": "chunk_28.root",
+          "uuid": "84985ae8-f1ce-11f1-82de-a3ccb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 757
+        },
+        {
+          "file": "chunk_29.root",
+          "uuid": "87a97c44-f1ce-11f1-a0b6-98ceb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 760
+        },
+        {
+          "file": "chunk_3.root",
+          "uuid": "3ff9631e-f1ce-11f1-9920-e0d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 768
+        },
+        {
+          "file": "chunk_30.root",
+          "uuid": "6da3fe32-f1ce-11f1-96b1-a5cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 746
+        },
+        {
+          "file": "chunk_31.root",
+          "uuid": "83a6bbc0-f1ce-11f1-855f-e8d3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 757
+        },
+        {
+          "file": "chunk_32.root",
+          "uuid": "7e93fa8a-f1ce-11f1-855f-32d7b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 765
+        },
+        {
+          "file": "chunk_33.root",
+          "uuid": "797d5cb2-f1ce-11f1-8a61-4ccfb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 776
+        },
+        {
+          "file": "chunk_34.root",
+          "uuid": "933e3dc4-f1ce-11f1-8bf5-bbcdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 769
+        },
+        {
+          "file": "chunk_35.root",
+          "uuid": "943fe290-f1ce-11f1-96ba-a3ccb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 755
+        },
+        {
+          "file": "chunk_36.root",
+          "uuid": "8d2e3376-f1ce-11f1-9e8a-4bd6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 762
+        },
+        {
+          "file": "chunk_37.root",
+          "uuid": "8097fbe2-f1ce-11f1-84b3-2ecbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 765
+        },
+        {
+          "file": "chunk_38.root",
+          "uuid": "9ed3afa2-f1ce-11f1-bcc4-dfcdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 748
+        },
+        {
+          "file": "chunk_39.root",
+          "uuid": "91c322ac-f1ce-11f1-97fa-95d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 748
+        },
+        {
+          "file": "chunk_4.root",
+          "uuid": "4dea055a-f1ce-11f1-b92b-e3cdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 778
+        },
+        {
+          "file": "chunk_40.root",
+          "uuid": "9cfd0d86-f1ce-11f1-9011-19c3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 763
+        },
+        {
+          "file": "chunk_41.root",
+          "uuid": "a31bc478-f1ce-11f1-9b3a-c1cdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 776
+        },
+        {
+          "file": "chunk_42.root",
+          "uuid": "88b3e43a-f1ce-11f1-b3b3-aacab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 754
+        },
+        {
+          "file": "chunk_43.root",
+          "uuid": "9727deea-f1ce-11f1-9399-18d6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 730
+        },
+        {
+          "file": "chunk_44.root",
+          "uuid": "911bf4dc-f1ce-11f1-815d-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 768
+        },
+        {
+          "file": "chunk_45.root",
+          "uuid": "979e23d4-f1ce-11f1-9057-a5cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 766
+        },
+        {
+          "file": "chunk_46.root",
+          "uuid": "b31821c8-f1ce-11f1-aead-dad1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 755
+        },
+        {
+          "file": "chunk_47.root",
+          "uuid": "b9629748-f1ce-11f1-82c1-c7d1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 753
+        },
+        {
+          "file": "chunk_48.root",
+          "uuid": "b2b55b2e-f1ce-11f1-b87b-e0d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 761
+        },
+        {
+          "file": "chunk_49.root",
+          "uuid": "bbcf3e6e-f1ce-11f1-b162-46c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 716
+        },
+        {
+          "file": "chunk_5.root",
+          "uuid": "499104a4-f1ce-11f1-a6ae-1dd4b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 710
+        },
+        {
+          "file": "chunk_50.root",
+          "uuid": "ba5e0498-f1ce-11f1-b162-2fc3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 754
+        },
+        {
+          "file": "chunk_51.root",
+          "uuid": "a80479da-f1ce-11f1-a947-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 770
+        },
+        {
+          "file": "chunk_52.root",
+          "uuid": "b934e4b0-f1ce-11f1-97e4-b4c0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 784
+        },
+        {
+          "file": "chunk_53.root",
+          "uuid": "a7e7aa4e-f1ce-11f1-a947-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 751
+        },
+        {
+          "file": "chunk_54.root",
+          "uuid": "a6af0320-f1ce-11f1-9fe6-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 736
+        },
+        {
+          "file": "chunk_55.root",
+          "uuid": "be9d6cba-f1ce-11f1-90db-1dd4b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 767
+        },
+        {
+          "file": "chunk_56.root",
+          "uuid": "a8673660-f1ce-11f1-986c-4ccfb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 754
+        },
+        {
+          "file": "chunk_57.root",
+          "uuid": "c1161a32-f1ce-11f1-a8bd-22d1b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 759
+        },
+        {
+          "file": "chunk_58.root",
+          "uuid": "c0e07468-f1ce-11f1-8cc8-c1d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 728
+        },
+        {
+          "file": "chunk_59.root",
+          "uuid": "b29e3b6a-f1ce-11f1-9579-2ecbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 769
+        },
+        {
+          "file": "chunk_6.root",
+          "uuid": "57804fac-f1ce-11f1-91ce-30d2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 752
+        },
+        {
+          "file": "chunk_60.root",
+          "uuid": "d3139a7a-f1ce-11f1-a8bd-82c4b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 774
+        },
+        {
+          "file": "chunk_61.root",
+          "uuid": "c619aee0-f1ce-11f1-a07c-b6d0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 766
+        },
+        {
+          "file": "chunk_62.root",
+          "uuid": "c98b5f10-f1ce-11f1-bc0b-30d2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 747
+        },
+        {
+          "file": "chunk_63.root",
+          "uuid": "ca73bd3c-f1ce-11f1-8f34-e3cdb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 756
+        },
+        {
+          "file": "chunk_64.root",
+          "uuid": "c20ed668-f1ce-11f1-ac77-aacab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 748
+        },
+        {
+          "file": "chunk_65.root",
+          "uuid": "d726a56c-f1ce-11f1-9ee9-89c08e80beef",
+          "events_processed": 1000,
+          "candidate_events": 781
+        },
+        {
+          "file": "chunk_66.root",
+          "uuid": "c999d0cc-f1ce-11f1-a00f-a5cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 764
+        },
+        {
+          "file": "chunk_67.root",
+          "uuid": "dc7d2b94-f1ce-11f1-8818-8dd5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 751
+        },
+        {
+          "file": "chunk_68.root",
+          "uuid": "dafd1824-f1ce-11f1-8818-19c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 765
+        },
+        {
+          "file": "chunk_69.root",
+          "uuid": "d3111b1a-f1ce-11f1-9a70-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 759
+        },
+        {
+          "file": "chunk_7.root",
+          "uuid": "424f624e-f1ce-11f1-91ce-a5cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 729
+        },
+        {
+          "file": "chunk_70.root",
+          "uuid": "efcb7b38-f1ce-11f1-8939-b4f88e80beef",
+          "events_processed": 1000,
+          "candidate_events": 756
+        },
+        {
+          "file": "chunk_71.root",
+          "uuid": "db49c61a-f1ce-11f1-8939-32d7b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 738
+        },
+        {
+          "file": "chunk_72.root",
+          "uuid": "fbd23c96-f1ce-11f1-b3e1-e1d2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 756
+        },
+        {
+          "file": "chunk_73.root",
+          "uuid": "e6f11662-f1ce-11f1-bacf-b0c0b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 784
+        },
+        {
+          "file": "chunk_74.root",
+          "uuid": "d310ddf8-f1ce-11f1-a7fd-4ccfb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 747
+        },
+        {
+          "file": "chunk_75.root",
+          "uuid": "eb1718c2-f1ce-11f1-8fd0-98ceb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 758
+        },
+        {
+          "file": "chunk_76.root",
+          "uuid": "f7b028c6-f1ce-11f1-a662-a3ccb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 756
+        },
+        {
+          "file": "chunk_77.root",
+          "uuid": "ee19dfe6-f1ce-11f1-8950-95d5b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 773
+        },
+        {
+          "file": "chunk_78.root",
+          "uuid": "eeab8c7a-f1ce-11f1-81d2-4bd6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 761
+        },
+        {
+          "file": "chunk_79.root",
+          "uuid": "e69c59ba-f1ce-11f1-81d2-a0cab9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 765
+        },
+        {
+          "file": "chunk_8.root",
+          "uuid": "6704e140-f1ce-11f1-a6fa-29c2b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 787
+        },
+        {
+          "file": "chunk_80.root",
+          "uuid": "e3045a00-f1ce-11f1-9ca9-2ecbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 749
+        },
+        {
+          "file": "chunk_81.root",
+          "uuid": "fd94433a-f1ce-11f1-8ed1-e8d3b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 752
+        },
+        {
+          "file": "chunk_82.root",
+          "uuid": "f11fa0f4-f1ce-11f1-8ed1-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 765
+        },
+        {
+          "file": "chunk_83.root",
+          "uuid": "f8f1e0c6-f1ce-11f1-993c-18d6b9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 732
+        },
+        {
+          "file": "chunk_9.root",
+          "uuid": "4fefea36-f1ce-11f1-9477-20cbb9bcbeef",
+          "events_processed": 1000,
+          "candidate_events": 735
+        }
+      ],
+      "counts": {
+        "nominal": [
+          33,
+          51,
+          87,
+          100,
+          136,
+          220,
+          318,
+          464,
+          607,
+          836,
+          1125,
+          1520,
+          1938,
+          2526,
+          3269,
+          4213,
+          5051,
+          5757,
+          5938,
+          5514,
+          4494,
+          3569,
+          2818,
+          2173,
+          1645,
+          1275,
+          910,
+          637,
+          470,
+          379
+        ],
+        "idea_delphes": [
+          26,
+          48,
+          69,
+          100,
+          155,
+          223,
+          290,
+          426,
+          600,
+          825,
+          1125,
+          1433,
+          1948,
+          2532,
+          3129,
+          4026,
+          4896,
+          5938,
+          5861,
+          5511,
+          4526,
+          3672,
+          2776,
+          2218,
+          1716,
+          1323,
+          970,
+          733,
+          506,
+          353
+        ],
+        "idea_crystal": [
+          11,
+          11,
+          14,
+          16,
+          15,
+          28,
+          20,
+          32,
+          40,
+          52,
+          69,
+          98,
+          148,
+          300,
+          818,
+          2065,
+          6352,
+          13900,
+          17195,
+          11051,
+          4329,
+          1343,
+          437,
+          176,
+          63,
+          30,
+          24,
+          25,
+          8,
+          6
+        ],
+        "cld": [
+          119,
+          141,
+          154,
+          233,
+          299,
+          336,
+          473,
+          593,
+          761,
+          1064,
+          1367,
+          1663,
+          2190,
+          2702,
+          3262,
+          3732,
+          4048,
+          4479,
+          4630,
+          4361,
+          4069,
+          3518,
+          3050,
+          2486,
+          1990,
+          1528,
+          1190,
+          851,
+          689,
+          549
+        ],
+        "cld_ang0p8": [
+          122,
+          122,
+          193,
+          200,
+          258,
+          347,
+          468,
+          580,
+          778,
+          965,
+          1294,
+          1746,
+          2202,
+          2672,
+          3235,
+          3817,
+          4268,
+          4418,
+          4586,
+          4584,
+          4044,
+          3601,
+          3001,
+          2516,
+          1967,
+          1408,
+          1164,
+          869,
+          654,
+          541
+        ],
+        "cld_ang4": [
+          107,
+          132,
+          189,
+          220,
+          285,
+          388,
+          453,
+          630,
+          795,
+          1012,
+          1361,
+          1767,
+          2230,
+          2722,
+          3133,
+          3755,
+          4084,
+          4274,
+          4377,
+          4328,
+          4048,
+          3589,
+          3016,
+          2522,
+          2103,
+          1534,
+          1214,
+          921,
+          716,
+          534
+        ],
+        "allegro": [
+          12,
+          21,
+          22,
+          31,
+          39,
+          76,
+          85,
+          128,
+          174,
+          269,
+          407,
+          596,
+          1044,
+          1703,
+          2925,
+          4559,
+          6424,
+          7986,
+          8492,
+          7699,
+          5934,
+          4016,
+          2497,
+          1379,
+          833,
+          508,
+          295,
+          172,
+          109,
+          76
+        ],
+        "allegro_ang0p8": [
+          18,
+          16,
+          19,
+          21,
+          44,
+          70,
+          92,
+          118,
+          168,
+          318,
+          464,
+          672,
+          1071,
+          1746,
+          2834,
+          4520,
+          6625,
+          8400,
+          8541,
+          7594,
+          5647,
+          3776,
+          2414,
+          1341,
+          846,
+          468,
+          262,
+          189,
+          129,
+          79
+        ],
+        "allegro_ang4": [
+          18,
+          14,
+          29,
+          29,
+          47,
+          61,
+          81,
+          114,
+          199,
+          260,
+          426,
+          695,
+          1130,
+          1869,
+          3002,
+          4573,
+          6414,
+          7858,
+          8370,
+          7517,
+          5759,
+          3967,
+          2444,
+          1460,
+          868,
+          548,
+          362,
+          215,
+          142,
+          64
+        ],
+        "grainita": [
+          14,
+          16,
+          15,
+          16,
+          15,
+          21,
+          35,
+          30,
+          33,
+          58,
+          82,
+          170,
+          370,
+          994,
+          2259,
+          4462,
+          7459,
+          9900,
+          10889,
+          9336,
+          6470,
+          3588,
+          1579,
+          597,
+          162,
+          62,
+          33,
+          14,
+          13,
+          8
+        ],
+        "best": [
+          9,
+          13,
+          15,
+          21,
+          16,
+          14,
+          23,
+          41,
+          35,
+          49,
+          57,
+          68,
+          102,
+          128,
+          278,
+          700,
+          4101,
+          16181,
+          23317,
+          10835,
+          2085,
+          341,
+          114,
+          60,
+          22,
+          22,
+          20,
+          16,
+          10,
+          8
+        ]
+      },
+      "winners_in_window": {
+        "nominal": 61030,
+        "idea_delphes": 60922,
+        "idea_crystal": 61593,
+        "cld": 59451,
+        "cld_ang0p8": 59578,
+        "cld_ang4": 59412,
+        "allegro": 61433,
+        "allegro_ang0p8": 61450,
+        "allegro_ang4": 61472,
+        "grainita": 61606,
+        "best": 61617
+      },
+      "matched_winners": {
+        "nominal": 58073,
+        "idea_delphes": 57954,
+        "idea_crystal": 58676,
+        "cld": 56527,
+        "cld_ang0p8": 56620,
+        "cld_ang4": 56439,
+        "allegro": 58511,
+        "allegro_ang0p8": 58502,
+        "allegro_ang4": 58535,
+        "grainita": 58700,
+        "best": 58701
+      },
+      "wrong_assignment_winners": {
+        "nominal": 6067,
+        "idea_delphes": 6063,
+        "idea_crystal": 6140,
+        "cld": 5914,
+        "cld_ang0p8": 5882,
+        "cld_ang4": 5881,
+        "allegro": 6117,
+        "allegro_ang0p8": 6117,
+        "allegro_ang4": 6118,
+        "grainita": 6140,
+        "best": 6149
+      }
+    }
+  },
+  "source_sha256": {
+    "config/calo_designs_v3.json": "df074458863ac90a687f77dfd3c76575405653de83b02e9abd2bac085eefc1a3",
+    "docs/data/kstar_teraz_projection.json": "7ba67088630402524e0369672d4d838eb0c6b9234d4c06d11ed6f95be860ab54",
+    "config/studies/sig_v5_calo_v3_kst.yaml": "63672bdca066ef160bee272328a5280aa98b9b47dd053f90096029a2db966ed2",
+    "config/bkstgamma_reco_v5_mva_calo_v3.json": "8cd3beae7fa4fd8bfc9c765b087a6ab92a50132602f74fc34e274dbd317b4ab1",
+    "config/bs2kstgamma_reco_v5_mva_calo_v3.json": "57381ceec5ea02cfc7327d0d700ecc64c1b29982f8aaa2c70de5fee0db1f88b7"
+  },
+  "designs": {
+    "nominal": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 35.85336495075451,
+          "sqrt_q0": 5.987767943963302,
+          "bs_profile_delta_1": [
+            18105.47879449424,
+            25425.49274565885
+          ],
+          "relative_local_bd": 0.005817437584423591,
+          "relative_local_bs": 0.1681896596480467,
+          "relative_local_bs_over_bd": 0.1655159933463219,
+          "yield_covariance_bd_bs": [
+            [
+              187300547.42184994,
+              23704265.891200244
+            ],
+            [
+              23704265.891200133,
+              13395459.966380447
+            ]
+          ],
+          "yield_correlation": 0.47323643194567383
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 3.236785956187627,
+          "sqrt_q0": 1.7991069885328186,
+          "bs_profile_delta_1": [
+            9627.79534853737,
+            34017.47817311115
+          ],
+          "relative_local_bd": 0.020996036462845036,
+          "relative_local_bs": 0.5601528381210813,
+          "relative_local_bs_over_bd": 0.5562793329594904,
+          "yield_covariance_bd_bs": [
+            [
+              2439777481.0376735,
+              121977899.30835353
+            ],
+            [
+              121977899.30828997,
+              148584028.4326725
+            ]
+          ],
+          "yield_correlation": 0.20259091972067803
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.27
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.01397406895619614,
+        "maximum_bs_fraction_mass_gev": 5.39,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 6.336094177362861,
+        "component_bins": {
+          "bd": [
+            7187.135361707697,
+            10612.77931915716,
+            14340.685978734517,
+            20990.465425548184,
+            26565.533042573777,
+            35297.56665960182,
+            52056.35425535949,
+            64919.31146813541,
+            86044.11587240711,
+            111803.61504263982,
+            142466.48693628062,
+            176790.09600013698,
+            218938.95057463774,
+            239694.32278741978,
+            235261.136489544,
+            210777.8576171846,
+            171517.2910852393,
+            136354.063404361,
+            102433.47127667513,
+            76539.63312771887,
+            59646.50655323771,
+            46044.68495748249,
+            33450.405702153585,
+            24013.092446827122,
+            18404.440085120645,
+            10512.025085114528,
+            7590.152297878222,
+            6213.177765962261,
+            3761.491404258234,
+            2317.347382980519
+          ],
+          "bs": [
+            12.365714112370728,
+            19.11064908275476,
+            32.60051902352283,
+            37.47186094657796,
+            50.96173088734603,
+            82.43809408247152,
+            119.16051781011792,
+            173.86943479212175,
+            227.45419594572823,
+            313.26475751339177,
+            421.5584356490021,
+            569.5722863879851,
+            726.2046651446809,
+            946.5392075105594,
+            1224.9551343436335,
+            1578.6895016793296,
+            1892.703696411653,
+            2157.255034694493,
+            2225.0791030077994,
+            2066.198412594309,
+            1683.9854309392135,
+            1337.3707171833676,
+            1055.957041474567,
+            814.2635383691392,
+            616.4121125712076,
+            477.76622706886906,
+            340.9939346138595,
+            238.6957542297016,
+            176.11774644891642,
+            142.01835298753048
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 34.09684836815829,
+          "sqrt_q0": 5.83925066837846,
+          "bs_profile_delta_1": [
+            18010.23351812829,
+            25522.24725568753
+          ],
+          "relative_local_bd": 0.006107209940985272,
+          "relative_local_bs": 0.1726008871804468,
+          "relative_local_bs_over_bd": 0.16970007849074883,
+          "yield_covariance_bd_bs": [
+            [
+              206424518.81364495,
+              26371142.3248109
+            ],
+            [
+              26371142.324810904,
+              14107338.744127726
+            ]
+          ],
+          "yield_correlation": 0.4886813385975805
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 3.0868767769589383,
+          "sqrt_q0": 1.7569509887754235,
+          "bs_profile_delta_1": [
+            9330.135431609686,
+            34344.49482208539
+          ],
+          "relative_local_bd": 0.022321971174532527,
+          "relative_local_bs": 0.5744630662985978,
+          "relative_local_bs_over_bd": 0.5698245883498396,
+          "yield_covariance_bd_bs": [
+            [
+              2757659670.44634,
+              148616183.56734902
+            ],
+            [
+              148616183.5673292,
+              156272756.0006634
+            ]
+          ],
+          "yield_correlation": 0.22638838166662992
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.26
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.013151809374628409,
+        "maximum_bs_fraction_mass_gev": 5.379999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 6.191187300737848,
+        "component_bins": {
+          "bd": [
+            17799.914680864855,
+            35331.1514042827,
+            61863.099702175605,
+            116975.66572349491,
+            197847.73091504694,
+            319256.5829364176,
+            458633.2733620575,
+            446038.9941067286,
+            307871.3544896003,
+            178973.10440439402,
+            105691.1915107202,
+            57463.498148980696,
+            28916.465170235173,
+            13803.330063840483,
+            6078.838787238753
+          ],
+          "bs": [
+            31.476363195125487,
+            70.0723799701008,
+            133.39982496981756,
+            293.0299526022397,
+            540.71895345912,
+            991.1307220369872,
+            1672.7438726552402,
+            2803.644636022963,
+            4049.9587311061464,
+            4291.277515602109,
+            3021.356148122581,
+            1870.2205798437062,
+            1094.1783396400765,
+            579.6896888435612,
+            318.13609943644695
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    },
+    "idea_delphes": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 39.67965773155869,
+          "sqrt_q0": 6.299179131566167,
+          "bs_profile_delta_1": [
+            18289.69725950511,
+            25238.984061184798
+          ],
+          "relative_local_bd": 0.005719033543944638,
+          "relative_local_bs": 0.15967179255662775,
+          "relative_local_bs_over_bd": 0.157553278008277,
+          "yield_covariance_bd_bs": [
+            [
+              181017627.90732694,
+              18039496.826825213
+            ],
+            [
+              18039496.826825034,
+              12073006.90963381
+            ]
+          ],
+          "yield_correlation": 0.38588354562388627
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 3.3836616244729827,
+          "sqrt_q0": 1.8394731921050067,
+          "bs_profile_delta_1": [
+            9919.339477600986,
+            33655.79441907824
+          ],
+          "relative_local_bd": 0.02100932127521346,
+          "relative_local_bs": 0.5451778622836002,
+          "relative_local_bs_over_bd": 0.5435609414935546,
+          "yield_covariance_bd_bs": [
+            [
+              2442865896.332064,
+              56359144.8460913
+            ],
+            [
+              56359144.84608007,
+              140745809.1295184
+            ]
+          ],
+          "yield_correlation": 0.09611625600230922
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.27
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.013376158112314067,
+        "maximum_bs_fraction_mass_gev": 5.39,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 6.385735410936075,
+        "component_bins": {
+          "bd": [
+            6382.741641113164,
+            10178.793248722573,
+            13941.251479273491,
+            17535.742824531957,
+            26370.800990914915,
+            37187.868403748806,
+            51263.493391256256,
+            64062.57005054107,
+            83949.84926916736,
+            108036.30062010493,
+            136221.1439721783,
+            179254.25998410446,
+            211067.1880584948,
+            240192.6459682059,
+            242275.43534583232,
+            211235.15494378723,
+            173677.75939239506,
+            134675.84862748778,
+            105214.45694719175,
+            83378.76185917303,
+            63827.41641113164,
+            46761.980865418554,
+            31376.214172629974,
+            23750.51758035267,
+            19081.038169222513,
+            12362.362757524445,
+            8263.970756388624,
+            5509.313837592415,
+            3258.5575746735626,
+            2250.756262918853
+          ],
+          "bs": [
+            9.76268901189153,
+            18.02342586810744,
+            25.908674685404442,
+            37.5488038918905,
+            58.20064603243027,
+            83.73383267891582,
+            108.89153128648246,
+            159.95790457945353,
+            225.292823351343,
+            309.7776321080966,
+            422.4240437837681,
+            538.0743597707909,
+            731.450699814027,
+            950.7357145426674,
+            1174.9020737772537,
+            1511.7148446875117,
+            1838.389438546959,
+            2229.647975100458,
+            2200.7353961037024,
+            2069.3145824820854,
+            1699.4588641469638,
+            1378.7920789102193,
+            1042.3547960388803,
+            832.8324703221314,
+            644.337474784841,
+            496.7706754897113,
+            364.2233977513378,
+            275.23273252755735,
+            189.99694769296596,
+            132.54727773837348
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 37.56823135965327,
+          "sqrt_q0": 6.129292892304402,
+          "bs_profile_delta_1": [
+            18190.91227118191,
+            25339.255883014255
+          ],
+          "relative_local_bd": 0.006155733710152613,
+          "relative_local_bs": 0.16424515252221725,
+          "relative_local_bs_over_bd": 0.16184302978844778,
+          "yield_covariance_bd_bs": [
+            [
+              209717769.89114958,
+              21020092.203933913
+            ],
+            [
+              21020092.203933906,
+              12774507.596991958
+            ]
+          ],
+          "yield_correlation": 0.4061111531711261
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 3.229945581478649,
+          "sqrt_q0": 1.7972049358597502,
+          "bs_profile_delta_1": [
+            9636.07958326277,
+            33957.33393117161
+          ],
+          "relative_local_bd": 0.022630033423691357,
+          "relative_local_bs": 0.5585753459010602,
+          "relative_local_bs_over_bd": 0.5564230329250839,
+          "yield_covariance_bd_bs": [
+            [
+              2834301017.1310434,
+              74536727.53049201
+            ],
+            [
+              74536727.53054355,
+              147748327.56566262
+            ]
+          ],
+          "yield_correlation": 0.11518238009068694
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.26
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.012801527283431305,
+        "maximum_bs_fraction_mass_gev": 5.42,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 6.2493557887280335,
+        "component_bins": {
+          "bd": [
+            16561.534889835737,
+            31476.994303805448,
+            63558.66939466372,
+            115326.06344179733,
+            191986.14988927226,
+            315475.40395628277,
+            451259.8340267007,
+            453510.5902896196,
+            308353.6080198828,
+            188593.21880636478,
+            110589.39727655018,
+            55126.73175298264,
+            31443.400926746956,
+            13773.28459398104,
+            5509.313837592415
+          ],
+          "bs": [
+            27.786114879998973,
+            63.45747857729494,
+            141.9344787113461,
+            268.849435865936,
+            535.0704554594396,
+            960.498403554559,
+            1682.1864143566945,
+            2686.6169184647656,
+            4068.037413647417,
+            4270.049978585787,
+            3078.250943057183,
+            1875.1872663610118,
+            1141.1081502745524,
+            639.4561302788952,
+            322.5442254313394
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    },
+    "idea_crystal": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 356.09446393915084,
+          "sqrt_q0": 18.87046538745536,
+          "bs_profile_delta_1": [
+            20596.202999305056,
+            22927.203351047883
+          ],
+          "relative_local_bd": 0.0011396391490929164,
+          "relative_local_bs": 0.05355899298127206,
+          "relative_local_bs_over_bd": 0.05295532831979919,
+          "yield_covariance_bd_bs": [
+            [
+              7188036.9582792595,
+              1679097.7957305785
+            ],
+            [
+              1679097.7957305773,
+              1358388.0517780285
+            ]
+          ],
+          "yield_correlation": 0.5373520552911614
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 76.95236179022716,
+          "sqrt_q0": 8.772249528497646,
+          "bs_profile_delta_1": [
+            19299.698255887062,
+            24220.66682281456
+          ],
+          "relative_local_bd": 0.002552275910616515,
+          "relative_local_bs": 0.11306018752733621,
+          "relative_local_bs_over_bd": 0.11167722298647637,
+          "yield_covariance_bd_bs": [
+            [
+              36052121.395057485,
+              8122355.666762626
+            ],
+            [
+              8122355.666762682,
+              6053108.384262466
+            ]
+          ],
+          "yield_correlation": 0.5498286490809171
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.27
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.06863056862296983,
+        "maximum_bs_fraction_mass_gev": 5.369999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 187.02609279474058,
+        "component_bins": {
+          "bd": [
+            902.7157818765863,
+            835.8479461820243,
+            1270.488878196677,
+            1270.488878196677,
+            1738.5637280586106,
+            2039.4689886841395,
+            2474.109920698792,
+            4847.918087855742,
+            7288.594090707253,
+            16950.996348571454,
+            41859.265144795776,
+            121833.19663549185,
+            352025.7210140214,
+            655839.7324922635,
+            643201.7115459912,
+            326448.7738608514,
+            112638.8692274896,
+            35105.61373964502,
+            12771.75661766133,
+            4547.012827230213,
+            2440.676002851511,
+            1170.1871246548342,
+            802.4140283347434,
+            468.0748498619336,
+            267.4713427782478,
+            334.3391784728097,
+            468.0748498619336,
+            300.90526062552874,
+            167.16958923640485,
+            234.0374249309668
+          ],
+          "bs": [
+            4.079544820413259,
+            4.079544820413259,
+            5.19214795325324,
+            5.93388337514656,
+            5.5630156641999,
+            10.38429590650648,
+            7.4173542189332,
+            11.86776675029312,
+            14.8347084378664,
+            19.28512096922632,
+            25.589872055319535,
+            36.345035672772674,
+            54.88842122010568,
+            111.26031328399799,
+            303.36978755436786,
+            765.8418231048529,
+            2355.751699933184,
+            5155.0611821585735,
+            6377.070289727819,
+            4098.459073671539,
+            1605.4863206880912,
+            498.07533580136436,
+            162.0691896836904,
+            65.27271712661215,
+            23.36466578963958,
+            11.1260313283998,
+            8.90082506271984,
+            9.2716927736665,
+            2.96694168757328,
+            2.22520626567996
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 300.8156988954768,
+          "sqrt_q0": 17.344039290069567,
+          "bs_profile_delta_1": [
+            20492.118958811832,
+            23031.750032922802
+          ],
+          "relative_local_bd": 0.001204643174532125,
+          "relative_local_bs": 0.05835264920999346,
+          "relative_local_bs_over_bd": 0.05768382294917848,
+          "yield_covariance_bd_bs": [
+            [
+              8031421.713064605,
+              2023675.4368103698
+            ],
+            [
+              2023675.4368103638,
+              1612427.5240355325
+            ]
+          ],
+          "yield_correlation": 0.5623472084897408
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 68.16290380907286,
+          "sqrt_q0": 8.256082836858704,
+          "bs_profile_delta_1": [
+            19147.819446209898,
+            24371.615867671702
+          ],
+          "relative_local_bd": 0.0027231319079162237,
+          "relative_local_bs": 0.12001711026503092,
+          "relative_local_bs_over_bd": 0.11851443405578226,
+          "yield_covariance_bd_bs": [
+            [
+              41040528.03115301,
+              9364653.501237566
+            ],
+            [
+              9364653.501237616,
+              6820958.054205593
+            ]
+          ],
+          "yield_correlation": 0.5597093391602875
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.26
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.061325707757045655,
+        "maximum_bs_fraction_mass_gev": 5.379999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 169.51950982582431,
+        "component_bins": {
+          "bd": [
+            1738.5637280586106,
+            2540.977756393354,
+            3778.03271674275,
+            7322.028008554533,
+            24239.5904392787,
+            163692.46178028765,
+            1007865.4535062849,
+            969650.4854068428,
+            147744.48296713462,
+            17318.769444891543,
+            3610.8631275063453,
+            1270.488878196677,
+            601.8105212510575,
+            768.9801104874624,
+            401.2070141673717
+          ],
+          "bs": [
+            8.159089640826519,
+            11.1260313283998,
+            15.947311570706379,
+            19.28512096922632,
+            34.119829407092716,
+            61.93490772809222,
+            166.1487345041037,
+            1069.2116106592207,
+            7510.812882091758,
+            10475.529363399359,
+            2103.5616564894553,
+            227.34190681030256,
+            34.49069711803938,
+            18.172517836386337,
+            5.19214795325324
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    },
+    "cld": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 27.643998011861218,
+          "sqrt_q0": 5.257755986336872,
+          "bs_profile_delta_1": [
+            17619.247541846995,
+            25904.463245271265
+          ],
+          "relative_local_bd": 0.010066620893151452,
+          "relative_local_bs": 0.19036780395836617,
+          "relative_local_bs_over_bd": 0.1901243134218496,
+          "yield_covariance_bd_bs": [
+            [
+              560845201.9373577,
+              4965365.04996133
+            ],
+            [
+              4965365.049961243,
+              17161136.564506028
+            ]
+          ],
+          "yield_correlation": 0.0506123677463201
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 1.8259791155079736,
+          "sqrt_q0": 1.3512879469261811,
+          "bs_profile_delta_1": [
+            5711.693136334073,
+            37575.669604904535
+          ],
+          "relative_local_bd": 0.04119529752050629,
+          "relative_local_bs": 0.7313840357282155,
+          "relative_local_bs_over_bd": 0.7392043884683288,
+          "yield_covariance_bd_bs": [
+            [
+              9392276501.291569,
+              -250938351.19014308
+            ],
+            [
+              -250938351.19052228,
+              253308638.3769099
+            ]
+          ],
+          "yield_correlation": -0.16268840644160648
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.27
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.0115935325078822,
+        "maximum_bs_fraction_mass_gev": 5.449999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 3.9701821124961065,
+        "component_bins": {
+          "bd": [
+            13104.85026097602,
+            15409.377734690963,
+            20947.12285809553,
+            24627.487629550735,
+            37250.79483631766,
+            44336.35691968002,
+            58025.938032195656,
+            78525.9137685256,
+            92937.80946235487,
+            119319.48964652445,
+            143259.05862720503,
+            160594.60857873238,
+            181060.18838261883,
+            195300.10441423056,
+            186219.57824914483,
+            176623.1130974065,
+            162108.02960624665,
+            140816.94742371608,
+            116430.23132126988,
+            98681.93018042047,
+            73435.31576688662,
+            56856.476329116434,
+            41722.26605397353,
+            32779.3236186618,
+            23698.797453576055,
+            17576.32147863188,
+            13380.017720524074,
+            11109.886179252637,
+            9183.713962416266,
+            7223.145813136389
+          ],
+          "bs": [
+            45.81108183864773,
+            54.28035747268344,
+            59.28492943825001,
+            89.6973283059237,
+            115.10515520803085,
+            129.34893695618183,
+            182.08942613176785,
+            228.28547504468995,
+            292.95994352278086,
+            409.6049670279091,
+            526.2499905330374,
+            640.2002445182452,
+            843.077892660828,
+            1040.1810346892955,
+            1255.7625962829318,
+            1436.6971211918767,
+            1558.3467166625715,
+            1724.2675256748169,
+            1782.3975538902434,
+            1678.8414109104433,
+            1566.431025222333,
+            1354.3141672971656,
+            1174.1495765367695,
+            957.0281466460359,
+            766.0844778059578,
+            588.2296894912079,
+            458.11081838647726,
+            327.6069802074724,
+            265.2423141750276,
+            211.34692377661852
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 26.74674719371866,
+          "sqrt_q0": 5.1717257461817,
+          "bs_profile_delta_1": [
+            17549.293511891396,
+            25975.03314169856
+          ],
+          "relative_local_bd": 0.010940017168775698,
+          "relative_local_bs": 0.19359623188074448,
+          "relative_local_bs_over_bd": 0.19310621063093023,
+          "yield_covariance_bd_bs": [
+            [
+              662386677.5291897,
+              7913956.169964271
+            ],
+            [
+              7913956.169965999,
+              17748140.06358077
+            ]
+          ],
+          "yield_correlation": 0.07298967375831304
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 1.7714150504108646,
+          "sqrt_q0": 1.330945171827474,
+          "bs_profile_delta_1": [
+            5464.370275086087,
+            37828.564597671284
+          ],
+          "relative_local_bd": 0.04589799690506335,
+          "relative_local_bs": 0.742691091915315,
+          "relative_local_bs_over_bd": 0.7504986543024517,
+          "yield_covariance_bd_bs": [
+            [
+              11659046825.110146,
+              -244489937.5297827
+            ],
+            [
+              -244489937.5298737,
+              261201385.99653402
+            ]
+          ],
+          "yield_correlation": -0.1401011589134368
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.26
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.011233438659010709,
+        "maximum_bs_fraction_mass_gev": 5.42,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 3.933918562263387,
+        "component_bins": {
+          "bd": [
+            28514.227995666984,
+            45574.61048764626,
+            81587.15175599768,
+            136551.85180072126,
+            212257.29910887932,
+            303853.6672059374,
+            376360.29279684933,
+            362842.6913465513,
+            302924.9770299627,
+            215112.16150169037,
+            130291.79209600305,
+            74501.58967263532,
+            41275.11893220793,
+            24489.90389977671,
+            16406.859775552657
+          ],
+          "bs": [
+            100.09143931133119,
+            148.98225774417372,
+            244.45409216421268,
+            410.3749011764578,
+            702.56491055069,
+            1166.4502350512826,
+            1883.2589273501235,
+            2692.4597174748087,
+            3282.614242337388,
+            3461.238964800687,
+            2920.7451925194982,
+            2131.1777231828055,
+            1354.3141672971656,
+            785.7177985939499,
+            476.58923795164617
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    },
+    "cld_ang0p8": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 28.740501793322032,
+          "sqrt_q0": 5.361016861876302,
+          "bs_profile_delta_1": [
+            17696.376594136083,
+            25828.46659022094
+          ],
+          "relative_local_bd": 0.010012911423135628,
+          "relative_local_bs": 0.18684834327729058,
+          "relative_local_bs_over_bd": 0.18603732076033008,
+          "yield_covariance_bd_bs": [
+            [
+              554876497.9359589,
+              10307283.30955418
+            ],
+            [
+              10307283.30955489,
+              16532462.650812428
+            ]
+          ],
+          "yield_correlation": 0.1076161059068975
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 1.9786073973526495,
+          "sqrt_q0": 1.4066298011035632,
+          "bs_profile_delta_1": [
+            6338.097660688692,
+            37023.61115240565
+          ],
+          "relative_local_bd": 0.03974343030747256,
+          "relative_local_bs": 0.7043521666098422,
+          "relative_local_bs_over_bd": 0.7100209546079961,
+          "yield_covariance_bd_bs": [
+            [
+              8741908966.820269,
+              -164798994.11691406
+            ],
+            [
+              -164798994.11668307,
+              234930150.5623708
+            ]
+          ],
+          "yield_correlation": -0.11499581571276665
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.289999999999999
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.011506807947116416,
+        "maximum_bs_fraction_mass_gev": 5.43,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 4.243572812689143,
+        "component_bins": {
+          "bd": [
+            12123.152960954521,
+            15282.728236897343,
+            19129.167703262516,
+            25860.436769401575,
+            34308.8663115965,
+            46328.98964398767,
+            57112.757433618615,
+            75486.37452741653,
+            94924.63111636911,
+            117900.2382859968,
+            144481.88245534184,
+            170411.00564378564,
+            181606.89194767,
+            188441.19064237238,
+            192528.0325753854,
+            182637.18823330352,
+            162580.75387297082,
+            144447.53924582072,
+            118278.0135907291,
+            93276.15705935546,
+            71571.24864200913,
+            57284.473481224195,
+            41486.59710151009,
+            27817.999712105273,
+            23696.81456957116,
+            17343.3208081644,
+            12844.360360897992,
+            9822.15792303964,
+            7143.387580392467,
+            6387.836970927879
+          ],
+          "bs": [
+            46.88884006562626,
+            46.88884006562626,
+            74.1766076448022,
+            76.86695092725616,
+            99.15836669616044,
+            133.36415985878944,
+            179.86866516977943,
+            222.91415768904287,
+            299.01243910702647,
+            370.883038224011,
+            497.32917249934735,
+            671.0484815949463,
+            846.3051297090905,
+            1026.9424643881423,
+            1243.3229312483684,
+            1467.0057584466838,
+            1640.3407327876466,
+            1697.9909459830887,
+            1762.559184761984,
+            1761.7905152527114,
+            1554.24974774912,
+            1383.9894514452471,
+            1153.3885986634787,
+            966.9862426648825,
+            755.9864623695644,
+            541.1433345278834,
+            447.36565439663093,
+            333.98690177892803,
+            251.35492953212767,
+            207.92510225822792
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 27.768400618282485,
+          "sqrt_q0": 5.269573096398084,
+          "bs_profile_delta_1": [
+            17624.953241653533,
+            25900.52926668722
+          ],
+          "relative_local_bd": 0.010640624444336081,
+          "relative_local_bs": 0.19014595940973603,
+          "relative_local_bs_over_bd": 0.18912126618104103,
+          "yield_covariance_bd_bs": [
+            [
+              626628022.4051672,
+              12845942.115058914
+            ],
+            [
+              12845942.115058878,
+              17121162.51199227
+            ]
+          ],
+          "yield_correlation": 0.12402077181676278
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 1.905291368731037,
+          "sqrt_q0": 1.380322921903073,
+          "bs_profile_delta_1": [
+            6043.42388232295,
+            37310.788625752546
+          ],
+          "relative_local_bd": 0.042304541817116466,
+          "relative_local_bs": 0.7176184949560047,
+          "relative_local_bs_over_bd": 0.7235379470409754,
+          "yield_covariance_bd_bs": [
+            [
+              9904888097.033026,
+              -172553346.85890824
+            ],
+            [
+              -172553346.85879397,
+              243863214.14946312
+            ]
+          ],
+          "yield_correlation": -0.11102619438231756
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.26
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.01145378099115544,
+        "maximum_bs_fraction_mass_gev": 5.459999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 4.176625218296895,
+        "component_bins": {
+          "bd": [
+            27405.881197851864,
+            44989.60447266408,
+            80637.85595558418,
+            132599.13196103513,
+            212824.8694023659,
+            314892.8880991275,
+            370048.0825900424,
+            375165.22080868896,
+            307028.29311879154,
+            211554.17065008456,
+            128855.72212323334,
+            69304.59681361537,
+            41040.135377735554,
+            22666.518283937632,
+            13531.224551320343
+          ],
+          "bs": [
+            93.77768013125252,
+            151.04355857205837,
+            232.5225265549499,
+            402.7828228588223,
+            669.8954773310376,
+            1168.3776540942938,
+            1873.2475940972329,
+            2710.328689695052,
+            3338.331678770735,
+            3524.3497000146954,
+            2938.239199194367,
+            2120.374841328361,
+            1297.129796897448,
+            781.3525561755589,
+            459.28003179035557
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    },
+    "cld_ang4": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 26.028815523379794,
+          "sqrt_q0": 5.101844325670845,
+          "bs_profile_delta_1": [
+            17499.184815905162,
+            26021.332930574765
+          ],
+          "relative_local_bd": 0.011885565788635139,
+          "relative_local_bs": 0.19581193791164206,
+          "relative_local_bs_over_bd": 0.19765918075370154,
+          "yield_covariance_bd_bs": [
+            [
+              781835349.3243905,
+              -14988775.763741849
+            ],
+            [
+              -14988775.763743065,
+              18156719.25621863
+            ]
+          ],
+          "yield_correlation": -0.12580265942752056
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 1.569592277709702,
+          "sqrt_q0": 1.2528336991435463,
+          "bs_profile_delta_1": [
+            4476.443226042429,
+            38470.619551879754
+          ],
+          "relative_local_bd": 0.04786522069987352,
+          "relative_local_bs": 0.780114391955073,
+          "relative_local_bs_over_bd": 0.797612489790357,
+          "yield_covariance_bd_bs": [
+            [
+              12679896636.7439,
+              -648014624.6308285
+            ],
+            [
+              -648014624.6311677,
+              288187823.75753266
+            ]
+          ],
+          "yield_correlation": -0.3389917562089806
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.27
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.011212104693122726,
+        "maximum_bs_fraction_mass_gev": 5.43,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 3.853502423035225,
+        "component_bins": {
+          "bd": [
+            13998.121190191283,
+            16577.62755202014,
+            21014.37849436578,
+            25657.48994565773,
+            36147.48248376176,
+            46843.8355308121,
+            59225.46606759063,
+            76800.5027461846,
+            95716.88273292959,
+            117315.94933597656,
+            139809.24481112423,
+            160066.96810602024,
+            177676.3982027719,
+            182422.68990853702,
+            183420.09903511082,
+            179396.06911065782,
+            163678.2770125806,
+            145484.15880714773,
+            117109.58882703027,
+            96198.39058713763,
+            75975.06071039937,
+            60429.23570311077,
+            45571.279058976535,
+            31573.157868785253,
+            24281.753219349004,
+            18881.98656858726,
+            14720.382971503364,
+            10730.74646520806,
+            8391.994030483225,
+            7428.978322067118
+          ],
+          "bs": [
+            41.255702925338255,
+            50.894885851819154,
+            72.87222292419561,
+            84.82480975303193,
+            109.88668536188226,
+            149.60011901898358,
+            174.6619946278339,
+            242.90740974731867,
+            306.5260170620926,
+            390.19412486394685,
+            524.7571185176201,
+            681.29744924367,
+            859.8151170420963,
+            1049.5142370352403,
+            1207.9824043465865,
+            1447.8052755574313,
+            1574.65692286992,
+            1647.9147131111747,
+            1687.6281467682759,
+            1668.7353482323736,
+            1560.7764994557874,
+            1383.8011009255981,
+            1162.8710282506559,
+            972.4007736233932,
+            810.8480677755733,
+            591.460264368868,
+            468.0787229099125,
+            355.10749901155634,
+            276.066199014413,
+            205.89294730963204
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 25.25659715656705,
+          "sqrt_q0": 5.025594209301727,
+          "bs_profile_delta_1": [
+            17434.557505066106,
+            26085.899206504368
+          ],
+          "relative_local_bd": 0.012798532647413964,
+          "relative_local_bs": 0.19878025249679768,
+          "relative_local_bs_over_bd": 0.2006729027678772,
+          "yield_covariance_bd_bs": [
+            [
+              906558727.1605467,
+              -15159062.992378559
+            ],
+            [
+              -15159062.992379185,
+              18711367.266053934
+            ]
+          ],
+          "yield_correlation": -0.11639159629427628
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 1.5030262880257825,
+          "sqrt_q0": 1.2259797257808884,
+          "bs_profile_delta_1": [
+            4095.1719626329373,
+            38793.31793049876
+          ],
+          "relative_local_bd": 0.05187578307677463,
+          "relative_local_bs": 0.7961349680362982,
+          "relative_local_bs_over_bd": 0.8152561487912452,
+          "yield_covariance_bd_bs": [
+            [
+              14893779261.490282,
+              -719800199.4444101
+            ],
+            [
+              -719800199.4442091,
+              300145921.5114057
+            ]
+          ],
+          "yield_correlation": -0.34044211741358266
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.26
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.011064778005915472,
+        "maximum_bs_fraction_mass_gev": 5.459999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 3.8018197509286398,
+        "component_bins": {
+          "bd": [
+            30575.748742211425,
+            46671.868440023514,
+            82991.31801457386,
+            136025.96881377525,
+            213032.83206890614,
+            299876.21291714447,
+            360099.08811130887,
+            362816.16814576864,
+            309162.43581972836,
+            213307.9794141679,
+            136404.29641351014,
+            77144.43692776178,
+            43163.73978793626,
+            25451.129436711424,
+            15820.972352550343
+          ],
+          "bs": [
+            92.1505887771574,
+            157.69703267722753,
+            259.4868043808658,
+            417.5694043751526,
+            696.7201419260394,
+            1206.0545677612902,
+            1909.3293540773366,
+            2655.7876799040178,
+            3222.571635981095,
+            3356.3634950006494,
+            2944.5776003813858,
+            2135.2718018740493,
+            1402.3083321444415,
+            823.1862219214689,
+            481.959146324045
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    },
+    "allegro": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 79.823518992914,
+          "sqrt_q0": 8.934400874872026,
+          "bs_profile_delta_1": [
+            19301.177943166393,
+            24227.294939992848
+          ],
+          "relative_local_bd": 0.002818655580682092,
+          "relative_local_bs": 0.11318558726956042,
+          "relative_local_bs_over_bd": 0.11146067547593336,
+          "yield_covariance_bd_bs": [
+            [
+              43970317.82571153,
+              10122031.971312877
+            ],
+            [
+              10122031.971312867,
+              6066543.337788224
+            ]
+          ],
+          "yield_correlation": 0.6197510198681726
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 10.101844168992093,
+          "sqrt_q0": 3.1783398447919464,
+          "bs_profile_delta_1": [
+            14869.278382917288,
+            28700.99769678258
+          ],
+          "relative_local_bd": 0.007703497357096451,
+          "relative_local_bs": 0.3177700754754906,
+          "relative_local_bs_over_bd": 0.3148163420673593,
+          "yield_covariance_bd_bs": [
+            [
+              328436531.96258026,
+              49346606.672473654
+            ],
+            [
+              49346606.67247411,
+              47817299.06570792
+            ]
+          ],
+          "yield_correlation": 0.39376675264943656
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.289999999999999
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.024061779663234445,
+        "maximum_bs_fraction_mass_gev": 5.39,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 20.83381326736754,
+        "component_bins": {
+          "bd": [
+            2009.2904160051914,
+            2612.0775408067493,
+            3918.1163112101235,
+            5056.714213613065,
+            6865.075588017738,
+            11553.419892029851,
+            19322.676167249927,
+            32918.87464888505,
+            48725.29258812589,
+            81041.38011220939,
+            137167.5590659544,
+            205282.5041685304,
+            285285.7508991371,
+            337761.7189304727,
+            346234.2268512946,
+            293255.9362159577,
+            209903.87212534234,
+            132110.84485234134,
+            78228.37352980212,
+            46883.443040121136,
+            24479.854901663246,
+            15839.906112840927,
+            9845.52303842544,
+            5893.918553615229,
+            4152.533526410729,
+            2109.754936805451,
+            1808.3613744046722,
+            971.1570344025092,
+            803.7161664020765,
+            502.32260400129786
+          ],
+          "bs": [
+            4.462962617116006,
+            7.810184579953011,
+            8.182098131379345,
+            11.52932009421635,
+            14.50462850562702,
+            28.265429908401373,
+            31.612651871238377,
+            47.60493458257074,
+            64.7129579481821,
+            100.0447453336838,
+            151.36881543051788,
+            221.66047665009498,
+            388.27774768909256,
+            633.3687780790466,
+            1087.8471379220266,
+            1695.553880952656,
+            2389.1726543627688,
+            2970.1016216907024,
+            3158.2898787124273,
+            2863.362432431344,
+            2206.935014163865,
+            1493.6048225281568,
+            928.6681379115557,
+            512.8687874169144,
+            309.8039883381361,
+            188.9320841245776,
+            109.71449767076848,
+            63.969130845329424,
+            40.538577105470395,
+            28.265429908401373
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 74.4314664252986,
+          "sqrt_q0": 8.62736729398364,
+          "bs_profile_delta_1": [
+            19210.920002748517,
+            24318.837084903178
+          ],
+          "relative_local_bd": 0.0029871717040046483,
+          "relative_local_bs": 0.11736263831036642,
+          "relative_local_bs_over_bd": 0.1154942308896467,
+          "yield_covariance_bd_bs": [
+            [
+              49385102.03320206,
+              11364886.480872093
+            ],
+            [
+              11364886.480872098,
+              6522570.397348996
+            ]
+          ],
+          "yield_correlation": 0.6332245395349853
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 9.463982460895355,
+          "sqrt_q0": 3.0763586365856885,
+          "bs_profile_delta_1": [
+            14632.600195227891,
+            28950.137538875268
+          ],
+          "relative_local_bd": 0.008279265965672244,
+          "relative_local_bs": 0.3289253316500844,
+          "relative_local_bs_over_bd": 0.3255536033049399,
+          "yield_covariance_bd_bs": [
+            [
+              379366738.0177008,
+              58239887.95417643
+            ],
+            [
+              58239887.95417821,
+              51233460.393303886
+            ]
+          ],
+          "yield_correlation": 0.41774769349605323
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.299999999999999
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.02196424130709665,
+        "maximum_bs_fraction_mass_gev": 5.379999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 20.15294675128087,
+        "component_bins": {
+          "bd": [
+            4621.3679568119405,
+            8974.830524823188,
+            18418.49548004759,
+            52241.55081613498,
+            129766.67270033529,
+            342450.0632344848,
+            623047.4698296099,
+            639490.1630672523,
+            342014.71697768365,
+            125111.81656992325,
+            40319.76101450417,
+            15739.441592040668,
+            6262.28846321618,
+            2779.5184088071815,
+            1306.0387704033747
+          ],
+          "bs": [
+            12.273147197069019,
+            19.711418225595693,
+            42.7700584140284,
+            79.21758645380912,
+            164.7577032818659,
+            373.02929208061283,
+            1021.6465257681391,
+            2783.401018874683,
+            5359.274276053471,
+            6021.652311143772,
+            3700.539836692022,
+            1441.53692532847,
+            498.73607246271376,
+            173.68362851609794,
+            68.80400701387177
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    },
+    "allegro_ang0p8": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 74.68004927431791,
+          "sqrt_q0": 8.641761931129434,
+          "bs_profile_delta_1": [
+            19218.05504291367,
+            24310.82596166432
+          ],
+          "relative_local_bd": 0.0027753825531207205,
+          "relative_local_bs": 0.11701486999639676,
+          "relative_local_bs_over_bd": 0.11526965121035039,
+          "yield_covariance_bd_bs": [
+            [
+              42630584.73072114,
+              10573823.629929006
+            ],
+            [
+              10573823.62992899,
+              6483972.380614999
+            ]
+          ],
+          "yield_correlation": 0.6359908086249938
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 9.496780220549047,
+          "sqrt_q0": 3.0816846400222473,
+          "bs_profile_delta_1": [
+            14652.229503097422,
+            28922.50262670298
+          ],
+          "relative_local_bd": 0.007608224120646223,
+          "relative_local_bs": 0.3278438321530003,
+          "relative_local_bs_over_bd": 0.324949826199045,
+          "yield_covariance_bd_bs": [
+            [
+              320362870.76020974,
+              49839047.49702029
+            ],
+            [
+              49839047.49701936,
+              50897105.211245924
+            ]
+          ],
+          "yield_correlation": 0.39030319294651356
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.27
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.024286625828456882,
+        "maximum_bs_fraction_mass_gev": 5.39,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 19.633442941158492,
+        "component_bins": {
+          "bd": [
+            2042.4297048158433,
+            2343.771792411623,
+            3716.5524136812883,
+            5558.0873934332785,
+            7700.964460781049,
+            12723.332587377385,
+            17511.323534732557,
+            30033.761397046088,
+            50156.71635760875,
+            85514.18796884695,
+            138382.9831148177,
+            211408.21567552842,
+            292804.0617805664,
+            348585.83043996297,
+            341688.4448794374,
+            284500.41314459377,
+            199321.04971751993,
+            127802.5275947881,
+            77009.64460781048,
+            44230.321968225064,
+            26015.86689576902,
+            16875.15690536369,
+            10413.04324914307,
+            6562.561018752546,
+            3549.140142794744,
+            2343.771792411623,
+            1406.263075446974,
+            904.0262627873404,
+            870.5438086100315,
+            569.2017210142515
+          ],
+          "bs": [
+            6.695473804914566,
+            5.951532271035171,
+            7.0674445718542644,
+            7.8113861057336615,
+            16.36671374534672,
+            26.037953685778866,
+            34.22131055845223,
+            43.892550498884376,
+            62.49108884586929,
+            118.286703886824,
+            172.59443586001993,
+            249.96435538347717,
+            398.38069139241674,
+            649.4609590767129,
+            1054.1651535071046,
+            1681.3078665674357,
+            2464.3063309755003,
+            3124.5544422934645,
+            3177.002320431962,
+            2824.7460041400673,
+            2100.5189209084756,
+            1404.5616159643,
+            897.9374313924313,
+            498.8127984661352,
+            314.68726883098464,
+            174.08231892777874,
+            97.45634093820091,
+            70.30247495160295,
+            47.984228935221054,
+            29.38569058823615
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 68.99030556029984,
+          "sqrt_q0": 8.30604030572329,
+          "bs_profile_delta_1": [
+            19112.55520130109,
+            24417.739946395108
+          ],
+          "relative_local_bd": 0.0029393945443346504,
+          "relative_local_bs": 0.12189528558941948,
+          "relative_local_bs_over_bd": 0.12000354030707759,
+          "yield_covariance_bd_bs": [
+            [
+              47817993.581589185,
+              11934578.84580573
+            ],
+            [
+              11934578.84580576,
+              7036113.974341344
+            ]
+          ],
+          "yield_correlation": 0.6506463389003795
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 8.832818236327375,
+          "sqrt_q0": 2.9720057598072342,
+          "bs_profile_delta_1": [
+            14382.523301701647,
+            29205.032422350418
+          ],
+          "relative_local_bd": 0.00815893199150793,
+          "relative_local_bs": 0.34052498770444045,
+          "relative_local_bs_over_bd": 0.33723627034989334,
+          "yield_covariance_bd_bs": [
+            [
+              368419160.0220459,
+              58758531.29662794
+            ],
+            [
+              58758531.296627074,
+              54910704.93839689
+            ]
+          ],
+          "yield_correlation": 0.41311533666122435
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.26
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.022206874860488997,
+        "maximum_bs_fraction_mass_gev": 5.379999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 18.858753818532758,
+        "component_bins": {
+          "bd": [
+            4386.2014972274665,
+            9274.639807114567,
+            20424.297048158434,
+            47545.08493177865,
+            135670.9043264557,
+            349791.1987903461,
+            641389.8922205294,
+            626188.8580240312,
+            327123.577312308,
+            121239.96657603554,
+            42891.02380113271,
+            16975.604267895615,
+            5892.911935206368,
+            2310.289338234315,
+            1439.7455296242829
+          ],
+          "bs": [
+            12.647006075949738,
+            14.878830677587926,
+            42.40466743112559,
+            78.1138610573366,
+            180.7777927326933,
+            422.5587912434971,
+            1047.8416504691297,
+            2735.47302007454,
+            5588.860773268965,
+            6001.74832457203,
+            3505.0805368727756,
+            1396.7502298585666,
+            488.7695877587634,
+            167.75881588980386,
+            77.36991952345721
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    },
+    "allegro_ang4": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 74.83271811071198,
+          "sqrt_q0": 8.650590622073846,
+          "bs_profile_delta_1": [
+            19220.517653734685,
+            24308.403706539775
+          ],
+          "relative_local_bd": 0.002954475590408008,
+          "relative_local_bs": 0.11690257609405268,
+          "relative_local_bs_over_bd": 0.11510654055918217,
+          "yield_covariance_bd_bs": [
+            [
+              48309928.45508203,
+              10889573.780387098
+            ],
+            [
+              10889573.780387197,
+              6471533.5992213
+            ]
+          ],
+          "yield_correlation": 0.6158700425259863
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 9.403193881277328,
+          "sqrt_q0": 3.0664627637193522,
+          "bs_profile_delta_1": [
+            14623.601186882424,
+            28944.912784719352
+          ],
+          "relative_local_bd": 0.008022563040582936,
+          "relative_local_bs": 0.329018535661893,
+          "relative_local_bs_over_bd": 0.3262440972177786,
+          "yield_covariance_bd_bs": [
+            [
+              356206515.2329537,
+              48182251.20883592
+            ],
+            [
+              48182251.20883241,
+              51262499.44947395
+            ]
+          ],
+          "yield_correlation": 0.35656299533077207
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.27
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.02338657931695115,
+        "maximum_bs_fraction_mass_gev": 5.39,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 18.499309796644955,
+        "component_bins": {
+          "bd": [
+            1607.1578005108274,
+            2578.148971652786,
+            4151.824317986305,
+            5022.368126596336,
+            8136.236365086064,
+            13493.42903345549,
+            20725.639135754212,
+            30602.96311806034,
+            52801.830237616145,
+            88527.60884480475,
+            139220.04446925042,
+            205314.40901525822,
+            281620.9220853452,
+            333853.5506019471,
+            332648.182251564,
+            281051.720364331,
+            212178.31212160652,
+            135470.00960139185,
+            80525.30229642792,
+            47444.637569246726,
+            28560.533413244495,
+            17209.98144713678,
+            11283.587057753102,
+            6729.973289639091,
+            4486.648859759393,
+            3080.385784312419,
+            1707.6051630427542,
+            1372.780621269665,
+            736.613991900796,
+            401.78945012770686
+          ],
+          "bs": [
+            6.691699129326248,
+            5.20465487836486,
+            10.781070819470068,
+            10.781070819470068,
+            17.472769948796316,
+            22.677424827161175,
+            30.11264608196812,
+            42.38076115239958,
+            73.98045148532908,
+            96.65787631249026,
+            158.3702127273879,
+            258.37393860454125,
+            420.0900008965923,
+            694.8214262617088,
+            1116.0267103465221,
+            1700.0633399116075,
+            2384.4754564165864,
+            2921.2984310136476,
+            3111.6400951367054,
+            2794.5279086191895,
+            2140.9719603216595,
+            1474.7761358909572,
+            908.5840373374085,
+            542.7711516009068,
+            322.68860245862135,
+            203.72506238171025,
+            134.57750471200566,
+            79.92862848917464,
+            52.79007090912929,
+            23.792708015382217
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 69.54592278390435,
+          "sqrt_q0": 8.339419810988312,
+          "bs_profile_delta_1": [
+            19122.584570506544,
+            24407.833644208968
+          ],
+          "relative_local_bd": 0.0031486991640065675,
+          "relative_local_bs": 0.12143712979635349,
+          "relative_local_bs_over_bd": 0.11946945941404083,
+          "yield_covariance_bd_bs": [
+            [
+              54870373.89342345,
+              12387338.394512298
+            ],
+            [
+              12387338.394512298,
+              6983321.478219274
+            ]
+          ],
+          "yield_correlation": 0.6328168349854995
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 8.821636339385801,
+          "sqrt_q0": 2.9701239602726686,
+          "bs_profile_delta_1": [
+            14383.989739300043,
+            29197.19613948412
+          ],
+          "relative_local_bd": 0.008637053025256258,
+          "relative_local_bs": 0.3403127643746734,
+          "relative_local_bs_over_bd": 0.337116397177589,
+          "yield_covariance_bd_bs": [
+            [
+              412863750.6381098,
+              57334771.80189343
+            ],
+            [
+              57334771.80189252,
+              54842282.932702765
+            ]
+          ],
+          "yield_correlation": 0.381028050782447
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.26
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.021329627840731932,
+        "maximum_bs_fraction_mass_gev": 5.379999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 17.833589525793812,
+        "component_bins": {
+          "bd": [
+            4185.3067721636135,
+            9174.192444582639,
+            21629.665398541554,
+            51328.602253814555,
+            141329.4390824209,
+            344534.4534845087,
+            615474.4726872924,
+            613699.902615895,
+            347648.3217229984,
+            127969.93986567465,
+            45770.51486038128,
+            18013.56034739219,
+            7567.034644071812,
+            3080.385784312419,
+            1138.403442028503
+          ],
+          "bs": [
+            11.896354007691109,
+            21.562141638940137,
+            40.150194775957495,
+            72.4934072343677,
+            170.63832779781933,
+            416.7441513319291,
+            1114.911427158301,
+            2816.09005025813,
+            5305.773887430235,
+            5906.168003755895,
+            3615.7480962126165,
+            1451.3551889383152,
+            526.4136648403316,
+            214.5061332011803,
+            76.58277892451152
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    },
+    "grainita": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 130.39505495759508,
+          "sqrt_q0": 11.419065415242837,
+          "bs_profile_delta_1": [
+            19833.862561011356,
+            23692.562575816806
+          ],
+          "relative_local_bd": 0.0018853109550242783,
+          "relative_local_bs": 0.08866038888683754,
+          "relative_local_bs_over_bd": 0.08741706521899453,
+          "yield_covariance_bd_bs": [
+            [
+              19671685.116229158,
+              5694686.617006441
+            ],
+            [
+              5694686.617006426,
+              3722359.472351666
+            ]
+          ],
+          "yield_correlation": 0.6654874838953401
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 30.180645642293435,
+          "sqrt_q0": 5.493691440397198,
+          "bs_profile_delta_1": [
+            17778.423048220673,
+            25757.47928838367
+          ],
+          "relative_local_bd": 0.003857798671236676,
+          "relative_local_bs": 0.18331776823065765,
+          "relative_local_bs_over_bd": 0.1813386840967044,
+          "yield_covariance_bd_bs": [
+            [
+              82367275.37179416,
+              18853865.63263007
+            ],
+            [
+              18853865.632630087,
+              15913590.198439755
+            ]
+          ],
+          "yield_correlation": 0.5207616237950404
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.289999999999999
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.03937787439439974,
+        "maximum_bs_fraction_mass_gev": 5.39,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 86.63489595161067,
+        "component_bins": {
+          "bd": [
+            1103.2095387077145,
+            1136.6401307897665,
+            1236.9319070359224,
+            1270.3624991179745,
+            1671.529604102598,
+            2340.141445743637,
+            3710.7957211077673,
+            7722.466770954002,
+            19389.743407590136,
+            51249.09766178565,
+            122155.38346781787,
+            225756.7883300969,
+            336044.3116087863,
+            424635.380626224,
+            428981.3575968907,
+            334138.76786010934,
+            216563.37550753256,
+            106175.56045259703,
+            42055.684839221365,
+            15177.48880525159,
+            4646.852299405222,
+            2072.6967090872213,
+            1002.9177624615587,
+            434.5976970666755,
+            568.3200653948833,
+            334.3059208205196,
+            401.1671049846235,
+            133.72236832820784,
+            267.44473665641567,
+            167.1529604102598
+          ],
+          "bs": [
+            5.190025098894158,
+            5.931457255879038,
+            5.560741177386599,
+            5.931457255879038,
+            5.560741177386599,
+            7.785037648341238,
+            12.975062747235397,
+            11.121482354773198,
+            12.233630590250517,
+            21.50153255256151,
+            30.398718436380072,
+            63.02173334371478,
+            137.16494904220275,
+            368.4917820214852,
+            837.4476213144218,
+            1654.1351422332668,
+            2765.171229475109,
+            3670.0891770751546,
+            4036.7273787041777,
+            3461.0053088054183,
+            2398.533027846086,
+            1330.1292896308742,
+            585.3606879395626,
+            221.3174988599866,
+            60.05600471577526,
+            22.984396866531274,
+            12.233630590250517,
+            5.190025098894158,
+            4.819309020401719,
+            2.965728627939519
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 118.18288886215885,
+          "sqrt_q0": 10.871195374114055,
+          "bs_profile_delta_1": [
+            19734.400159175682,
+            23793.02144207949
+          ],
+          "relative_local_bd": 0.0020127528669985247,
+          "relative_local_bs": 0.09325374403941752,
+          "relative_local_bs_over_bd": 0.09189138803930477,
+          "yield_covariance_bd_bs": [
+            [
+              22421078.009313054,
+              6560094.46439329
+            ],
+            [
+              6560094.464393276,
+              4118049.872453387
+            ]
+          ],
+          "yield_correlation": 0.6827096591098588
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 26.746312896339813,
+          "sqrt_q0": 5.171683758346001,
+          "bs_profile_delta_1": [
+            17518.743256336027,
+            26024.865965234767
+          ],
+          "relative_local_bd": 0.004177208113972012,
+          "relative_local_bs": 0.1954253316158651,
+          "relative_local_bs_over_bd": 0.19319207944968092,
+          "yield_covariance_bd_bs": [
+            [
+              96571239.95628102,
+              22661694.13322916
+            ],
+            [
+              22661694.133229382,
+              18085093.67012327
+            ]
+          ],
+          "yield_correlation": 0.5422606476671412
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.26
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.03608938422803546,
+        "maximum_bs_fraction_mass_gev": 5.379999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 80.91848995032613,
+        "component_bins": {
+          "bd": [
+            2239.849669497481,
+            2507.294406153897,
+            4011.671049846235,
+            11433.262492061769,
+            70638.84106937579,
+            347912.1717979147,
+            760679.6922350102,
+            763120.125457,
+            322738.9359601296,
+            57233.173644472954,
+            6719.549008492444,
+            1437.515459528234,
+            902.6259862154029,
+            534.8894733128313,
+            434.5976970666755
+          ],
+          "bs": [
+            11.121482354773198,
+            11.492198433265637,
+            13.345778825727836,
+            24.096545102008594,
+            33.73516314281203,
+            93.42045178009485,
+            505.656731063688,
+            2491.5827635476885,
+            6435.260406550265,
+            7497.732687509597,
+            3728.66231747696,
+            806.6781867995492,
+            83.04040158230653,
+            17.423655689144674,
+            7.785037648341238
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    },
+    "best": {
+      "primary": {
+        "fixed_shapes": {
+          "q0": 793.3305796860352,
+          "sqrt_q0": 28.166124683492317,
+          "bs_profile_delta_1": [
+            20978.119178344943,
+            22544.715951796414
+          ],
+          "relative_local_bd": 0.0008814813040644638,
+          "relative_local_bs": 0.0359954877173331,
+          "relative_local_bs_over_bd": 0.035678804076686735,
+          "yield_covariance_bd_bs": [
+            [
+              4300330.088605988,
+              600889.3289710784
+            ],
+            [
+              600889.328971078,
+              613557.362776753
+            ]
+          ],
+          "yield_correlation": 0.3699269817978875
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 213.5754243302844,
+          "sqrt_q0": 14.614219935743556,
+          "bs_profile_delta_1": [
+            20348.64184582824,
+            23166.870837581824
+          ],
+          "relative_local_bd": 0.001815829268493012,
+          "relative_local_bs": 0.06474667576612834,
+          "relative_local_bs_over_bd": 0.06373749672276012,
+          "yield_covariance_bd_bs": [
+            [
+              18248434.19779788,
+              3403383.124874673
+            ],
+            [
+              3403383.124874676,
+              1985153.0656230177
+            ]
+          ],
+          "yield_correlation": 0.5654588932723522
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.27
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.10048188670409565,
+        "maximum_bs_fraction_mass_gev": 5.369999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 443.79213942017884,
+        "component_bins": {
+          "bd": [
+            802.2316096866422,
+            1002.7895121083028,
+            1136.4947803894097,
+            1337.0526828110703,
+            1437.3316340219008,
+            2172.7106095679896,
+            2406.6948290599266,
+            3442.910658238506,
+            4646.25807276847,
+            7554.3476578825475,
+            13169.968925689043,
+            51911.070410139815,
+            288703.10053598037,
+            844014.5060244881,
+            816437.7944415098,
+            248257.2568809455,
+            43353.93324014895,
+            9526.500365028876,
+            3610.0422435898904,
+            2105.857975427436,
+            1738.1684876543916,
+            902.5105608974726,
+            668.5263414055352,
+            534.8210731244282,
+            233.9842194919373,
+            334.2631707027676,
+            434.5421219135979,
+            300.83685363249083,
+            133.70526828110704,
+            233.9842194919373
+          ],
+          "bs": [
+            3.3363878684784924,
+            4.8192269211356,
+            5.560646447464154,
+            7.784905026449815,
+            5.931356210628431,
+            5.189936684299877,
+            8.52632455277837,
+            15.199100289735355,
+            12.974841710749693,
+            18.16477839504957,
+            21.130456500363785,
+            25.20826389517083,
+            37.812395842756246,
+            47.45084968502745,
+            103.05731415966899,
+            259.49683421499384,
+            1520.2807387366995,
+            5998.454677761165,
+            8643.839547701446,
+            4016.640283884941,
+            772.9298561975174,
+            126.41202923901844,
+            42.26091300072757,
+            22.242585789856616,
+            8.155614789614093,
+            8.155614789614093,
+            7.414195263285539,
+            5.931356210628431,
+            3.7070976316427693,
+            2.9656781053142156
+          ],
+          "continuum": [
+            126513.30928285934,
+            121687.67805792413,
+            117046.11218429249,
+            112581.59080772343,
+            108287.3608722691,
+            104156.92690565206,
+            100184.04119410538,
+            96362.6943321275,
+            92687.1061325542,
+            89151.71688349014,
+            85751.17893859565,
+            82480.34862827684,
+            79334.27847928445,
+            76308.20973119866,
+            73397.56513826913,
+            70597.94204585317,
+            67905.10573097218,
+            65314.982996801984,
+            62823.65601158507,
+            60427.356382453,
+            58122.459455383425,
+            55905.478832487344,
+            53773.061098509395,
+            51721.980748395865,
+            49749.13530841983,
+            47851.540643327135,
+            46026.32644255339,
+            44270.73187855649,
+            42582.10143077877,
+            40957.88086890287
+          ],
+          "phi_like": [
+            2101.335619957511,
+            2947.71711422516,
+            3838.8414982151157,
+            4857.656954561386,
+            6063.3471859779975,
+            7386.225906874509,
+            8672.255860915933,
+            9828.620102274625,
+            10878.295798371773,
+            11875.118816545266,
+            12835.075598845337,
+            13771.612952043506,
+            14718.412974122968,
+            15622.540419763764,
+            16212.802600096944,
+            16083.19984752406,
+            15008.17337761213,
+            13152.164471876496,
+            10946.320140359456,
+            8826.280859814211,
+            7062.312616706988,
+            5701.764391221041,
+            4606.780161491456,
+            3597.650654715343,
+            2624.2349669643563,
+            1786.0151483812388,
+            1181.0899436566247,
+            797.5133959833211,
+            550.706331630678,
+            365.43776241092365
+          ]
+        }
+      },
+      "coarse_binning": {
+        "fixed_shapes": {
+          "q0": 566.6020079420535,
+          "sqrt_q0": 23.803403284867766,
+          "bs_profile_delta_1": [
+            20834.445752700598,
+            22688.709962404202
+          ],
+          "relative_local_bd": 0.0009339002391488591,
+          "relative_local_bs": 0.042604643782831776,
+          "relative_local_bs_over_bd": 0.042207343048331264,
+          "yield_covariance_bd_bs": [
+            [
+              4826991.733680452,
+              884834.4099824493
+            ],
+            [
+              884834.4099824444,
+              859553.5224112272
+            ]
+          ],
+          "yield_correlation": 0.4343974464752427
+        },
+        "floating_shapes_with_mc_only": {
+          "q0": 184.0248526719891,
+          "sqrt_q0": 13.565576016962535,
+          "bs_profile_delta_1": [
+            20229.859867066436,
+            23286.732859501044
+          ],
+          "relative_local_bd": 0.001947237647036777,
+          "relative_local_bs": 0.07022923063372803,
+          "relative_local_bs_over_bd": 0.0691299550785524,
+          "yield_covariance_bd_bs": [
+            [
+              20985218.558935266,
+              4018351.400586008
+            ],
+            [
+              4018351.400586005,
+              2335580.6513092094
+            ]
+          ],
+          "yield_correlation": 0.5739759954668422
+        },
+        "bs_window_has_local_maximum": false,
+        "total_spectrum_local_maxima_gev": [
+          5.26
+        ],
+        "maximum_bs_fraction_in_a_bin": 0.07844163783014745,
+        "maximum_bs_fraction_mass_gev": 5.379999999999999,
+        "bd_signal_like_fraction_for_exact_mass_degeneracy": 0.009165221699281642,
+        "aux_only_null_deviance_upper_bound": 389.0189582057449,
+        "component_bins": {
+          "bd": [
+            1805.0211217949452,
+            2473.5474632004803,
+            3610.0422435898904,
+            5849.605487298433,
+            12200.605730651017,
+            65081.03933582886,
+            1132717.6065604687,
+            1064695.0513224553,
+            52880.43360517784,
+            5715.900219017326,
+            2640.679048551864,
+            1203.3474145299633,
+            568.2473901947048,
+            735.3789755460888,
+            367.6894877730444
+          ],
+          "bs": [
+            8.155614789614093,
+            13.34555147391397,
+            11.121292894928308,
+            23.725424842513725,
+            31.13962010579926,
+            46.338720395534615,
+            85.2632455277837,
+            362.5541483746628,
+            7518.735416497865,
+            12660.479831586386,
+            899.3418854365359,
+            64.50349879058419,
+            16.311229579228186,
+            13.34555147391397,
+            6.672775736956985
+          ],
+          "continuum": [
+            248200.9873407835,
+            229627.70299201593,
+            212444.28777792118,
+            196546.73552623286,
+            181838.82301604433,
+            168231.52756687248,
+            155642.4882104831,
+            143995.50718412228,
+            133220.08872777416,
+            123251.01239403807,
+            114027.93828787078,
+            105495.04184690527,
+            97600.67595174696,
+            90297.05832110989,
+            83539.98229968164
+          ],
+          "phi_like": [
+            5049.052734182672,
+            8696.498452776501,
+            13449.573092852506,
+            18500.87596319056,
+            22753.414614917037,
+            26606.688550888844,
+            30340.95339388673,
+            32296.002447621002,
+            28160.337849488624,
+            19772.60100017367,
+            12764.077007928028,
+            8204.4308162068,
+            4410.250115345595,
+            1978.603339639946,
+            916.1440940416016
+          ]
+        }
+      }
+    }
+  }
+}

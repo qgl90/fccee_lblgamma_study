@@ -1,0 +1,48 @@
+# FCC-ee radiative-B calorimeter programme: B0 -> K*0 gamma with K*0 -> K0 pi0.
+#
+# One forced B0/anti-B0 per event (see studies/calo_designs/gg_write_radiative_hepmc.cc);
+# every other b hadron, including the opposite b, keeps its inclusive EvtGen decay.
+# The `_SIGNAL` aliases below are what the Pythia8Plugins/EvtGen.h plugin selects;
+# `Kst0_K0Pi0` deliberately does not end with `_SIGNAL`, so no K*0 or pi0 anywhere
+# else in the event is forced. There is no global `Decay K*0` or `Decay pi0`.
+#
+# B0 -> K*0 gamma: HELAMP 1.0 0.0 1.0 0.0, equal |H+| = |H-| (untagged sample,
+# K* helicity distribution sin^2 theta_K), identical to the generic EvtGen
+# evtgen/DECAY.DEC entry (line 225) and to evtgen/Bd2KstGamma.dec.
+# The branching fraction on the alias line is that physical inclusive value,
+# 4.33e-5 (evtgen/DECAY.DEC, reconstructed PDG2011). It is kept physical because
+# the Pythia EvtGen plugin normalises the alias branching fraction against the
+# inclusive table to build its proposal weight; a forced 1.0 there would make
+# every other B0 candidate decay through the signal alias about half the time.
+#
+# K*0 -> K0 pi0 is forced to 1.0, so it is NOT a physical branching fraction:
+# the physical value 0.3323 (evtgen/DECAY.DEC K*0 table) or the explicit
+# isospin 1/3 neutral-K* approximation must be applied as a physical factor
+# downstream, with its own nuisance. Likewise this file is not a physical
+# branching-ratio sample on its own.
+#
+# The K0 is treated inclusively: evtgen/DECAY.DEC splits K0 -> 50% K_L0, 50% K_S0
+# at their own lifetimes, so the sample carries both K_S and K_L components
+# (K_S displaced by its true ctau, K_L leaves the detector). The pi0 decays
+# naturally (98.8% gamma gamma, 1.2% Dalitz), so no pi0 is forced either.
+#
+# Both charge conjugates.
+
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+Alias Kst0_K0Pi0 K*0
+Alias aKst0_K0Pi0 anti-K*0
+ChargeConj Kst0_K0Pi0 aKst0_K0Pi0
+
+Decay B0_SIGNAL
+  0.000043300 Kst0_K0Pi0 gamma HELAMP 1.0 0.0 1.0 0.0;
+Enddecay
+CDecay aB0_SIGNAL
+
+Decay Kst0_K0Pi0
+  1.000 K0 pi0 VSS;
+Enddecay
+CDecay aKst0_K0Pi0
+
+End

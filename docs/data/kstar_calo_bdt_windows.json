@@ -1,0 +1,2811 @@
+{
+  "scope": "Unfiltered matched Stage-1 Zbb initial training cohort. Efficiencies from held-out simulation; signal production is the charged fiducial-rate proxy. Unmatched Zbb includes unresolved physics components. Conditional purity excludes samples not included in the normalization; upper yield uncertainty only.",
+  "sources_by_width_mev": {
+    "100": {
+      "fit_inputs": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/kstar_v3_zbb_training/selected_100/fit_inputs.json",
+      "sha256": "45b3466ee219920ddc9f3e77cae41a836fca4296ac1155892d1a6a05c19b592f",
+      "manifest_counts": [
+        100,
+        100,
+        48
+      ],
+      "unbinned_fit_status": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/kstar_v3_zbb_training/selected_100/unbinned_fit.json",
+      "fit_blockers": {
+        "nominal": "nominal: insufficient held-out shape information (Bd, Bs, other, phi: [6060, 5992, 31, 0]); do not interpret absent MC as absent background",
+        "idea_delphes": "idea_delphes: insufficient held-out shape information (Bd, Bs, other, phi: [6086, 5984, 31, 0]); do not interpret absent MC as absent background",
+        "idea_crystal": "idea_crystal: insufficient held-out shape information (Bd, Bs, other, phi: [6225, 6196, 40, 0]); do not interpret absent MC as absent background",
+        "cld": "cld: insufficient held-out shape information (Bd, Bs, other, phi: [7816, 7698, 118, 0]); do not interpret absent MC as absent background",
+        "cld_ang0p8": "cld_ang0p8: insufficient held-out shape information (Bd, Bs, other, phi: [6190, 6115, 33, 0]); do not interpret absent MC as absent background",
+        "cld_ang4": "cld_ang4: insufficient held-out shape information (Bd, Bs, other, phi: [6226, 6102, 34, 0]); do not interpret absent MC as absent background",
+        "allegro": "allegro: insufficient held-out shape information (Bd, Bs, other, phi: [6203, 6150, 31, 0]); do not interpret absent MC as absent background",
+        "allegro_ang0p8": "allegro_ang0p8: insufficient held-out shape information (Bd, Bs, other, phi: [4650, 4643, 8, 0]); do not interpret absent MC as absent background",
+        "allegro_ang4": "allegro_ang4: insufficient held-out shape information (Bd, Bs, other, phi: [7003, 6965, 61, 0]); do not interpret absent MC as absent background",
+        "grainita": "grainita: insufficient held-out shape information (Bd, Bs, other, phi: [7019, 6950, 69, 0]); do not interpret absent MC as absent background",
+        "best": "best: insufficient held-out shape information (Bd, Bs, other, phi: [6215, 6151, 32, 0]); do not interpret absent MC as absent background"
+      }
+    },
+    "200": {
+      "fit_inputs": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/kstar_v3_zbb_training/selected_200/fit_inputs.json",
+      "sha256": "2f2311540bdcd6b3bb7b3189e43a6a8974fb4de8d26f617c97ef606e89f8c320",
+      "manifest_counts": [
+        100,
+        100,
+        48
+      ],
+      "unbinned_fit_status": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/kstar_v3_zbb_training/selected_200/unbinned_fit.json",
+      "fit_blockers": {
+        "nominal": "nominal: insufficient held-out shape information (Bd, Bs, other, phi: [6681, 6595, 53, 0]); do not interpret absent MC as absent background",
+        "idea_delphes": "idea_delphes: insufficient held-out shape information (Bd, Bs, other, phi: [7669, 7570, 96, 0]); do not interpret absent MC as absent background",
+        "idea_crystal": "idea_crystal: insufficient held-out shape information (Bd, Bs, other, phi: [6869, 6797, 50, 0]); do not interpret absent MC as absent background",
+        "cld": "cld: insufficient held-out shape information (Bd, Bs, other, phi: [7858, 7759, 99, 0]); do not interpret absent MC as absent background",
+        "cld_ang0p8": "cld_ang0p8: insufficient held-out shape information (Bd, Bs, other, phi: [7743, 7679, 90, 0]); do not interpret absent MC as absent background",
+        "cld_ang4": "cld_ang4: insufficient held-out shape information (Bd, Bs, other, phi: [7821, 7704, 92, 0]); do not interpret absent MC as absent background",
+        "allegro": "allegro: insufficient held-out shape information (Bd, Bs, other, phi: [6863, 6846, 44, 0]); do not interpret absent MC as absent background",
+        "allegro_ang0p8": "allegro_ang0p8: insufficient held-out shape information (Bd, Bs, other, phi: [6896, 6843, 60, 0]); do not interpret absent MC as absent background",
+        "allegro_ang4": "allegro_ang4: insufficient held-out shape information (Bd, Bs, other, phi: [6895, 6813, 52, 0]); do not interpret absent MC as absent background",
+        "grainita": "grainita: insufficient held-out shape information (Bd, Bs, other, phi: [6880, 6865, 56, 0]); do not interpret absent MC as absent background",
+        "best": "best: insufficient held-out shape information (Bd, Bs, other, phi: [6945, 6854, 54, 0]); do not interpret absent MC as absent background"
+      }
+    }
+  },
+  "fit_window_gev": [
+    5.0,
+    5.6
+  ],
+  "bs_window_gev": [
+    5.323295,
+    5.410565
+  ],
+  "rate_proxies_per_tera_z_bs_bd_zbb": [
+    30807.12779424,
+    3330500.3020800003,
+    151200000000.0
+  ],
+  "validation_preferred_width_mev_by_design": {
+    "nominal": 100,
+    "idea_delphes": 200,
+    "idea_crystal": 100,
+    "cld": 100,
+    "cld_ang0p8": 100,
+    "cld_ang4": 200,
+    "allegro": 100,
+    "allegro_ang0p8": 100,
+    "allegro_ang4": 100,
+    "grainita": 100,
+    "best": 100
+  },
+  "results_by_width_mev": {
+    "100": {
+      "nominal": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 3641.4025052791685,
+          "cross_feed_bd": 213318.544348224,
+          "background_zbb_unmatched": 453600.0,
+          "background_zbb_poisson_95pct_upper": 1172352.867023428,
+          "fom": 4.446823397967846,
+          "fom_with_zbb_95pct_upper": 3.0893610447425197,
+          "counts_bs_bd_zbb": [
+            2364,
+            1281,
+            3
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 3662.967494735136,
+          "cross_feed_bd": 200329.59317011203,
+          "background_zbb_unmatched": 302400.0,
+          "background_zbb_poisson_95pct_upper": 951923.9956270446,
+          "fom": 5.147417637243427,
+          "fom_with_zbb_95pct_upper": 3.406981870989376,
+          "counts_bs_bd_zbb": [
+            2378,
+            1203,
+            2
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 31,
+                "expected": 4687200.0,
+                "poisson_95pct_upper": 6325849.712149705,
+                "raw_before_bdt": 19717,
+                "pass_fraction": 0.001572247299284881,
+                "rejection_factor": 636.0322580645161,
+                "rejection_factor_95pct_lower": 471.40388060734284
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 31,
+                "expected": 4687200.0,
+                "poisson_95pct_upper": 6325849.712149705,
+                "raw_before_bdt": 19717,
+                "pass_fraction": 0.001572247299284881,
+                "rejection_factor": 636.0322580645161,
+                "rejection_factor_95pct_lower": 471.40388060734284
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 2,
+                "expected": 302400.0,
+                "poisson_95pct_upper": 951923.9956270446,
+                "raw_before_bdt": 2665,
+                "pass_fraction": 0.00075046904315197,
+                "rejection_factor": 1332.5,
+                "rejection_factor_95pct_lower": 423.6398101386592
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 2,
+                "expected": 302400.0,
+                "poisson_95pct_upper": 951923.9956270446,
+                "raw_before_bdt": 2665,
+                "pass_fraction": 0.00075046904315197,
+                "rejection_factor": 1332.5,
+                "rejection_factor_95pct_lower": 423.6398101386592
+              }
+            }
+          },
+          "bs_selected_fit_window": 9229.815487154305,
+          "bs_selected_over_input": 0.2996,
+          "bd_selected_fit_window": 1009141.59153024,
+          "bd_selected_over_input": 0.303,
+          "zbb_selected_fit_window": 4687200.0,
+          "zbb_selected_over_input": 3.1e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.17848718986583523,
+              "with_zbb_95pct_upper": 0.13866295560731795
+            },
+            "bs_in_bs_window": {
+              "central": 0.007233454397367122,
+              "with_zbb_95pct_upper": 0.003168885742484481
+            }
+          }
+        }
+      },
+      "idea_delphes": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 3758.46959089728,
+          "cross_feed_bd": 226307.495526336,
+          "background_zbb_unmatched": 756000.0,
+          "background_zbb_poisson_95pct_upper": 1589570.87820172,
+          "fom": 3.784931781273953,
+          "fom_with_zbb_95pct_upper": 2.786241008393898,
+          "counts_bs_bd_zbb": [
+            2440,
+            1359,
+            5
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 3624.4585849923365,
+          "cross_feed_bd": 217814.71975603205,
+          "background_zbb_unmatched": 907200.0,
+          "background_zbb_poisson_95pct_upper": 1790570.2226459475,
+          "fom": 3.4116587202696276,
+          "fom_with_zbb_95pct_upper": 2.555219063055088,
+          "counts_bs_bd_zbb": [
+            2353,
+            1308,
+            6
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 31,
+                "expected": 4687200.0,
+                "poisson_95pct_upper": 6325849.712149705,
+                "raw_before_bdt": 19367,
+                "pass_fraction": 0.0016006609180564879,
+                "rejection_factor": 624.741935483871,
+                "rejection_factor_95pct_lower": 463.03820712808033
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 31,
+                "expected": 4687200.0,
+                "poisson_95pct_upper": 6325849.712149705,
+                "raw_before_bdt": 19367,
+                "pass_fraction": 0.0016006609180564879,
+                "rejection_factor": 624.741935483871,
+                "rejection_factor_95pct_lower": 463.03820712808033
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 6,
+                "expected": 907200.0,
+                "poisson_95pct_upper": 1790570.2226459475,
+                "raw_before_bdt": 2642,
+                "pass_fraction": 0.002271006813020439,
+                "rejection_factor": 440.3333333333333,
+                "rejection_factor_95pct_lower": 223.3436396020602
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 6,
+                "expected": 907200.0,
+                "poisson_95pct_upper": 1790570.2226459475,
+                "raw_before_bdt": 2642,
+                "pass_fraction": 0.002271006813020439,
+                "rejection_factor": 440.3333333333333,
+                "rejection_factor_95pct_lower": 223.3436396020602
+              }
+            }
+          },
+          "bs_selected_fit_window": 9217.492636036608,
+          "bs_selected_over_input": 0.2992,
+          "bd_selected_fit_window": 1013471.2419229441,
+          "bd_selected_over_input": 0.3043,
+          "zbb_selected_fit_window": 4687200.0,
+          "zbb_selected_over_input": 3.1e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.1791083473079219,
+              "with_zbb_95pct_upper": 0.13916899829476018
+            },
+            "bs_in_bs_window": {
+              "central": 0.0032113527995013364,
+              "with_zbb_95pct_upper": 0.0018014123508639638
+            }
+          }
+        }
+      },
+      "idea_crystal": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 8929.445991160464,
+          "cross_feed_bd": 32805.427975488004,
+          "background_zbb_unmatched": 756000.0,
+          "background_zbb_poisson_95pct_upper": 1589570.87820172,
+          "fom": 9.997587774412617,
+          "fom_with_zbb_95pct_upper": 6.9912821752524295,
+          "counts_bs_bd_zbb": [
+            5797,
+            197,
+            5
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 8766.168213850993,
+          "cross_feed_bd": 35636.353232256,
+          "background_zbb_unmatched": 756000.0,
+          "background_zbb_poisson_95pct_upper": 1589570.87820172,
+          "fom": 9.798409280508467,
+          "fom_with_zbb_95pct_upper": 6.857839378007495,
+          "counts_bs_bd_zbb": [
+            5691,
+            214,
+            5
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 40,
+                "expected": 6048000.0,
+                "poisson_95pct_upper": 7872888.610208705,
+                "raw_before_bdt": 19272,
+                "pass_fraction": 0.0020755500207555004,
+                "rejection_factor": 481.8,
+                "rejection_factor_95pct_lower": 370.2376004192191
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 40,
+                "expected": 6048000.0,
+                "poisson_95pct_upper": 7872888.610208705,
+                "raw_before_bdt": 19272,
+                "pass_fraction": 0.0020755500207555004,
+                "rejection_factor": 481.8,
+                "rejection_factor_95pct_lower": 370.2376004192191
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 5,
+                "expected": 756000.0,
+                "poisson_95pct_upper": 1589570.87820172,
+                "raw_before_bdt": 2624,
+                "pass_fraction": 0.0019054878048780487,
+                "rejection_factor": 524.8,
+                "rejection_factor_95pct_lower": 249.85731160004667
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 5,
+                "expected": 756000.0,
+                "poisson_95pct_upper": 1589570.87820172,
+                "raw_before_bdt": 2624,
+                "pass_fraction": 0.0019054878048780487,
+                "rejection_factor": 524.8,
+                "rejection_factor_95pct_lower": 249.85731160004667
+              }
+            }
+          },
+          "bs_selected_fit_window": 9544.048190655552,
+          "bs_selected_over_input": 0.3098,
+          "bd_selected_fit_window": 1036618.2190224001,
+          "bd_selected_over_input": 0.31125,
+          "zbb_selected_fit_window": 6048000.0,
+          "zbb_selected_over_input": 4e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.1474680487713232,
+              "with_zbb_95pct_upper": 0.1172952460515026
+            },
+            "bs_in_bs_window": {
+              "central": 0.010952199648263152,
+              "with_zbb_95pct_upper": 0.005364939365439107
+            }
+          }
+        }
+      },
+      "cld": {
+        "cut": 0.95,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 4516.324934635584,
+          "cross_feed_bd": 304407.72761011205,
+          "background_zbb_unmatched": 1360800.0,
+          "background_zbb_poisson_95pct_upper": 2374628.7230238575,
+          "fom": 3.49512593582863,
+          "fom_with_zbb_95pct_upper": 2.756957746427324,
+          "counts_bs_bd_zbb": [
+            2932,
+            1828,
+            9
+          ],
+          "cut": 0.95
+        },
+        "test": {
+          "signal_bs": 4425.443907642576,
+          "cross_feed_bd": 319894.55401478405,
+          "background_zbb_unmatched": 2872800.0,
+          "background_zbb_poisson_95pct_upper": 4215341.033483859,
+          "fom": 2.4750123590985047,
+          "fom_with_zbb_95pct_upper": 2.0770412773699456,
+          "counts_bs_bd_zbb": [
+            2873,
+            1921,
+            19
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 118,
+                "expected": 17841600.0,
+                "poisson_95pct_upper": 20789019.25881699,
+                "raw_before_bdt": 18921,
+                "pass_fraction": 0.0062364568468896995,
+                "rejection_factor": 160.34745762711864,
+                "rejection_factor_95pct_lower": 137.6847726141236
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 118,
+                "expected": 17841600.0,
+                "poisson_95pct_upper": 20789019.25881699,
+                "raw_before_bdt": 18921,
+                "pass_fraction": 0.0062364568468896995,
+                "rejection_factor": 160.34745762711864,
+                "rejection_factor_95pct_lower": 137.6847726141236
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 19,
+                "expected": 2872800.0,
+                "poisson_95pct_upper": 4215341.033483859,
+                "raw_before_bdt": 2606,
+                "pass_fraction": 0.0072908672294704525,
+                "rejection_factor": 137.1578947368421,
+                "rejection_factor_95pct_lower": 93.63417711367998
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 19,
+                "expected": 2872800.0,
+                "poisson_95pct_upper": 4215341.033483859,
+                "raw_before_bdt": 2606,
+                "pass_fraction": 0.0072908672294704525,
+                "rejection_factor": 137.1578947368421,
+                "rejection_factor_95pct_lower": 93.63417711367998
+              }
+            }
+          },
+          "bs_selected_fit_window": 11857.663488002976,
+          "bs_selected_over_input": 0.3849,
+          "bd_selected_fit_window": 1301559.5180528641,
+          "bd_selected_over_input": 0.3908,
+          "zbb_selected_fit_window": 17841600.0,
+          "zbb_selected_over_input": 0.000118,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.06856778926862928,
+              "with_zbb_95pct_upper": 0.059424090420304894
+            },
+            "bs_in_bs_window": {
+              "central": 0.001384196999336386,
+              "with_zbb_95pct_upper": 0.0009748401647229753
+            }
+          }
+        }
+      },
+      "cld_ang0p8": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 3736.904601441312,
+          "cross_feed_bd": 255615.89818464,
+          "background_zbb_unmatched": 151200.0,
+          "background_zbb_poisson_95pct_upper": 717272.3151806552,
+          "fom": 5.832134086981297,
+          "fom_with_zbb_95pct_upper": 3.7813603506036735,
+          "counts_bs_bd_zbb": [
+            2426,
+            1535,
+            1
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 3713.799255595632,
+          "cross_feed_bd": 249954.047671104,
+          "background_zbb_unmatched": 604800.0,
+          "background_zbb_poisson_95pct_upper": 1384012.076827601,
+          "fom": 4.008264829098151,
+          "fom_with_zbb_95pct_upper": 2.902043462079196,
+          "counts_bs_bd_zbb": [
+            2411,
+            1501,
+            4
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 33,
+                "expected": 4989600.0,
+                "poisson_95pct_upper": 6671712.430293683,
+                "raw_before_bdt": 18784,
+                "pass_fraction": 0.0017568143100511074,
+                "rejection_factor": 569.2121212121212,
+                "rejection_factor_95pct_lower": 425.825051147879
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 33,
+                "expected": 4989600.0,
+                "poisson_95pct_upper": 6671712.430293683,
+                "raw_before_bdt": 18784,
+                "pass_fraction": 0.0017568143100511074,
+                "rejection_factor": 569.2121212121212,
+                "rejection_factor_95pct_lower": 425.825051147879
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 4,
+                "expected": 604800.0,
+                "poisson_95pct_upper": 1384012.076827601,
+                "raw_before_bdt": 2516,
+                "pass_fraction": 0.001589825119236884,
+                "rejection_factor": 629.0,
+                "rejection_factor_95pct_lower": 275.1486641279066
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 4,
+                "expected": 604800.0,
+                "poisson_95pct_upper": 1384012.076827601,
+                "raw_before_bdt": 2516,
+                "pass_fraction": 0.001589825119236884,
+                "rejection_factor": 629.0,
+                "rejection_factor_95pct_lower": 275.1486641279066
+              }
+            }
+          },
+          "bs_selected_fit_window": 9419.27932308888,
+          "bs_selected_over_input": 0.30575,
+          "bd_selected_fit_window": 1030789.8434937601,
+          "bd_selected_over_input": 0.3095,
+          "zbb_selected_fit_window": 4989600.0,
+          "zbb_selected_over_input": 3.3e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.1725111196108495,
+              "with_zbb_95pct_upper": 0.13488326037202625
+            },
+            "bs_in_bs_window": {
+              "central": 0.00432607845348078,
+              "with_zbb_95pct_upper": 0.002267719840566849
+            }
+          }
+        }
+      },
+      "cld_ang4": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 3709.178186426496,
+          "cross_feed_bd": 260278.598607552,
+          "background_zbb_unmatched": 907200.0,
+          "background_zbb_poisson_95pct_upper": 1790570.2226459475,
+          "fom": 3.427397151487485,
+          "fom_with_zbb_95pct_upper": 2.5877272201777095,
+          "counts_bs_bd_zbb": [
+            2408,
+            1563,
+            6
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 3599.812882756944,
+          "cross_feed_bd": 250953.197761728,
+          "background_zbb_unmatched": 1360800.0,
+          "background_zbb_poisson_95pct_upper": 2374628.7230238575,
+          "fom": 2.832345337156422,
+          "fom_with_zbb_95pct_upper": 2.2200851081435795,
+          "counts_bs_bd_zbb": [
+            2337,
+            1507,
+            9
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 34,
+                "expected": 5140800.0,
+                "poisson_95pct_upper": 6844160.642876977,
+                "raw_before_bdt": 18857,
+                "pass_fraction": 0.001803043962454261,
+                "rejection_factor": 554.6176470588235,
+                "rejection_factor_95pct_lower": 416.7100504399175
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 34,
+                "expected": 5140800.0,
+                "poisson_95pct_upper": 6844160.642876977,
+                "raw_before_bdt": 18857,
+                "pass_fraction": 0.001803043962454261,
+                "rejection_factor": 554.6176470588235,
+                "rejection_factor_95pct_lower": 416.7100504399175
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 9,
+                "expected": 1360800.0,
+                "poisson_95pct_upper": 2374628.7230238575,
+                "raw_before_bdt": 2555,
+                "pass_fraction": 0.0035225048923679062,
+                "rejection_factor": 283.8888888888889,
+                "rejection_factor_95pct_lower": 162.89853460066288
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 9,
+                "expected": 1360800.0,
+                "poisson_95pct_upper": 2374628.7230238575,
+                "raw_before_bdt": 2555,
+                "pass_fraction": 0.0035225048923679062,
+                "rejection_factor": 283.8888888888889,
+                "rejection_factor_95pct_lower": 162.89853460066288
+              }
+            }
+          },
+          "bs_selected_fit_window": 9399.254690022624,
+          "bs_selected_over_input": 0.3051,
+          "bd_selected_fit_window": 1036784.744037504,
+          "bd_selected_over_input": 0.3113,
+          "zbb_selected_fit_window": 5140800.0,
+          "zbb_selected_over_input": 3.4e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.16909434369681492,
+              "with_zbb_95pct_upper": 0.13259040590079788
+            },
+            "bs_in_bs_window": {
+              "central": 0.0022284991943158665,
+              "with_zbb_95pct_upper": 0.0013691761344067827
+            }
+          }
+        }
+      },
+      "allegro": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 6307.759415870641,
+          "cross_feed_bd": 169855.51540608,
+          "background_zbb_unmatched": 453600.0,
+          "background_zbb_poisson_95pct_upper": 1172352.867023428,
+          "fom": 7.948523364325388,
+          "fom_with_zbb_95pct_upper": 5.431840962693795,
+          "counts_bs_bd_zbb": [
+            4095,
+            1020,
+            3
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 6136.7798566126085,
+          "cross_feed_bd": 169022.89033056,
+          "background_zbb_unmatched": 1058400.0,
+          "background_zbb_poisson_95pct_upper": 1987994.806927736,
+          "fom": 5.525358521172136,
+          "fom_with_zbb_95pct_upper": 4.172504145401899,
+          "counts_bs_bd_zbb": [
+            3984,
+            1015,
+            7
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 31,
+                "expected": 4687200.0,
+                "poisson_95pct_upper": 6325849.712149705,
+                "raw_before_bdt": 19189,
+                "pass_fraction": 0.0016155088852988692,
+                "rejection_factor": 619.0,
+                "rejection_factor_95pct_lower": 458.78366463088923
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 31,
+                "expected": 4687200.0,
+                "poisson_95pct_upper": 6325849.712149705,
+                "raw_before_bdt": 19189,
+                "pass_fraction": 0.0016155088852988692,
+                "rejection_factor": 619.0,
+                "rejection_factor_95pct_lower": 458.78366463088923
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 7,
+                "expected": 1058400.0,
+                "poisson_95pct_upper": 1987994.806927736,
+                "raw_before_bdt": 2689,
+                "pass_fraction": 0.0026031982149497955,
+                "rejection_factor": 384.14285714285717,
+                "rejection_factor_95pct_lower": 204.7500543640856
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 7,
+                "expected": 1058400.0,
+                "poisson_95pct_upper": 1987994.806927736,
+                "raw_before_bdt": 2689,
+                "pass_fraction": 0.0026031982149497955,
+                "rejection_factor": 384.14285714285717,
+                "rejection_factor_95pct_lower": 204.7500543640856
+              }
+            }
+          },
+          "bs_selected_fit_window": 9473.1917967288,
+          "bs_selected_over_input": 0.3075,
+          "bd_selected_fit_window": 1032954.6686901121,
+          "bd_selected_over_input": 0.31015,
+          "zbb_selected_fit_window": 4687200.0,
+          "zbb_selected_over_input": 3.1e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.18193639898949157,
+              "with_zbb_95pct_upper": 0.14147510733825888
+            },
+            "bs_in_bs_window": {
+              "central": 0.004974854484081383,
+              "with_zbb_95pct_upper": 0.002836958673796378
+            }
+          }
+        }
+      },
+      "allegro_ang0p8": {
+        "cut": 0.99,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 4892.171893725313,
+          "cross_feed_bd": 120397.58592019201,
+          "background_zbb_unmatched": 151200.0,
+          "background_zbb_poisson_95pct_upper": 717272.3151806552,
+          "fom": 9.303838950978653,
+          "fom_with_zbb_95pct_upper": 5.3296753484589034,
+          "counts_bs_bd_zbb": [
+            3176,
+            723,
+            1
+          ],
+          "cut": 0.99
+        },
+        "test": {
+          "signal_bs": 4813.61371785,
+          "cross_feed_bd": 125060.286343104,
+          "background_zbb_unmatched": 0.0,
+          "background_zbb_poisson_95pct_upper": 452954.71976136323,
+          "fom": 13.357042103223879,
+          "fom_with_zbb_95pct_upper": 6.305228084486803,
+          "counts_bs_bd_zbb": [
+            3125,
+            751,
+            0
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 8,
+                "expected": 1209600.0,
+                "poisson_95pct_upper": 2182519.0369376824,
+                "raw_before_bdt": 19124,
+                "pass_fraction": 0.0004183225266680611,
+                "rejection_factor": 2390.5,
+                "rejection_factor_95pct_lower": 1325.090541466604
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 8,
+                "expected": 1209600.0,
+                "poisson_95pct_upper": 2182519.0369376824,
+                "raw_before_bdt": 19124,
+                "pass_fraction": 0.0004183225266680611,
+                "rejection_factor": 2390.5,
+                "rejection_factor_95pct_lower": 1325.090541466604
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 2613,
+                "pass_fraction": 0.0,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": 872.7409239562693
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 2613,
+                "pass_fraction": 0.0,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": 872.7409239562693
+              }
+            }
+          },
+          "bs_selected_fit_window": 7151.874717432816,
+          "bs_selected_over_input": 0.23215,
+          "bd_selected_fit_window": 774341.3202336001,
+          "bd_selected_over_input": 0.2325,
+          "zbb_selected_fit_window": 1209600.0,
+          "zbb_selected_over_input": 8e-06,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.39249453362239645,
+              "with_zbb_95pct_upper": 0.2636605836316179
+            },
+            "bs_in_bs_window": {
+              "central": 0.03706374964939696,
+              "with_zbb_95pct_upper": 0.008259055156415434
+            }
+          }
+        }
+      },
+      "allegro_ang4": {
+        "cut": 0.97,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 6928.523040924576,
+          "cross_feed_bd": 201661.79329094404,
+          "background_zbb_unmatched": 756000.0,
+          "background_zbb_poisson_95pct_upper": 1589570.87820172,
+          "fom": 7.054548388622816,
+          "fom_with_zbb_95pct_upper": 5.166855965129732,
+          "counts_bs_bd_zbb": [
+            4498,
+            1211,
+            5
+          ],
+          "cut": 0.97
+        },
+        "test": {
+          "signal_bs": 6745.220630548848,
+          "cross_feed_bd": 209155.418970624,
+          "background_zbb_unmatched": 1512000.0,
+          "background_zbb_poisson_95pct_upper": 2564687.5484411516,
+          "fom": 5.131410717855582,
+          "fom_with_zbb_95pct_upper": 4.045086592135045,
+          "counts_bs_bd_zbb": [
+            4379,
+            1256,
+            10
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 61,
+                "expected": 9223200.0,
+                "poisson_95pct_upper": 11414800.909172166,
+                "raw_before_bdt": 19180,
+                "pass_fraction": 0.0031803962460896767,
+                "rejection_factor": 314.42622950819674,
+                "rejection_factor_95pct_lower": 254.15360235363056
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 61,
+                "expected": 9223200.0,
+                "poisson_95pct_upper": 11414800.909172166,
+                "raw_before_bdt": 19180,
+                "pass_fraction": 0.0031803962460896767,
+                "rejection_factor": 314.42622950819674,
+                "rejection_factor_95pct_lower": 254.15360235363056
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 10,
+                "expected": 1512000.0,
+                "poisson_95pct_upper": 2564687.5484411516,
+                "raw_before_bdt": 2646,
+                "pass_fraction": 0.003779289493575208,
+                "rejection_factor": 264.6,
+                "rejection_factor_95pct_lower": 156.19923207036925
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 10,
+                "expected": 1512000.0,
+                "poisson_95pct_upper": 2564687.5484411516,
+                "raw_before_bdt": 2646,
+                "pass_fraction": 0.003779289493575208,
+                "rejection_factor": 264.6,
+                "rejection_factor_95pct_lower": 156.19923207036925
+              }
+            }
+          },
+          "bs_selected_fit_window": 10728.58225434408,
+          "bs_selected_over_input": 0.34825,
+          "bd_selected_fit_window": 1166174.6807733122,
+          "bd_selected_over_input": 0.35015,
+          "zbb_selected_fit_window": 9223200.0,
+          "zbb_selected_over_input": 6.1e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.11316265168361787,
+              "with_zbb_95pct_upper": 0.0934665591672685
+            },
+            "bs_in_bs_window": {
+              "central": 0.003903708625344194,
+              "with_zbb_95pct_upper": 0.0024258251040395256
+            }
+          }
+        }
+      },
+      "grainita": {
+        "cut": 0.97,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 7572.392011824192,
+          "cross_feed_bd": 171520.76555712,
+          "background_zbb_unmatched": 1058400.0,
+          "background_zbb_poisson_95pct_upper": 1987994.806927736,
+          "fom": 6.807093022894885,
+          "fom_with_zbb_95pct_upper": 5.143927259565803,
+          "counts_bs_bd_zbb": [
+            4916,
+            1030,
+            7
+          ],
+          "cut": 0.97
+        },
+        "test": {
+          "signal_bs": 7406.033521735296,
+          "cross_feed_bd": 168523.315285248,
+          "background_zbb_unmatched": 1512000.0,
+          "background_zbb_poisson_95pct_upper": 2564687.5484411516,
+          "fom": 5.700442130647443,
+          "fom_with_zbb_95pct_upper": 4.473644893419854,
+          "counts_bs_bd_zbb": [
+            4808,
+            1012,
+            10
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 69,
+                "expected": 10432800.0,
+                "poisson_95pct_upper": 12747139.341573669,
+                "raw_before_bdt": 19267,
+                "pass_fraction": 0.0035812529194996627,
+                "rejection_factor": 279.231884057971,
+                "rejection_factor_95pct_lower": 228.62609702098334
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 69,
+                "expected": 10432800.0,
+                "poisson_95pct_upper": 12747139.341573669,
+                "raw_before_bdt": 19267,
+                "pass_fraction": 0.0035812529194996627,
+                "rejection_factor": 279.231884057971,
+                "rejection_factor_95pct_lower": 228.62609702098334
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 10,
+                "expected": 1512000.0,
+                "poisson_95pct_upper": 2564687.5484411516,
+                "raw_before_bdt": 2622,
+                "pass_fraction": 0.0038138825324180014,
+                "rejection_factor": 262.2,
+                "rejection_factor_95pct_lower": 154.7843253112185
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 10,
+                "expected": 1512000.0,
+                "poisson_95pct_upper": 2564687.5484411516,
+                "raw_before_bdt": 2622,
+                "pass_fraction": 0.0038138825324180014,
+                "rejection_factor": 262.2,
+                "rejection_factor_95pct_lower": 154.7843253112185
+              }
+            }
+          },
+          "bs_selected_fit_window": 10705.4769084984,
+          "bs_selected_over_input": 0.3475,
+          "bd_selected_fit_window": 1168839.0810149761,
+          "bd_selected_over_input": 0.35095,
+          "zbb_selected_fit_window": 10432800.0,
+          "zbb_selected_over_input": 6.9e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.10157677909398868,
+              "with_zbb_95pct_upper": 0.08469672798174624
+            },
+            "bs_in_bs_window": {
+              "central": 0.004387644261870219,
+              "with_zbb_95pct_upper": 0.002702323527659676
+            }
+          }
+        }
+      },
+      "best": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 9269.864753286816,
+          "cross_feed_bd": 15986.401449984001,
+          "background_zbb_unmatched": 756000.0,
+          "background_zbb_poisson_95pct_upper": 1589570.87820172,
+          "fom": 10.487612705246026,
+          "fom_with_zbb_95pct_upper": 7.294749406220184,
+          "counts_bs_bd_zbb": [
+            6018,
+            96,
+            5
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 9123.530896264176,
+          "cross_feed_bd": 16485.976495296003,
+          "background_zbb_unmatched": 756000.0,
+          "background_zbb_poisson_95pct_upper": 1589570.87820172,
+          "fom": 10.319722766643775,
+          "fom_with_zbb_95pct_upper": 7.178809537134089,
+          "counts_bs_bd_zbb": [
+            5923,
+            99,
+            5
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 32,
+                "expected": 4838400.0,
+                "poisson_95pct_upper": 6498947.002557061,
+                "raw_before_bdt": 19332,
+                "pass_fraction": 0.0016552865714876887,
+                "rejection_factor": 604.125,
+                "rejection_factor_95pct_lower": 449.8927401661512
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 32,
+                "expected": 4838400.0,
+                "poisson_95pct_upper": 6498947.002557061,
+                "raw_before_bdt": 19332,
+                "pass_fraction": 0.0016552865714876887,
+                "rejection_factor": 604.125,
+                "rejection_factor_95pct_lower": 449.8927401661512
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 5,
+                "expected": 756000.0,
+                "poisson_95pct_upper": 1589570.87820172,
+                "raw_before_bdt": 2651,
+                "pass_fraction": 0.001886080724254998,
+                "rejection_factor": 530.2,
+                "rejection_factor_95pct_lower": 252.42554984959176
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 5,
+                "expected": 756000.0,
+                "poisson_95pct_upper": 1589570.87820172,
+                "raw_before_bdt": 2651,
+                "pass_fraction": 0.001886080724254998,
+                "rejection_factor": 530.2,
+                "rejection_factor_95pct_lower": 252.42554984959176
+              }
+            }
+          },
+          "bs_selected_fit_window": 9474.732153118512,
+          "bs_selected_over_input": 0.30755,
+          "bd_selected_fit_window": 1034952.9688713601,
+          "bd_selected_over_input": 0.31075,
+          "zbb_selected_fit_window": 4838400.0,
+          "zbb_selected_over_input": 3.2e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.17753838019811363,
+              "with_zbb_95pct_upper": 0.13845629337869056
+            },
+            "bs_in_bs_window": {
+              "central": 0.011672748105011973,
+              "with_zbb_95pct_upper": 0.005648614221446829
+            }
+          }
+        }
+      }
+    },
+    "200": {
+      "nominal": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 3997.22483130264,
+          "cross_feed_bd": 235133.32132684803,
+          "background_zbb_unmatched": 756000.0,
+          "background_zbb_poisson_95pct_upper": 1589570.87820172,
+          "fom": 4.006992669748268,
+          "fom_with_zbb_95pct_upper": 2.9558825595051057,
+          "counts_bs_bd_zbb": [
+            2595,
+            1412,
+            5
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 4031.112671876304,
+          "cross_feed_bd": 224475.720360192,
+          "background_zbb_unmatched": 604800.0,
+          "background_zbb_poisson_95pct_upper": 1384012.076827601,
+          "fom": 4.415932899152679,
+          "fom_with_zbb_95pct_upper": 3.1744795154311665,
+          "counts_bs_bd_zbb": [
+            2617,
+            1348,
+            4
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 53,
+                "expected": 8013600.0,
+                "poisson_95pct_upper": 10074218.744661232,
+                "raw_before_bdt": 30549,
+                "pass_fraction": 0.00173491767324626,
+                "rejection_factor": 576.3962264150944,
+                "rejection_factor_95pct_lower": 458.60028737992786
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 53,
+                "expected": 8013600.0,
+                "poisson_95pct_upper": 10074218.744661232,
+                "raw_before_bdt": 30549,
+                "pass_fraction": 0.00173491767324626,
+                "rejection_factor": 576.3962264150944,
+                "rejection_factor_95pct_lower": 458.60028737992786
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 4,
+                "expected": 604800.0,
+                "poisson_95pct_upper": 1384012.076827601,
+                "raw_before_bdt": 4148,
+                "pass_fraction": 0.0009643201542912247,
+                "rejection_factor": 1037.0,
+                "rejection_factor_95pct_lower": 453.4406737303896
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 4,
+                "expected": 604800.0,
+                "poisson_95pct_upper": 1384012.076827601,
+                "raw_before_bdt": 4148,
+                "pass_fraction": 0.0009643201542912247,
+                "rejection_factor": 1037.0,
+                "rejection_factor_95pct_lower": 453.4406737303896
+              }
+            }
+          },
+          "bs_selected_fit_window": 10158.65039015064,
+          "bs_selected_over_input": 0.32975,
+          "bd_selected_fit_window": 1112553.6259098242,
+          "bd_selected_over_input": 0.33405,
+          "zbb_selected_fit_window": 8013600.0,
+          "zbb_selected_over_input": 5.3e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.12288462153513988,
+              "with_zbb_95pct_upper": 0.10026964301183978
+            },
+            "bs_in_bs_window": {
+              "central": 0.004837489040151881,
+              "with_zbb_95pct_upper": 0.00249988551900276
+            }
+          }
+        }
+      },
+      "idea_delphes": {
+        "cut": 0.97,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 4653.416653319952,
+          "cross_feed_bd": 284591.25081273605,
+          "background_zbb_unmatched": 1360800.0,
+          "background_zbb_poisson_95pct_upper": 2374628.7230238575,
+          "fom": 3.622630917217345,
+          "fom_with_zbb_95pct_upper": 2.8511177238935494,
+          "counts_bs_bd_zbb": [
+            3021,
+            1709,
+            9
+          ],
+          "cut": 0.97
+        },
+        "test": {
+          "signal_bs": 4576.398833834352,
+          "cross_feed_bd": 271768.824649728,
+          "background_zbb_unmatched": 2570400.0,
+          "background_zbb_poisson_95pct_upper": 3855483.588527725,
+          "fom": 2.712373957786457,
+          "fom_with_zbb_95pct_upper": 2.251400231424858,
+          "counts_bs_bd_zbb": [
+            2971,
+            1632,
+            17
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 96,
+                "expected": 14515200.0,
+                "poisson_95pct_upper": 17198730.50172497,
+                "raw_before_bdt": 30023,
+                "pass_fraction": 0.0031975485461146454,
+                "rejection_factor": 312.7395833333333,
+                "rejection_factor_95pct_lower": 264.020680547325
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 96,
+                "expected": 14515200.0,
+                "poisson_95pct_upper": 17198730.50172497,
+                "raw_before_bdt": 30023,
+                "pass_fraction": 0.0031975485461146454,
+                "rejection_factor": 312.7395833333333,
+                "rejection_factor_95pct_lower": 264.020680547325
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 17,
+                "expected": 2570400.0,
+                "poisson_95pct_upper": 3855483.588527725,
+                "raw_before_bdt": 4065,
+                "pass_fraction": 0.004182041820418204,
+                "rejection_factor": 239.11764705882354,
+                "rejection_factor_95pct_lower": 159.58345365303586
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 17,
+                "expected": 2570400.0,
+                "poisson_95pct_upper": 3855483.588527725,
+                "raw_before_bdt": 4065,
+                "pass_fraction": 0.004182041820418204,
+                "rejection_factor": 239.11764705882354,
+                "rejection_factor_95pct_lower": 159.58345365303586
+              }
+            }
+          },
+          "bs_selected_fit_window": 11660.49787011984,
+          "bs_selected_over_input": 0.3785,
+          "bd_selected_fit_window": 1277080.3408325762,
+          "bd_selected_over_input": 0.38345,
+          "zbb_selected_fit_window": 14515200.0,
+          "zbb_selected_over_input": 9.6e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.08154553676553027,
+              "with_zbb_95pct_upper": 0.06970887553910787
+            },
+            "bs_in_bs_window": {
+              "central": 0.0016075898875959867,
+              "with_zbb_95pct_upper": 0.0011075964281314593
+            }
+          }
+        }
+      },
+      "idea_crystal": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 9784.343787450625,
+          "cross_feed_bd": 39799.47860985601,
+          "background_zbb_unmatched": 1209600.0,
+          "background_zbb_poisson_95pct_upper": 2182519.0369376824,
+          "fom": 8.719410740007351,
+          "fom_with_zbb_95pct_upper": 6.548994142296134,
+          "counts_bs_bd_zbb": [
+            6352,
+            239,
+            8
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 9582.557100398353,
+          "cross_feed_bd": 40798.62870048,
+          "background_zbb_unmatched": 1058400.0,
+          "background_zbb_poisson_95pct_upper": 1987994.806927736,
+          "fom": 9.10035830075521,
+          "fom_with_zbb_95pct_upper": 6.71180403596018,
+          "counts_bs_bd_zbb": [
+            6221,
+            245,
+            7
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 50,
+                "expected": 7560000.0,
+                "poisson_95pct_upper": 9569005.603276972,
+                "raw_before_bdt": 29837,
+                "pass_fraction": 0.001675771692864564,
+                "rejection_factor": 596.74,
+                "rejection_factor_95pct_lower": 471.5599054433942
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 50,
+                "expected": 7560000.0,
+                "poisson_95pct_upper": 9569005.603276972,
+                "raw_before_bdt": 29837,
+                "pass_fraction": 0.001675771692864564,
+                "rejection_factor": 596.74,
+                "rejection_factor_95pct_lower": 471.5599054433942
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 7,
+                "expected": 1058400.0,
+                "poisson_95pct_upper": 1987994.806927736,
+                "raw_before_bdt": 3983,
+                "pass_fraction": 0.0017574692442882249,
+                "rejection_factor": 569.0,
+                "rejection_factor_95pct_lower": 303.16713968127175
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 7,
+                "expected": 1058400.0,
+                "poisson_95pct_upper": 1987994.806927736,
+                "raw_before_bdt": 3983,
+                "pass_fraction": 0.0017574692442882249,
+                "rejection_factor": 569.0,
+                "rejection_factor_95pct_lower": 303.16713968127175
+              }
+            }
+          },
+          "bs_selected_fit_window": 10469.802380872465,
+          "bs_selected_over_input": 0.33985,
+          "bd_selected_fit_window": 1143860.328749376,
+          "bd_selected_over_input": 0.34345,
+          "zbb_selected_fit_window": 7560000.0,
+          "zbb_selected_over_input": 5e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.1324634382402646,
+              "with_zbb_95pct_upper": 0.1076465532480187
+            },
+            "bs_in_bs_window": {
+              "central": 0.008642423972478233,
+              "with_zbb_95pct_upper": 0.004701074352612903
+            }
+          }
+        }
+      },
+      "cld": {
+        "cut": 0.97,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 4605.66560523888,
+          "cross_feed_bd": 310236.10313875205,
+          "background_zbb_unmatched": 1814400.0,
+          "background_zbb_poisson_95pct_upper": 2939716.482683152,
+          "fom": 3.1563119113603393,
+          "fom_with_zbb_95pct_upper": 2.5529739196658885,
+          "counts_bs_bd_zbb": [
+            2990,
+            1863,
+            12
+          ],
+          "cut": 0.97
+        },
+        "test": {
+          "signal_bs": 4588.721684952048,
+          "cross_feed_bd": 321226.754135616,
+          "background_zbb_unmatched": 1965600.0,
+          "background_zbb_poisson_95pct_upper": 3125087.6442479105,
+          "fom": 3.031375921974454,
+          "fom_with_zbb_95pct_upper": 2.4701614179812923,
+          "counts_bs_bd_zbb": [
+            2979,
+            1929,
+            13
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 99,
+                "expected": 14968800.0,
+                "poisson_95pct_upper": 17689966.728259765,
+                "raw_before_bdt": 29326,
+                "pass_fraction": 0.0033758439609902473,
+                "rejection_factor": 296.22222222222223,
+                "rejection_factor_95pct_lower": 250.7326948948468
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 99,
+                "expected": 14968800.0,
+                "poisson_95pct_upper": 17689966.728259765,
+                "raw_before_bdt": 29326,
+                "pass_fraction": 0.0033758439609902473,
+                "rejection_factor": 296.22222222222223,
+                "rejection_factor_95pct_lower": 250.7326948948468
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 13,
+                "expected": 1965600.0,
+                "poisson_95pct_upper": 3125087.6442479105,
+                "raw_before_bdt": 3957,
+                "pass_fraction": 0.0032853171594642407,
+                "rejection_factor": 304.38461538461536,
+                "rejection_factor_95pct_lower": 191.63583074823268
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 13,
+                "expected": 1965600.0,
+                "poisson_95pct_upper": 3125087.6442479105,
+                "raw_before_bdt": 3957,
+                "pass_fraction": 0.0032853171594642407,
+                "rejection_factor": 304.38461538461536,
+                "rejection_factor_95pct_lower": 191.63583074823268
+              }
+            }
+          },
+          "bs_selected_fit_window": 11951.625227775408,
+          "bs_selected_over_input": 0.38795,
+          "bd_selected_fit_window": 1308553.568687232,
+          "bd_selected_over_input": 0.3929,
+          "zbb_selected_fit_window": 14968800.0,
+          "zbb_selected_over_input": 9.9e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.08106577771090519,
+              "with_zbb_95pct_upper": 0.06946198912477831
+            },
+            "bs_in_bs_window": {
+              "central": 0.0020025707835934045,
+              "with_zbb_95pct_upper": 0.0013297161714760023
+            }
+          }
+        }
+      },
+      "cld_ang0p8": {
+        "cut": 0.97,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 4590.26204134176,
+          "cross_feed_bd": 317396.678788224,
+          "background_zbb_unmatched": 1209600.0,
+          "background_zbb_poisson_95pct_upper": 2182519.0369376824,
+          "fom": 3.709083848473046,
+          "fom_with_zbb_95pct_upper": 2.900523859101222,
+          "counts_bs_bd_zbb": [
+            2980,
+            1906,
+            8
+          ],
+          "cut": 0.97
+        },
+        "test": {
+          "signal_bs": 4594.883110510897,
+          "cross_feed_bd": 305406.87770073605,
+          "background_zbb_unmatched": 1209600.0,
+          "background_zbb_poisson_95pct_upper": 2182519.0369376824,
+          "fom": 3.7274306649937814,
+          "fom_with_zbb_95pct_upper": 2.910416021266162,
+          "counts_bs_bd_zbb": [
+            2983,
+            1834,
+            8
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 90,
+                "expected": 13608000.0,
+                "poisson_95pct_upper": 16214465.095717218,
+                "raw_before_bdt": 29133,
+                "pass_fraction": 0.0030892801977139327,
+                "rejection_factor": 323.7,
+                "rejection_factor_95pct_lower": 271.74587039076374
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 90,
+                "expected": 13608000.0,
+                "poisson_95pct_upper": 16214465.095717218,
+                "raw_before_bdt": 29133,
+                "pass_fraction": 0.0030892801977139327,
+                "rejection_factor": 323.7,
+                "rejection_factor_95pct_lower": 271.74587039076374
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 8,
+                "expected": 1209600.0,
+                "poisson_95pct_upper": 2182519.0369376824,
+                "raw_before_bdt": 3922,
+                "pass_fraction": 0.002039775624681285,
+                "rejection_factor": 490.25,
+                "rejection_factor_95pct_lower": 271.93037275805096
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 8,
+                "expected": 1209600.0,
+                "poisson_95pct_upper": 2182519.0369376824,
+                "raw_before_bdt": 3922,
+                "pass_fraction": 0.002039775624681285,
+                "rejection_factor": 490.25,
+                "rejection_factor_95pct_lower": 271.93037275805096
+              }
+            }
+          },
+          "bs_selected_fit_window": 11828.396716598449,
+          "bs_selected_over_input": 0.38395,
+          "bd_selected_fit_window": 1289403.191950272,
+          "bd_selected_over_input": 0.38715,
+          "zbb_selected_fit_window": 13608000.0,
+          "zbb_selected_over_input": 9e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.0872769049785229,
+              "with_zbb_95pct_upper": 0.07428945660077386
+            },
+            "bs_in_bs_window": {
+              "central": 0.003023741633503962,
+              "with_zbb_95pct_upper": 0.0018434683131473462
+            }
+          }
+        }
+      },
+      "cld_ang4": {
+        "cut": 0.97,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 4591.8023977314715,
+          "cross_feed_bd": 319228.453954368,
+          "background_zbb_unmatched": 1209600.0,
+          "background_zbb_poisson_95pct_upper": 2182519.0369376824,
+          "fom": 3.7081098602569895,
+          "fom_with_zbb_95pct_upper": 2.9004358140165576,
+          "counts_bs_bd_zbb": [
+            2981,
+            1917,
+            8
+          ],
+          "cut": 0.97
+        },
+        "test": {
+          "signal_bs": 4511.7038654664475,
+          "cross_feed_bd": 311068.728214272,
+          "background_zbb_unmatched": 3024000.0,
+          "background_zbb_poisson_95pct_upper": 4394177.2486736225,
+          "fom": 2.4688495907438246,
+          "fom_with_zbb_95pct_upper": 2.078936884745427,
+          "counts_bs_bd_zbb": [
+            2929,
+            1868,
+            20
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 92,
+                "expected": 13910400.0,
+                "poisson_95pct_upper": 16542829.093877535,
+                "raw_before_bdt": 29282,
+                "pass_fraction": 0.003141861894679325,
+                "rejection_factor": 318.2826086956522,
+                "rejection_factor_95pct_lower": 267.7145315271708
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 92,
+                "expected": 13910400.0,
+                "poisson_95pct_upper": 16542829.093877535,
+                "raw_before_bdt": 29282,
+                "pass_fraction": 0.003141861894679325,
+                "rejection_factor": 318.2826086956522,
+                "rejection_factor_95pct_lower": 267.7145315271708
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 20,
+                "expected": 3024000.0,
+                "poisson_95pct_upper": 4394177.2486736225,
+                "raw_before_bdt": 3916,
+                "pass_fraction": 0.005107252298263534,
+                "rejection_factor": 195.8,
+                "rejection_factor_95pct_lower": 134.90247034580884
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 20,
+                "expected": 3024000.0,
+                "poisson_95pct_upper": 4394177.2486736225,
+                "raw_before_bdt": 3916,
+                "pass_fraction": 0.005107252298263534,
+                "rejection_factor": 195.8,
+                "rejection_factor_95pct_lower": 134.90247034580884
+              }
+            }
+          },
+          "bs_selected_fit_window": 11866.90562634125,
+          "bs_selected_over_input": 0.3852,
+          "bd_selected_fit_window": 1302392.143128384,
+          "bd_selected_over_input": 0.39105,
+          "zbb_selected_fit_window": 13910400.0,
+          "zbb_selected_over_input": 9.2e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.08632436657832562,
+              "with_zbb_95pct_upper": 0.07359873223770703
+            },
+            "bs_in_bs_window": {
+              "central": 0.0013509792494073166,
+              "with_zbb_95pct_upper": 0.0009579481942146897
+            }
+          }
+        }
+      },
+      "allegro": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 6970.1126634468,
+          "cross_feed_bd": 188672.84211283203,
+          "background_zbb_unmatched": 756000.0,
+          "background_zbb_poisson_95pct_upper": 1589570.87820172,
+          "fom": 7.1450089908012515,
+          "fom_with_zbb_95pct_upper": 5.216685755294748,
+          "counts_bs_bd_zbb": [
+            4525,
+            1133,
+            5
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 6848.424508659552,
+          "cross_feed_bd": 184343.191720128,
+          "background_zbb_unmatched": 1360800.0,
+          "background_zbb_poisson_95pct_upper": 2374628.7230238575,
+          "fom": 5.49725632168609,
+          "fom_with_zbb_95pct_upper": 4.275407857723165,
+          "counts_bs_bd_zbb": [
+            4446,
+            1107,
+            9
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 44,
+                "expected": 6652800.0,
+                "poisson_95pct_upper": 8553782.422777189,
+                "raw_before_bdt": 29690,
+                "pass_fraction": 0.001481980464802964,
+                "rejection_factor": 674.7727272727273,
+                "rejection_factor_95pct_lower": 524.9232059158621
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 44,
+                "expected": 6652800.0,
+                "poisson_95pct_upper": 8553782.422777189,
+                "raw_before_bdt": 29690,
+                "pass_fraction": 0.001481980464802964,
+                "rejection_factor": 674.7727272727273,
+                "rejection_factor_95pct_lower": 524.9232059158621
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 9,
+                "expected": 1360800.0,
+                "poisson_95pct_upper": 2374628.7230238575,
+                "raw_before_bdt": 4060,
+                "pass_fraction": 0.0022167487684729066,
+                "rejection_factor": 451.1111111111111,
+                "rejection_factor_95pct_lower": 258.72647010689553
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 9,
+                "expected": 1360800.0,
+                "poisson_95pct_upper": 2374628.7230238575,
+                "raw_before_bdt": 4060,
+                "pass_fraction": 0.0022167487684729066,
+                "rejection_factor": 451.1111111111111,
+                "rejection_factor_95pct_lower": 258.72647010689553
+              }
+            }
+          },
+          "bs_selected_fit_window": 10545.279843968352,
+          "bs_selected_over_input": 0.3423,
+          "bd_selected_fit_window": 1142861.178658752,
+          "bd_selected_over_input": 0.34315,
+          "zbb_selected_fit_window": 6652800.0,
+          "zbb_selected_over_input": 4.4e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.14775505421668683,
+              "with_zbb_95pct_upper": 0.11881982236144989
+            },
+            "bs_in_bs_window": {
+              "central": 0.004412668494499128,
+              "with_zbb_95pct_upper": 0.002669097443765028
+            }
+          }
+        }
+      },
+      "allegro_ang0p8": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 7065.614759608944,
+          "cross_feed_bd": 182844.466584192,
+          "background_zbb_unmatched": 756000.0,
+          "background_zbb_poisson_95pct_upper": 1589570.87820172,
+          "fom": 7.264822831158132,
+          "fom_with_zbb_95pct_upper": 5.296674464778264,
+          "counts_bs_bd_zbb": [
+            4587,
+            1098,
+            5
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 6960.870525108528,
+          "cross_feed_bd": 189671.99220345603,
+          "background_zbb_unmatched": 1360800.0,
+          "background_zbb_poisson_95pct_upper": 2374628.7230238575,
+          "fom": 5.57774799325545,
+          "fom_with_zbb_95pct_upper": 4.341006388763496,
+          "counts_bs_bd_zbb": [
+            4519,
+            1139,
+            9
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 60,
+                "expected": 9072000.0,
+                "poisson_95pct_upper": 11247712.230213009,
+                "raw_before_bdt": 29652,
+                "pass_fraction": 0.0020234722784297854,
+                "rejection_factor": 494.2,
+                "rejection_factor_95pct_lower": 398.7007115537974
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 60,
+                "expected": 9072000.0,
+                "poisson_95pct_upper": 11247712.230213009,
+                "raw_before_bdt": 29652,
+                "pass_fraction": 0.0020234722784297854,
+                "rejection_factor": 494.2,
+                "rejection_factor_95pct_lower": 398.7007115537974
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 9,
+                "expected": 1360800.0,
+                "poisson_95pct_upper": 2374628.7230238575,
+                "raw_before_bdt": 4008,
+                "pass_fraction": 0.002245508982035928,
+                "rejection_factor": 445.3333333333333,
+                "rejection_factor_95pct_lower": 255.4154704463006
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 9,
+                "expected": 1360800.0,
+                "poisson_95pct_upper": 2374628.7230238575,
+                "raw_before_bdt": 4008,
+                "pass_fraction": 0.002245508982035928,
+                "rejection_factor": 445.3333333333333,
+                "rejection_factor_95pct_lower": 255.4154704463006
+              }
+            }
+          },
+          "bs_selected_fit_window": 10540.658774799216,
+          "bs_selected_over_input": 0.34215,
+          "bd_selected_fit_window": 1148356.504157184,
+          "bd_selected_over_input": 0.3448,
+          "zbb_selected_fit_window": 9072000.0,
+          "zbb_selected_over_input": 6e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.11327424608770723,
+              "with_zbb_95pct_upper": 0.09340965981989464
+            },
+            "bs_in_bs_window": {
+              "central": 0.004469451423359169,
+              "with_zbb_95pct_upper": 0.0027071810054952405
+            }
+          }
+        }
+      },
+      "allegro_ang4": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 6967.031950667377,
+          "cross_feed_bd": 192502.917460224,
+          "background_zbb_unmatched": 907200.0,
+          "background_zbb_poisson_95pct_upper": 1790570.2226459475,
+          "fom": 6.622755829325767,
+          "fom_with_zbb_95pct_upper": 4.938748155608517,
+          "counts_bs_bd_zbb": [
+            4523,
+            1156,
+            6
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 6712.873146364896,
+          "cross_feed_bd": 203993.14350240002,
+          "background_zbb_unmatched": 1209600.0,
+          "background_zbb_poisson_95pct_upper": 2182519.0369376824,
+          "fom": 5.632711099927986,
+          "fom_with_zbb_95pct_upper": 4.339269962239894,
+          "counts_bs_bd_zbb": [
+            4358,
+            1225,
+            8
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 52,
+                "expected": 7862400.0,
+                "poisson_95pct_upper": 9905978.243703682,
+                "raw_before_bdt": 29736,
+                "pass_fraction": 0.0017487220877051386,
+                "rejection_factor": 571.8461538461538,
+                "rejection_factor_95pct_lower": 453.97893887933395
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 52,
+                "expected": 7862400.0,
+                "poisson_95pct_upper": 9905978.243703682,
+                "raw_before_bdt": 29736,
+                "pass_fraction": 0.0017487220877051386,
+                "rejection_factor": 571.8461538461538,
+                "rejection_factor_95pct_lower": 453.97893887933395
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 8,
+                "expected": 1209600.0,
+                "poisson_95pct_upper": 2182519.0369376824,
+                "raw_before_bdt": 4097,
+                "pass_fraction": 0.001952648279228704,
+                "rejection_factor": 512.125,
+                "rejection_factor_95pct_lower": 284.05397138049574
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 8,
+                "expected": 1209600.0,
+                "poisson_95pct_upper": 2182519.0369376824,
+                "raw_before_bdt": 4097,
+                "pass_fraction": 0.001952648279228704,
+                "rejection_factor": 512.125,
+                "rejection_factor_95pct_lower": 284.05397138049574
+              }
+            }
+          },
+          "bs_selected_fit_window": 10494.448083107856,
+          "bs_selected_over_input": 0.34065,
+          "bd_selected_fit_window": 1148189.97914208,
+          "bd_selected_over_input": 0.34475,
+          "zbb_selected_fit_window": 7862400.0,
+          "zbb_selected_over_input": 5.2e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.1284418116882196,
+              "with_zbb_95pct_upper": 0.10471936304660225
+            },
+            "bs_in_bs_window": {
+              "central": 0.004726356903144034,
+              "with_zbb_95pct_upper": 0.0028049485510378957
+            }
+          }
+        }
+      },
+      "grainita": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 7492.293479559168,
+          "cross_feed_bd": 175184.31588940803,
+          "background_zbb_unmatched": 1058400.0,
+          "background_zbb_poisson_95pct_upper": 1987994.806927736,
+          "fom": 6.725359209175181,
+          "fom_with_zbb_95pct_upper": 5.08531356420369,
+          "counts_bs_bd_zbb": [
+            4864,
+            1052,
+            7
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 7261.240021102369,
+          "cross_feed_bd": 166358.490088896,
+          "background_zbb_unmatched": 907200.0,
+          "background_zbb_poisson_95pct_upper": 1790570.2226459475,
+          "fom": 6.984481327476527,
+          "fom_with_zbb_95pct_upper": 5.181065109784845,
+          "counts_bs_bd_zbb": [
+            4714,
+            999,
+            6
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 56,
+                "expected": 8467200.0,
+                "poisson_95pct_upper": 10578010.506723253,
+                "raw_before_bdt": 29869,
+                "pass_fraction": 0.0018748535270681978,
+                "rejection_factor": 533.375,
+                "rejection_factor_95pct_lower": 427.0414324295422
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 56,
+                "expected": 8467200.0,
+                "poisson_95pct_upper": 10578010.506723253,
+                "raw_before_bdt": 29869,
+                "pass_fraction": 0.0018748535270681978,
+                "rejection_factor": 533.375,
+                "rejection_factor_95pct_lower": 427.0414324295422
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 6,
+                "expected": 907200.0,
+                "poisson_95pct_upper": 1790570.2226459475,
+                "raw_before_bdt": 4028,
+                "pass_fraction": 0.0014895729890764648,
+                "rejection_factor": 671.3333333333334,
+                "rejection_factor_95pct_lower": 340.38069553297754
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 6,
+                "expected": 907200.0,
+                "poisson_95pct_upper": 1790570.2226459475,
+                "raw_before_bdt": 4028,
+                "pass_fraction": 0.0014895729890764648,
+                "rejection_factor": 671.3333333333334,
+                "rejection_factor_95pct_lower": 340.38069553297754
+              }
+            }
+          },
+          "bs_selected_fit_window": 10574.54661537288,
+          "bs_selected_over_input": 0.34325,
+          "bd_selected_fit_window": 1145692.10391552,
+          "bd_selected_over_input": 0.344,
+          "zbb_selected_fit_window": 8467200.0,
+          "zbb_selected_over_input": 5.6e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.12015074115387574,
+              "with_zbb_95pct_upper": 0.09853752685704098
+            },
+            "bs_in_bs_window": {
+              "central": 0.006718271159209288,
+              "with_zbb_95pct_upper": 0.003696811507926795
+            }
+          }
+        }
+      },
+      "best": {
+        "cut": 0.98,
+        "processed_by_split_bs_bd_zbb": [
+          [
+            60000,
+            60000,
+            2800000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ],
+          [
+            20000,
+            20000,
+            1000000
+          ]
+        ],
+        "validation": {
+          "signal_bs": 10292.661396055584,
+          "cross_feed_bd": 21481.726948416002,
+          "background_zbb_unmatched": 1058400.0,
+          "background_zbb_poisson_95pct_upper": 1987994.806927736,
+          "fom": 9.85779309081941,
+          "fom_with_zbb_95pct_upper": 7.2423050508654985,
+          "counts_bs_bd_zbb": [
+            6682,
+            129,
+            7
+          ],
+          "cut": 0.98
+        },
+        "test": {
+          "signal_bs": 10095.495778172448,
+          "cross_feed_bd": 20482.576857792003,
+          "background_zbb_unmatched": 1058400.0,
+          "background_zbb_poisson_95pct_upper": 1987994.806927736,
+          "fom": 9.674267327314507,
+          "fom_with_zbb_95pct_upper": 7.1056765492709175,
+          "counts_bs_bd_zbb": [
+            6554,
+            123,
+            7
+          ],
+          "cut_objective": "Validation Bs FoM including scaled Bd leakage and the one-sided 95% Poisson Zbb upper yield",
+          "zbb_after_bdt": {
+            "fit_window": {
+              "all_unmatched": {
+                "raw": 54,
+                "expected": 8164800.0,
+                "poisson_95pct_upper": 10242301.45138398,
+                "raw_before_bdt": 29948,
+                "pass_fraction": 0.0018031254173901429,
+                "rejection_factor": 554.5925925925926,
+                "rejection_factor_95pct_lower": 442.2030436867378
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 54,
+                "expected": 8164800.0,
+                "poisson_95pct_upper": 10242301.45138398,
+                "raw_before_bdt": 29948,
+                "pass_fraction": 0.0018031254173901429,
+                "rejection_factor": 554.5925925925926,
+                "rejection_factor_95pct_lower": 442.2030436867378
+              }
+            },
+            "bs_window": {
+              "all_unmatched": {
+                "raw": 7,
+                "expected": 1058400.0,
+                "poisson_95pct_upper": 1987994.806927736,
+                "raw_before_bdt": 4092,
+                "pass_fraction": 0.001710654936461388,
+                "rejection_factor": 584.5714285714286,
+                "rejection_factor_95pct_lower": 311.4572981331414
+              },
+              "phi_like": {
+                "raw": 0,
+                "expected": 0.0,
+                "poisson_95pct_upper": 452954.71976136323,
+                "raw_before_bdt": 0,
+                "pass_fraction": null,
+                "rejection_factor": null,
+                "rejection_factor_95pct_lower": null
+              },
+              "other_unresolved": {
+                "raw": 7,
+                "expected": 1058400.0,
+                "poisson_95pct_upper": 1987994.806927736,
+                "raw_before_bdt": 4092,
+                "pass_fraction": 0.001710654936461388,
+                "rejection_factor": 584.5714285714286,
+                "rejection_factor_95pct_lower": 311.4572981331414
+              }
+            }
+          },
+          "bs_selected_fit_window": 10557.602695086049,
+          "bs_selected_over_input": 0.3427,
+          "bd_selected_fit_window": 1156516.2298972802,
+          "bd_selected_over_input": 0.34725,
+          "zbb_selected_fit_window": 8164800.0,
+          "zbb_selected_over_input": 5.4e-05,
+          "conditional_purity": {
+            "combined_fit_window": {
+              "central": 0.12506318168557543,
+              "with_zbb_95pct_upper": 0.10229077434515088
+            },
+            "bs_in_bs_window": {
+              "central": 0.009270614378612268,
+              "with_zbb_95pct_upper": 0.005001303584517848
+            }
+          }
+        }
+      }
+    }
+  }
+}

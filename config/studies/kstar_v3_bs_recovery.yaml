@@ -1,0 +1,16 @@
+# Keep recovery tuples separate: combine original and recovered files by the Stage-0 seed, not Stage-1 basename.
+study: kstar_v3_bs_recovery
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_bs_recovery
+task_root: ${PWD}/work/condor_tasks/kstar_v3_bs_recovery
+batch: {accounting_group: group_u_FCC.local_gen}
+stage1:
+  input_entry: true
+  module: analysis/studies/analysis_preselection_bkstgamma.py
+  reco_config: config/bs2kstgamma_reco_v5_mva_calo_v3.json
+  ncpus: 4
+samples:
+  bs2kstgamma:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_bs_recovery/stage0/bs2kstgamma/chunks/*_IDEA_edm4hep.root
+    files_per_chunk: 1

@@ -1,0 +1,78 @@
+{
+  "scope": "Archived central test slice; the 25% split is an expected exposure, not an exact count. Strict raw rechecks are a selected sample, not a measurement of generator rate. No normalisation correction derived from these counts.",
+  "source_archive": "docs/data/survivors_kst_cut0p9_20261206.json",
+  "training_summary": "docs/data/mode_bdt_kst_20261205.json",
+  "files": 440,
+  "unique_inputs": 440,
+  "entries_pre_split": 43959184,
+  "test_exposure_expected": 10989796.0,
+  "truth_matched_candidates": 557,
+  "events_with_any_truth_matched_candidate": 427,
+  "selected_events": 609,
+  "truth_matched_winners": 426,
+  "fit_background_winners": 183,
+  "checked_truth_winner_chains": {
+    "same_sign_direct_+511_after_Bd_parent_False": 22,
+    "same_sign_direct_-511_after_Bd_parent_False": 15,
+    "opposite_sign_direct_+511_after_Bd_parent_False": 5,
+    "opposite_sign_direct_-511_after_Bd_parent_False": 6
+  },
+  "bd_to_kstar_gamma_bf": 4.14e-05,
+  "charged_daughter_bf": 0.66507,
+  "central_production": {
+    "key": "winter2023/IDEA/p8_ee_Zbb_ecm91",
+    "pinned_pythia": "8.306",
+    "public_card": "https://raw.githubusercontent.com/HEP-FCC/FCC-config/winter2023/FCCee/Generator/Pythia8/p8_ee_Zbb_ecm91.cmd",
+    "submission": "https://github.com/HEP-FCC/EventProducer/blob/24702b74aa9c6f2f11aeeaace07f0ba840574f31/bin/send_p8.py",
+    "card_caveat": "Public card and campaign pin, not a per-file generator census.",
+    "particle_table": "/cvmfs/sw.hsf.org/spackages6/pythia8/8.306/x86_64-centos7-gcc11.2.0-opt/gvt4n/share/Pythia8/xmldoc/ParticleData.xml",
+    "sha256": "10d74e0cbe5197578e4c2ad3349d3fa22b1a794aa02e9c6fe7f4e9b8af9e1ffb",
+    "Bd_including_photon": [
+      {
+        "bf": 5e-07,
+        "mode": 1,
+        "products": "223 22"
+      },
+      {
+        "bf": 4.01e-05,
+        "mode": 1,
+        "products": "313 22"
+      },
+      {
+        "bf": 0.0003118,
+        "mode": 2,
+        "products": "1 -3 22"
+      },
+      {
+        "bf": 0.0003118,
+        "mode": 3,
+        "products": "-3 1 22"
+      }
+    ],
+    "Bs_including_photon": [
+      {
+        "bf": 5e-07,
+        "mode": 1,
+        "products": "22 22"
+      },
+      {
+        "bf": 4.5e-05,
+        "mode": 1,
+        "products": "333 22"
+      }
+    ],
+    "Kstar_to_Kplus_piminus": [
+      {
+        "bf": 0.6649467,
+        "mode": 1,
+        "products": "321 -211"
+      }
+    ],
+    "expected_generated_visible_decays_at_nominal_fd": 234.4287249706523
+  },
+  "fragmentation_fraction_assumption": 0.4,
+  "expected_generated_visible_decays_no_selection": 242.0735376838464,
+  "raw_candidate_to_expected_generated_ratio": 2.300953690888158,
+  "truth_winner_to_expected_generated_ratio": 1.7597958210383398,
+  "bd_bf_implied_at_unit_eff_if_generator_is_inclusive": 7.285554699098726e-05
+}

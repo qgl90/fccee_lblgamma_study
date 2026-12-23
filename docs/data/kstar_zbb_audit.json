@@ -1,0 +1,331 @@
+{
+  "scope": "Bounded held-out nominal-IDEA audit of archived preliminary-BDT scores. Other includes combinatorics and unresolved physics cross-feed; not a pure combinatorial estimate. No per-calorimeter background or training result.",
+  "model_sha256": "a0fe5a6b6f53e7a379ba1d6292ede8f68cb2decfdb6ffcfd4cedc07ac2fac81d",
+  "archive_files_listed": 3958,
+  "files": [
+    {
+      "chunk": "chunk_440.root",
+      "uuid": "3ccf8e72-f145-11f1-8f9f-8fd5b9bcbeef",
+      "input_events": 100000,
+      "stored_events": 56
+    },
+    {
+      "chunk": "chunk_879.root",
+      "uuid": "f1903172-f14f-11f1-a2d9-65d2b9bcbeef",
+      "input_events": 100000,
+      "stored_events": 39
+    },
+    {
+      "chunk": "chunk_1319.root",
+      "uuid": "d9d627b2-f154-11f1-9feb-8ed2b9bcbeef",
+      "input_events": 100000,
+      "stored_events": 44
+    },
+    {
+      "chunk": "chunk_1759.root",
+      "uuid": "8ee16238-f165-11f1-b3cb-cfc08e80beef",
+      "input_events": 100000,
+      "stored_events": 45
+    },
+    {
+      "chunk": "chunk_2198.root",
+      "uuid": "2c01742e-f164-11f1-a95d-9bcbb9bcbeef",
+      "input_events": 100000,
+      "stored_events": 36
+    },
+    {
+      "chunk": "chunk_2638.root",
+      "uuid": "40da1166-f16f-11f1-945b-94d5b9bcbeef",
+      "input_events": 100000,
+      "stored_events": 49
+    },
+    {
+      "chunk": "chunk_3078.root",
+      "uuid": "541b1b2c-f173-11f1-98d8-c3d1b9bcbeef",
+      "input_events": 100000,
+      "stored_events": 41
+    },
+    {
+      "chunk": "chunk_3517.root",
+      "uuid": "a8d9e390-f183-11f1-bcb0-09c0b9bcbeef",
+      "input_events": 100000,
+      "stored_events": 41
+    },
+    {
+      "chunk": "chunk_3957.root",
+      "uuid": "8eea33a6-f190-11f1-a592-a3c3b9bcbeef",
+      "input_events": 100000,
+      "stored_events": 53
+    },
+    {
+      "chunk": "chunk_4397.root",
+      "uuid": "886c784c-f1a2-11f1-829b-4ccfb9bcbeef",
+      "input_events": 100000,
+      "stored_events": 32
+    }
+  ],
+  "input_events": 1000000,
+  "event_weight_1T": 151200.0,
+  "kpi_window_gev": [
+    0.79555,
+    0.9955499999999999
+  ],
+  "mass_window_gev": [
+    5.0,
+    5.6
+  ],
+  "cuts": {
+    "0.05": {
+      "fit_window": {
+        "matched_bd_overlap": {
+          "raw": 45,
+          "expected_1T": 6804000.0,
+          "poisson_95pct_upper_1T": 8723468.101944974
+        },
+        "phi_like": {
+          "raw": 2,
+          "expected_1T": 302400.0,
+          "poisson_95pct_upper_1T": 951923.9956270446
+        },
+        "other_unresolved": {
+          "raw": 118,
+          "expected_1T": 17841600.0,
+          "poisson_95pct_upper_1T": 20789019.25881699
+        }
+      },
+      "near_bs": {
+        "matched_bd_overlap": {
+          "raw": 11,
+          "expected_1T": 1663200.0,
+          "poisson_95pct_upper_1T": 2752976.154736633
+        },
+        "phi_like": {
+          "raw": 1,
+          "expected_1T": 151200.0,
+          "poisson_95pct_upper_1T": 717272.3151806552
+        },
+        "other_unresolved": {
+          "raw": 15,
+          "expected_1T": 2268000.0,
+          "poisson_95pct_upper_1T": 3492286.0197330522
+        }
+      }
+    },
+    "0.5": {
+      "fit_window": {
+        "matched_bd_overlap": {
+          "raw": 45,
+          "expected_1T": 6804000.0,
+          "poisson_95pct_upper_1T": 8723468.101944974
+        },
+        "phi_like": {
+          "raw": 2,
+          "expected_1T": 302400.0,
+          "poisson_95pct_upper_1T": 951923.9956270446
+        },
+        "other_unresolved": {
+          "raw": 29,
+          "expected_1T": 4384800.0,
+          "poisson_95pct_upper_1T": 5978595.003281365
+        }
+      },
+      "near_bs": {
+        "matched_bd_overlap": {
+          "raw": 11,
+          "expected_1T": 1663200.0,
+          "poisson_95pct_upper_1T": 2752976.154736633
+        },
+        "phi_like": {
+          "raw": 1,
+          "expected_1T": 151200.0,
+          "poisson_95pct_upper_1T": 717272.3151806552
+        },
+        "other_unresolved": {
+          "raw": 5,
+          "expected_1T": 756000.0,
+          "poisson_95pct_upper_1T": 1589570.87820172
+        }
+      }
+    },
+    "0.9": {
+      "fit_window": {
+        "matched_bd_overlap": {
+          "raw": 45,
+          "expected_1T": 6804000.0,
+          "poisson_95pct_upper_1T": 8723468.101944974
+        },
+        "phi_like": {
+          "raw": 2,
+          "expected_1T": 302400.0,
+          "poisson_95pct_upper_1T": 951923.9956270446
+        },
+        "other_unresolved": {
+          "raw": 12,
+          "expected_1T": 1814400.0,
+          "poisson_95pct_upper_1T": 2939716.482683152
+        }
+      },
+      "near_bs": {
+        "matched_bd_overlap": {
+          "raw": 11,
+          "expected_1T": 1663200.0,
+          "poisson_95pct_upper_1T": 2752976.154736633
+        },
+        "phi_like": {
+          "raw": 1,
+          "expected_1T": 151200.0,
+          "poisson_95pct_upper_1T": 717272.3151806552
+        },
+        "other_unresolved": {
+          "raw": 5,
+          "expected_1T": 756000.0,
+          "poisson_95pct_upper_1T": 1589570.87820172
+        }
+      }
+    },
+    "0.95": {
+      "fit_window": {
+        "matched_bd_overlap": {
+          "raw": 45,
+          "expected_1T": 6804000.0,
+          "poisson_95pct_upper_1T": 8723468.101944974
+        },
+        "phi_like": {
+          "raw": 2,
+          "expected_1T": 302400.0,
+          "poisson_95pct_upper_1T": 951923.9956270446
+        },
+        "other_unresolved": {
+          "raw": 7,
+          "expected_1T": 1058400.0,
+          "poisson_95pct_upper_1T": 1987994.806927736
+        }
+      },
+      "near_bs": {
+        "matched_bd_overlap": {
+          "raw": 11,
+          "expected_1T": 1663200.0,
+          "poisson_95pct_upper_1T": 2752976.154736633
+        },
+        "phi_like": {
+          "raw": 1,
+          "expected_1T": 151200.0,
+          "poisson_95pct_upper_1T": 717272.3151806552
+        },
+        "other_unresolved": {
+          "raw": 2,
+          "expected_1T": 302400.0,
+          "poisson_95pct_upper_1T": 951923.9956270446
+        }
+      }
+    },
+    "0.99": {
+      "fit_window": {
+        "matched_bd_overlap": {
+          "raw": 45,
+          "expected_1T": 6804000.0,
+          "poisson_95pct_upper_1T": 8723468.101944974
+        },
+        "phi_like": {
+          "raw": 2,
+          "expected_1T": 302400.0,
+          "poisson_95pct_upper_1T": 951923.9956270446
+        },
+        "other_unresolved": {
+          "raw": 5,
+          "expected_1T": 756000.0,
+          "poisson_95pct_upper_1T": 1589570.87820172
+        }
+      },
+      "near_bs": {
+        "matched_bd_overlap": {
+          "raw": 11,
+          "expected_1T": 1663200.0,
+          "poisson_95pct_upper_1T": 2752976.154736633
+        },
+        "phi_like": {
+          "raw": 1,
+          "expected_1T": 151200.0,
+          "poisson_95pct_upper_1T": 717272.3151806552
+        },
+        "other_unresolved": {
+          "raw": 1,
+          "expected_1T": 151200.0,
+          "poisson_95pct_upper_1T": 717272.3151806552
+        }
+      }
+    },
+    "0.995": {
+      "fit_window": {
+        "matched_bd_overlap": {
+          "raw": 45,
+          "expected_1T": 6804000.0,
+          "poisson_95pct_upper_1T": 8723468.101944974
+        },
+        "phi_like": {
+          "raw": 2,
+          "expected_1T": 302400.0,
+          "poisson_95pct_upper_1T": 951923.9956270446
+        },
+        "other_unresolved": {
+          "raw": 4,
+          "expected_1T": 604800.0,
+          "poisson_95pct_upper_1T": 1384012.076827601
+        }
+      },
+      "near_bs": {
+        "matched_bd_overlap": {
+          "raw": 11,
+          "expected_1T": 1663200.0,
+          "poisson_95pct_upper_1T": 2752976.154736633
+        },
+        "phi_like": {
+          "raw": 1,
+          "expected_1T": 151200.0,
+          "poisson_95pct_upper_1T": 717272.3151806552
+        },
+        "other_unresolved": {
+          "raw": 1,
+          "expected_1T": 151200.0,
+          "poisson_95pct_upper_1T": 717272.3151806552
+        }
+      }
+    },
+    "0.999": {
+      "fit_window": {
+        "matched_bd_overlap": {
+          "raw": 44,
+          "expected_1T": 6652800.0,
+          "poisson_95pct_upper_1T": 8553782.422777189
+        },
+        "phi_like": {
+          "raw": 2,
+          "expected_1T": 302400.0,
+          "poisson_95pct_upper_1T": 951923.9956270446
+        },
+        "other_unresolved": {
+          "raw": 3,
+          "expected_1T": 453600.0,
+          "poisson_95pct_upper_1T": 1172352.867023428
+        }
+      },
+      "near_bs": {
+        "matched_bd_overlap": {
+          "raw": 10,
+          "expected_1T": 1512000.0,
+          "poisson_95pct_upper_1T": 2564687.5484411516
+        },
+        "phi_like": {
+          "raw": 1,
+          "expected_1T": 151200.0,
+          "poisson_95pct_upper_1T": 717272.3151806552
+        },
+        "other_unresolved": {
+          "raw": 0,
+          "expected_1T": 0.0,
+          "poisson_95pct_upper_1T": 452954.71976136323
+        }
+      }
+    }
+  }
+}

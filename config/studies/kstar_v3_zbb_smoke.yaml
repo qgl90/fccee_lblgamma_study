@@ -1,0 +1,18 @@
+# Inclusive central IDEA reconstruction with the same v3 ECAL hypotheses as the forced modes.
+study: kstar_v3_zbb_smoke
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/kstar_v3_zbb_smoke
+task_root: ${PWD}/work/condor_tasks/kstar_v3_zbb_smoke
+batch: {accounting_group: group_u_FCC.local_gen}
+stage1:
+  input_entry: true
+  module: analysis/studies/analysis_preselection_bkstgamma.py
+  reco_config: config/bkstgamma_reco_v5_mva_calo_v3.json
+  ncpus: 4
+samples:
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_*.root
+    files_per_chunk: 1
+    max_chunks: 1
+    max_events: 1000
