@@ -1,7 +1,7 @@
 {
- "version": "v4-candidate",
+ "version": "v4",
  "date": "2026-12-23",
- "status": "CANDIDATE: becomes the standard table only after PI review 1 (docs/CALO_V4_REVIEW.md). v1-v3 are unchanged.",
+ "status": "STANDARD for whole-event emulation since PI decision 2026-12-23 (docs/CALO_V4_REVIEW.md). v1-v3 are frozen.",
  "notes": "Whole-event designs for analysis/emulation. Same resolution, angle and merging numbers as v3. New and explicit, in `defaults`: the 99% photon efficiency and ECalMinSignificance 2 of the reference card, which v3 left out, and photon directions measured from the detector origin to the ECAL impact point, as Delphes does, instead of along the true flight direction. Any unknown key is an error.",
  "defaults": {
   "direction_reference": "impact",

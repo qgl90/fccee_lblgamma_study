@@ -1,6 +1,6 @@
 # PI review 1: calorimeter design table v3 or v4
 
-2026-12-23. Status: **for decision**. v4 is a candidate table; v3 stays the reference for all published numbers.
+2026-12-23. **PI decision (2026-12-23): v4 is the standard for new work**, and all decay chains move to the whole-event engine. v3 stays frozen as the source of the published numbers.
 
 ## Question
 
@@ -66,7 +66,7 @@ Statistical errors are 2–4 MeV for the wide designs and 0.4–1 MeV for the na
 - 1,000 events per sample: mass changes below about 3% cannot be seen.
 - Mass uses the true tracks and matched photons, not the full reconstruction chain. BDT inputs and vetoes were not compared.
 - v3 here is the v3 table run in the whole-event emulation. The published v3 numbers used the older per-candidate emulation.
-- Exact card rows were not rerun against the upstream IDEA and ALFA pilots with the new engine.
+- Exact card rows were not rerun against the upstream IDEA and ALFA pilots. The new engine gives bit-identical photons to the old one for both rows (`test_engine.py`, 1,000 events), so the earlier 0.3% agreement carries over.
 - Tracker, vertexing and PID stay those of the reference detector.
 
 ## Proposal

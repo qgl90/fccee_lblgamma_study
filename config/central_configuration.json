@@ -8,6 +8,23 @@
   "date": "2026-12-06",
   "sha256": "df074458863ac90a687f77dfd3c76575405653de83b02e9abd2bac085eefc1a3",
   "reference_name": "idea_delphes",
+  "whole_event": {
+   "status": "Standard for new work (PI decision 2026-12-23, docs/CALO_V4_REVIEW.md). `canonical` above stays the table of the frozen per-candidate v3 configs.",
+   "engine": "analysis/emulation",
+   "table": "config/calo_designs_v4.json",
+   "version": "v4",
+   "sha256": "e6d0fb6aa3972f47b6bad543f2bfcdd32965eea146998ceab515cf6ec74b39a1",
+   "reco_configs": [
+    "config/b2gammagamma_reco_v6_calo.json",
+    "config/bkstgamma_reco_v6.json",
+    "config/bs2mumugamma_reco_v6.json",
+    "config/lb_reco_v6.json"
+   ],
+   "frozen_reco_configs": [
+    "config/b2gammagamma_reco_v6_container.json",
+    "config/bd2gammagamma_reco_v6_container.json"
+   ]
+  },
   "reference_card": {
    "path": "cards/card_IDEA.tcl",
    "sha256": "11d81b4ee2bafa33e0715c4a390d235e38487521ce8e43bdb360890c9e8ec3d3",
@@ -35,7 +52,7 @@
    "Stage 1 candidates from the 2 GeV IDEA Photon collection use the candidate-level path; thresholds below 2 GeV and whole-event rebuilding use the separate truth-based container path."
   ],
   "rules": [
-   "New detector scans use config/calo_designs_v3.json with idea_delphes as the reference.",
+   "New detector scans use the whole_event table with idea_delphes as the reference; config/calo_designs_v3.json only reproduces earlier results.",
    "Do not change the Monte Carlo, selection or emulation definition under the same study name; version the table and output name.",
    "Do not present an emulated variant as a regenerated Delphes sample.",
    "A changed threshold requires a new output name and a paired baseline."

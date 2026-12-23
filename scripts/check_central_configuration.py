@@ -291,6 +291,22 @@ def main():
         if value != canonical_rel:
             errors.append(f"{rel}: calo_designs must reference {canonical_rel} by path, got {value!r}")
 
+    whole = designs_cfg["whole_event"]
+    table_path = ROOT / whole["table"]
+    if not table_path.is_file() or sha256(table_path) != whole["sha256"]:
+        errors.append(f"whole-event design table missing or changed: {whole['table']}")
+    elif load_json(table_path)["version"] != whole["version"]:
+        errors.append(f"whole-event design table is not {whole['version']}")
+    listed_v6 = set(whole["reco_configs"])
+    frozen_v6 = set(whole["frozen_reco_configs"])
+    found_v6 = {str(p.relative_to(ROOT)) for p in (ROOT / "config").glob("*reco_v6*.json")} - frozen_v6
+    if listed_v6 != found_v6:
+        errors.append(f"v6 reco config list mismatch: unlisted={sorted(found_v6 - listed_v6)} missing={sorted(listed_v6 - found_v6)}")
+    for rel in sorted(listed_v6 & found_v6):
+        old = {"calo_designs", "container_design", "smearing_scenarios"} & load_json(ROOT / rel).keys()
+        if old or load_json(ROOT / rel).get("calo_design_table", whole["table"]) != whole["table"]:
+            errors.append(f"{rel}: v6 configs use the whole-event table only (found {sorted(old)})")
+
     fcc_cfg = cfg["software"]["fccanalyses"]
     fcc_dir = ROOT / fcc_cfg["checkout"]
     if not fcc_dir.is_dir():
@@ -354,6 +370,7 @@ def main():
         return 1
     print("Central configuration check OK")
     print(f"  canonical table: {canonical_rel} ({designs_cfg['version']})")
+    print(f"  whole-event table: {whole['table']} ({whole['version']}), {len(listed_v6)} reco configs")
     print(f"  reference design: {designs_cfg['reference_name']}")
     print(f"  detector cards: {len(cfg.get('detector_cards', {}))}")
     print(f"  generation scenarios: {len(cfg.get('generation_scenarios', {}))}")
