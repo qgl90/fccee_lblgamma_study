@@ -35,6 +35,8 @@ term and the design-aware veto remain open.
   `config/bs2phigamma_reco_v6.json`, `analysis/studies/bs2phigamma_reco.py`, `docs/data/bs2phigamma_chain_20261223.json`.
 - Bs→φγ projection of S, C, A_ΔΓ per design, no background: `docs/BS2PHIGAMMA_CP_PROJECTION_2026-12-23.md`,
   `studies/phigamma/cp_projection.py`, `docs/data/bs2phigamma_cp_projection_20261223.json`.
+- Bs→φγ background rejection: fast preselection, BDT variable groups, cost of the full Z→bb̄ pass: `docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md`,
+  `config/bs2phigamma_reco_v7.json`, `studies/phigamma/bdt_group_study.py`, `docs/data/bs2phigamma_{bdt_groups,preselection_timing}_20261223.json`.
 - Standard detector table: `config/calo_designs_v4.json`. All four chains run on it with `config/*_reco_v6.json` and
   `config/b2gammagamma_reco_v6_calo.json` (`analysis/emulation/README.md`).
 - f(Λb) = 0.084 yields: `config/studies/lbgamma_v5_flb0084.yaml`, `docs/data/lbgamma_v5_flb0084_yields_20261223.json`.
