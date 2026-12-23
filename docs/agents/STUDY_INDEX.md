@@ -28,7 +28,14 @@ term and the design-aware veto remain open.
 ## Whole-event calorimeter emulation and common chain (2026-12-23)
 
 - Review of every mode from simulation to sensitivity: `docs/PROJECT_REVIEW_2026-12-23.md`.
-- Package: `analysis/emulation/README.md`. Candidate table v4, PI decision open: `docs/CALO_V4_REVIEW.md`.
+- New-physics reach and literature inputs per mode, Bs→φγ first: `docs/NEW_PHYSICS_REVIEW_2026-12-23.md`.
+- Bs→φγ decay-time resolution, 1k pilot: `docs/PHIGAMMA_DECAY_TIME_2026-12-23.md`, `studies/phigamma/`.
+- Standard detector table: `config/calo_designs_v4.json`. All four chains run on it with `config/*_reco_v6.json` and
+  `config/b2gammagamma_reco_v6_calo.json` (`analysis/emulation/README.md`).
+- f(Λb) = 0.084 yields: `config/studies/lbgamma_v5_flb0084.yaml`, `docs/data/lbgamma_v5_flb0084_yields_20261223.json`.
+- γγ with the corrected Z→bb̄ weight: `docs/data/gg_sm_reach_20261223.json`,
+  `docs/data/gg_pi0pi0_requirement_slicefix_20261223.json` (replaces `gg_pi0pi0_requirement_20261223.json`).
+- Package: `analysis/emulation/README.md`. Table v4 against v3, and the PI decision for v4: `docs/CALO_V4_REVIEW.md`.
 - B0 -> pi0 pi0 rejection needed per B0 -> gamma gamma branching fraction:
   `studies/calo_designs/gg_pi0pi0_requirement.py`, `docs/data/gg_pi0pi0_requirement_20261223.json`.
 

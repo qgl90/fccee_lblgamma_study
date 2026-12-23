@@ -1,6 +1,8 @@
 # From simulation to sensitivity: what each mode does today, and one common chain
 
-2026-12-23. For the PI. Nothing described here has been changed: published numbers and frozen outputs are as they were.
+2026-12-23. For the PI. Published numbers and frozen outputs are as they were.
+
+**Decided by the PI on 2026-12-23:** design table v4 and the whole-event engine for all chains; f(Λb) = 0.084; γγ Z→bb̄ background corrected (problem 2); SM branching fractions as the γγ target. Problems 1 and 2 are updated below.
 
 **Goal.** Every mode follows the same tracked path, so that detector scenarios can be compared fairly:
 
@@ -47,7 +49,9 @@ Common to the first four modes: Delphes `Photon` collection (E ≥ 2 GeV, |η| �
 **Could change published or quoted numbers**
 
 1. **f(Λb) = 0.10 exceeds the measured fraction of all b baryons at the Z**, 0.084 ± 0.011 (HFLAV, already in `config/gg_b0_bs_theory_20261211.json`) ✔. With 0.084, Λb signal and feed-down fall by at least 16%.
+   **Decided: 0.084.** `config/studies/lbgamma_v5_flb0084.yaml`, same frozen v5 selection: signal 328,223 → 275,707, FoM 490.6 → 438.6 (478.5 → 428.3 with feed-down), background unchanged at 119,387. σ(α_γ) = 0.0042 was obtained with 0.10 and needs new toys. 0.084 counts all b baryons, so it is still an upper value for Λb.
 2. **γγ: the Z→bb̄ background is about 8–10% too high** ✔. In `gg_sm_reach.py:255-262` the test candidates get weight 4 and the same events are also counted as a quarter in the exposure. The same pattern was reported in four other γγ scripts. It makes the published reach conservative.
+   **Corrected** in new outputs (`docs/data/gg_sm_reach_20261223.json`); the frozen files are unchanged and still reproduce with `--slice-weight 4`. Z→qq̄ falls by 7–9%, and significances rise by 2–3%: B0 6.2 → 6.3 (reference), 5.6 → 5.7 (CLD), 29.2 → 30.1 (crystal). Check of the weight: at BDT > 0.5 the corrected test slice agrees with the independent files, ratio 0.96 ± 0.04.
 3. **γγ preselection table: light flavours are not comparable with Z→bb̄** ✔. The Z→cc̄/ss̄/ud files already have the BDT > 0.05 cut, the Z→bb̄ files do not.
 4. **Λb design comparison uses the reference-detector background in every design** ✔ (`lb_design_yields.py`). In γγ, the background mass and the BDT score are also those of the reference detector.
 5. **Very few simulated background events survive.** Λb: 15 Z→bb̄, 3 Z→cc̄, 1 Z→ss̄. K*γ per design: 2–19 in the Bs window. The statistical precision of the background estimate is the limit, not the detector model.
@@ -130,6 +134,8 @@ The mode card also says what the final result depends on, so that each scenario 
 | 20–24 | 52 | 98% | 92% | 88% | 69% |
 | 24–27 | 17 | 88% | 65% | 41% | 29% |
 
+The q² bins above are only for the threshold study. For the physics, 1.0 GeV² sits on the φ peak and 9–15 GeV² is charmonium. Proposed bins: up to 2.89 GeV² (with and without the φ), 2–6 for Bs or 1–6 for B0, and above 17.6 GeV².
+
 So for μμγ the *signal* photon threshold is a scenario axis (0.2, 0.5, 1, 2 GeV), not only the veto photons. This needs the whole-event emulation, because the central samples store no selected photons below 2 GeV. The combinatorial background at low threshold must be measured on the same Z→qq̄ events. μμγ Stage 1 is only about 3 bytes per input event, so there is room.
 
 **Time-dependent modes.** Flavour tagging answers "was it a Bs or an anti-Bs at production?". The final state φγ does not tell, so S and C need a tag; A_ΔΓ can be measured without one. The oscillation amplitude is reduced by exp(−(Δm σ_t)²/2):
@@ -141,7 +147,7 @@ So for μμγ the *signal* photon threshold is a scenario axis (0.2, 0.5, 1, 2 G
 | 80 fs | 0.36 | 1.00 |
 | 100 fs | 0.21 | 1.00 |
 
-- **Bs→φγ** depends strongly on σ_t. The K⁺K⁻ pair from the φ opens very little, which can degrade the vertex along the flight direction. σ_t must therefore be measured with our own φγ simulation, not borrowed from K*γ or μμγ.
+- **Bs→φγ** depends strongly on σ_t. The K⁺K⁻ pair from the φ opens very little, which can degrade the vertex along the flight direction. First measurement with our own simulation: `docs/PHIGAMMA_DECAY_TIME_2026-12-23.md`.
 - **K_Sπ0γ** oscillates slowly, so σ_t matters little for Δm; the vertex efficiency and the π0 matter more.
 - The decay time is t = L·m/p. The vertex part (L) comes from the tracker; the calorimeter enters through p.
 
@@ -151,21 +157,21 @@ Injected assumptions, all as named scenarios: σ_t as simulated, and scaled by f
 
 B0→π0π0→4γ has a branching fraction of 1.43×10⁻⁶, **105 times** the SM B0→γγ value (1.35×10⁻⁸). Define κ = efficiency(π0π0) / efficiency(γγ) in the 4.6–6.0 GeV window after all cuts. Then the number of π0π0 per signal event is 105 κ at the SM value. This makes the requirement one number per target branching fraction.
 
-Frozen candidates and cuts of 2026-12-12, `studies/calo_designs/gg_pi0pi0_requirement.py`. The π0π0 yield is known to 13% (PDG); the fit uses the mass shape. "5σ" means BF / σ(BF) = 5.
+Frozen candidates of 2026-12-12 with the corrected Z→bb̄ weight, `studies/calo_designs/gg_pi0pi0_requirement.py`, `docs/data/gg_pi0pi0_requirement_slicefix_20261223.json`. The π0π0 yield is known to 13% (PDG); the fit uses the mass shape. "5σ" means BF / σ(BF) = 5.
 
 | Design | κ today | π0π0 per SM signal, full window | same, within ±2 mass widths | largest κ for 5σ at SM | smallest BF at 5σ today | same, no π0π0 at all |
 |---|---|---|---|---|---|---|
-| reference | 0.17 | 18 | 6.2 | 0.31 | 1.28×10⁻⁸ | 1.01×10⁻⁸ |
-| CLD | 0.058 | 6.2 | 2.5 | **0.023 (not met)** | 1.48×10⁻⁸ | 1.16×10⁻⁸ |
-| ALLEGRO | 0.079 | 8.3 | 0.95 | > 1 | 5.2×10⁻⁹ | 5.0×10⁻⁹ |
-| GRAiNITA | 0.082 | 8.6 | 0.60 | > 1 | 3.6×10⁻⁹ | 3.4×10⁻⁹ |
-| crystal | 0.075 | 7.9 | 0.22 | > 1 | 2.3×10⁻⁹ | 2.2×10⁻⁹ |
-| best | 0.074 | 7.8 | 0.09 | > 1 | 1.74×10⁻⁹ | 1.65×10⁻⁹ |
+| reference | 0.17 | 18 | 6.2 | 0.37 | 1.25×10⁻⁸ | 9.8×10⁻⁹ |
+| CLD | 0.058 | 6.2 | 2.5 | **0.028 (not met)** | 1.44×10⁻⁸ | 1.13×10⁻⁸ |
+| ALLEGRO | 0.079 | 8.3 | 0.95 | > 1 | 5.1×10⁻⁹ | 4.9×10⁻⁹ |
+| GRAiNITA | 0.082 | 8.6 | 0.60 | > 1 | 3.5×10⁻⁹ | 3.3×10⁻⁹ |
+| crystal | 0.075 | 7.9 | 0.22 | > 1 | 2.25×10⁻⁹ | 2.15×10⁻⁹ |
+| best | 0.074 | 7.8 | 0.09 | > 1 | 1.68×10⁻⁹ | 1.59×10⁻⁹ |
 
-- **Only CLD misses the requirement at the SM value.** It needs about 2.6 times more rejection, or a π0π0 yield known to about 2% instead of 13% (for example measured with resolved π0π0). The reference passes with a margin of 1.8. In both, the two mass peaks overlap.
+- **Only CLD misses the requirement at the SM value.** It needs about 2.1 times more rejection, or a π0π0 yield known to about 2% instead of 13% (for example measured with resolved π0π0). The reference passes with a margin of 2.2. In both, the two mass peaks overlap.
 - **With good mass resolution, π0π0 is separated by mass**: its peak sits near 4.86–4.90 GeV, because two photons are lost. Removing it completely improves the reach by about 5% or less.
-- **Below the last column, π0π0 rejection does not help.** Z→qq̄ background sets that floor. At half the SM value, the reference and CLD fail even with no π0π0.
-- Limits of this estimate: fixed mass shapes, BDT score and Z→qq̄ mass from the reference detector, Z→qq̄ yield 8–10% high, and no gain from the π0 veto counted for π0π0 (it can remove about 27–29% of the π0 pairs). The π0π0 shape in the low-mass tail matters most and has no uncertainty here.
+- **Below the last column, π0π0 rejection does not help.** Z→qq̄ background sets that floor. The SM value is uncertain by +92% −55% (`docs/NEW_PHYSICS_REVIEW_2026-12-23.md`, section 4.5). **At its lower edge, 6.1×10⁻⁹, the reference and CLD miss 5σ even with no π0π0; the other four designs reach it.**
+- Limits of this estimate: fixed mass shapes, BDT score and Z→qq̄ mass from the reference detector, and no gain from the π0 veto counted for π0π0 (it can remove about 27–29% of the π0 pairs). The π0π0 shape in the low-mass tail matters most and has no uncertainty here.
 
 **Proposed use.** The γγ mode card states the target branching fraction first. The required κ follows from it, and preselection, π0 veto and BDT are then tuned to meet it, per design.
 
