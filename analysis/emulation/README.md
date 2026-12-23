@@ -42,7 +42,8 @@ stage1:                           # study file: one job and one output directory
   reco_config: config/bkstgamma_reco_v6.json
   calo_design: [delphes, idea_crystal, cld]
 ```
-Flavour tagging reads the original event unless `flavour_tag_input: emulated` is set. With it, the emulated reference
+Flavour tagging reads the emulated event (PI decision 2026-12-23); `flavour_tag_input: delphes` goes back to the original
+one. **BDTs trained before that date used the original tags: recheck them before applying them to emulated samples.** The emulated reference
 closes on Delphes: K*γ, other jet, B score > 0.5 in 93.6% (Delphes) and 93.1% (emulated) of matched candidates.
 Outputs made with `emulated` before 2026-12-23 are wrong: rebuilt photons then pointed to the first track of the event.
 

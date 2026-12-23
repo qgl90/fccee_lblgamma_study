@@ -281,7 +281,16 @@ class Study:
                        "args": [name, int(s.get("max_events", 0))] + [to_xrootd(f) for f in files],
                        "env": env, "stage_out": stage_out, "outputs": outputs,
                        "meta": {"sample": name, "chunk": chunk, "inputs": files,
-                                "detector_scenario": scenario_name, "calo_design": design}}
+                                "detector_scenario": scenario_name, "calo_design": design,
+                                "flavour_tag_input": self.flavour_tag_input(design, env, reco_config)}}
+
+    @staticmethod
+    def flavour_tag_input(design, env, reco_config):
+        """What the job's flavour tagger reads, by the rule of analysis/emulation/stage1.py."""
+        config = json.loads((REPO / reco_config).read_text()) if reco_config else {}
+        design = design or config.get("calo_design")
+        return env.get("CALO_FLAVOUR_TAG_INPUT") or config.get("flavour_tag_input") or (
+            "delphes" if design in (None, "delphes") else "emulated")
 
     # ---------------- stage 2 ----------------
     def stage2_output(self, name, chunk, design=None):

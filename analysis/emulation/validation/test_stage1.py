@@ -42,6 +42,14 @@ def test_bad_settings_are_errors(config):
         stage1.scenario(config)
 
 
+def test_tagger_input_default(clean_environment):
+    assert stage1.scenario({"calo_design": "cld"}).tag_emulated
+    assert not stage1.scenario({"calo_design": "delphes"}).tag_emulated
+    assert not stage1.scenario({"calo_design": "cld", "flavour_tag_input": "delphes"}).tag_emulated
+    clean_environment.setenv("CALO_FLAVOUR_TAG_INPUT", "delphes")
+    assert not stage1.scenario({"calo_design": "cld"}).tag_emulated
+
+
 def test_tagger_input():
     view = calo.NOMINAL._replace(particles="emulated_particles")
     for tag, expected in (("delphes", calo.NOMINAL.particles), ("emulated", "emulated_particles")):
@@ -71,6 +79,7 @@ def test_study_makes_one_job_and_output_per_design(tmp_path):
     assert [j["env"].get("CALO_PHOTON_THRESHOLD") for j in jobs] == [None, "0.2"]
     assert len({o for j in jobs for o in j["outputs"]}) == sum(len(j["outputs"]) for j in jobs)
     assert [j["meta"]["calo_design"] for j in jobs] == ["delphes", "cld"]
+    assert [j["meta"]["flavour_tag_input"] for j in jobs] == ["delphes", "emulated"]
 
 
 def test_study_without_design_keeps_the_old_names(tmp_path):

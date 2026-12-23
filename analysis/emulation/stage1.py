@@ -12,7 +12,8 @@ Config keys (environment variable wins, so one config serves every design):
                          Store with the lowest value and cut on the photon energy offline: the emulated photon does
                          not depend on the threshold.
   soft_photon_min_gev    CALO_SOFT_PHOTON_MIN    store all photons above this energy (calo_photon_*) for pi0/eta vetoes
-  flavour_tag_input      CALO_FLAVOUR_TAG_INPUT  "delphes" (default: tagging reads the original event) or "emulated"
+  flavour_tag_input      CALO_FLAVOUR_TAG_INPUT  "emulated" (default with a calo_design, PI decision 2026-12-23) or
+                         "delphes" (tagging reads the original event; the only choice without a calo_design)
 """
 import os
 from collections import namedtuple
@@ -32,12 +33,16 @@ def _setting(config, key, variable):
     return value if value else config.get(key)
 
 
+def default_tag_input(design):
+    return "delphes" if design in (None, "", "delphes") else "emulated"
+
+
 def scenario(config):
     name = _setting(config, "calo_design", "CALO_DESIGN")
     table = _setting(config, "calo_design_table", "CALO_DESIGN_TABLE") or DEFAULT_TABLE
     threshold = _setting(config, "photon_threshold_gev", "CALO_PHOTON_THRESHOLD")
     soft = _setting(config, "soft_photon_min_gev", "CALO_SOFT_PHOTON_MIN")
-    tag = _setting(config, "flavour_tag_input", "CALO_FLAVOUR_TAG_INPUT") or "delphes"
+    tag = _setting(config, "flavour_tag_input", "CALO_FLAVOUR_TAG_INPUT") or default_tag_input(name)
     if tag not in ("delphes", "emulated"):
         raise ValueError(f"flavour_tag_input must be delphes or emulated, not {tag!r}")
     if name in (None, "delphes"):
