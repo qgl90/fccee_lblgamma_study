@@ -10,6 +10,9 @@ An empty list leaves the chain unchanged. The data frame must provide
 import zlib
 
 MERGE_MODES = {"tower": 0, "distance": 1}
+# Everything this candidate-level (frozen) emulation passes to C++. Any other key would be silently ignored.
+KEYS = {"name", "note", "stochastic", "constant", "electronics", "angular", "angular_a", "angular_b", "angular_c",
+        "merge_mode", "merge_size", "threshold_gev"}
 FIELDS = (("mass", "mass_calo"), ("neutral_energy", "gamma_e_calo"),
           ("n_merged", "gamma_nmerged_calo"), ("veto_mass", "gamma_vetomass_calo"))
 
@@ -31,6 +34,9 @@ def validate(designs):
             raise ValueError(f"Invalid calo design name: {d}")
         if d.get("merge_mode", "tower") not in MERGE_MODES:
             raise ValueError(f"merge_mode must be tower or distance: {d}")
+        if set(d) - KEYS:
+            raise ValueError(f"{d['name']}: {sorted(set(d) - KEYS)} not supported by the candidate-level emulation; "
+                             "use analysis/emulation")
     return designs
 
 
