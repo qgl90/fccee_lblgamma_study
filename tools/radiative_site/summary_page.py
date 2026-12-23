@@ -27,7 +27,8 @@ def page_html(h, repo):
             src = ", ".join(f"<code>{html.escape(s)}</code>" for s in e.get("sources", []))
             cards += (f'<div class="card"><h3>{html.escape(e["title"])}</h3><span class="tag {cls}">{lab}</span> '
                       f'<span class="upd">updated {e["updated"]}</span><ul>{bl}</ul>'
-                      f'<p class="upd">sources: {src}</p><a class="go" href="{e["page"]}">details &rarr;</a></div>')
+                      f'<p class="upd">sources: {src}</p>'
+                     + (f'<a class="go" href="{e["page"]}">details &rarr;</a>' if e.get("page") else "") + "</div>")
         body += block(area, f'<div class="cards" style="grid-template-columns: 1fr">{cards}</div>')
     body += block("Decisions for the PI", "<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in d["decisions"]) + "</ul>")
     return page("summary.html", "Summary: ongoing work and results", body)
