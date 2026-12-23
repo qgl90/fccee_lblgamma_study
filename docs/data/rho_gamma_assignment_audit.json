@@ -1,0 +1,68 @@
+{
+  "scope": "Truth-seeded three-object kinematic overlap at nominal IDEA. No vertices, PID, BDT or combinatorial candidates. Not a selected efficiency or physics reach.",
+  "windows_gev": {
+    "pipi": [
+      0.63,
+      0.92
+    ],
+    "pipigamma": [
+      5.15,
+      5.49
+    ],
+    "alternate_kpi_veto": [
+      0.79555,
+      0.99555
+    ]
+  },
+  "generated_visible_rate_benchmark_per_tera_z": {
+    "rho": 95558.4,
+    "kstar": 3330500.3020800003,
+    "kstar_over_rho": 34.85303544303798
+  },
+  "inputs": {
+    "rho": {
+      "input": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_bkg_pilot/stage0/bd2rho0gamma/chunks/bd2rho0gamma_nev1000_chunk0_IDEA_edm4hep.root",
+      "uuid": "1c55dcfa-f0aa-11f1-bafd-f3d58d80beef",
+      "entries": 1000,
+      "analyzed": 500,
+      "settings": "sample=bd2rho0gamma chunk=0 total_events=1000 chunk_events=1000 seed=83401",
+      "production_input_hashes": {
+        "evtgen/Bd2Rho0Gamma.dec": "155acd3263165706ddf91c2aa6b8e8e127d2b6d8ab93ff534d840099d8ace620",
+        "cards/p8_ee_Zbb_ecm91_EVTGEN.cmd": "3fae9b7cd90c8ce5436ec6dd254f54d91fb0cb73f1ea7805c1551b3b359f8a09",
+        "cards/card_IDEA.tcl": "11d81b4ee2bafa33e0715c4a390d235e38487521ce8e43bdb360890c9e8ec3d3",
+        "cards/edm4hep_IDEA.tcl": "e834548595517fa2ea9fbc25dd96b9c408507c6cabc61da8feb1cbada8624982"
+      },
+      "counts": {
+        "direct_plus_511": 231,
+        "direct_minus_511": 269,
+        "unique_chain_events": 500,
+        "matched_objects": 442,
+        "rho_mass": 321,
+        "rho_and_B_mass": 293,
+        "rho_and_B_mass_after_alternate_kstar_veto": 107
+      }
+    },
+    "kstar": {
+      "input": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_v5_calo_100k/stage0/bd2kstgamma/chunks/bd2kstgamma_nev100000_chunk0_IDEA_edm4hep.root",
+      "uuid": "2875b704-f090-11f1-a2bd-f3d58d80beef",
+      "entries": 1000,
+      "analyzed": 500,
+      "settings": "sample=bd2kstgamma chunk=0 total_events=100000 chunk_events=1000 seed=84101",
+      "production_input_hashes": {
+        "evtgen/Bd2KstGamma.dec": "aa4646fdc561bd2ccebb303f08d7f3dd1850323d615b7890d8a862dfd368590b",
+        "cards/p8_ee_Zbb_ecm91_EVTGEN.cmd": "3fae9b7cd90c8ce5436ec6dd254f54d91fb0cb73f1ea7805c1551b3b359f8a09",
+        "cards/card_IDEA.tcl": "11d81b4ee2bafa33e0715c4a390d235e38487521ce8e43bdb360890c9e8ec3d3",
+        "cards/edm4hep_IDEA.tcl": "e834548595517fa2ea9fbc25dd96b9c408507c6cabc61da8feb1cbada8624982"
+      },
+      "counts": {
+        "direct_plus_511": 246,
+        "direct_minus_511": 254,
+        "unique_chain_events": 500,
+        "matched_objects": 442,
+        "rho_mass": 277,
+        "rho_and_B_mass": 175,
+        "rho_and_B_mass_after_alternate_kstar_veto": 9
+      }
+    }
+  }
+}

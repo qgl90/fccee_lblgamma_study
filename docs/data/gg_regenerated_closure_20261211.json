@@ -1,0 +1,104 @@
+{
+  "scenario": "bs_gg_historical_seed_78501_regenerated_overlap",
+  "inputs": {
+    "original_stage0": {
+      "path": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks/bs2gammagamma_phsp_nev100000_chunk0_IDEA_edm4hep.root",
+      "sha256": "fb8424cf1d0886aad52c2146a74adf449b987d9ff859f0670683728c8874b847"
+    },
+    "original_stage1": {
+      "path": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/sig_v5_calo_v3_gg/stage1/bs2gammagamma/chunk_0.root",
+      "sha256": "c62863f4982d664e8ec438ada5e4b318d29280913879bfe4f77b0a45a4444e1f"
+    },
+    "upstream_stage0": {
+      "path": "outputs/studies/delphes_setups_gg/stage0/s3_new_idea/chunks/s3_new_idea_nev1000_chunk0_IDEA_edm4hep.root",
+      "sha256": "9efc50266dd1ab7f2fa2a99cd98b49819da4d7a3cc1621314bd68f32bd17aa8a"
+    },
+    "upstream_stage1": {
+      "path": "outputs/studies/delphes_setups_gg/stage1/s3_new_idea/chunk_0.root",
+      "sha256": "ce2615f01a9680a5ab105f5e2b42402ec4ef847e15bb41a7892faca84ba20803"
+    },
+    "alfa_stage0": {
+      "path": "outputs/studies/delphes_setups_gg/stage0/s4_new_alfa/chunks/s4_new_alfa_nev1000_chunk0_IDEA_edm4hep.root",
+      "sha256": "fe4b972a5fe0026d7a145e58727fcd9714bc5b0a20dfb740f5cccecc8b12ce08"
+    }
+  },
+  "pairing": {
+    "fields": [
+      "Particle/Particle.PDG",
+      "Particle/Particle.generatorStatus",
+      "Particle/Particle.momentum.x",
+      "Particle/Particle.momentum.y",
+      "Particle/Particle.momentum.z",
+      "Particle/Particle.mass",
+      "Particle/Particle.parents_begin",
+      "Particle/Particle.parents_end",
+      "Particle/Particle.daughters_begin",
+      "Particle/Particle.daughters_end",
+      "Particle#0/Particle#0.index",
+      "Particle#1/Particle#1.index"
+    ],
+    "original_events": 1000,
+    "upstream_events": 1000,
+    "alfa_events": 1000,
+    "original_upstream_pairs": 175,
+    "original_upstream_same_entry": 175,
+    "original_alfa_pairs": 0,
+    "upstream_alfa_pairs": 0
+  },
+  "limitations": [
+    "Historical overlap only, not a representative random subset or a new generation.",
+    "Seed equality is not event identity. No ALFA paired response is inferred.",
+    "Truth matching is diagnostic after the same observable candidate builder; no BDT/veto.",
+    "The v3 emulation is conditional on original IDEA reconstruction; it is not a detector rerun."
+  ],
+  "total_stage1_candidates": {
+    "original": 954,
+    "regenerated_upstream_idea": 940
+  },
+  "candidate_event_cutflow": {
+    "generated_pairs": 175,
+    "original_candidate_events": 147,
+    "regenerated_candidate_events": 149,
+    "original_truth_matched_events": 145,
+    "regenerated_truth_matched_events": 147,
+    "both_truth_matched_same_parent_candidates": 143,
+    "both_truth_matched_same_parent_events": 143,
+    "valid_crystal_candidates": 143,
+    "valid_crystal_events": 143,
+    "valid_crystal_candidates_by_parent_pdg": {
+      "531": 67,
+      "-531": 76
+    }
+  },
+  "mass_on_common_candidates": {
+    "original": {
+      "candidates": 143,
+      "median_mev": 5360.616683959961,
+      "half68_mev": 118.07610511779785
+    },
+    "emulated_crystal_v3": {
+      "candidates": 143,
+      "median_mev": 5367.255687713623,
+      "half68_mev": 37.764530181884766
+    },
+    "regenerated_upstream_idea": {
+      "candidates": 143,
+      "median_mev": 5360.07833480835,
+      "half68_mev": 44.96589660644531
+    },
+    "emulated_minus_regenerated": {
+      "candidates": 143,
+      "median_mev": 12.679576873779297,
+      "half68_mev": 60.45912742614746
+    }
+  },
+  "paired_bootstrap": {
+    "events": 143,
+    "draws": 2000,
+    "seed": 20261211,
+    "crystal_minus_regenerated_half68_mev_ci95": [
+      -18.535830974578715,
+      2.246026754379523
+    ]
+  }
+}

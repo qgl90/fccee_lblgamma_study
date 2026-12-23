@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "name": "gg_calo_scan_20261217",
+  "status": "bounded_1k_signal_scan_not_frozen",
+  "design_table": "config/calo_designs_scan_gg_20261217.json",
+  "inputs": {
+    "Bs2gg": "outputs/analysis/studies/calo_container_scan_bs_1000.root",
+    "Bd2gg": "outputs/analysis/studies/calo_container_scan_bd_1000.root"
+  },
+  "event_limit_per_sample": 1000,
+  "angular_model": "generic Gaussian 0.5 mrad fixed for all rows; pointing off",
+  "designs": {
+    "scan_g020_e1": {
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "merge_size": 0.02,
+      "threshold_gev": 2.0,
+      "note": "bounded scan: tower 0.02, energy scale 1.0; angular fixed 0.5 mrad"
+    },
+    "scan_g005_e1": {
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "merge_size": 0.005,
+      "threshold_gev": 2.0,
+      "note": "bounded scan: tower 0.005, energy scale 1.0; angular fixed 0.5 mrad"
+    },
+    "scan_g040_e1": {
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "merge_size": 0.04,
+      "threshold_gev": 2.0,
+      "note": "bounded scan: tower 0.04, energy scale 1.0; angular fixed 0.5 mrad"
+    },
+    "scan_g020_e05": {
+      "stochastic": 0.015,
+      "constant": 0.0025,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "merge_size": 0.02,
+      "threshold_gev": 2.0,
+      "note": "bounded scan: tower 0.02, energy scale 0.5; angular fixed 0.5 mrad"
+    },
+    "scan_g020_e2": {
+      "stochastic": 0.06,
+      "constant": 0.01,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "merge_size": 0.02,
+      "threshold_gev": 2.0,
+      "note": "bounded scan: tower 0.02, energy scale 2.0; angular fixed 0.5 mrad"
+    },
+    "scan_g005_e05": {
+      "stochastic": 0.015,
+      "constant": 0.0025,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "merge_size": 0.005,
+      "threshold_gev": 2.0,
+      "note": "bounded scan: tower 0.005, energy scale 0.5; angular fixed 0.5 mrad"
+    },
+    "scan_g040_e2": {
+      "stochastic": 0.06,
+      "constant": 0.01,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "merge_size": 0.04,
+      "threshold_gev": 2.0,
+      "note": "bounded scan: tower 0.04, energy scale 2.0; angular fixed 0.5 mrad"
+    }
+  },
+  "samples": {
+    "Bs2gg": {
+      "scan_g020_e1": {
+        "n_candidates": 950,
+        "n_matched": 855,
+        "mass_median_gev": 5.370090484619141,
+        "sigma_q16_q84_mev": 40.890321731567255,
+        "sigma_iqr_mev": 38.97445656088567
+      },
+      "scan_g005_e1": {
+        "n_candidates": 941,
+        "n_matched": 855,
+        "mass_median_gev": 5.36515998840332,
+        "sigma_q16_q84_mev": 41.33078575134297,
+        "sigma_iqr_mev": 41.24447007458505
+      },
+      "scan_g040_e1": {
+        "n_candidates": 940,
+        "n_matched": 845,
+        "mass_median_gev": 5.365082263946533,
+        "sigma_q16_q84_mev": 38.65990638732919,
+        "sigma_iqr_mev": 40.50641522927139
+      },
+      "scan_g020_e05": {
+        "n_candidates": 945,
+        "n_matched": 854,
+        "mass_median_gev": 5.367164373397827,
+        "sigma_q16_q84_mev": 22.62871742248551,
+        "sigma_iqr_mev": 23.578431007153377
+      },
+      "scan_g020_e2": {
+        "n_candidates": 946,
+        "n_matched": 858,
+        "mass_median_gev": 5.367727041244507,
+        "sigma_q16_q84_mev": 79.78634834289534,
+        "sigma_iqr_mev": 77.47614092081012
+      },
+      "scan_g005_e05": {
+        "n_candidates": 944,
+        "n_matched": 856,
+        "mass_median_gev": 5.367647647857666,
+        "sigma_q16_q84_mev": 22.186374664306285,
+        "sigma_iqr_mev": 23.917766568217125
+      },
+      "scan_g040_e2": {
+        "n_candidates": 945,
+        "n_matched": 845,
+        "mass_median_gev": 5.369469165802002,
+        "sigma_q16_q84_mev": 80.15675544738743,
+        "sigma_iqr_mev": 80.59290270172639
+      }
+    },
+    "Bd2gg": {
+      "scan_g020_e1": {
+        "n_candidates": 948,
+        "n_matched": 865,
+        "mass_median_gev": 5.279970645904541,
+        "sigma_q16_q84_mev": 38.56022834777839,
+        "sigma_iqr_mev": 38.03209342984821
+      },
+      "scan_g005_e1": {
+        "n_candidates": 955,
+        "n_matched": 866,
+        "mass_median_gev": 5.2802605628967285,
+        "sigma_q16_q84_mev": 38.81297111511239,
+        "sigma_iqr_mev": 39.692981937711025
+      },
+      "scan_g040_e1": {
+        "n_candidates": 955,
+        "n_matched": 850,
+        "mass_median_gev": 5.276138782501221,
+        "sigma_q16_q84_mev": 42.23468780517603,
+        "sigma_iqr_mev": 39.93882348221085
+      },
+      "scan_g020_e05": {
+        "n_candidates": 960,
+        "n_matched": 866,
+        "mass_median_gev": 5.279316663742065,
+        "sigma_q16_q84_mev": 21.660518646240412,
+        "sigma_iqr_mev": 21.27315840781221
+      },
+      "scan_g020_e2": {
+        "n_candidates": 954,
+        "n_matched": 863,
+        "mass_median_gev": 5.280009746551514,
+        "sigma_q16_q84_mev": 76.99106216430663,
+        "sigma_iqr_mev": 76.20115824502163
+      },
+      "scan_g005_e05": {
+        "n_candidates": 957,
+        "n_matched": 866,
+        "mass_median_gev": 5.27921724319458,
+        "sigma_q16_q84_mev": 22.238445281982155,
+        "sigma_iqr_mev": 21.858335513375792
+      },
+      "scan_g040_e2": {
+        "n_candidates": 950,
+        "n_matched": 850,
+        "mass_median_gev": 5.280189514160156,
+        "sigma_q16_q84_mev": 71.75491333007811,
+        "sigma_iqr_mev": 70.31545363327943
+      }
+    }
+  },
+  "limitations": [
+    "Bounded 1k Bs and 1k B0 Stage-0 samples; no Z->bb background scan in this run.",
+    "Angular resolution is intentionally fixed at 0.5 mrad so that tower merging and energy resolution vary independently.",
+    "Signal prompt photons are largely isolated, so tower granularity changes little in these signal-only width numbers; the separate pi0/eta neutral-veto study is the granularity-sensitive observable.",
+    "These are response/width checks, not a new Asimov reach fit or a frozen detector recommendation."
+  ]
+}

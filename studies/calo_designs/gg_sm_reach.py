@@ -24,7 +24,11 @@ Delphes IDEA for every design.
 Usage:
   myenv/run python studies/calo_designs/gg_sm_reach.py collect --zqq --out /tmp/rquaglia@cern.ch/gg_sm_reach/cands.parquet --workers 24
   myenv/run python studies/calo_designs/gg_sm_reach.py analyze --cands /tmp/rquaglia@cern.ch/gg_sm_reach/cands.parquet \
-      --out docs/data/gg_sm_reach_20261210.json --fig studies/calo_designs/figures/gg_sm_reach.png
+      --out docs/data/gg_sm_reach_20261212.json --fig studies/calo_designs/figures/gg_sm_reach_20261212.png
+
+The default collector uses the 2026-12-12 all-flavour model and recomputes its
+score.  To reproduce the historical 2026-12-10 Zbb-only frozen baseline, pass
+``--model /tmp/rquaglia@cern.ch/fcc_bdt_20261205/gg --use-stored-scores``.
 """
 import argparse
 import glob
@@ -40,7 +44,8 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 XRD = "root://eoslhcb.cern.ch/"
-MODEL = "/tmp/rquaglia@cern.ch/fcc_bdt_20261205/gg"   # = zbb_v5_bdt_gg/model on EOS (same sha256)
+MODEL = "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/gg_flavour_bdt_20261212/model"
+LEGACY_MODEL = "/tmp/rquaglia@cern.ch/fcc_bdt_20261205/gg"   # Zbb-only 2026-12-05 model, retained for history
 V3 = [d["name"] for d in json.loads((REPO / "config/calo_designs_v3.json").read_text())["designs"]]
 V1MAIN = ["idea_delphes", "idea_crystal", "cld", "allegro", "grainita", "best"]
 MAIN = ["nominal", "idea_delphes", "idea_crystal", "cld", "allegro", "grainita", "best"]
@@ -66,22 +71,22 @@ def job(arg):
     import xgboost as xgb
     sys.path.insert(0, str(REPO / "studies/mva"))
     import train_mode_bdt as tm
-    kind, sample, path = arg
+    model_dir, recompute, kind, sample, path = arg
     f = uproot.open(XRD + path)
     evp = int(f["eventsProcessed"].member("fVal"))
     t = f["events"]
     if t.num_entries == 0:
         return pd.DataFrame(), {"kind": kind, "sample": sample, "events": evp}
-    feats = json.loads((Path(MODEL) / "training_summary.json").read_text())["features"]
+    feats = json.loads((Path(model_dir) / "training_summary.json").read_text())["features"]
     designs = V3 if kind == "signal" else V1MAIN
     cols = ["gg_mass", "event_entry"] + [f"gg_mass_calo_{d}" for d in designs] + (["gg_truth_matched"] if kind == "signal" else [])
-    stored = kind in ("zbb_soft", "zqq")
+    stored = kind in ("zbb_soft", "zqq") and not recompute
     a = t.arrays(list(dict.fromkeys(cols + (["gg_bdt_score"] if stored else feats))))
     n = ak.to_numpy(ak.num(a.gg_mass))
     if stored:
         score = ak.to_numpy(ak.flatten(a.gg_bdt_score))
     else:
-        bst = xgb.Booster(); bst.load_model(str(Path(MODEL) / "model.json"))
+        bst = xgb.Booster(); bst.load_model(str(Path(model_dir) / "model.json"))
         X = np.column_stack([ak.to_numpy(ak.flatten(a[c])).astype(np.float32) for c in feats]); X[~np.isfinite(X)] = -999.0
         score = bst.predict(xgb.DMatrix(X))
     ev = np.repeat(np.arange(len(n)), n)
@@ -103,13 +108,15 @@ def job(arg):
 
 
 def collect(a):
-    jobs = [("signal", s, p) for s, p in staged("sig_v5_calo_v3_gg")]
-    jobs += [("zbb_slice", "zbb", p) for _, p in staged("zbb_v5_mva_gg")]
-    jobs += [("zbb_soft", "zbb", p) for _, p in staged("zbb_v5_bdt_gg")]
+    model_dir = Path(a.model or MODEL)
+    raw = [("signal", s, p) for s, p in staged("sig_v5_calo_v3_gg")]
+    raw += [("zbb_slice", "zbb", p) for _, p in staged("zbb_v5_mva_gg")]
+    raw += [("zbb_soft", "zbb", p) for _, p in staged("zbb_v5_bdt_gg")]
     if a.zqq:
-        jobs += [("zqq", s, p) for s, p in staged("zqq_v5_gg")]
+        raw += [("zqq", s, p) for s, p in staged("zqq_v5_gg")]
+    jobs = [(model_dir, a.recompute_scores, *x) for x in raw]
     if a.max_files:
-        jobs = jobs[:a.max_files] + [j for j in jobs if j[0] == "zbb_soft"][:a.max_files]
+        jobs = jobs[:a.max_files] + [j for j in jobs if j[2] == "zbb_soft"][:a.max_files]
     print(f"{len(jobs)} files", flush=True)
     dfs, ev = [], {}
     with ProcessPoolExecutor(a.workers) as ex:
@@ -122,7 +129,8 @@ def collect(a):
     out = pd.concat(dfs, ignore_index=True)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     out.to_parquet(a.out)
-    meta = {"events": {f"{k[0]}|{k[1]}": v for k, v in ev.items()}, "files": len(jobs), "model": MODEL}
+    meta = {"events": {f"{k[0]}|{k[1]}": v for k, v in ev.items()}, "files": len(jobs),
+            "model": str(model_dir), "recompute_scores": bool(a.recompute_scores)}
     Path(a.out + ".meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     print("wrote", a.out, out.groupby(["kind", "sample"]).size().to_dict(), meta["events"])
 
@@ -208,6 +216,14 @@ def asimov(comps, yields):
     J = np.vstack(comps[:3]); I = (J / np.maximum(n_a, 1e-12)) @ J.T
     cov = np.linalg.inv(I)
     out["sigma_N"] = {"B0": float(np.sqrt(cov[0, 0])), "Bs": float(np.sqrt(cov[1, 1])), "bkg": float(np.sqrt(cov[2, 2]))}
+    y0, y1 = float(yields[0]), float(yields[1])
+    if y0 > 0 and y1 > 0:
+        var_log = cov[0, 0] / y0 ** 2 + cov[1, 1] / y1 ** 2 - 2.0 * cov[0, 1] / (y0 * y1)
+        out["sigma_log_ratio"] = float(math.sqrt(max(var_log, 0.0)))
+        out["r_lambda_stat"] = float(0.5 * out["sigma_log_ratio"])
+    else:
+        out["sigma_log_ratio"] = None
+        out["r_lambda_stat"] = None
     nll_a = nll_model(np.array(yields, float), comps, n_a)
     out["profile_converged"] = {}
     for i, name in ((0, "B0"), (1, "Bs")):
@@ -254,7 +270,17 @@ def analyze(a):
                       "zqq_branching_fractions": {"zcc": ref["B_Zcc"], "zss": ref["B_Zss"], "zud": ref["B_Zud"]},
                       "z_flavour_training_events_fraction": 0.25,
                       "veto_scenario": "pi0_0p2_eta_1p0 (signal and Zbb measured; Zcc/Zss/Zud = Zbb by factorisation)"},
-           "designs": {}, "notes": __doc__.split("Usage")[0]}
+           "designs": {}, "notes": __doc__.split("Usage")[0],
+           "status": "frozen", "frozen_date": "2026-12-12",
+           "selection": {
+               "name": "all_flavour_precision_reference_20261212",
+               "model": "gg_flavour_bdt_20261212",
+               "model_dir": meta.get("model"),
+               "backgrounds": "Zbb + Zcc + Zss + Zud, measured inclusive candidates, all four flavours in the BDT training",
+               "working_point": "per design: minimum sigma(ln(Bs/B0)) among cuts with Z(B0) >= 5; otherwise maximum Z(B0)",
+               "veto": "pi0_0p2_eta_1p0 (signal and Zbb measured; Zcc/Zss/Zud = Zbb by factorisation)",
+               "status_note": "Full-information reference selection; the 2026-12-10 Zbb-only result is retained as frozen history."
+           }}
     zcache = {}
     def z_background(c):
         if c in zcache:
@@ -287,7 +313,10 @@ def analyze(a):
         if key not in sig_cache:
             sig_cache[key] = sig[(sig["sample"] == s) & (sig.truth == 1) & (sig.score > c)]
         return sig_cache[key]
-    for d in MAIN + [x for x in V3 if x not in MAIN]:
+    selected = a.designs or (MAIN + [x for x in V3 if x not in MAIN])
+    for d in selected:
+        if d not in MAIN + V3:
+            raise SystemExit(f"unknown design {d}")
         mcol = "mass_nominal" if d == "nominal" else f"mass_{d}"
         if mcol not in sig.columns:
             continue
@@ -324,15 +353,29 @@ def analyze(a):
                 row[scen] = o
             row["info"] = info
             r[str(c)] = row
-        best = max(CUTS, key=lambda c: r[str(c)]["pi0_0p2_eta_1p0"]["Z_B0"])
-        res["designs"][d] = {"cuts": r, "best_cut_B0": best}
-        b = r[str(best)]
-        print(f"{d:16s} best cut {best}: B0 sigma {b['info']['bd2gammagamma']['sigma_mev']:.0f} MeV  "
+        zc = {c: r[str(c)]["pi0_0p2_eta_1p0"] for c in CUTS}
+        best_sig = max(CUTS, key=lambda c: zc[c]["Z_B0"])
+        measurable = [c for c in CUTS if zc[c]["Z_B0"] >= 5.0 and zc[c].get("sigma_log_ratio") is not None]
+        if measurable:
+            best_ratio = min(measurable, key=lambda c: zc[c]["sigma_log_ratio"])
+            best_b0 = min(measurable, key=lambda c: zc[c]["rel_prec"]["B0"])
+            reference, regime = best_ratio, "precision"
+        else:
+            best_ratio = best_b0 = None
+            reference, regime = best_sig, "limit"
+        res["designs"][d] = {
+            "cuts": r, "best_cut_B0": best_sig,
+            "best_cut_ratio_precision": best_ratio, "best_cut_B0_precision": best_b0,
+            "reference_cut": reference, "reference_regime": regime,
+            "reference_scenario": "pi0_0p2_eta_1p0",
+        }
+        b = r[str(reference)]
+        print(f"{d:16s} reference cut {reference} ({regime}); significance cut {best_sig}: B0 sigma {b['info']['bd2gammagamma']['sigma_mev']:.0f} MeV  "
               + " | ".join(f"{s}: Z(B0) {b[s]['Z_B0']:.1f} Z(Bs) {b[s]['Z_Bs']:.1f} dB0/B0 {100 * b[s]['rel_prec']['B0']:.0f}% "
                            f"dBs/Bs {100 * b[s]['rel_prec']['Bs']:.1f}% UL(B0) {b[s]['ul_bf_B0']:.2e}" for s in ("none", "pi0_0p2_eta_1p0"))
               + f"  [S(B0) {b['none']['yields']['B0']:.0f}, S(Bs) {b['none']['yields']['Bs']:.0f}, Zbb {b['none']['yields']['zbb']:.3g} (raw {b['info']['zbb']['raw']}), pi0pi0 {b['none']['yields']['pi0pi0']:.0f}]")
     Path(a.out).write_text(json.dumps(res, indent=1, default=float) + "\n")
-    if a.fig:
+    if a.fig and not a.designs:
         plot(res, a.fig)
 
 
@@ -347,7 +390,7 @@ def plot(res, path):
     fig, axs = plt.subplots(1, 3, figsize=(16, 4.6))
     x = np.arange(len(ds)); w = 0.38
     for j, (scen, al) in enumerate((("none", 0.45), ("pi0_0p2_eta_1p0", 1.0))):
-        b = [res["designs"][d]["cuts"][str(res["designs"][d]["best_cut_B0"])][scen] for d in ds]
+        b = [res["designs"][d]["cuts"][str(res["designs"][d].get("reference_cut", res["designs"][d]["best_cut_B0"]))][scen] for d in ds]
         axs[0].bar(x + (j - 0.5) * w, [v["Z_B0"] for v in b], w * 0.92, color=[col[d] for d in ds], alpha=al, edgecolor="white",
                    label="no veto" if j == 0 else "π0/η veto (0.2 / 1.0 GeV)")
         axs[1].bar(x + (j - 0.5) * w, [100 * v["rel_prec"]["Bs"] for v in b], w * 0.92, color=[col[d] for d in ds], alpha=al, edgecolor="white")
@@ -371,7 +414,13 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     c = sp.add_parser("collect"); c.add_argument("--out", required=True); c.add_argument("--workers", type=int, default=16)
     c.add_argument("--max-files", type=int, default=0); c.add_argument("--zqq", action="store_true", help="include Z->cc/ss/ud (zqq_v5_gg)")
+    c.add_argument("--model", default=MODEL, help="model directory (training_summary.json + model.json)")
+    c.add_argument("--recompute-scores", dest="recompute_scores", action="store_true", default=True,
+                   help="recompute scores from features (default; required for the all-flavour model)")
+    c.add_argument("--use-stored-scores", dest="recompute_scores", action="store_false",
+                   help="use stored gg_bdt_score (historical Zbb-only cache)")
     n = sp.add_parser("analyze"); n.add_argument("--cands", required=True); n.add_argument("--out", required=True); n.add_argument("--fig")
+    n.add_argument("--designs", nargs="*", default=None, help="subset of designs (for parallel scans); omit for all")
     a = ap.parse_args()
     collect(a) if a.cmd == "collect" else analyze(a)
 

@@ -1,0 +1,6895 @@
+{
+  "cache": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/gg_flavour_reach_20261212/cands.parquet",
+  "model": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/gg_flavour_bdt_20261212/model",
+  "score_min": 0.9995,
+  "bounds_gev": {
+    "B0": [
+      5.179,
+      5.379
+    ],
+    "Bs": [
+      5.267,
+      5.467
+    ],
+    "union": [
+      5.179,
+      5.467
+    ]
+  },
+  "partial": false,
+  "joined_source_files": 151,
+  "pre_veto": true,
+  "interpretation": "Ancestry classes are not exclusive B decay identifications; the frozen fit applied a factorized veto.",
+  "regions": {
+    "B0": {
+      "candidate_rows": 111,
+      "selected_events": 111,
+      "model_candidates": 279469.1817565507,
+      "classes": {
+        "misid_or_unmatched": {
+          "raw_candidates": 81,
+          "unique_events": 81,
+          "model_candidates": 206274.87224888272
+        },
+        "direct_bb": {
+          "raw_candidates": 14,
+          "unique_events": 14,
+          "model_candidates": 37706.15944334411
+        },
+        "radiative_b_other": {
+          "raw_candidates": 5,
+          "unique_events": 5,
+          "model_candidates": 11090.046895101212
+        },
+        "radiative_b_neutral": {
+          "raw_candidates": 3,
+          "unique_events": 3,
+          "model_candidates": 6654.028137060726
+        },
+        "light_combinatorial": {
+          "raw_candidates": 3,
+          "unique_events": 3,
+          "model_candidates": 6654.028137060726
+        },
+        "pi0pi0": {
+          "raw_candidates": 3,
+          "unique_events": 3,
+          "model_candidates": 6654.028137060726
+        },
+        "charm_combinatorial": {
+          "raw_candidates": 2,
+          "unique_events": 2,
+          "model_candidates": 4436.0187580404845
+        }
+      }
+    },
+    "Bs": {
+      "candidate_rows": 96,
+      "selected_events": 96,
+      "model_candidates": 226236.95666006466,
+      "classes": {
+        "misid_or_unmatched": {
+          "raw_candidates": 60,
+          "unique_events": 60,
+          "model_candidates": 139734.59087827516
+        },
+        "direct_bb": {
+          "raw_candidates": 18,
+          "unique_events": 18,
+          "model_candidates": 46578.19695942509
+        },
+        "radiative_b_neutral": {
+          "raw_candidates": 7,
+          "unique_events": 7,
+          "model_candidates": 15526.065653141697
+        },
+        "radiative_b_other": {
+          "raw_candidates": 4,
+          "unique_events": 4,
+          "model_candidates": 8872.037516080969
+        },
+        "light_combinatorial": {
+          "raw_candidates": 4,
+          "unique_events": 4,
+          "model_candidates": 8872.037516080969
+        },
+        "charm_neutral": {
+          "raw_candidates": 1,
+          "unique_events": 1,
+          "model_candidates": 2218.0093790202422
+        },
+        "charm_combinatorial": {
+          "raw_candidates": 1,
+          "unique_events": 1,
+          "model_candidates": 2218.0093790202422
+        },
+        "pi0pi0": {
+          "raw_candidates": 1,
+          "unique_events": 1,
+          "model_candidates": 2218.0093790202422
+        }
+      }
+    },
+    "union": {
+      "candidate_rows": 153,
+      "selected_events": 153,
+      "model_candidates": 372625.57567540114,
+      "classes": {
+        "misid_or_unmatched": {
+          "raw_candidates": 104,
+          "unique_events": 104,
+          "model_candidates": 257289.0879663485
+        },
+        "direct_bb": {
+          "raw_candidates": 24,
+          "unique_events": 24,
+          "model_candidates": 59886.25323354656
+        },
+        "radiative_b_neutral": {
+          "raw_candidates": 8,
+          "unique_events": 8,
+          "model_candidates": 17744.075032161938
+        },
+        "radiative_b_other": {
+          "raw_candidates": 6,
+          "unique_events": 6,
+          "model_candidates": 13308.056274121454
+        },
+        "light_combinatorial": {
+          "raw_candidates": 5,
+          "unique_events": 5,
+          "model_candidates": 11090.046895101212
+        },
+        "pi0pi0": {
+          "raw_candidates": 3,
+          "unique_events": 3,
+          "model_candidates": 6654.028137060726
+        },
+        "charm_combinatorial": {
+          "raw_candidates": 2,
+          "unique_events": 2,
+          "model_candidates": 4436.0187580404845
+        },
+        "charm_neutral": {
+          "raw_candidates": 1,
+          "unique_events": 1,
+          "model_candidates": 2218.0093790202422
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "file": "chunk_109.root",
+      "kind": "zbb_slice",
+      "event_entry": 92697,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004612996.root",
+      "reco_indices": [
+        24,
+        18
+      ],
+      "reco_photon_energies": [
+        34.64787292480469,
+        2.0154454708099365
+      ],
+      "matched_mc_indices": [
+        -1,
+        67
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 27,
+      "photon_parent_indices": [
+        -1,
+        60
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.195840835571289,
+      "score": 0.9998212456703186,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_156.root",
+      "kind": "zbb_slice",
+      "event_entry": 18136,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006478527.root",
+      "reco_indices": [
+        15,
+        16
+      ],
+      "reco_photon_energies": [
+        32.36417770385742,
+        8.604681968688965
+      ],
+      "matched_mc_indices": [
+        -1,
+        34
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 19,
+      "photon_parent_indices": [
+        -1,
+        23
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.239417552947998,
+      "score": 0.9999786615371704,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_295.root",
+      "kind": "zbb_slice",
+      "event_entry": 32763,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011823714.root",
+      "reco_indices": [
+        30,
+        32
+      ],
+      "reco_photon_energies": [
+        22.43077278137207,
+        5.189654350280762
+      ],
+      "matched_mc_indices": [
+        142,
+        143
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 64,
+      "photon_parent_indices": [
+        119,
+        119
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.28679084777832,
+      "score": 0.9998573064804077,
+      "parent_pdgs": [
+        -531,
+        -531
+      ],
+      "grandparent_pdgs": [
+        -533,
+        -533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_391.root",
+      "kind": "zbb_slice",
+      "event_entry": 40834,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015362794.root",
+      "reco_indices": [
+        32,
+        28
+      ],
+      "reco_photon_energies": [
+        19.21554183959961,
+        10.531533241271973
+      ],
+      "matched_mc_indices": [
+        -1,
+        78
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 37,
+      "photon_parent_indices": [
+        -1,
+        63
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.3507399559021,
+      "score": 0.9999228715896606,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_84.root",
+      "kind": "zbb_slice",
+      "event_entry": 86545,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003529191.root",
+      "reco_indices": [
+        17,
+        15
+      ],
+      "reco_photon_energies": [
+        30.95583152770996,
+        9.149377822875977
+      ],
+      "matched_mc_indices": [
+        -1,
+        64
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        -1,
+        53
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.25897216796875,
+      "score": 0.9999397993087769,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1038.root",
+      "kind": "zbb_soft",
+      "event_entry": 32234,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_061224890.root",
+      "reco_indices": [
+        31,
+        29
+      ],
+      "reco_photon_energies": [
+        25.7447566986084,
+        14.55294132232666
+      ],
+      "matched_mc_indices": [
+        59,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 35,
+      "photon_parent_indices": [
+        49,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.418571472167969,
+      "score": 0.9999958276748657,
+      "parent_pdgs": [
+        511,
+        0
+      ],
+      "grandparent_pdgs": [
+        5,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1051.root",
+      "kind": "zbb_soft",
+      "event_entry": 52916,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_062372913.root",
+      "reco_indices": [
+        38,
+        37
+      ],
+      "reco_photon_energies": [
+        30.994064331054688,
+        5.1848955154418945
+      ],
+      "matched_mc_indices": [
+        17,
+        130
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 51,
+      "photon_parent_indices": [
+        15,
+        117
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.265087604522705,
+      "score": 0.9999467134475708,
+      "parent_pdgs": [
+        5,
+        223
+      ],
+      "grandparent_pdgs": [
+        5,
+        421
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "charm_combinatorial"
+    },
+    {
+      "file": "chunk_1067.root",
+      "kind": "zbb_soft",
+      "event_entry": 3721,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_063149541.root",
+      "reco_indices": [
+        36,
+        38
+      ],
+      "reco_photon_energies": [
+        19.05621910095215,
+        18.768455505371094
+      ],
+      "matched_mc_indices": [
+        59,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 44,
+      "photon_parent_indices": [
+        40,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.455236911773682,
+      "score": 0.9999861717224121,
+      "parent_pdgs": [
+        511,
+        0
+      ],
+      "grandparent_pdgs": [
+        5,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1177.root",
+      "kind": "zbb_soft",
+      "event_entry": 4648,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_070948087.root",
+      "reco_indices": [
+        14,
+        17
+      ],
+      "reco_photon_energies": [
+        29.533571243286133,
+        10.5516996383667
+      ],
+      "matched_mc_indices": [
+        67,
+        66
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 26,
+      "photon_parent_indices": [
+        53,
+        53
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.290005207061768,
+      "score": 0.9999934434890747,
+      "parent_pdgs": [
+        -531,
+        -531
+      ],
+      "grandparent_pdgs": [
+        -533,
+        -533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_1182.root",
+      "kind": "zbb_soft",
+      "event_entry": 71887,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_071148306.root",
+      "reco_indices": [
+        15,
+        12
+      ],
+      "reco_photon_energies": [
+        21.01178741455078,
+        16.01007080078125
+      ],
+      "matched_mc_indices": [
+        -1,
+        65
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 26,
+      "photon_parent_indices": [
+        -1,
+        60
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.197139263153076,
+      "score": 0.9999756813049316,
+      "parent_pdgs": [
+        0,
+        111
+      ],
+      "grandparent_pdgs": [
+        0,
+        511
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1281.root",
+      "kind": "zbb_soft",
+      "event_entry": 96551,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_076036626.root",
+      "reco_indices": [
+        16,
+        20
+      ],
+      "reco_photon_energies": [
+        22.54581069946289,
+        4.326592922210693
+      ],
+      "matched_mc_indices": [
+        97,
+        98
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 29,
+      "photon_parent_indices": [
+        87,
+        87
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.404694080352783,
+      "score": 0.9995145797729492,
+      "parent_pdgs": [
+        -531,
+        -531
+      ],
+      "grandparent_pdgs": [
+        -533,
+        -533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_1299.root",
+      "kind": "zbb_soft",
+      "event_entry": 76394,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_076909569.root",
+      "reco_indices": [
+        32,
+        38
+      ],
+      "reco_photon_energies": [
+        22.26633644104004,
+        5.0589728355407715
+      ],
+      "matched_mc_indices": [
+        75,
+        57
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 43,
+      "photon_parent_indices": [
+        55,
+        41
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.412964820861816,
+      "score": 0.999560534954071,
+      "parent_pdgs": [
+        -511,
+        111
+      ],
+      "grandparent_pdgs": [
+        -513,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_neutral"
+    },
+    {
+      "file": "chunk_1304.root",
+      "kind": "zbb_soft",
+      "event_entry": 30650,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_077198233.root",
+      "reco_indices": [
+        26,
+        24
+      ],
+      "reco_photon_energies": [
+        29.348329544067383,
+        9.72445297241211
+      ],
+      "matched_mc_indices": [
+        96,
+        95
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        79,
+        79
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.19539213180542,
+      "score": 0.999969482421875,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_1358.root",
+      "kind": "zbb_soft",
+      "event_entry": 50504,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_079248125.root",
+      "reco_indices": [
+        17,
+        19
+      ],
+      "reco_photon_energies": [
+        36.83743667602539,
+        2.8018171787261963
+      ],
+      "matched_mc_indices": [
+        -1,
+        82
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 37,
+      "photon_parent_indices": [
+        -1,
+        67
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.290070056915283,
+      "score": 0.9999251365661621,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1377.root",
+      "kind": "zbb_soft",
+      "event_entry": 20564,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_079834724.root",
+      "reco_indices": [
+        26,
+        21
+      ],
+      "reco_photon_energies": [
+        8.002745628356934,
+        8.023014068603516
+      ],
+      "matched_mc_indices": [
+        90,
+        58
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 40,
+      "photon_parent_indices": [
+        73,
+        40
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.3943705558776855,
+      "score": 0.9995025396347046,
+      "parent_pdgs": [
+        111,
+        221
+      ],
+      "grandparent_pdgs": [
+        -421,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "charm_neutral"
+    },
+    {
+      "file": "chunk_1432.root",
+      "kind": "zbb_soft",
+      "event_entry": 74324,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_082099658.root",
+      "reco_indices": [
+        25,
+        22
+      ],
+      "reco_photon_energies": [
+        36.39213562011719,
+        2.167584180831909
+      ],
+      "matched_mc_indices": [
+        -1,
+        112
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 39,
+      "photon_parent_indices": [
+        -1,
+        103
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.267136573791504,
+      "score": 0.9998606443405151,
+      "parent_pdgs": [
+        0,
+        111
+      ],
+      "grandparent_pdgs": [
+        0,
+        -511
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1434.root",
+      "kind": "zbb_soft",
+      "event_entry": 86697,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_082163509.root",
+      "reco_indices": [
+        27,
+        29
+      ],
+      "reco_photon_energies": [
+        23.670276641845703,
+        10.246689796447754
+      ],
+      "matched_mc_indices": [
+        -1,
+        95
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 36,
+      "photon_parent_indices": [
+        -1,
+        85
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.377813816070557,
+      "score": 0.9999243021011353,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1451.root",
+      "kind": "zbb_soft",
+      "event_entry": 93123,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_082709734.root",
+      "reco_indices": [
+        25,
+        29
+      ],
+      "reco_photon_energies": [
+        29.486886978149414,
+        4.592017650604248
+      ],
+      "matched_mc_indices": [
+        -1,
+        78
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 34,
+      "photon_parent_indices": [
+        -1,
+        67
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.3207173347473145,
+      "score": 0.9999765157699585,
+      "parent_pdgs": [
+        0,
+        111
+      ],
+      "grandparent_pdgs": [
+        0,
+        -511
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1511.root",
+      "kind": "zbb_soft",
+      "event_entry": 60708,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_084961701.root",
+      "reco_indices": [
+        18,
+        17
+      ],
+      "reco_photon_energies": [
+        29.87420654296875,
+        6.826756477355957
+      ],
+      "matched_mc_indices": [
+        -1,
+        36
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 21,
+      "photon_parent_indices": [
+        -1,
+        26
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.352425575256348,
+      "score": 0.9997804760932922,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1511.root",
+      "kind": "zbb_soft",
+      "event_entry": 62178,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_084961701.root",
+      "reco_indices": [
+        31,
+        34
+      ],
+      "reco_photon_energies": [
+        20.02233123779297,
+        12.309173583984375
+      ],
+      "matched_mc_indices": [
+        -1,
+        83
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 39,
+      "photon_parent_indices": [
+        -1,
+        59
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.19397497177124,
+      "score": 0.99997878074646,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1532.root",
+      "kind": "zbb_soft",
+      "event_entry": 30658,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_085894235.root",
+      "reco_indices": [
+        29,
+        26
+      ],
+      "reco_photon_energies": [
+        36.76866149902344,
+        2.66464900970459
+      ],
+      "matched_mc_indices": [
+        19,
+        102
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 33,
+      "photon_parent_indices": [
+        17,
+        95
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.304126739501953,
+      "score": 0.9996914863586426,
+      "parent_pdgs": [
+        -5,
+        221
+      ],
+      "grandparent_pdgs": [
+        23,
+        431
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "charm_combinatorial"
+    },
+    {
+      "file": "chunk_1538.root",
+      "kind": "zbb_soft",
+      "event_entry": 94860,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_086452260.root",
+      "reco_indices": [
+        11,
+        13
+      ],
+      "reco_photon_energies": [
+        27.969417572021484,
+        11.63818359375
+      ],
+      "matched_mc_indices": [
+        -1,
+        36
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 19,
+      "photon_parent_indices": [
+        -1,
+        29
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.334051132202148,
+      "score": 0.9998699426651001,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1542.root",
+      "kind": "zbb_soft",
+      "event_entry": 5867,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_086589635.root",
+      "reco_indices": [
+        21,
+        16
+      ],
+      "reco_photon_energies": [
+        17.80092430114746,
+        14.837615966796875
+      ],
+      "matched_mc_indices": [
+        -1,
+        77
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 40,
+      "photon_parent_indices": [
+        -1,
+        64
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.251445770263672,
+      "score": 0.9999910593032837,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1640.root",
+      "kind": "zbb_soft",
+      "event_entry": 92731,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_090493494.root",
+      "reco_indices": [
+        18,
+        21
+      ],
+      "reco_photon_energies": [
+        34.74409866333008,
+        5.08857536315918
+      ],
+      "matched_mc_indices": [
+        -1,
+        66
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 39,
+      "photon_parent_indices": [
+        -1,
+        52
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.3092265129089355,
+      "score": 0.9999860525131226,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1652.root",
+      "kind": "zbb_soft",
+      "event_entry": 13178,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_091232785.root",
+      "reco_indices": [
+        31,
+        32
+      ],
+      "reco_photon_energies": [
+        26.662948608398438,
+        5.868934154510498
+      ],
+      "matched_mc_indices": [
+        -1,
+        68
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 37,
+      "photon_parent_indices": [
+        -1,
+        54
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.200820446014404,
+      "score": 0.9999759197235107,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1683.root",
+      "kind": "zbb_soft",
+      "event_entry": 63883,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_092333219.root",
+      "reco_indices": [
+        44,
+        41
+      ],
+      "reco_photon_energies": [
+        29.098508834838867,
+        10.730141639709473
+      ],
+      "matched_mc_indices": [
+        -1,
+        100
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 47,
+      "photon_parent_indices": [
+        -1,
+        86
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.198576927185059,
+      "score": 0.9998754262924194,
+      "parent_pdgs": [
+        0,
+        111
+      ],
+      "grandparent_pdgs": [
+        0,
+        521
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1708.root",
+      "kind": "zbb_soft",
+      "event_entry": 46217,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_093282913.root",
+      "reco_indices": [
+        42,
+        40
+      ],
+      "reco_photon_energies": [
+        25.115802764892578,
+        10.212532043457031
+      ],
+      "matched_mc_indices": [
+        -1,
+        61
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 44,
+      "photon_parent_indices": [
+        -1,
+        36
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.186102390289307,
+      "score": 0.9999908208847046,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        2
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1711.root",
+      "kind": "zbb_soft",
+      "event_entry": 15517,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_093498566.root",
+      "reco_indices": [
+        23,
+        16
+      ],
+      "reco_photon_energies": [
+        14.445178031921387,
+        6.724216461181641
+      ],
+      "matched_mc_indices": [
+        61,
+        86
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 44,
+      "photon_parent_indices": [
+        32,
+        74
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.221258640289307,
+      "score": 0.9996824264526367,
+      "parent_pdgs": [
+        -511,
+        111
+      ],
+      "grandparent_pdgs": [
+        5,
+        310
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_neutral"
+    },
+    {
+      "file": "chunk_1751.root",
+      "kind": "zbb_soft",
+      "event_entry": 33687,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_094881600.root",
+      "reco_indices": [
+        10,
+        12
+      ],
+      "reco_photon_energies": [
+        39.43149948120117,
+        2.4141228199005127
+      ],
+      "matched_mc_indices": [
+        82,
+        83
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 30,
+      "photon_parent_indices": [
+        69,
+        69
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.330215930938721,
+      "score": 0.9998677968978882,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_1773.root",
+      "kind": "zbb_soft",
+      "event_entry": 27974,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_095627660.root",
+      "reco_indices": [
+        23,
+        21
+      ],
+      "reco_photon_energies": [
+        28.79328727722168,
+        3.5705254077911377
+      ],
+      "matched_mc_indices": [
+        81,
+        25
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 26,
+      "photon_parent_indices": [
+        70,
+        21
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.294280052185059,
+      "score": 0.9998955726623535,
+      "parent_pdgs": [
+        511,
+        -5
+      ],
+      "grandparent_pdgs": [
+        2,
+        -5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_other"
+    },
+    {
+      "file": "chunk_1778.root",
+      "kind": "zbb_soft",
+      "event_entry": 83938,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_095751875.root",
+      "reco_indices": [
+        23,
+        16
+      ],
+      "reco_photon_energies": [
+        23.46755027770996,
+        2.77282452583313
+      ],
+      "matched_mc_indices": [
+        -1,
+        79
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 38,
+      "photon_parent_indices": [
+        -1,
+        60
+      ],
+      "candidate_slot": 1,
+      "candidates_in_event": 2,
+      "mass_gev": 5.445411205291748,
+      "score": 0.9996774196624756,
+      "parent_pdgs": [
+        0,
+        111
+      ],
+      "grandparent_pdgs": [
+        0,
+        3
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1821.root",
+      "kind": "zbb_soft",
+      "event_entry": 6801,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_097643783.root",
+      "reco_indices": [
+        31,
+        33
+      ],
+      "reco_photon_energies": [
+        18.15565299987793,
+        16.19359588623047
+      ],
+      "matched_mc_indices": [
+        64,
+        65
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 40,
+      "photon_parent_indices": [
+        34,
+        34
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.41750955581665,
+      "score": 0.9999730587005615,
+      "parent_pdgs": [
+        -531,
+        -531
+      ],
+      "grandparent_pdgs": [
+        5,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_1822.root",
+      "kind": "zbb_soft",
+      "event_entry": 14586,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_097653354.root",
+      "reco_indices": [
+        24,
+        23
+      ],
+      "reco_photon_energies": [
+        17.145071029663086,
+        12.784625053405762
+      ],
+      "matched_mc_indices": [
+        72,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 33,
+      "photon_parent_indices": [
+        51,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.267701148986816,
+      "score": 0.9999163150787354,
+      "parent_pdgs": [
+        511,
+        0
+      ],
+      "grandparent_pdgs": [
+        513,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1874.root",
+      "kind": "zbb_soft",
+      "event_entry": 49949,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_100553471.root",
+      "reco_indices": [
+        18,
+        15
+      ],
+      "reco_photon_energies": [
+        17.33934783935547,
+        21.059738159179688
+      ],
+      "matched_mc_indices": [
+        -1,
+        78
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 41,
+      "photon_parent_indices": [
+        -1,
+        61
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.26317024230957,
+      "score": 0.999977707862854,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1911.root",
+      "kind": "zbb_soft",
+      "event_entry": 48151,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_101850024.root",
+      "reco_indices": [
+        27,
+        29
+      ],
+      "reco_photon_energies": [
+        25.525087356567383,
+        14.673625946044922
+      ],
+      "matched_mc_indices": [
+        -1,
+        61
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        -1,
+        51
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.275720119476318,
+      "score": 0.9999867677688599,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1932.root",
+      "kind": "zbb_soft",
+      "event_entry": 6597,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_102442980.root",
+      "reco_indices": [
+        39,
+        38
+      ],
+      "reco_photon_energies": [
+        16.507963180541992,
+        13.854593276977539
+      ],
+      "matched_mc_indices": [
+        -1,
+        170
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 67,
+      "photon_parent_indices": [
+        -1,
+        140
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.271249771118164,
+      "score": 0.9999055862426758,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_1938.root",
+      "kind": "zbb_soft",
+      "event_entry": 21606,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_102673940.root",
+      "reco_indices": [
+        14,
+        18
+      ],
+      "reco_photon_energies": [
+        34.513816833496094,
+        2.7813851833343506
+      ],
+      "matched_mc_indices": [
+        53,
+        40
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 41,
+      "photon_parent_indices": [
+        37,
+        26
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.402155876159668,
+      "score": 0.9996330738067627,
+      "parent_pdgs": [
+        -511,
+        111
+      ],
+      "grandparent_pdgs": [
+        -513,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_neutral"
+    },
+    {
+      "file": "chunk_1966.root",
+      "kind": "zbb_soft",
+      "event_entry": 19954,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_103913547.root",
+      "reco_indices": [
+        18,
+        14
+      ],
+      "reco_photon_energies": [
+        20.339136123657227,
+        8.981271743774414
+      ],
+      "matched_mc_indices": [
+        -1,
+        67
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 28,
+      "photon_parent_indices": [
+        -1,
+        53
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.384314060211182,
+      "score": 0.999987006187439,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2003.root",
+      "kind": "zbb_soft",
+      "event_entry": 22101,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_105405306.root",
+      "reco_indices": [
+        31,
+        38
+      ],
+      "reco_photon_energies": [
+        22.273441314697266,
+        5.681641578674316
+      ],
+      "matched_mc_indices": [
+        -1,
+        112
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 44,
+      "photon_parent_indices": [
+        -1,
+        101
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 3,
+      "mass_gev": 5.2574687004089355,
+      "score": 0.999713122844696,
+      "parent_pdgs": [
+        0,
+        111
+      ],
+      "grandparent_pdgs": [
+        0,
+        511
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2008.root",
+      "kind": "zbb_soft",
+      "event_entry": 89811,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_105629110.root",
+      "reco_indices": [
+        36,
+        30
+      ],
+      "reco_photon_energies": [
+        24.364831924438477,
+        9.228765487670898
+      ],
+      "matched_mc_indices": [
+        86,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 49,
+      "photon_parent_indices": [
+        59,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.343042373657227,
+      "score": 0.9998258948326111,
+      "parent_pdgs": [
+        -511,
+        0
+      ],
+      "grandparent_pdgs": [
+        5,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2051.root",
+      "kind": "zbb_soft",
+      "event_entry": 7388,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_107041184.root",
+      "reco_indices": [
+        29,
+        31
+      ],
+      "reco_photon_energies": [
+        18.427175521850586,
+        15.098034858703613
+      ],
+      "matched_mc_indices": [
+        121,
+        120
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 48,
+      "photon_parent_indices": [
+        99,
+        99
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.265307426452637,
+      "score": 0.999993085861206,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_2091.root",
+      "kind": "zbb_soft",
+      "event_entry": 54369,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_108564326.root",
+      "reco_indices": [
+        16,
+        19
+      ],
+      "reco_photon_energies": [
+        22.471376419067383,
+        4.430368423461914
+      ],
+      "matched_mc_indices": [
+        49,
+        51
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 25,
+      "photon_parent_indices": [
+        32,
+        33
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.3127760887146,
+      "score": 0.9997197985649109,
+      "parent_pdgs": [
+        111,
+        221
+      ],
+      "grandparent_pdgs": [
+        5,
+        1
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "light_combinatorial"
+    },
+    {
+      "file": "chunk_2093.root",
+      "kind": "zbb_soft",
+      "event_entry": 47183,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_108593595.root",
+      "reco_indices": [
+        34,
+        31
+      ],
+      "reco_photon_energies": [
+        31.36662483215332,
+        5.307809829711914
+      ],
+      "matched_mc_indices": [
+        17,
+        26
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 46,
+      "photon_parent_indices": [
+        15,
+        21
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.337491989135742,
+      "score": 0.9998164772987366,
+      "parent_pdgs": [
+        5,
+        5
+      ],
+      "grandparent_pdgs": [
+        5,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "light_combinatorial"
+    },
+    {
+      "file": "chunk_2110.root",
+      "kind": "zbb_soft",
+      "event_entry": 27493,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_109060002.root",
+      "reco_indices": [
+        25,
+        20
+      ],
+      "reco_photon_energies": [
+        25.871335983276367,
+        8.328024864196777
+      ],
+      "matched_mc_indices": [
+        -1,
+        80
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        -1,
+        60
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.315246105194092,
+      "score": 0.9995525479316711,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2149.root",
+      "kind": "zbb_soft",
+      "event_entry": 95784,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_110419864.root",
+      "reco_indices": [
+        31,
+        34
+      ],
+      "reco_photon_energies": [
+        22.358013153076172,
+        16.11337661743164
+      ],
+      "matched_mc_indices": [
+        94,
+        95
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 37,
+      "photon_parent_indices": [
+        81,
+        81
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.354666233062744,
+      "score": 0.9999961853027344,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_2164.root",
+      "kind": "zbb_soft",
+      "event_entry": 78424,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_110973571.root",
+      "reco_indices": [
+        23,
+        22
+      ],
+      "reco_photon_energies": [
+        31.584205627441406,
+        10.712413787841797
+      ],
+      "matched_mc_indices": [
+        -1,
+        44
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 25,
+      "photon_parent_indices": [
+        -1,
+        33
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.255113124847412,
+      "score": 0.9999799728393555,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2235.root",
+      "kind": "zbb_soft",
+      "event_entry": 41153,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_113314564.root",
+      "reco_indices": [
+        13,
+        23
+      ],
+      "reco_photon_energies": [
+        30.790037155151367,
+        4.97715950012207
+      ],
+      "matched_mc_indices": [
+        -1,
+        60
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 31,
+      "photon_parent_indices": [
+        -1,
+        43
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.2650065422058105,
+      "score": 0.9999605417251587,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2312.root",
+      "kind": "zbb_soft",
+      "event_entry": 86088,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_116555042.root",
+      "reco_indices": [
+        13,
+        16
+      ],
+      "reco_photon_energies": [
+        35.965518951416016,
+        3.6420814990997314
+      ],
+      "matched_mc_indices": [
+        -1,
+        83
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 29,
+      "photon_parent_indices": [
+        -1,
+        77
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.238733768463135,
+      "score": 0.9996439218521118,
+      "parent_pdgs": [
+        0,
+        111
+      ],
+      "grandparent_pdgs": [
+        0,
+        -511
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2352.root",
+      "kind": "zbb_soft",
+      "event_entry": 3881,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_118127691.root",
+      "reco_indices": [
+        12,
+        15
+      ],
+      "reco_photon_energies": [
+        23.4487361907959,
+        15.038872718811035
+      ],
+      "matched_mc_indices": [
+        85,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 52,
+      "photon_parent_indices": [
+        59,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.392354965209961,
+      "score": 0.9998546838760376,
+      "parent_pdgs": [
+        511,
+        0
+      ],
+      "grandparent_pdgs": [
+        513,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2354.root",
+      "kind": "zbb_soft",
+      "event_entry": 29802,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_118151183.root",
+      "reco_indices": [
+        15,
+        16
+      ],
+      "reco_photon_energies": [
+        30.16897201538086,
+        10.428095817565918
+      ],
+      "matched_mc_indices": [
+        43,
+        44
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 20,
+      "photon_parent_indices": [
+        27,
+        27
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.330959320068359,
+      "score": 0.999990701675415,
+      "parent_pdgs": [
+        -531,
+        -531
+      ],
+      "grandparent_pdgs": [
+        5,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_2392.root",
+      "kind": "zbb_soft",
+      "event_entry": 79829,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_119785941.root",
+      "reco_indices": [
+        18,
+        21
+      ],
+      "reco_photon_energies": [
+        15.83639144897461,
+        18.83653450012207
+      ],
+      "matched_mc_indices": [
+        45,
+        44
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 22,
+      "photon_parent_indices": [
+        35,
+        35
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.394621849060059,
+      "score": 0.9998823404312134,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_2463.root",
+      "kind": "zbb_soft",
+      "event_entry": 12394,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_123444400.root",
+      "reco_indices": [
+        30,
+        27
+      ],
+      "reco_photon_energies": [
+        15.09405517578125,
+        13.341904640197754
+      ],
+      "matched_mc_indices": [
+        105,
+        103
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 42,
+      "photon_parent_indices": [
+        87,
+        86
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.328324317932129,
+      "score": 0.9999426603317261,
+      "parent_pdgs": [
+        111,
+        111
+      ],
+      "grandparent_pdgs": [
+        511,
+        511
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "pi0pi0"
+    },
+    {
+      "file": "chunk_2487.root",
+      "kind": "zbb_soft",
+      "event_entry": 42617,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_124809050.root",
+      "reco_indices": [
+        35,
+        38
+      ],
+      "reco_photon_energies": [
+        24.588876724243164,
+        9.001675605773926
+      ],
+      "matched_mc_indices": [
+        76,
+        64
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 45,
+      "photon_parent_indices": [
+        62,
+        37
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.430095195770264,
+      "score": 0.9998791217803955,
+      "parent_pdgs": [
+        -521,
+        111
+      ],
+      "grandparent_pdgs": [
+        -523,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_neutral"
+    },
+    {
+      "file": "chunk_2641.root",
+      "kind": "zbb_soft",
+      "event_entry": 95359,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_130779137.root",
+      "reco_indices": [
+        15,
+        18
+      ],
+      "reco_photon_energies": [
+        21.793272018432617,
+        18.80108070373535
+      ],
+      "matched_mc_indices": [
+        61,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 34,
+      "photon_parent_indices": [
+        47,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.362157821655273,
+      "score": 0.9999912977218628,
+      "parent_pdgs": [
+        511,
+        0
+      ],
+      "grandparent_pdgs": [
+        5,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2658.root",
+      "kind": "zbb_soft",
+      "event_entry": 24642,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_131555892.root",
+      "reco_indices": [
+        15,
+        14
+      ],
+      "reco_photon_energies": [
+        27.969621658325195,
+        11.505928039550781
+      ],
+      "matched_mc_indices": [
+        58,
+        57
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 28,
+      "photon_parent_indices": [
+        36,
+        36
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.441557884216309,
+      "score": 0.9999853372573853,
+      "parent_pdgs": [
+        -531,
+        -531
+      ],
+      "grandparent_pdgs": [
+        5,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_2669.root",
+      "kind": "zbb_soft",
+      "event_entry": 39417,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_132272492.root",
+      "reco_indices": [
+        16,
+        17
+      ],
+      "reco_photon_energies": [
+        27.898082733154297,
+        14.104876518249512
+      ],
+      "matched_mc_indices": [
+        -1,
+        46
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 33,
+      "photon_parent_indices": [
+        -1,
+        33
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.303522109985352,
+      "score": 0.9999897480010986,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2707.root",
+      "kind": "zbb_soft",
+      "event_entry": 99521,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_133266568.root",
+      "reco_indices": [
+        27,
+        29
+      ],
+      "reco_photon_energies": [
+        16.020112991333008,
+        4.577611923217773
+      ],
+      "matched_mc_indices": [
+        136,
+        16
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 63,
+      "photon_parent_indices": [
+        104,
+        9
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.187729835510254,
+      "score": 0.999947190284729,
+      "parent_pdgs": [
+        -511,
+        5
+      ],
+      "grandparent_pdgs": [
+        -513,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_other"
+    },
+    {
+      "file": "chunk_2710.root",
+      "kind": "zbb_soft",
+      "event_entry": 54843,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_133316596.root",
+      "reco_indices": [
+        39,
+        35
+      ],
+      "reco_photon_energies": [
+        19.90549659729004,
+        2.9353842735290527
+      ],
+      "matched_mc_indices": [
+        85,
+        17
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 45,
+      "photon_parent_indices": [
+        66,
+        12
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.402472019195557,
+      "score": 0.9997602105140686,
+      "parent_pdgs": [
+        -511,
+        22
+      ],
+      "grandparent_pdgs": [
+        -513,
+        22
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_other"
+    },
+    {
+      "file": "chunk_2746.root",
+      "kind": "zbb_soft",
+      "event_entry": 23293,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_135191399.root",
+      "reco_indices": [
+        29,
+        31
+      ],
+      "reco_photon_energies": [
+        22.259647369384766,
+        18.199737548828125
+      ],
+      "matched_mc_indices": [
+        -1,
+        58
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 37,
+      "photon_parent_indices": [
+        -1,
+        36
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.3801493644714355,
+      "score": 0.9999929666519165,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2799.root",
+      "kind": "zbb_soft",
+      "event_entry": 3735,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_137166683.root",
+      "reco_indices": [
+        25,
+        27
+      ],
+      "reco_photon_energies": [
+        32.43960952758789,
+        3.9284615516662598
+      ],
+      "matched_mc_indices": [
+        59,
+        60
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 29,
+      "photon_parent_indices": [
+        50,
+        50
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.327834606170654,
+      "score": 0.9996657371520996,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_2807.root",
+      "kind": "zbb_soft",
+      "event_entry": 96543,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_137560997.root",
+      "reco_indices": [
+        19,
+        20
+      ],
+      "reco_photon_energies": [
+        32.7430305480957,
+        2.4702601432800293
+      ],
+      "matched_mc_indices": [
+        -1,
+        92
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 45,
+      "photon_parent_indices": [
+        -1,
+        84
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.246130466461182,
+      "score": 0.9996923208236694,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2830.root",
+      "kind": "zbb_soft",
+      "event_entry": 60772,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_138287909.root",
+      "reco_indices": [
+        31,
+        34
+      ],
+      "reco_photon_energies": [
+        15.803091049194336,
+        15.0191011428833
+      ],
+      "matched_mc_indices": [
+        100,
+        99
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 39,
+      "photon_parent_indices": [
+        79,
+        79
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.199191093444824,
+      "score": 0.9999414682388306,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_2831.root",
+      "kind": "zbb_soft",
+      "event_entry": 59341,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_138379343.root",
+      "reco_indices": [
+        16,
+        22
+      ],
+      "reco_photon_energies": [
+        16.004505157470703,
+        3.9708917140960693
+      ],
+      "matched_mc_indices": [
+        73,
+        17
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 34,
+      "photon_parent_indices": [
+        54,
+        12
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.262138843536377,
+      "score": 0.9998262524604797,
+      "parent_pdgs": [
+        -511,
+        22
+      ],
+      "grandparent_pdgs": [
+        5,
+        22
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_other"
+    },
+    {
+      "file": "chunk_2887.root",
+      "kind": "zbb_soft",
+      "event_entry": 11901,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_140667864.root",
+      "reco_indices": [
+        17,
+        14
+      ],
+      "reco_photon_energies": [
+        26.481781005859375,
+        9.06417465209961
+      ],
+      "matched_mc_indices": [
+        -1,
+        67
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        -1,
+        54
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.41182279586792,
+      "score": 0.9999785423278809,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2887.root",
+      "kind": "zbb_soft",
+      "event_entry": 17483,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_140667864.root",
+      "reco_indices": [
+        23,
+        16
+      ],
+      "reco_photon_energies": [
+        21.372215270996094,
+        12.919426918029785
+      ],
+      "matched_mc_indices": [
+        64,
+        62
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        47,
+        46
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.183428764343262,
+      "score": 0.9999734163284302,
+      "parent_pdgs": [
+        111,
+        111
+      ],
+      "grandparent_pdgs": [
+        511,
+        511
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "pi0pi0"
+    },
+    {
+      "file": "chunk_2892.root",
+      "kind": "zbb_soft",
+      "event_entry": 73186,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_140905265.root",
+      "reco_indices": [
+        29,
+        28
+      ],
+      "reco_photon_energies": [
+        27.81749725341797,
+        5.23980188369751
+      ],
+      "matched_mc_indices": [
+        -1,
+        90
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 39,
+      "photon_parent_indices": [
+        -1,
+        75
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.244442462921143,
+      "score": 0.9999808073043823,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2915.root",
+      "kind": "zbb_soft",
+      "event_entry": 23123,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_141818960.root",
+      "reco_indices": [
+        30,
+        24
+      ],
+      "reco_photon_energies": [
+        18.53451919555664,
+        11.026301383972168
+      ],
+      "matched_mc_indices": [
+        64,
+        63
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 35,
+      "photon_parent_indices": [
+        44,
+        44
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.251458644866943,
+      "score": 0.9996143579483032,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        5,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_2935.root",
+      "kind": "zbb_soft",
+      "event_entry": 84356,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_142550884.root",
+      "reco_indices": [
+        31,
+        23
+      ],
+      "reco_photon_energies": [
+        31.800764083862305,
+        2.010793685913086
+      ],
+      "matched_mc_indices": [
+        -1,
+        74
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 40,
+      "photon_parent_indices": [
+        -1,
+        62
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.222618103027344,
+      "score": 0.9996891021728516,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_2951.root",
+      "kind": "zbb_soft",
+      "event_entry": 98111,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_143211018.root",
+      "reco_indices": [
+        33,
+        34
+      ],
+      "reco_photon_energies": [
+        16.024112701416016,
+        11.730009078979492
+      ],
+      "matched_mc_indices": [
+        81,
+        10
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 37,
+      "photon_parent_indices": [
+        71,
+        8
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.443575859069824,
+      "score": 0.9997807145118713,
+      "parent_pdgs": [
+        111,
+        -5
+      ],
+      "grandparent_pdgs": [
+        213,
+        23
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "light_combinatorial"
+    },
+    {
+      "file": "chunk_2962.root",
+      "kind": "zbb_soft",
+      "event_entry": 66438,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_143635072.root",
+      "reco_indices": [
+        19,
+        17
+      ],
+      "reco_photon_energies": [
+        21.449546813964844,
+        13.993331909179688
+      ],
+      "matched_mc_indices": [
+        -1,
+        82
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 27,
+      "photon_parent_indices": [
+        -1,
+        66
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.235400676727295,
+      "score": 0.9999768733978271,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3005.root",
+      "kind": "zbb_soft",
+      "event_entry": 10493,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_145619837.root",
+      "reco_indices": [
+        25,
+        27
+      ],
+      "reco_photon_energies": [
+        33.123924255371094,
+        7.967928886413574
+      ],
+      "matched_mc_indices": [
+        -1,
+        24
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 30,
+      "photon_parent_indices": [
+        -1,
+        13
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.267650604248047,
+      "score": 0.9999852180480957,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3008.root",
+      "kind": "zbb_soft",
+      "event_entry": 5177,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_145723255.root",
+      "reco_indices": [
+        19,
+        22
+      ],
+      "reco_photon_energies": [
+        32.79725646972656,
+        6.03856897354126
+      ],
+      "matched_mc_indices": [
+        45,
+        8
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 26,
+      "photon_parent_indices": [
+        34,
+        5
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.302245140075684,
+      "score": 0.9998446702957153,
+      "parent_pdgs": [
+        511,
+        11
+      ],
+      "grandparent_pdgs": [
+        5,
+        11
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_other"
+    },
+    {
+      "file": "chunk_3048.root",
+      "kind": "zbb_soft",
+      "event_entry": 52916,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_147054554.root",
+      "reco_indices": [
+        28,
+        24
+      ],
+      "reco_photon_energies": [
+        27.277692794799805,
+        7.203299522399902
+      ],
+      "matched_mc_indices": [
+        -1,
+        72
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 31,
+      "photon_parent_indices": [
+        -1,
+        59
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.352097988128662,
+      "score": 0.9999669790267944,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3100.root",
+      "kind": "zbb_soft",
+      "event_entry": 59318,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_149213347.root",
+      "reco_indices": [
+        32,
+        33
+      ],
+      "reco_photon_energies": [
+        31.668302536010742,
+        4.179003715515137
+      ],
+      "matched_mc_indices": [
+        -1,
+        84
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 38,
+      "photon_parent_indices": [
+        -1,
+        68
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.440566062927246,
+      "score": 0.9999334812164307,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3169.root",
+      "kind": "zbb_soft",
+      "event_entry": 11652,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_152043784.root",
+      "reco_indices": [
+        17,
+        21
+      ],
+      "reco_photon_energies": [
+        20.726806640625,
+        18.354576110839844
+      ],
+      "matched_mc_indices": [
+        61,
+        62
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 28,
+      "photon_parent_indices": [
+        50,
+        50
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.250694751739502,
+      "score": 0.9999899864196777,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_3204.root",
+      "kind": "zbb_soft",
+      "event_entry": 46879,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_153211612.root",
+      "reco_indices": [
+        15,
+        12
+      ],
+      "reco_photon_energies": [
+        25.658611297607422,
+        11.210392951965332
+      ],
+      "matched_mc_indices": [
+        -1,
+        54
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 27,
+      "photon_parent_indices": [
+        -1,
+        46
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.359488487243652,
+      "score": 0.9999479055404663,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3219.root",
+      "kind": "zbb_soft",
+      "event_entry": 98680,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_153912175.root",
+      "reco_indices": [
+        10,
+        12
+      ],
+      "reco_photon_energies": [
+        20.89784812927246,
+        12.536678314208984
+      ],
+      "matched_mc_indices": [
+        -1,
+        52
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 25,
+      "photon_parent_indices": [
+        -1,
+        46
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.190686225891113,
+      "score": 0.999922513961792,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3220.root",
+      "kind": "zbb_soft",
+      "event_entry": 38792,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_153957256.root",
+      "reco_indices": [
+        27,
+        24
+      ],
+      "reco_photon_energies": [
+        36.502403259277344,
+        4.8756537437438965
+      ],
+      "matched_mc_indices": [
+        -1,
+        52
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 30,
+      "photon_parent_indices": [
+        -1,
+        43
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.38792085647583,
+      "score": 0.9998564720153809,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3273.root",
+      "kind": "zbb_soft",
+      "event_entry": 18117,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_155929803.root",
+      "reco_indices": [
+        37,
+        35
+      ],
+      "reco_photon_energies": [
+        13.703655242919922,
+        4.785106658935547
+      ],
+      "matched_mc_indices": [
+        61,
+        87
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 50,
+      "photon_parent_indices": [
+        33,
+        78
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.301537990570068,
+      "score": 0.9997239708900452,
+      "parent_pdgs": [
+        111,
+        223
+      ],
+      "grandparent_pdgs": [
+        5,
+        -511
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_neutral"
+    },
+    {
+      "file": "chunk_3283.root",
+      "kind": "zbb_soft",
+      "event_entry": 37334,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_156161229.root",
+      "reco_indices": [
+        25,
+        27
+      ],
+      "reco_photon_energies": [
+        26.657943725585938,
+        4.069179534912109
+      ],
+      "matched_mc_indices": [
+        75,
+        90
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 46,
+      "photon_parent_indices": [
+        37,
+        61
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.308625221252441,
+      "score": 0.9999643564224243,
+      "parent_pdgs": [
+        511,
+        221
+      ],
+      "grandparent_pdgs": [
+        1,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_neutral"
+    },
+    {
+      "file": "chunk_3295.root",
+      "kind": "zbb_soft",
+      "event_entry": 81542,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_156415440.root",
+      "reco_indices": [
+        9,
+        10
+      ],
+      "reco_photon_energies": [
+        41.071048736572266,
+        3.01875376701355
+      ],
+      "matched_mc_indices": [
+        -1,
+        36
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 14,
+      "photon_parent_indices": [
+        -1,
+        31
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.436370849609375,
+      "score": 0.9999245405197144,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3319.root",
+      "kind": "zbb_soft",
+      "event_entry": 62270,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_157630583.root",
+      "reco_indices": [
+        39,
+        38
+      ],
+      "reco_photon_energies": [
+        21.032835006713867,
+        3.6882171630859375
+      ],
+      "matched_mc_indices": [
+        82,
+        77
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 47,
+      "photon_parent_indices": [
+        62,
+        58
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.408578872680664,
+      "score": 0.9998607635498047,
+      "parent_pdgs": [
+        511,
+        221
+      ],
+      "grandparent_pdgs": [
+        5,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_neutral"
+    },
+    {
+      "file": "chunk_3399.root",
+      "kind": "zbb_soft",
+      "event_entry": 82984,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_160710602.root",
+      "reco_indices": [
+        47,
+        48
+      ],
+      "reco_photon_energies": [
+        20.10923957824707,
+        18.84250831604004
+      ],
+      "matched_mc_indices": [
+        113,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 56,
+      "photon_parent_indices": [
+        88,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.362794399261475,
+      "score": 0.9999103546142578,
+      "parent_pdgs": [
+        -511,
+        0
+      ],
+      "grandparent_pdgs": [
+        -513,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3406.root",
+      "kind": "zbb_soft",
+      "event_entry": 11415,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_161075235.root",
+      "reco_indices": [
+        19,
+        15
+      ],
+      "reco_photon_energies": [
+        27.6723575592041,
+        9.007190704345703
+      ],
+      "matched_mc_indices": [
+        -1,
+        62
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 27,
+      "photon_parent_indices": [
+        -1,
+        40
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.3956193923950195,
+      "score": 0.9999333620071411,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3412.root",
+      "kind": "zbb_soft",
+      "event_entry": 57367,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_161231834.root",
+      "reco_indices": [
+        7,
+        6
+      ],
+      "reco_photon_energies": [
+        37.746482849121094,
+        3.7616889476776123
+      ],
+      "matched_mc_indices": [
+        28,
+        29
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 19,
+      "photon_parent_indices": [
+        23,
+        23
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.25443172454834,
+      "score": 0.9999808073043823,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        5,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_3415.root",
+      "kind": "zbb_soft",
+      "event_entry": 43484,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_161392455.root",
+      "reco_indices": [
+        35,
+        41
+      ],
+      "reco_photon_energies": [
+        22.566490173339844,
+        8.624672889709473
+      ],
+      "matched_mc_indices": [
+        -1,
+        101
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 51,
+      "photon_parent_indices": [
+        -1,
+        71
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.182816028594971,
+      "score": 0.9999748468399048,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        1
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3432.root",
+      "kind": "zbb_soft",
+      "event_entry": 1487,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_162064534.root",
+      "reco_indices": [
+        37,
+        40
+      ],
+      "reco_photon_energies": [
+        27.32459259033203,
+        5.105778217315674
+      ],
+      "matched_mc_indices": [
+        -1,
+        103
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 44,
+      "photon_parent_indices": [
+        -1,
+        87
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.263184547424316,
+      "score": 0.9999716281890869,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3470.root",
+      "kind": "zbb_soft",
+      "event_entry": 71936,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_163692857.root",
+      "reco_indices": [
+        30,
+        25
+      ],
+      "reco_photon_energies": [
+        28.327072143554688,
+        3.2524218559265137
+      ],
+      "matched_mc_indices": [
+        114,
+        115
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 56,
+      "photon_parent_indices": [
+        94,
+        94
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.394801616668701,
+      "score": 0.9998440742492676,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_3538.root",
+      "kind": "zbb_soft",
+      "event_entry": 12617,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_166448089.root",
+      "reco_indices": [
+        36,
+        30
+      ],
+      "reco_photon_energies": [
+        28.00141716003418,
+        6.04785680770874
+      ],
+      "matched_mc_indices": [
+        -1,
+        55
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 40,
+      "photon_parent_indices": [
+        -1,
+        37
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.343052864074707,
+      "score": 0.999981164932251,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3702.root",
+      "kind": "zbb_soft",
+      "event_entry": 22867,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_173396509.root",
+      "reco_indices": [
+        31,
+        29
+      ],
+      "reco_photon_energies": [
+        33.587615966796875,
+        3.2840163707733154
+      ],
+      "matched_mc_indices": [
+        -1,
+        60
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 34,
+      "photon_parent_indices": [
+        -1,
+        50
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.265294551849365,
+      "score": 0.999974250793457,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3705.root",
+      "kind": "zbb_soft",
+      "event_entry": 60060,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_173443068.root",
+      "reco_indices": [
+        32,
+        34
+      ],
+      "reco_photon_energies": [
+        26.95367431640625,
+        7.792665004730225
+      ],
+      "matched_mc_indices": [
+        -1,
+        98
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 46,
+      "photon_parent_indices": [
+        -1,
+        78
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.4426703453063965,
+      "score": 0.9998927116394043,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3714.root",
+      "kind": "zbb_soft",
+      "event_entry": 90197,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_173856737.root",
+      "reco_indices": [
+        24,
+        22
+      ],
+      "reco_photon_energies": [
+        17.549808502197266,
+        15.600107192993164
+      ],
+      "matched_mc_indices": [
+        96,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 46,
+      "photon_parent_indices": [
+        75,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.464707851409912,
+      "score": 0.999948263168335,
+      "parent_pdgs": [
+        511,
+        0
+      ],
+      "grandparent_pdgs": [
+        1,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3760.root",
+      "kind": "zbb_soft",
+      "event_entry": 53774,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_175832812.root",
+      "reco_indices": [
+        27,
+        24
+      ],
+      "reco_photon_energies": [
+        27.928043365478516,
+        11.655238151550293
+      ],
+      "matched_mc_indices": [
+        -1,
+        78
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 30,
+      "photon_parent_indices": [
+        -1,
+        62
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.367177486419678,
+      "score": 0.999985933303833,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3826.root",
+      "kind": "zbb_soft",
+      "event_entry": 20387,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_178048317.root",
+      "reco_indices": [
+        34,
+        37
+      ],
+      "reco_photon_energies": [
+        33.26317596435547,
+        5.31367826461792
+      ],
+      "matched_mc_indices": [
+        -1,
+        71
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 41,
+      "photon_parent_indices": [
+        -1,
+        55
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.327569961547852,
+      "score": 0.9999711513519287,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3831.root",
+      "kind": "zbb_soft",
+      "event_entry": 33692,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_178212029.root",
+      "reco_indices": [
+        19,
+        24
+      ],
+      "reco_photon_energies": [
+        28.049068450927734,
+        4.711865425109863
+      ],
+      "matched_mc_indices": [
+        -1,
+        68
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        -1,
+        46
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.36146354675293,
+      "score": 0.9999901056289673,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        1
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3848.root",
+      "kind": "zbb_soft",
+      "event_entry": 66434,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_178961494.root",
+      "reco_indices": [
+        15,
+        11
+      ],
+      "reco_photon_energies": [
+        24.4235897064209,
+        17.215065002441406
+      ],
+      "matched_mc_indices": [
+        33,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 21,
+      "photon_parent_indices": [
+        25,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.3105998039245605,
+      "score": 0.9999958276748657,
+      "parent_pdgs": [
+        511,
+        0
+      ],
+      "grandparent_pdgs": [
+        5,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3886.root",
+      "kind": "zbb_soft",
+      "event_entry": 1543,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_180369465.root",
+      "reco_indices": [
+        25,
+        24
+      ],
+      "reco_photon_energies": [
+        32.76416778564453,
+        5.101680755615234
+      ],
+      "matched_mc_indices": [
+        -1,
+        59
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 30,
+      "photon_parent_indices": [
+        -1,
+        39
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.202256679534912,
+      "score": 0.9999457597732544,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3915.root",
+      "kind": "zbb_soft",
+      "event_entry": 29767,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_181616348.root",
+      "reco_indices": [
+        20,
+        23
+      ],
+      "reco_photon_energies": [
+        30.5987491607666,
+        2.9288434982299805
+      ],
+      "matched_mc_indices": [
+        127,
+        128
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 51,
+      "photon_parent_indices": [
+        97,
+        97
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.423473358154297,
+      "score": 0.9997761845588684,
+      "parent_pdgs": [
+        -531,
+        -531
+      ],
+      "grandparent_pdgs": [
+        -533,
+        -533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_3916.root",
+      "kind": "zbb_soft",
+      "event_entry": 18870,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_181621661.root",
+      "reco_indices": [
+        24,
+        22
+      ],
+      "reco_photon_energies": [
+        21.6855411529541,
+        12.29196548461914
+      ],
+      "matched_mc_indices": [
+        -1,
+        53
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 28,
+      "photon_parent_indices": [
+        -1,
+        39
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.30238676071167,
+      "score": 0.9999120235443115,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3951.root",
+      "kind": "zbb_soft",
+      "event_entry": 48534,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_182897024.root",
+      "reco_indices": [
+        19,
+        20
+      ],
+      "reco_photon_energies": [
+        40.41410446166992,
+        3.7263388633728027
+      ],
+      "matched_mc_indices": [
+        -1,
+        48
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 21,
+      "photon_parent_indices": [
+        -1,
+        40
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.397958755493164,
+      "score": 0.999916672706604,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3980.root",
+      "kind": "zbb_soft",
+      "event_entry": 93461,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_184035736.root",
+      "reco_indices": [
+        32,
+        34
+      ],
+      "reco_photon_energies": [
+        30.405820846557617,
+        5.878667831420898
+      ],
+      "matched_mc_indices": [
+        -1,
+        94
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 37,
+      "photon_parent_indices": [
+        -1,
+        72
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.302314281463623,
+      "score": 0.9999816417694092,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_3988.root",
+      "kind": "zbb_soft",
+      "event_entry": 7176,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_184481680.root",
+      "reco_indices": [
+        23,
+        26
+      ],
+      "reco_photon_energies": [
+        30.577219009399414,
+        10.177645683288574
+      ],
+      "matched_mc_indices": [
+        -1,
+        76
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        -1,
+        63
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.253835201263428,
+      "score": 0.9999854564666748,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_4004.root",
+      "kind": "zbb_soft",
+      "event_entry": 85051,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_185058246.root",
+      "reco_indices": [
+        10,
+        8
+      ],
+      "reco_photon_energies": [
+        33.734161376953125,
+        6.32442045211792
+      ],
+      "matched_mc_indices": [
+        -1,
+        30
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 23,
+      "photon_parent_indices": [
+        -1,
+        24
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.3568196296691895,
+      "score": 0.9996237754821777,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_4021.root",
+      "kind": "zbb_soft",
+      "event_entry": 89794,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_185766996.root",
+      "reco_indices": [
+        18,
+        16
+      ],
+      "reco_photon_energies": [
+        7.847165584564209,
+        20.41876220703125
+      ],
+      "matched_mc_indices": [
+        69,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 34,
+      "photon_parent_indices": [
+        52,
+        -1
+      ],
+      "candidate_slot": 1,
+      "candidates_in_event": 2,
+      "mass_gev": 5.203345775604248,
+      "score": 0.9998857975006104,
+      "parent_pdgs": [
+        511,
+        0
+      ],
+      "grandparent_pdgs": [
+        2,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_4054.root",
+      "kind": "zbb_soft",
+      "event_entry": 67348,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_187103827.root",
+      "reco_indices": [
+        40,
+        37
+      ],
+      "reco_photon_energies": [
+        17.335411071777344,
+        4.290205955505371
+      ],
+      "matched_mc_indices": [
+        71,
+        64
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 52,
+      "photon_parent_indices": [
+        55,
+        37
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.416602611541748,
+      "score": 0.999788224697113,
+      "parent_pdgs": [
+        111,
+        221
+      ],
+      "grandparent_pdgs": [
+        -213,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "light_combinatorial"
+    },
+    {
+      "file": "chunk_4122.root",
+      "kind": "zbb_soft",
+      "event_entry": 60075,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_189632410.root",
+      "reco_indices": [
+        36,
+        39
+      ],
+      "reco_photon_energies": [
+        32.658119201660156,
+        9.068243980407715
+      ],
+      "matched_mc_indices": [
+        -1,
+        87
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 40,
+      "photon_parent_indices": [
+        -1,
+        69
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.457174777984619,
+      "score": 0.999984860420227,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_4157.root",
+      "kind": "zbb_soft",
+      "event_entry": 90443,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_190997799.root",
+      "reco_indices": [
+        22,
+        19
+      ],
+      "reco_photon_energies": [
+        39.02678298950195,
+        2.0625383853912354
+      ],
+      "matched_mc_indices": [
+        -1,
+        55
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 24,
+      "photon_parent_indices": [
+        -1,
+        49
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.283153057098389,
+      "score": 0.9996798038482666,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_4173.root",
+      "kind": "zbb_soft",
+      "event_entry": 90857,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_191670439.root",
+      "reco_indices": [
+        22,
+        17
+      ],
+      "reco_photon_energies": [
+        31.10292625427246,
+        5.771877765655518
+      ],
+      "matched_mc_indices": [
+        -1,
+        86
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 31,
+      "photon_parent_indices": [
+        -1,
+        76
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.275957107543945,
+      "score": 0.9999843835830688,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_4251.root",
+      "kind": "zbb_soft",
+      "event_entry": 72749,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_194605941.root",
+      "reco_indices": [
+        31,
+        36
+      ],
+      "reco_photon_energies": [
+        20.555906295776367,
+        13.770319938659668
+      ],
+      "matched_mc_indices": [
+        -1,
+        99
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 42,
+      "photon_parent_indices": [
+        -1,
+        79
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.2503204345703125,
+      "score": 0.9998241066932678,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_4297.root",
+      "kind": "zbb_soft",
+      "event_entry": 91110,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_196495342.root",
+      "reco_indices": [
+        20,
+        25
+      ],
+      "reco_photon_energies": [
+        29.13551139831543,
+        3.294151782989502
+      ],
+      "matched_mc_indices": [
+        -1,
+        47
+      ],
+      "matched_mc_pdgs": [
+        0,
+        11
+      ],
+      "n_reco_particles": 28,
+      "photon_parent_indices": [
+        -1,
+        37
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.181954383850098,
+      "score": 0.9996685981750488,
+      "parent_pdgs": [
+        0,
+        -521
+      ],
+      "grandparent_pdgs": [
+        0,
+        -523
+      ],
+      "matched": [
+        0,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_4303.root",
+      "kind": "zbb_soft",
+      "event_entry": 80489,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_196762985.root",
+      "reco_indices": [
+        34,
+        37
+      ],
+      "reco_photon_energies": [
+        8.71985912322998,
+        10.784408569335938
+      ],
+      "matched_mc_indices": [
+        122,
+        123
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 46,
+      "photon_parent_indices": [
+        105,
+        105
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.369833469390869,
+      "score": 0.9999426603317261,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_4314.root",
+      "kind": "zbb_soft",
+      "event_entry": 20255,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_197164735.root",
+      "reco_indices": [
+        33,
+        34
+      ],
+      "reco_photon_energies": [
+        13.34688663482666,
+        15.789128303527832
+      ],
+      "matched_mc_indices": [
+        16,
+        19
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 37,
+      "photon_parent_indices": [
+        12,
+        15
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.2404890060424805,
+      "score": 0.9999163150787354,
+      "parent_pdgs": [
+        -2,
+        -2
+      ],
+      "grandparent_pdgs": [
+        21,
+        -2
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "light_combinatorial"
+    },
+    {
+      "file": "chunk_4330.root",
+      "kind": "zbb_soft",
+      "event_entry": 91664,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_197648775.root",
+      "reco_indices": [
+        13,
+        14
+      ],
+      "reco_photon_energies": [
+        23.600404739379883,
+        5.567605972290039
+      ],
+      "matched_mc_indices": [
+        81,
+        13
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 35,
+      "photon_parent_indices": [
+        69,
+        11
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.276565074920654,
+      "score": 0.9995325803756714,
+      "parent_pdgs": [
+        511,
+        -5
+      ],
+      "grandparent_pdgs": [
+        513,
+        -5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_other"
+    },
+    {
+      "file": "chunk_4353.root",
+      "kind": "zbb_soft",
+      "event_entry": 39773,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_198628688.root",
+      "reco_indices": [
+        17,
+        18
+      ],
+      "reco_photon_energies": [
+        20.141849517822266,
+        20.44112205505371
+      ],
+      "matched_mc_indices": [
+        -1,
+        24
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 19,
+      "photon_parent_indices": [
+        -1,
+        17
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.366816997528076,
+      "score": 0.9999853372573853,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_4374.root",
+      "kind": "zbb_soft",
+      "event_entry": 78223,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_199270960.root",
+      "reco_indices": [
+        27,
+        25
+      ],
+      "reco_photon_energies": [
+        25.725465774536133,
+        7.728476047515869
+      ],
+      "matched_mc_indices": [
+        -1,
+        79
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 40,
+      "photon_parent_indices": [
+        -1,
+        59
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.254858493804932,
+      "score": 0.999987006187439,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_4387.root",
+      "kind": "zbb_soft",
+      "event_entry": 45628,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_199538903.root",
+      "reco_indices": [
+        28,
+        32
+      ],
+      "reco_photon_energies": [
+        29.58483123779297,
+        8.27541732788086
+      ],
+      "matched_mc_indices": [
+        109,
+        108
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 44,
+      "photon_parent_indices": [
+        79,
+        79
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.448655128479004,
+      "score": 0.9999901056289673,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_446.root",
+      "kind": "zbb_soft",
+      "event_entry": 35405,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_017473043.root",
+      "reco_indices": [
+        17,
+        18
+      ],
+      "reco_photon_energies": [
+        20.05194664001465,
+        17.400604248046875
+      ],
+      "matched_mc_indices": [
+        52,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 27,
+      "photon_parent_indices": [
+        38,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.34834623336792,
+      "score": 0.999991774559021,
+      "parent_pdgs": [
+        -511,
+        0
+      ],
+      "grandparent_pdgs": [
+        -513,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_453.root",
+      "kind": "zbb_soft",
+      "event_entry": 29588,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_017688565.root",
+      "reco_indices": [
+        16,
+        18
+      ],
+      "reco_photon_energies": [
+        28.879594802856445,
+        7.623864650726318
+      ],
+      "matched_mc_indices": [
+        69,
+        70
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 41,
+      "photon_parent_indices": [
+        58,
+        58
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.454020977020264,
+      "score": 0.9999580383300781,
+      "parent_pdgs": [
+        -531,
+        -531
+      ],
+      "grandparent_pdgs": [
+        -533,
+        -533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_492.root",
+      "kind": "zbb_soft",
+      "event_entry": 67377,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_019211954.root",
+      "reco_indices": [
+        30,
+        27
+      ],
+      "reco_photon_energies": [
+        30.710063934326172,
+        9.564112663269043
+      ],
+      "matched_mc_indices": [
+        -1,
+        44
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 33,
+      "photon_parent_indices": [
+        -1,
+        28
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.417226791381836,
+      "score": 0.9999817609786987,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_494.root",
+      "kind": "zbb_soft",
+      "event_entry": 42674,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_019224585.root",
+      "reco_indices": [
+        21,
+        19
+      ],
+      "reco_photon_energies": [
+        27.49201202392578,
+        6.415630340576172
+      ],
+      "matched_mc_indices": [
+        -1,
+        70
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 23,
+      "photon_parent_indices": [
+        -1,
+        66
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 2,
+      "mass_gev": 5.286418914794922,
+      "score": 0.9999390840530396,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_510.root",
+      "kind": "zbb_soft",
+      "event_entry": 22071,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_019826507.root",
+      "reco_indices": [
+        25,
+        19
+      ],
+      "reco_photon_energies": [
+        18.83858871459961,
+        12.034564018249512
+      ],
+      "matched_mc_indices": [
+        -1,
+        65
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 30,
+      "photon_parent_indices": [
+        -1,
+        55
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.199939727783203,
+      "score": 0.999981164932251,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_532.root",
+      "kind": "zbb_soft",
+      "event_entry": 43460,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_020688523.root",
+      "reco_indices": [
+        25,
+        23
+      ],
+      "reco_photon_energies": [
+        35.73848342895508,
+        2.1890149116516113
+      ],
+      "matched_mc_indices": [
+        -1,
+        76
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 50,
+      "photon_parent_indices": [
+        -1,
+        53
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.190042972564697,
+      "score": 0.9999089241027832,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_539.root",
+      "kind": "zbb_soft",
+      "event_entry": 18440,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_021063587.root",
+      "reco_indices": [
+        18,
+        17
+      ],
+      "reco_photon_energies": [
+        29.281404495239258,
+        11.163326263427734
+      ],
+      "matched_mc_indices": [
+        -1,
+        44
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 24,
+      "photon_parent_indices": [
+        -1,
+        36
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.42536735534668,
+      "score": 0.9998526573181152,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_543.root",
+      "kind": "zbb_soft",
+      "event_entry": 74473,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_021252811.root",
+      "reco_indices": [
+        13,
+        15
+      ],
+      "reco_photon_energies": [
+        26.178138732910156,
+        9.157805442810059
+      ],
+      "matched_mc_indices": [
+        -1,
+        50
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 25,
+      "photon_parent_indices": [
+        -1,
+        39
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.211966037750244,
+      "score": 0.9999845027923584,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_565.root",
+      "kind": "zbb_soft",
+      "event_entry": 91444,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_022091197.root",
+      "reco_indices": [
+        24,
+        21
+      ],
+      "reco_photon_energies": [
+        30.69109344482422,
+        11.08379077911377
+      ],
+      "matched_mc_indices": [
+        -1,
+        57
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 25,
+      "photon_parent_indices": [
+        -1,
+        51
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.193024635314941,
+      "score": 0.999984622001648,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_582.root",
+      "kind": "zbb_soft",
+      "event_entry": 44801,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_022542976.root",
+      "reco_indices": [
+        17,
+        10
+      ],
+      "reco_photon_energies": [
+        37.4830436706543,
+        6.08648681640625
+      ],
+      "matched_mc_indices": [
+        -1,
+        40
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 22,
+      "photon_parent_indices": [
+        -1,
+        34
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.211230754852295,
+      "score": 0.9999768733978271,
+      "parent_pdgs": [
+        0,
+        111
+      ],
+      "grandparent_pdgs": [
+        0,
+        511
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_588.root",
+      "kind": "zbb_soft",
+      "event_entry": 17734,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_022803786.root",
+      "reco_indices": [
+        17,
+        19
+      ],
+      "reco_photon_energies": [
+        26.429616928100586,
+        15.154112815856934
+      ],
+      "matched_mc_indices": [
+        59,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 27,
+      "photon_parent_indices": [
+        41,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.2029619216918945,
+      "score": 0.9999527931213379,
+      "parent_pdgs": [
+        -511,
+        0
+      ],
+      "grandparent_pdgs": [
+        5,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_627.root",
+      "kind": "zbb_soft",
+      "event_entry": 54173,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_025478236.root",
+      "reco_indices": [
+        28,
+        30
+      ],
+      "reco_photon_energies": [
+        35.55888748168945,
+        4.476897239685059
+      ],
+      "matched_mc_indices": [
+        -1,
+        99
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 31,
+      "photon_parent_indices": [
+        -1,
+        80
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.247312545776367,
+      "score": 0.9999750852584839,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_630.root",
+      "kind": "zbb_soft",
+      "event_entry": 21159,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_025617682.root",
+      "reco_indices": [
+        24,
+        26
+      ],
+      "reco_photon_energies": [
+        27.54262351989746,
+        15.145585060119629
+      ],
+      "matched_mc_indices": [
+        -1,
+        73
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 31,
+      "photon_parent_indices": [
+        -1,
+        62
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.307997703552246,
+      "score": 0.999988317489624,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_631.root",
+      "kind": "zbb_soft",
+      "event_entry": 68865,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_025911933.root",
+      "reco_indices": [
+        46,
+        45
+      ],
+      "reco_photon_energies": [
+        22.875383377075195,
+        5.434619903564453
+      ],
+      "matched_mc_indices": [
+        -1,
+        84
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 51,
+      "photon_parent_indices": [
+        -1,
+        59
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 2,
+      "mass_gev": 5.190308094024658,
+      "score": 0.9999281167984009,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_646.root",
+      "kind": "zbb_soft",
+      "event_entry": 51239,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_027116670.root",
+      "reco_indices": [
+        22,
+        24
+      ],
+      "reco_photon_energies": [
+        30.788591384887695,
+        7.7641119956970215
+      ],
+      "matched_mc_indices": [
+        -1,
+        63
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 27,
+      "photon_parent_indices": [
+        -1,
+        42
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.434118270874023,
+      "score": 0.9999792575836182,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_656.root",
+      "kind": "zbb_soft",
+      "event_entry": 53270,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_028260564.root",
+      "reco_indices": [
+        38,
+        42
+      ],
+      "reco_photon_energies": [
+        26.189472198486328,
+        2.152383804321289
+      ],
+      "matched_mc_indices": [
+        -1,
+        122
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 49,
+      "photon_parent_indices": [
+        -1,
+        98
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.36962366104126,
+      "score": 0.9997373223304749,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_675.root",
+      "kind": "zbb_soft",
+      "event_entry": 25342,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_029767598.root",
+      "reco_indices": [
+        33,
+        31
+      ],
+      "reco_photon_energies": [
+        28.9544677734375,
+        11.311185836791992
+      ],
+      "matched_mc_indices": [
+        -1,
+        82
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 36,
+      "photon_parent_indices": [
+        -1,
+        64
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.445310115814209,
+      "score": 0.9999867677688599,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_682.root",
+      "kind": "zbb_soft",
+      "event_entry": 91730,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_030129979.root",
+      "reco_indices": [
+        29,
+        28
+      ],
+      "reco_photon_energies": [
+        27.525819778442383,
+        11.2926025390625
+      ],
+      "matched_mc_indices": [
+        -1,
+        57
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        -1,
+        43
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.407850742340088,
+      "score": 0.9999943971633911,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        3
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_699.root",
+      "kind": "zbb_soft",
+      "event_entry": 81136,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_032026572.root",
+      "reco_indices": [
+        25,
+        28
+      ],
+      "reco_photon_energies": [
+        31.070758819580078,
+        5.20923376083374
+      ],
+      "matched_mc_indices": [
+        -1,
+        85
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 46,
+      "photon_parent_indices": [
+        -1,
+        68
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.202735424041748,
+      "score": 0.9998084902763367,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_720.root",
+      "kind": "zbb_soft",
+      "event_entry": 19308,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_033584164.root",
+      "reco_indices": [
+        46,
+        43
+      ],
+      "reco_photon_energies": [
+        26.974536895751953,
+        12.126107215881348
+      ],
+      "matched_mc_indices": [
+        78,
+        79
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 52,
+      "photon_parent_indices": [
+        58,
+        58
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.321476936340332,
+      "score": 0.9999955892562866,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        5,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_771.root",
+      "kind": "zbb_soft",
+      "event_entry": 74061,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_038014028.root",
+      "reco_indices": [
+        22,
+        19
+      ],
+      "reco_photon_energies": [
+        33.87750244140625,
+        3.504436492919922
+      ],
+      "matched_mc_indices": [
+        -1,
+        59
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 29,
+      "photon_parent_indices": [
+        -1,
+        45
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.205085754394531,
+      "score": 0.9999754428863525,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_800.root",
+      "kind": "zbb_soft",
+      "event_entry": 16225,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_040734382.root",
+      "reco_indices": [
+        33,
+        42
+      ],
+      "reco_photon_energies": [
+        18.772775650024414,
+        11.288239479064941
+      ],
+      "matched_mc_indices": [
+        129,
+        132
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 59,
+      "photon_parent_indices": [
+        112,
+        113
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.202507495880127,
+      "score": 0.9997730851173401,
+      "parent_pdgs": [
+        111,
+        111
+      ],
+      "grandparent_pdgs": [
+        -511,
+        -511
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "pi0pi0"
+    },
+    {
+      "file": "chunk_801.root",
+      "kind": "zbb_soft",
+      "event_entry": 6665,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_040822508.root",
+      "reco_indices": [
+        6,
+        5
+      ],
+      "reco_photon_energies": [
+        26.62465476989746,
+        6.509730815887451
+      ],
+      "matched_mc_indices": [
+        -1,
+        40
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 15,
+      "photon_parent_indices": [
+        -1,
+        35
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.191768169403076,
+      "score": 0.9997974038124084,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_833.root",
+      "kind": "zbb_soft",
+      "event_entry": 45496,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_043713921.root",
+      "reco_indices": [
+        18,
+        20
+      ],
+      "reco_photon_energies": [
+        31.93573570251465,
+        4.026272773742676
+      ],
+      "matched_mc_indices": [
+        110,
+        109
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 40,
+      "photon_parent_indices": [
+        95,
+        95
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.450690269470215,
+      "score": 0.9999852180480957,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        533,
+        533
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_856.root",
+      "kind": "zbb_soft",
+      "event_entry": 92350,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_044970586.root",
+      "reco_indices": [
+        53,
+        54
+      ],
+      "reco_photon_energies": [
+        28.263219833374023,
+        6.996717929840088
+      ],
+      "matched_mc_indices": [
+        156,
+        155
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 60,
+      "photon_parent_indices": [
+        120,
+        120
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.433210849761963,
+      "score": 0.9999700784683228,
+      "parent_pdgs": [
+        531,
+        531
+      ],
+      "grandparent_pdgs": [
+        5,
+        5
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "direct_bb"
+    },
+    {
+      "file": "chunk_862.root",
+      "kind": "zbb_soft",
+      "event_entry": 32314,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_045404511.root",
+      "reco_indices": [
+        24,
+        20
+      ],
+      "reco_photon_energies": [
+        31.85999870300293,
+        5.90084981918335
+      ],
+      "matched_mc_indices": [
+        -1,
+        73
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 31,
+      "photon_parent_indices": [
+        -1,
+        65
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.224583148956299,
+      "score": 0.9998952150344849,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_871.root",
+      "kind": "zbb_soft",
+      "event_entry": 90465,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_046991602.root",
+      "reco_indices": [
+        34,
+        37
+      ],
+      "reco_photon_energies": [
+        28.795135498046875,
+        7.3448486328125
+      ],
+      "matched_mc_indices": [
+        -1,
+        106
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 45,
+      "photon_parent_indices": [
+        -1,
+        86
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.359624862670898,
+      "score": 0.9999674558639526,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_879.root",
+      "kind": "zbb_soft",
+      "event_entry": 96154,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_047525454.root",
+      "reco_indices": [
+        9,
+        11
+      ],
+      "reco_photon_energies": [
+        40.726627349853516,
+        2.187180519104004
+      ],
+      "matched_mc_indices": [
+        -1,
+        47
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 28,
+      "photon_parent_indices": [
+        -1,
+        34
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.258308410644531,
+      "score": 0.9998025298118591,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_904.root",
+      "kind": "zbb_soft",
+      "event_entry": 70543,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_049982078.root",
+      "reco_indices": [
+        35,
+        32
+      ],
+      "reco_photon_energies": [
+        23.4058780670166,
+        9.505111694335938
+      ],
+      "matched_mc_indices": [
+        -1,
+        97
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 48,
+      "photon_parent_indices": [
+        -1,
+        70
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.457071781158447,
+      "score": 0.9999958276748657,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_906.root",
+      "kind": "zbb_soft",
+      "event_entry": 79032,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_050452425.root",
+      "reco_indices": [
+        17,
+        24
+      ],
+      "reco_photon_energies": [
+        33.65316390991211,
+        4.046807765960693
+      ],
+      "matched_mc_indices": [
+        -1,
+        50
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        -1,
+        42
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.213066577911377,
+      "score": 0.9995242357254028,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_929.root",
+      "kind": "zbb_soft",
+      "event_entry": 95054,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_051943697.root",
+      "reco_indices": [
+        34,
+        48
+      ],
+      "reco_photon_energies": [
+        21.296953201293945,
+        9.42917537689209
+      ],
+      "matched_mc_indices": [
+        -1,
+        113
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 61,
+      "photon_parent_indices": [
+        -1,
+        93
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.202134609222412,
+      "score": 0.9999269247055054,
+      "parent_pdgs": [
+        0,
+        511
+      ],
+      "grandparent_pdgs": [
+        0,
+        513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_931.root",
+      "kind": "zbb_soft",
+      "event_entry": 52151,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_052019750.root",
+      "reco_indices": [
+        28,
+        26
+      ],
+      "reco_photon_energies": [
+        23.33325958251953,
+        18.507007598876953
+      ],
+      "matched_mc_indices": [
+        -1,
+        61
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        -1,
+        43
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.2864603996276855,
+      "score": 0.9999852180480957,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_946.root",
+      "kind": "zbb_soft",
+      "event_entry": 50710,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_053481189.root",
+      "reco_indices": [
+        55,
+        47
+      ],
+      "reco_photon_energies": [
+        26.241649627685547,
+        8.0165376663208
+      ],
+      "matched_mc_indices": [
+        -1,
+        124
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 57,
+      "photon_parent_indices": [
+        -1,
+        91
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.191815376281738,
+      "score": 0.9999920129776001,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        -513
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_951.root",
+      "kind": "zbb_soft",
+      "event_entry": 44397,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_053977053.root",
+      "reco_indices": [
+        24,
+        21
+      ],
+      "reco_photon_energies": [
+        26.66472625732422,
+        12.331539154052734
+      ],
+      "matched_mc_indices": [
+        -1,
+        70
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 32,
+      "photon_parent_indices": [
+        -1,
+        60
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.425723075866699,
+      "score": 0.999984860420227,
+      "parent_pdgs": [
+        0,
+        111
+      ],
+      "grandparent_pdgs": [
+        0,
+        511
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_966.root",
+      "kind": "zbb_soft",
+      "event_entry": 93924,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_055432733.root",
+      "reco_indices": [
+        13,
+        12
+      ],
+      "reco_photon_energies": [
+        39.51429748535156,
+        3.530212879180908
+      ],
+      "matched_mc_indices": [
+        -1,
+        38
+      ],
+      "matched_mc_pdgs": [
+        0,
+        22
+      ],
+      "n_reco_particles": 22,
+      "photon_parent_indices": [
+        -1,
+        23
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.298103332519531,
+      "score": 0.9996846914291382,
+      "parent_pdgs": [
+        0,
+        -511
+      ],
+      "grandparent_pdgs": [
+        0,
+        5
+      ],
+      "matched": [
+        0,
+        1
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_979.root",
+      "kind": "zbb_soft",
+      "event_entry": 62991,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_056100243.root",
+      "reco_indices": [
+        20,
+        17
+      ],
+      "reco_photon_energies": [
+        20.5025577545166,
+        15.563508033752441
+      ],
+      "matched_mc_indices": [
+        47,
+        -1
+      ],
+      "matched_mc_pdgs": [
+        22,
+        0
+      ],
+      "n_reco_particles": 35,
+      "photon_parent_indices": [
+        35,
+        -1
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.399051666259766,
+      "score": 0.9999077320098877,
+      "parent_pdgs": [
+        511,
+        0
+      ],
+      "grandparent_pdgs": [
+        513,
+        0
+      ],
+      "matched": [
+        1,
+        0
+      ],
+      "ancestry_class": "misid_or_unmatched"
+    },
+    {
+      "file": "chunk_992.root",
+      "kind": "zbb_soft",
+      "event_entry": 1967,
+      "source_edm4hep": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_057046567.root",
+      "reco_indices": [
+        27,
+        24
+      ],
+      "reco_photon_energies": [
+        26.52565574645996,
+        4.624758720397949
+      ],
+      "matched_mc_indices": [
+        41,
+        30
+      ],
+      "matched_mc_pdgs": [
+        22,
+        22
+      ],
+      "n_reco_particles": 33,
+      "photon_parent_indices": [
+        27,
+        19
+      ],
+      "candidate_slot": 0,
+      "candidates_in_event": 1,
+      "mass_gev": 5.392280578613281,
+      "score": 0.9999374151229858,
+      "parent_pdgs": [
+        -511,
+        111
+      ],
+      "grandparent_pdgs": [
+        -513,
+        2
+      ],
+      "matched": [
+        1,
+        1
+      ],
+      "ancestry_class": "radiative_b_neutral"
+    }
+  ]
+}
