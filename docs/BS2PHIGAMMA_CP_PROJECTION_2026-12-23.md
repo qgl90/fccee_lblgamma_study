@@ -20,8 +20,8 @@ How precisely can the time-dependent Bs→φγ rate measure S, C and A_ΔΓ, and
 | CLD | 0.0028 | 0.0022 | 0.0019 | 0.0028 | 0.0052 |
 | ALLEGRO | 0.0024 | 0.0019 | 0.0016 | 0.0024 | 0.0047 |
 | reference (Delphes) | 0.0023 | 0.0018 | 0.0016 | 0.0023 | 0.0046 |
-| GRAiNITA | 0.0023 | 0.0018 | 0.0016 | 0.0023 | 0.0048 |
-| crystal | 0.0022 | 0.0017 | 0.0015 | 0.0022 | 0.0046 |
+| GRAiNITA | 0.0023 | 0.0018 | 0.0016 | 0.0023 | 0.0047 |
+| crystal | 0.0021 | 0.0017 | 0.0015 | 0.0022 | 0.0046 |
 | best | 0.0021 | 0.0016 | 0.0014 | 0.0021 | 0.0046 |
 
 - The finite simulation adds 1–2% to the direction numbers and about 5% to the vertex-only ones.

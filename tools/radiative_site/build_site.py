@@ -3,6 +3,7 @@
 
 Pages (written to the site folder, default /eos/user/r/rquaglia/www/workshare/bmumugamma_fccee):
   index.html          overview: task cards (question, headline, status), slides
+  review_2026_12.html full review of 23 December 2026 and the updated analyses (review_page.py)
   summary.html        ongoing work and results, slide-ready bullets (docs/summary/summary.json)
   inputs.html         inputs and assumptions shared by all tasks
   lb2lgamma.html      Lambda_b -> Lambda gamma (v5 chain, alpha_gamma sensitivity)
@@ -40,6 +41,7 @@ import bplus_lnugamma_page  # noqa: E402
 import summary_page  # noqa: E402
 import gg_systematics_page  # noqa: E402
 import gg_full_study_page  # noqa: E402
+import review_page  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = Path("/eos/user/r/rquaglia/www/workshare/bmumugamma_fccee")
@@ -49,14 +51,17 @@ DECK_V3 = REPO / "presentations/calo_designs_v3_20261206"
 TALK = REPO / "presentations/v5_sensitivity_talk_20261007"
 STRAT = REPO / "presentations/v5_analysis_strategy_20261007"
 FIT = REPO / "rootfit_mh/studies/fccee_v5_shapes/out_score0p99684_dscb_bkgangle0p9_alpha0p82"
-UPDATED = "2026-12-18"
+UPDATED = "2026-12-23"
 LR_CACHE, REF_CACHE = {}, {}
+PAGE_NOTES = {}      # {page: dated note at its top}, filled in main() from review_page.notes()
 
 CSS = """
   body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
          max-width: 1060px; margin: 0 auto 2em; padding: 0 1em; color: #1b1b1b; line-height: 1.5; }
-  nav { position: sticky; top: 0; background: #0053a1; margin: 0 -1em 1em; padding: .45em 1em; z-index: 5;
-        display: flex; flex-wrap: wrap; column-gap: 1.1em; row-gap: .2em; }
+  nav { position: sticky; top: 0; background: #0053a1; margin: 0 -1em 1em; padding: .45em 1em; z-index: 5; }
+  nav div { display: flex; flex-wrap: wrap; column-gap: 1.1em; }
+  nav span { color: #cfe0f2; font-size: .82em; width: 4.6em; align-self: center; }
+  @media (max-width: 700px) { nav { position: static; } }
   nav a { color: #fff; text-decoration: none; font-size: .92em; white-space: nowrap; }
   nav a.here { font-weight: bold; text-decoration: underline; }
   h1 { font-size: 1.5em; border-bottom: 3px solid #0053a1; padding-bottom: .3em; }
@@ -83,14 +88,17 @@ CSS = """
   pre { background: #f6f6f6; padding: .6em; overflow-x: auto; border: 1px solid #ddd; }
   #charged-reproduce code { overflow-wrap: anywhere; }
   .upd { font-size: .9em; color: #444; }
-  [id] { scroll-margin-top: 5em; }
+  [id] { scroll-margin-top: 8.5em; }
+  .card.lead { border: 2px solid #0053a1; margin: 1em 0; }
 """
-NAV = [("index.html", "Overview"), ("summary.html", "Summary"), ("inputs.html", "Inputs & assumptions"), ("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"),
-       ("bmumugamma.html", "B<sub>q</sub>&rarr;&mu;&mu;&gamma;"), ("bgammagamma.html", "B<sub>q</sub>&rarr;&gamma;&gamma;"),
-       (bplus_lnugamma_page.FILENAME, bplus_lnugamma_page.TITLE),
-       ("b2gg_study.html", "&gamma;&gamma; full study"),
-       ("bkstgamma.html", "B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma;"), ("b2pill.html", "B&rarr;&pi;&ell;&ell;"), ("calo_primer.html", "Calorimetry primer"),
-       ("calo_designs.html", "Calorimeter designs"), ("gg_systematics.html", "&gamma;&gamma; systematics"), ("detector_setups.html", "Setups &amp; calorimeters"), ("variant_choices.html", "Config choices"), ("mva.html", "BDTs"), ("status.html", "Status log")]
+NAV = [("", [("index.html", "Overview"), (review_page.FILENAME, "Review Dec 2026"), ("summary.html", "Summary"), ("status.html", "Status log")]),
+       ("Decays", [("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"), (review_page.FILENAME + "#phigamma", "B<sub>s</sub>&rarr;&phi;&gamma;"),
+                   ("bgammagamma.html", "B<sub>q</sub>&rarr;&gamma;&gamma;"), ("b2gg_study.html", "&gamma;&gamma; full study"), ("gg_systematics.html", "&gamma;&gamma; systematics"),
+                   ("bkstgamma.html", "B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma;"), ("bmumugamma.html", "B<sub>q</sub>&rarr;&mu;&mu;&gamma;"),
+                   (bplus_lnugamma_page.FILENAME, bplus_lnugamma_page.TITLE), ("b2pill.html", "B&rarr;&pi;&ell;&ell;")]),
+       ("Detector", [("calo_designs.html", "Calorimeter designs"), ("calo_primer.html", "Calorimetry primer"), ("detector_setups.html", "Setups &amp; calorimeters"),
+                     ("variant_choices.html", "Config choices")]),
+       ("Common", [("inputs.html", "Inputs &amp; assumptions"), ("mva.html", "BDTs")])]
 MAIN = ["idea_delphes", "idea_crystal", "cld", "allegro", "grainita", "best"]
 LAB = {"nominal": "Delphes IDEA (nominal)", "idea_delphes": "IDEA towers (emulated)", "idea_crystal": "IDEA crystal, 10 mm",
        "cld": "CLD Si-W, 5 mm", "allegro": "ALLEGRO LAr, 5 mm", "grainita": "GRAiNITA, 10 mm", "best": "best case, 5 mm"}
@@ -102,7 +110,9 @@ def load(p):
 
 def page(fname, title, body):
     here = ' class="here"'
-    nav = "".join(f'<a href="{f}"{here if f == fname else ""}>{t}</a>' for f, t in NAV)
+    nav = "".join('<div>' + (f"<span>{g}</span>" if g else "") + "".join(f'<a href="{f}"{here if f == fname else ""}>{t}</a>' for f, t in links) + "</div>" for g, links in NAV)
+    if fname in PAGE_NOTES:
+        body = f'<div class="note"><b>Update of 23 December 2026.</b> {PAGE_NOTES[fname]}</div>\n' + body
     return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{re.sub("<[^>]+>", "", title)} | FCC-ee radiative b</title>\n'
             f'<style>{CSS}</style>\n</head>\n<body>\n<nav>{nav}</nav>\n<h1>{title}</h1>\n'
@@ -151,7 +161,7 @@ def original_sections(site):
 
 # ---------------------------------------------------------------- pages
 def index(cal, lr, ref, fom):
-    lb = fom["scenarios"]["lambda3_arm_narrow"]["chosen_on_validation"]
+    banner, lb_txt, phi_txt = review_page.card(REPO)
     ggl = lr.get("pairs", {}).get("gammagamma", {}).get("designs", {})
     ksl = lr.get("pairs", {}).get("kstgamma", {}).get("designs", {})
     ul = lambda d, pair, twin: {x["flat_per_100mev"]: x for x in d[pair]["designs"]["nominal"]["scan"][twin]}[100.0]["ul_bf"]  # noqa: E731
@@ -162,8 +172,8 @@ def index(cal, lr, ref, fom):
               f"{sci(ul(lr['pairs'], 'kstgamma', k_twin))} (IDEA)") if ksl else "pending"
     cards = [
         ("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; photon polarisation", "done",
-         f"v5 selection: {lb['test']['signal']['expected']:,.0f} expected signal in 5.4&ndash;5.9 GeV, FoM {lb['test_fom_conservative']:.0f}; "
-         "&sigma;(&alpha;<sub>&gamma;</sub>) = 0.0042 at &alpha;<sub>&gamma;</sub>=0.82 (statistical, toys). Per-design sensitivity: in progress."),
+         lb_txt),
+        (review_page.FILENAME + "#phigamma", "B<sub>s</sub>&rarr;&phi;&gamma;: photon polarisation in time", "run", phi_txt),
         ("bmumugamma.html", "B<sub>s</sub>, B<sup>0</sup>&rarr;&mu;&mu;&gamma;", "run",
          "Chains validated, 100k q&sup2; scans: 59% efficiency, peak 106 MeV RMS; SM B<sub>s</sub> yield ~32 events. Measured Zbb background: 2&times;10<sup>&minus;4</sup> fakes per Z&rarr;b&#772;b event, ~10<sup>6</sup> more rejection needed (BDT next)."),
         ("bgammagamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;&gamma;&gamma;", "run", gg_txt + ". v3 100k shapes; frozen 2026-12-12 all-flavour BDT and measured Z&rarr;bb/cc/ss/ud backgrounds with a per-design precision cut."),
@@ -185,7 +195,7 @@ def index(cal, lr, ref, fom):
         ("detector_setups.html", "Detector setups and calorimeter variations", "done",
          "Central registry: 5 simulated production scenarios + 6 probes, 10 v3 emulated designs, and launch recipes for "
          "K<sup>*0</sup>&gamma; and &phi;&gamma;. K<sup>*0</sup>&gamma; reference 100k/species Stage 0 and v3 Stage 1 complete "
-         "(16 recovered B<sub>s</sub> chunks); &phi;&gamma; Stage 0 ready, Stage 1 blocked by the missing K<sup>+</sup>K<sup>&minus;</sup> builder. "
+         "(16 recovered B<sub>s</sub> chunks); &phi;&gamma; selection built on 23 December. "
          "Frozen 1k validation preserved."),
         ("variant_choices.html", "Configuration choices: what to keep and what to retire", "run",
          "Decision catalogue over all 13 cards, 11 scenarios and 10 v3 rows. Proposes one reference, four emulated ECAL "
@@ -201,6 +211,7 @@ def index(cal, lr, ref, fom):
                   "&gamma;&gamma; and K<sup>*0</sup>&gamma;, and how the choice of electromagnetic calorimeter changes them. One page per task; every page has the same blocks "
                   "<i>Question, Inputs, Method, Results, Assumptions and limitations, Reproduce, Status</i>. "
                   '<b><a href="summary.html">Summary page</a></b>: ongoing work and slide-ready results.</p>')
+            + f'<div class="card lead"><h3>Start here: review of 23 December 2026</h3><p>{banner}</p><a class="go" href="{review_page.FILENAME}">open the review &rarr;</a></div>'
             + f'<div class="cards">{c}</div>'
             + pending_block(compact=True)
             + block("Slides", '<ul><li><a href="b2gg_study.html">B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma;: complete step-by-step study and sensitivity</a>: frozen result, E3/E5 stress tests, BG-1 background decomposition, explicit b-tag and BF-ratio projection; expected Asimov sensitivities, not observations</li>'
@@ -215,20 +226,22 @@ def index(cal, lr, ref, fom):
 
 # (area, action, state, link): state is "run" (in progress), "todo" (planned) or "check" (to verify)
 PENDING = [
+    ("Bs -> phi gamma", "Larger Zbb sample and a BDT, so that background enters the projection of S, C and A_DeltaGamma; the cost per event is to be measured first and needs PI approval", "todo", review_page.FILENAME + "#phigamma"),
+    ("Common chain", "One definition file per decay, one file of external inputs, and the same tables for every decay and design", "todo", review_page.FILENAME + "#next"),
     ("Background samples", "Zbb v5 full statistics for the four modes done: training slice (files 0-439) unfiltered; files 440-4397 with the soft BDT cut in the Stage 1 job (Lambda_b v5 > 0.4, K* gamma > 0.05, gamma gamma > 0.05; mu mu gamma unfiltered); on EOS lbdt3", "done", "mva.html"),
     ("Background samples", "Zcc, Zss, Zud 10% (500 files each, ~50M events per flavour) for the four modes with the same storage cuts: 6,000 jobs all done 2026-12-07/08, 500/500 files per flavour and mode on EOS lbdt3; used in the gamma gamma SM reach with per-flavour weights (Zud = uubar + ddbar = 0.272)", "done", "bgammagamma.html"),
     ("Signal samples", "100k v3 signal Stage 1 of mu mu gamma, K* gamma and gamma gamma (+ B0 -> pi0 pi0) and Lambda_b Stage 2 done; v3 width/separation refresh and limit reach frozen in presentations/calo_designs_v3_20261206; the 16 missing Bs -> K* gamma chunks were recovered in bkstgamma_bs_recovery and reconstructed separately (combine by Stage-0 seed)", "done", "detector_setups.html"),
     ("Peaking backgrounds", "100k samples per design: B -> pi0 pi0, pi0 eta, eta eta (gamma gamma); B0 -> K*0 pi0, eta K*0, Bs -> phi gamma, B0 -> rho0 gamma (K* gamma); 1k pilots done", "todo", "bkstgamma.html"),
     ("Peaking backgrounds", "BG-1 truth decomposition complete and exact to the frozen Z yield; explicit b-tag measured on all inclusive candidates. Remaining: five missing 100k neutral Stage-0 modes, 1k MVA score closure, radiative/partially reconstructed fakes from inclusive truth", "run", "gg_systematics.html"),
     ("MVA", "Per-mode XGBoost (studies/mva/train_mode_bdt.py) on signal vs the Zbb training slice: flavour tagging, vertex and displacement, isolation, energy/momentum balance, hemisphere multiplicities; no mass inputs; mu mu gamma first. K* gamma: scan the displacement preselection (flight significance 2-3, K/pi d0 significance) at fixed Zbb rejection on the training slice. Then working points by expected S/sqrt(S+B). The light-flavour samples are application samples for the frozen model. The 2026-12-12 all-flavour model (Zbb/cc/ss/ud, equal training weight; per-design precision cut on the physical cocktail) is the frozen reference on mva.html#all-flavour", "run", "bmumugamma.html"),
-    ("Lambda_b", "Lambda_b Stage 2 (frozen BDT) on the Zbb v5 campaign; per-design combinatorial; per-design sigma(alpha_gamma) with the Lambda eta component and the per-design background", "todo", "lb2lgamma.html"),
+    ("Lambda_b", "Lambda_b Stage 2 (frozen BDT) on the Zbb v5 campaign; per-design combinatorial background. sigma(alpha_gamma) per design with the Lambda eta component is done for the mass shapes (23 December)", "todo", "lb2lgamma.html"),
     ("Projections", "Per design, PID scenario and eps_eff: expected limits/significance and sigma(B) for B -> gamma gamma, K* gamma, mu mu gamma; sigma(A_CP) for K* gamma (self-tagged) and B0 -> gamma gamma (tagged, eps_eff 23.6-50%)", "todo", "inputs.html#ft"),
     ("Calorimetry", "Photon-threshold axis (1.0, 0.5 GeV) on the signal side, and the private re-Delphes cards under config/delphes for the background side", "todo", "calo_primer.html"),
     ("Inputs to verify", "SM B(Bs/B0 -> gamma gamma) and their CP observables (arXiv:2009.02723 Sec. 6.3); HFLAV A_CP(B0 -> K*0 gamma) average; any Bs -> anti-K*0 gamma measurement or prediction", "check", "inputs.html"),
     ("Inputs to verify", "Z-pole f_d, f_s, f(Lambda_b) against PDG/HFLAV; GRAiNITA resolution targets with the GRAiNITA group; LHCb Upgrade II projections", "check", "inputs.html"),
     ("Inputs to verify", "Lambda_b residual background: confirm the Lambda* gamma (not Sigma0 gamma) origin from the stored ancestry; fix the label in the October material", "check", "inputs.html"),
     ("Physics models", "Physics decay model for B -> mu mu gamma (BTOSLLBALL-type) instead of phase space", "todo", "bmumugamma.html"),
-    ("Detector setups", "Central registry published (2026-12-16): 5 simulated production scenarios + 6 probes, 10 v3 emulated designs, and K*gamma/phigamma production recipes. K*gamma reference 100k/species Stage 0 and v3 Stage 1 complete; phigamma Stage 0 ready but Stage 1 blocked by missing K+K- builder/config. PI to decide: 10k samples, private Zbb with new cards, and whether to build the phigamma chain", "run", "detector_setups.html"),
+    ("Detector setups", "Central registry published (2026-12-16): 5 simulated production scenarios + 6 probes, 10 v3 emulated designs, and K*gamma/phigamma production recipes. K*gamma reference 100k/species Stage 0 and v3 Stage 1 complete; the phigamma selection was built on 23 December. PI to decide: 10k samples and private Zbb with new cards", "run", "detector_setups.html"),
     ("Detector configurations", "Configuration decision catalogue published (2026-12-16): proposes keeping reference + four v3 ECAL proxies, angular brackets and benchmark; retiring code-only/field-only cards, invalid legacy 3 T card, unused probes and historical tables from the general menu. PI to confirm keep/retire set and whether to add disposition metadata to the registry; no files deleted", "run", "variant_choices.html"),
     ("Inputs to verify", "v3 canonical table already rebased: crystal = upstream IDEA photon angular model, GRAiNITA = ALFA card (1.7%/sqrt(E) + 1.5%, energy-dependent angle), CLD 15% and ALLEGRO 7.5% stochastic; CLD/ALLEGRO angular terms are explicit assumptions with bands. Remaining: confirm GRAiNITA response with the GRAiNITA group", "check", "detector_setups.html"),
     ("Delivery", "Frozen 2026-12-12 all-flavour B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma; reference, ratio reach and background closure published; next: a consolidated all-flavour review deck", "todo", "b2gg_study.html"),
@@ -344,7 +357,8 @@ def lb_design_toys():
     r1 = "".join(f"<td>{t[d]['mean_error']:.5f}</td>" for d in t)
     r2 = "".join(f"<td>{t[d]['mean_fit']:.4f}</td>" for d in t)
     r3 = "".join(f"<td>{t[d]['pull_width']:.2f}</td>" for d in t)
-    return (f"<h3>&sigma;(&alpha;<sub>&gamma;</sub>) per calorimeter design (configuration A, &alpha;<sub>&gamma;</sub> = 0.82, 64 toys)</h3>"
+    return (f"<h3>&sigma;(&alpha;<sub>&gamma;</sub>) per calorimeter design (5 December, superseded)</h3>"
+            f"<p class='warn'>Superseded on 23 December: made with design table v1, where the crystal response was wrong (101 MeV mass width). Use the <a href='{review_page.FILENAME}#lb'>updated values</a>.</p>"
             f"<table><tr><th></th>{head}</tr><tr><td>&sigma;(&alpha;<sub>&gamma;</sub>)</td>{r1}</tr><tr><td>&lang;&alpha;&#770;<sub>&gamma;</sub>&rang;</td>{r2}</tr>"
             f"<tr><td>pull width</td>{r3}</tr></table>"
             "<p class='upd'>Per-design signal DSCB (and &Lambda;&eta; shape) refitted on the same 28k held-out candidates (<code>derive_design_inputs.py</code>); combinatorial, acceptance and BDT nominal; &Lambda;&eta; not in configuration A.</p>")
@@ -959,6 +973,7 @@ This replaces the 2026-11-30 partial estimate (1,198 chunks) quoted in the log; 
 
 def status_page(orig):
     new = f"""<ul class="upd">
+<li><b>2026-12-23</b>: <a href="{review_page.FILENAME}">Full review</a> published. All decay chains run on the whole-event emulation with design table v4; f(&Lambda;<sub>b</sub>) = 0.084 and new &alpha;<sub>&gamma;</sub> toys; &gamma;&gamma; background weight corrected; <a href="{review_page.FILENAME}#phigamma">B<sub>s</sub>&rarr;&phi;&gamma;</a> selection and projection added.</li>
 <li><b>2026-12-17</b>: <a href="detector_setups.html#container-emulation">Truth-based whole-event ECAL container emulation and twin-peak closure</a> added. The emulator rebuilds the complete photon collection, selected-photon indices and electron indices per design as scenario-suffixed containers; it preserves non-photon objects and truth. On 1k B<sub>s</sub>/B<sup>0</sup>&rarr;&gamma;&gamma; IDEA twins, card vs rebuilt photon counts and candidate mass close statistically (KS p = 0.90 B<sub>s</sub>, 0.50 B<sup>0</sup>; energy/angle residual p = 0.19/0.46 and 0.058/0.46). Wired for B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma;; other decay builders still use the candidate-level path. Not a new Delphes sample. <a href="detector_setups.html#fixed-card-samples">Fixed-card Stage-0 sample inventory</a> added: five central Z samples and the high-stat reference-card forced samples, plus the 1k new-card closure pilots. Photon pointing is now rebuilt for the PR226 designs and exposed per B&rarr;&gamma;&gamma; candidate (<code>gg_mass_pointing</code>, per-photon pointing/resolution and impact-parameter diagnostics); the official k4SimDelphes Cluster mapping is documented, while old card pilots return <code>-999</code>.</li>
 <li><b>2026-12-16</b>: <a href="variant_choices.html#neutral-veto-power">Z&rarr;b&#772;b &pi;<sup>0</sup>/&eta; rates and mass-window veto power per detector scenario</a> added. The first 1,000 central events give 10.19 &pi;<sup>0</sup>&rarr;&gamma;&gamma; and 0.432 &eta;&rarr;&gamma;&gamma; per Z&rarr;b&#772;b event (9.17&times;10<sup>12</sup> and 3.89&times;10<sup>11</sup> at Tera-Z); 20.9% / 44.0% have a leading truth photon &gt;2 GeV. Pair reconstruction is 54% / 84%. For vetoable pairs at W=&plusmn;10 MeV, conditional mass-window efficiency is 49.9% (reference 0.02 tower), 57.1% (CLD), 77.6% (ALLEGRO), 99.0% (crystal), 99.6% (GRAiNITA); &plusmn;50 MeV recovers 96.4% even for the reference. Truth-level; random-coincidence signal loss and shower shape not modelled.</li>
 <li><b>2026-12-16</b>: <a href="variant_choices.html#zbb-merging-modes">Z&rarr;b&#772;b &pi;<sup>0</sup>/&eta; merging and mode-photon proxy</a> added to the configuration choices page. High-stat truth kinematics with the exact v3 merge rules plus the first 1,000 central Z&rarr;b&#772;b events show the reference 0.02 tower merges 0.07% of Z&rarr;b&#772;b &pi;<sup>0</sup> above 2 GeV (2/3,003), other kept granularities 0/3,003, and all designs 0/251 &eta;; frozen v3 signal-photon energies overlap the region where a coarse tower merges a &pi;<sup>0</sup> (proxy 2.7&ndash;8.6% for the reference, 0.09&ndash;0.55% for GRAiNITA, 0 for 10/5 mm; &eta; proxy 0). Truth-level proxy, not a background rate; no detector response.</li>
@@ -1002,7 +1017,8 @@ def main():
     feas = load(REPO / "presentations/b0_gammagamma_feasibility_20261211/figures/gg_b0_feasibility_summary.json")
     global LR_CACHE, REF_CACHE
     LR_CACHE, REF_CACHE = lr, ref
-    pages = {"index.html": index(cal, lr, ref, fom), "inputs.html": inputs(ref, fit), "lb2lgamma.html": lb_page(fom, fit, scale, cal, cal_v3),
+    PAGE_NOTES.update(review_page.notes(REPO))
+    pages = {review_page.FILENAME: review_page.page_html(dict(page=page, block=block), REPO), "index.html": index(cal, lr, ref, fom), "inputs.html": inputs(ref, fit), "lb2lgamma.html": lb_page(fom, fit, scale, cal, cal_v3),
              "bmumugamma.html": mumu_page(orig, cal_v3), "bgammagamma.html": gg_page(orig, cal, lr, ref, cal_v3, lr_v3, sm, feas), "bkstgamma.html": kst_page(cal, lr, ref, cal_v3, lr_v3),
              "calo_designs.html": calo_page(orig, cal, cal_v3), "status.html": status_page(orig),
              "gg_systematics.html": gg_systematics_page.page_html(dict(page=page, block=block, img=img), REPO),
@@ -1046,7 +1062,7 @@ def main():
                                                           bplus_lnugamma_page.GLOBAL_FIGURE,
                                                           bplus_lnugamma_page.STABILITY_FIGURE,
                                                           bplus_lnugamma_page.TAGGED_FIGURE]),
-            "data": (REPO / "docs/data", ["calo_container_closure_twins_20261217.json", "calo_container_closure_audit_20261217.json", "calo_container_multi_design_20261217.json", "calo_container_closure_upstream_20261217.json", "calo_container_closure_alfa_20261217.json", "fixed_card_samples_20261217.json", "gg_discriminant_review_20261217.json", "gg_calo_scan_20261217.json", "calo_container_closure_bs2gg_20261218.json", "calo_container_closure_bd2gg_20261218.json", "calo_container_closure_zbb_20261218.json", "calo_container_multi_design_20261218.json", "calo_container_closure_upstream_20261218.json", "calo_container_closure_alfa_20261218.json", "gg_pi0pi0_rejection_20261218.json", "gg_postbdt_diagnostics_20261218.json", "gg_zbb_truth_links_tight_20261218.json", "gg_zbb_filtered_20261218.json", bplus_lnugamma_page.SNAPSHOT, bplus_lnugamma_page.FIT_SNAPSHOT,
+            "data": (REPO / "docs/data", ["gg_neutral_veto_power_20261216.json", "bplus_lnugamma_fei_full_20261214.json", *(Path(p).name for p in review_page.SOURCES.values() if p.startswith("docs/data")), "calo_container_closure_twins_20261217.json", "calo_container_closure_audit_20261217.json", "calo_container_multi_design_20261217.json", "calo_container_closure_upstream_20261217.json", "calo_container_closure_alfa_20261217.json", "fixed_card_samples_20261217.json", "gg_discriminant_review_20261217.json", "gg_calo_scan_20261217.json", "calo_container_closure_bs2gg_20261218.json", "calo_container_closure_bd2gg_20261218.json", "calo_container_closure_zbb_20261218.json", "calo_container_multi_design_20261218.json", "calo_container_closure_upstream_20261218.json", "calo_container_closure_alfa_20261218.json", "gg_pi0pi0_rejection_20261218.json", "gg_postbdt_diagnostics_20261218.json", "gg_zbb_truth_links_tight_20261218.json", "gg_zbb_filtered_20261218.json", bplus_lnugamma_page.SNAPSHOT, bplus_lnugamma_page.FIT_SNAPSHOT,
                                          bplus_lnugamma_page.CONTROL_SNAPSHOT, bplus_lnugamma_page.CALO_SNAPSHOT,
                                          bplus_lnugamma_page.RECO_SNAPSHOT,
  bplus_lnugamma_page.DIFF_E_SNAPSHOT,

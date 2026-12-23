@@ -21,7 +21,8 @@
     "docs/data/lb_alpha_gamma_toys_flb0084_20261223.json",
     "docs/data/lb_alpha_vs_mass_resolution_20261223.json",
     "docs/NEW_PHYSICS_REVIEW_2026-12-23.md"
-   ]
+   ],
+   "page": "review_2026_12.html#lb"
   },
   {
    "id": "phigamma_time",
@@ -47,7 +48,8 @@
     "docs/data/phigamma_decay_time_20261223.json",
     "studies/phigamma/decay_time_resolution.py",
     "docs/NEW_PHYSICS_REVIEW_2026-12-23.md"
-   ]
+   ],
+   "page": "review_2026_12.html#phigamma"
   },
   {
    "id": "b2pill",
@@ -275,11 +277,11 @@
    "bullets": [
     "All four chains run on the whole-event engine with design table v4 (2026-12-23, 1,000 events per sample): matched-event counts within 2.3% of the old engine, no significant change of mass width; without emulation the outputs are identical and the published Λb yields reproduce",
     "Truth-level emulation closes on Delphes IDEA; per-design lineshapes, Bs/B0 separation, vetoes and limit reach on the calorimeter-designs page (exploratory ECAL models; full simulation may be needed)",
-    "Reference = our IDEA card, the card of the central Z→qq̄ samples (PI 2026-12-06); all other options are variants, by emulation on these samples or by rerunning Delphes with updated cards. The v3 table is canonical: crystal uses the upstream IDEA angular model, GRAiNITA uses the ALFA card (1.7%/√E + 1.5%, energy-dependent angle), CLD 15% and ALLEGRO 7.5% stochastic; CLD/ALLEGRO angular terms are explicit assumptions with bands",
+    "Reference = our IDEA card, the card of the central Z→qq̄ samples (PI 2026-12-06); all other options are variants, by emulation on these samples or by rerunning Delphes with updated cards. Published numbers use table v3, new work table v4 (PI 2026-12-23). In v3: crystal uses the upstream IDEA angular model, GRAiNITA uses the ALFA card (1.7%/√E + 1.5%, energy-dependent angle), CLD 15% and ALLEGRO 7.5% stochastic; CLD/ALLEGRO angular terms are explicit assumptions with bands",
     "Published per-design shapes are the complete v3 100k outputs for all modes and designs (Λb, μμγ, γγ, K*γ); the v1 figures and tables are frozen separately under plots/calo and are not overwritten",
     "Missing: the photon-threshold axis (now possible with the whole-event emulation), per-design BDT inputs, per-design Z→qq̄ for Λb/K*γ/μμγ, one emulation code path for candidate and whole event",
     "Design table v3 (PI 2026-12-06, config/calo_designs_v3.json): energy-dependent angular terms from the cards (crystal = upstream IDEA, GRAiNITA = ALFA), CLD 15% and ALLEGRO 7.5% stochastic from published notes (their angle an explicit assumption with a band). 100k v3 refresh done 2026-12-10 and published on the mode pages: Bs→γγ width (MeV) 121.7 reference, 38.5 crystal, 166.3 CLD, 87.0 ALLEGRO, 60.3 GRAiNITA, 26.3 best; Bs/B0 separation Δμ/σ 0.72 / 2.27 / 0.53 / 1.01 / 1.44 / 3.37. v3 limit reach (B0→γγ UL at flat 1/100 MeV): reference 1.99e-9, crystal 4.18e-10, best 2.66e-10",
-    "Whole-event emulation package analysis/emulation with candidate table v4 (99% efficiency and Delphes direction reference; v3 stays the published table, PI decision open). 1k events of five samples: photons vs Delphes +1.5% (v3) / +0.5% (v4); displaced-photon direction error 23–30% larger in v4 for crystal, GRAiNITA and best; no B mass width changes beyond its statistical error"
+    "Whole-event emulation package analysis/emulation with candidate table v4 (99% efficiency and Delphes direction reference; accepted by the PI for all chains; v3 stays the source of the published numbers). 1k events of five samples: photons vs Delphes +1.5% (v3) / +0.5% (v4); displaced-photon direction error 23–30% larger in v4 for crystal, GRAiNITA and best; no B mass width changes beyond its statistical error"
    ],
    "sources": [
     "config/calo_designs_v3.json",
@@ -387,7 +389,10 @@
   "γγ cluster-based builder prototype: approve a larger Zbb run (e.g. 20k–100k events, offline) to measure the background reduction of the π0/η mask per design?",
   "Λb→Λγ: approve or reject a per-design Z→qq reprocessing before claiming background reduction; the present 6–9% veto reduction and ~132k background are not a design ranking",
   "B+→ℓνγ: keep the event-level missing-mass branch; do not promote the expanded exclusive FEI tag (0.69% per hadronic B−, no m_miss closure) without PID/vertexing and a single-charge signal sample",
-  "Bs→φ(K+K−)γ: decide whether to build the dedicated Stage-1 candidate builder and v3 reco config before requesting the next φγ production",
+  "Bs→φγ: accept the storage selection without a flight cut?",
+  "Bs→φγ: tighten the φ mass window to ±10 MeV offline, once a larger K*γ sample confirms it?",
+  "Bs→φγ: larger Z→bb sample for a BDT; the cost would be measured on 1,000 events first",
+  "Λb→Λγ: which rate is the Standard Model expectation, the measured 7.1e-6 or the predicted 1.22e-5?",
   "Use the 2026-12-17 bounded discriminant and calorimeter-response scan as feature/response checks; commission a full-stat held-out all-flavour retraining and per-design background scan before changing the frozen selection"
  ]
 }

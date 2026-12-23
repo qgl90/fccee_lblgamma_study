@@ -197,7 +197,7 @@ def _recipes(recipes):
     out += (f"<h3>B<sub>s</sub>&rarr;&phi;&gamma; (K<sup>+</sup>K<sup>&minus;</sup>)</h3>"
             f"<p><b>Status:</b> <code>{_esc(phi.get('status'))}</code></p>"
             f"<p><b>Signals:</b></p><ul>{phi_sigs}</ul>"
-            f"<div class='warn'><b>Stage 1 is blocked.</b> The decay file exists and Stage 0 can be produced for any "
+            f"<div class='warn'><b>Superseded on 23 December: the selection now exists</b> (<code>config/bs2phigamma_reco_v6.json</code>, 1,000-event samples; <a href='review_2026_12.html#phigamma'>results</a>). Registry entry of 16 December, kept for the record: the decay file exists and Stage 0 can be produced for any "
             f"named scenario, but no dedicated &phi;&rarr;K<sup>+</sup>K<sup>&minus;</sup> candidate builder or reco config exists. "
             f"The only existing sample is the 1k pilot <code>{_esc(pilot.get('sample'))}</code> in "
             f"<code>{_esc(pilot.get('study_config'))}</code>, used as {_esc(pilot.get('role'))}."
@@ -948,9 +948,9 @@ def page_html(h, repo):
                "designs are canonical. "
                "B<sup>0</sup>/B<sub>s</sub>&rarr;K<sup>*0</sup>&gamma; has 100k/species reference Stage 0 and v3 Stage 1 "
                "complete, including the 16 recovered B<sub>s</sub> chunks. B<sub>s</sub>&rarr;&phi;&gamma; has the Stage-0 "
-               "decay recipe but Stage 1 is blocked by the missing K<sup>+</sup>K<sup>&minus;</sup> builder. "
-               "Next PI decisions: 10k signal samples for upstream IDEA/ALFA, private Z&rarr;b&#772;b with new cards, "
-               "and whether to build the dedicated &phi;&gamma; Stage-1 chain.</p>", "status")
+               "decay recipe, and its selection was built on 23 December. "
+               "Next PI decisions: 10k signal samples for upstream IDEA/ALFA, and private Z&rarr;b&#772;b with new cards."
+               "</p>", "status")
 
     return page("detector_setups.html", "Detector setups and calorimeter variations",
                 q + sim + emu + scope + container + fixed_samples + zbb_emu + rec + reuse_block + res + field + lim + rep + st)
