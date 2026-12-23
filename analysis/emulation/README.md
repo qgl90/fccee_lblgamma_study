@@ -42,7 +42,9 @@ stage1:                           # study file: one job and one output directory
   reco_config: config/bkstgamma_reco_v6.json
   calo_design: [delphes, idea_crystal, cld]
 ```
-Flavour tagging reads the original event unless `flavour_tag_input: emulated` is set.
+Flavour tagging reads the original event unless `flavour_tag_input: emulated` is set. With it, the emulated reference
+closes on Delphes: K*γ, other jet, B score > 0.5 in 93.6% (Delphes) and 93.1% (emulated) of matched candidates.
+Outputs made with `emulated` before 2026-12-23 are wrong: rebuilt photons then pointed to the first track of the event.
 
 **Add a design:** add a row to a design table. Allowed keys, defaults and ranges are in `FIELDS` (`calo_container.py`);
 an unknown key is an error. Record the source of each number in `note`. Renaming a design changes its random numbers.

@@ -175,12 +175,18 @@ inline Event rebuild(const RVec<ReconstructedParticleData>& reco, const RVec<MCP
   }
   out.n_electrons = static_cast<int>(out.electrons.size());
 
+  // Delphes marks "no track" by a track range past the end of the track list. Index 0 would hand the first track of the
+  // event to every photon in code that only checks tracks_begin < size, such as the flavour-tagging inputs.
+  unsigned no_track = 0;
+  for (const auto& p : reco) no_track = std::max<unsigned>(no_track, p.tracks_end);
+
   // The rebuilt photons, and step 4.
   for (const auto& c : clusters) {
     const auto& q = c.measured;
     const int index = static_cast<int>(out.particles.size());
     ReconstructedParticleData p{};
     p.type = 22;
+    p.tracks_begin = p.tracks_end = no_track;
     p.energy = static_cast<float>(q.energy);
     p.momentum.x = static_cast<float>(q.momentum.x);
     p.momentum.y = static_cast<float>(q.momentum.y);
