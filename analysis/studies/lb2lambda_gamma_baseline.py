@@ -8,6 +8,12 @@ then use only selected photons and fit displaced opposite-charge pairs.
 Truth labels are never used to build candidates.
 """
 
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from emulation import calo_container as calo  # noqa: E402
+
 processList = {}
 analysisName = "lb2lambda_gamma_baseline"
 outputDir = "outputs/analysis/studies"
@@ -75,7 +81,7 @@ _TRUTH = [
 
 def build_dataframe(df, config_expression="", with_vertices=False,
                     filter_min_photons=0, filter_empty_candidates=False,
-                    filter_min_lb_energy_gev=-1.):
+                    filter_min_lb_energy_gev=-1., view=None):
     """Attach candidates and post-build truth labels.
 
     The configured path applies event prerequisites before snapshotting, so
@@ -88,7 +94,9 @@ def build_dataframe(df, config_expression="", with_vertices=False,
     print("build_dataframe, with_vertices:", with_vertices, "filter_min_photons:", filter_min_photons)
     
     print(config_expression)
-    arguments = "ReconstructedParticles"
+    if view is None:
+        df, view = calo.attach(df, None)
+    arguments = view.particles
     if with_vertices:
         # Match the pinned FCCAnalyses vertexing examples. The PV track mask
         # rejects tracks assigned to the PV before displaced-pair fitting.
@@ -113,11 +121,11 @@ def build_dataframe(df, config_expression="", with_vertices=False,
             Execute the inspection, and then define fields for "Event info"
             in the dataframe
             """              
-            df = df.Alias("SelectedPhotonIndices", "Photon#0.index").Define(
+            df = df.Define(
                 "InputSelection",
                 "FCCAnalyses::LbEventSelection::inspect("
-                "ReconstructedParticles, PrimaryVertexObject, "
-                "SelectedPhotonIndices)")
+                f"{view.particles}, PrimaryVertexObject, "
+                f"{view.photons})")
             for name, field in (
                 ("input_has_pv", "has_pv"),
                 ("input_n_photons", "n_photons"),
@@ -157,20 +165,16 @@ def build_dataframe(df, config_expression="", with_vertices=False,
             # Full reconstructed event, including the candidate daughters;
             # future global-event scenarios must document any exclusions.
             "Algorithms::calculate_thrust()("
-            "ReconstructedParticle::get_px(ReconstructedParticles), "
-            "ReconstructedParticle::get_py(ReconstructedParticles), "
-            "ReconstructedParticle::get_pz(ReconstructedParticles))")
+            f"ReconstructedParticle::get_px({view.particles}), "
+            f"ReconstructedParticle::get_py({view.particles}), "
+            f"ReconstructedParticle::get_pz({view.particles}))")
         arguments += ", EFlowTrack_1, PrimaryVertexObject, PrimaryTrackMask"
         if filter_min_photons:
-            arguments += ", SelectedPhotonIndices, EventThrust"
+            arguments += f", {view.photons}, EventThrust"
     if config_expression:
         arguments += ", " + config_expression
-    df = (df.Alias("AssocReco", "MCRecoAssociations#0.index")
-            .Alias("AssocMC", "MCRecoAssociations#1.index")
-            .Alias("MCParents", "Particle#0.index")
-            .Define("event_entry", "static_cast<unsigned long long>(rdfentry_)")
-            .Define("candidates",
-                    "FCCAnalyses::LbCandidateBuilder::build(" + arguments + ")"))
+    df = df.Define("candidates",
+                   "FCCAnalyses::LbCandidateBuilder::build(" + arguments + ")")
     if filter_min_lb_energy_gev >= 0.:
         df = (df.Define(
                   "flavtag_v5_n_candidate_energy_pass",
@@ -180,8 +184,8 @@ def build_dataframe(df, config_expression="", with_vertices=False,
                         "at least one candidate passes v5 training energy"))
     df = df.Define("candidate_truth",
                     "FCCAnalyses::LbCandidateTruth::label("
-                    "candidates, ReconstructedParticles, Particle, "
-                    "AssocReco, AssocMC, MCParents)")
+                    f"candidates, {view.particles}, Particle, "
+                    f"{view.assoc_reco}, {view.assoc_mc}, MCParents)")
     for name in _COUNTS + _LAMBDA + _LB:
         df = df.Define(name, "candidates." + name)
     for name in _TRUTH:

@@ -33,6 +33,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from emulation import calo_container as calo, stage1 as calo_stage1  # noqa: E402
 import calo_designs  # noqa: E402
 import truth_pid  # noqa: E402
 from lb2lambda_gamma_baseline import (build_dataframe, RDFanalysis as Baseline,
@@ -136,6 +138,8 @@ def attach_smearing(df):
 # The table path and branch plumbing are shared with the other radiative chains.
 CALO_DESIGNS = calo_designs.load(CONFIG, repo_root=REPO_ROOT)
 truth_pid.check(CONFIG, "lb")
+SCENARIO = calo_stage1.scenario(CONFIG)  # whole-event emulation, off by default
+includePaths = includePaths + calo_stage1.includes(SCENARIO)
 
 
 def attach_calo(df):
@@ -149,13 +153,15 @@ def calo_branches():
 class RDFanalysis:
     @staticmethod
     def analysers(df):
+        df, view = calo_stage1.attach(df, SCENARIO)
         df = build_dataframe(df, CPP_CONFIG, with_vertices=True,
                              filter_min_photons=1,
-                             filter_empty_candidates=True)
-        return truth_pid.attach(attach_calo(attach_smearing(attach_observables(df))), CONFIG, "lb")
+                             filter_empty_candidates=True, view=view)
+        df = attach_observables(df, view.particles, view.photons)
+        return truth_pid.attach(attach_calo(attach_smearing(df)), CONFIG, "lb", view)
 
     @staticmethod
     def output():
         return (Baseline.output() + _INPUT + list(OBS_BRANCHES) +
                 [f"lb_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS] +
-                calo_branches() + truth_pid.branches(CONFIG, "lb"))
+                calo_branches() + truth_pid.branches(CONFIG, "lb") + calo_stage1.branches(SCENARIO))

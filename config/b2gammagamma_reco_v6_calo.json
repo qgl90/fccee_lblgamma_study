@@ -1,0 +1,11 @@
+{
+ "gammagamma_mass_min_gev": 4.0,
+ "gammagamma_mass_max_gev": 6.5,
+ "require_same_hemisphere": true,
+ "truth_parent_pdg_abs": 531,
+ "comment": "Bs -> gamma gamma v1 reco defaults: diphoton candidates from the Delphes Photon collection (perfect photon-ID, no misID yet), broad 4.0-6.5 GeV storage window, sign-invariant photon-pair same-hemisphere rule. No tracking/vertex handles exist for this channel; flight/vertex info deferred to photon-pointing extensions. Tighten in named scenarios, never in place.",
+ "mva_features": true,
+ "mva_features_note": "MVA training features (analysis/studies/mva_features.py/.h); list and units in config/mva_features_v1.json.",
+ "soft_photon_min_gev": 0.2,
+ "calo_note": "Whole-event calorimeter emulation (analysis/emulation/stage1.py). The design is chosen per job: stage1.calo_design in the study YAML or CALO_DESIGN; without it the input Delphes detector is used. Reconstruction cuts identical to config/b2gammagamma_reco_v5_mva_calo_v3.json."
+}

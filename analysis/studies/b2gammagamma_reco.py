@@ -14,6 +14,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from emulation import calo_container as calo, stage1 as calo_stage1  # noqa: E402
 import calo_container_emulation  # noqa: E402
 import calo_designs  # noqa: E402
 import mva_features  # noqa: E402
@@ -44,6 +46,7 @@ TRUTH_PARENT_PDG = int(os.environ.get(
 SMEAR_SCENARIOS = CONFIG.get("smearing_scenarios", [])
 # Calorimeter-design emulation (calo_emulation.h via calo_designs.py); empty by default.
 CALO_DESIGNS = calo_designs.load(CONFIG)
+SCENARIO = calo_stage1.scenario(CONFIG)  # whole-event emulation, off by default
 
 # Optional truth-based full-container Stage1 mode (one design per job). The
 # design table is frozen independently from config/calo_designs_v3.json so a
@@ -56,6 +59,8 @@ if not CONTAINER_DESIGN_TABLE.is_absolute():
     CONTAINER_DESIGN_TABLE = REPO_ROOT / CONTAINER_DESIGN_TABLE
 CONTAINER_ETA_MAX = float(CONFIG.get("container_eta_max", 3.0))
 CONTAINER_DESIGN_ID = None
+if CONTAINER_DESIGN and SCENARIO.design:
+    raise ValueError("calo_design and GG_CONTAINER_DESIGN (older emulation) cannot be combined")
 _CONTAINER_ROW = None
 if CONTAINER_DESIGN is not None:
     if CALO_DESIGNS:
@@ -162,7 +167,7 @@ _TRUTH = [
 
 
 def build_dataframe(df, config_expression, filter_empty_candidates=True,
-                    container_design=None):
+                    container_design=None, view=None):
     """Attach candidates and post-build truth labels.
 
     If ``container_design`` is set, all downstream steps read the rebuilt
@@ -186,10 +191,10 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True,
         assoc_reco = c["scenario_assoc_reco"]
         assoc_mc = c["scenario_assoc_mc"]
     else:
-        particles = "ReconstructedParticles"
-        selected = "SelectedPhotonIndices"
-        assoc_reco = "AssocReco"
-        assoc_mc = "AssocMC"
+        if view is None:
+            df, view = calo.attach(df, None)
+        particles, selected = view.particles, view.photons
+        assoc_reco, assoc_mc = view.assoc_reco, view.assoc_mc
 
     df = df.Define(
         "EventThrust",
@@ -197,20 +202,12 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True,
         f"ReconstructedParticle::get_px({particles}), "
         f"ReconstructedParticle::get_py({particles}), "
         f"ReconstructedParticle::get_pz({particles}))")
-    if container_design is None:
-        df = df.Alias("SelectedPhotonIndices", "Photon#0.index")
     df = df.Define(
         "InputSelection",
         "FCCAnalyses::B2GammaGammaBuilder::inspect("
         f"{particles}, {selected})")
     df = df.Define("input_n_photons", "InputSelection.n_photons")
     df = df.Filter("input_n_photons >= 2", "at least two selected photons")
-    if container_design is None:
-        df = (df.Alias("AssocReco", "MCRecoAssociations#0.index")
-                .Alias("AssocMC", "MCRecoAssociations#1.index")
-                .Alias("MCParents", "Particle#0.index")
-                .Define("event_entry",
-                        "static_cast<unsigned long long>(rdfentry_)"))
     df = df.Define(
         "candidates",
         "FCCAnalyses::B2GammaGammaBuilder::build("
@@ -234,14 +231,15 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True,
             f"{sc.get('electronics', -1.)!r}, {sc.get('angular', -1.)!r})")
     if container_design is None:
         df = calo_designs.attach(df, CALO_DESIGNS, "emulate_gg", "gg")
-    df = b2gammagamma_pointing.attach(df, container_design)
+    df = b2gammagamma_pointing.attach(df, container_design, view)
     if filter_empty_candidates:
         df = df.Filter("n_gg > 0", "at least one diphoton candidate")
     # MVA training features (off unless mva_features is set), after the candidate filter.
     if mva_features.enabled(CONFIG):
         df = mva_features.attach(df, CONFIG, "gg",
-                                 particles=(particles if container_design is not None
-                                            else "ReconstructedParticles"))
+                                 particles=particles,
+                                 tag_particles=(calo_stage1.tag_particles(SCENARIO, view) if view
+                                                else "ReconstructedParticles"))
     return df
 
 
@@ -254,11 +252,12 @@ class RDFanalysis:
             df = df.Define("gg_container_design_id", str(CONTAINER_DESIGN_ID))
             df = build_dataframe(df, CPP_CONFIG, container_design=CONTAINER_DESIGN)
         else:
-            df = build_dataframe(df, CPP_CONFIG)
+            df, view = calo_stage1.attach(df, SCENARIO)
+            df = build_dataframe(df, CPP_CONFIG, view=view)
         if PRESELECTION is not None:
             df = df.Define(
                 "gg_presel_pass",
-                _preselection_expression(CONTAINER_DESIGN or "nominal"))
+                _preselection_expression(CONTAINER_DESIGN or (SCENARIO.design or {}).get("name", "nominal")))
             df = df.Filter(
                 "FCCAnalyses::B2GammaGammaPreselection::any(gg_presel_pass)",
                 "candidate passes B2gg rectangular preselection")
@@ -271,7 +270,7 @@ class RDFanalysis:
             list(b2gammagamma_pointing.BRANCHES) +
             [f"gg_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS] +
             calo_designs.branches(CALO_DESIGNS, "gg") +
-            mva_features.branches(CONFIG, "gg"))
+            mva_features.branches(CONFIG, "gg") + calo_stage1.branches(SCENARIO))
         if CONTAINER_DESIGN is not None:
             branches = branches + ["gg_container_design_id"]
         if PRESELECTION is not None:

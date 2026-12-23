@@ -16,6 +16,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from emulation import calo_container as calo, stage1 as calo_stage1  # noqa: E402
 import calo_designs  # noqa: E402
 import truth_pid  # noqa: E402
 import mva_features  # noqa: E402
@@ -55,6 +57,8 @@ TRUTH_PARENT_PDG = int(CONFIG.get("truth_parent_pdg_abs", 531))
 SMEAR_SCENARIOS = CONFIG.get("smearing_scenarios", [])
 # Calorimeter-design emulation (calo_emulation.h via calo_designs.py); empty by default.
 CALO_DESIGNS = calo_designs.load(CONFIG)
+SCENARIO = calo_stage1.scenario(CONFIG)  # whole-event emulation, off by default
+includePaths = includePaths + calo_stage1.includes(SCENARIO)
 for _sc in SMEAR_SCENARIOS:
     if not isinstance(_sc.get("name"), str) or not _sc["name"].isalnum():
         raise ValueError(f"Invalid smearing scenario name: {_sc}")
@@ -131,6 +135,7 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
     those filters; the generated-chain audit provides the denominators.
     `event_entry` is retained to join event and candidate tables later.
     """
+    df, view = calo_stage1.attach(df, SCENARIO)
     df = (df.Define("PrimaryTracks",
                     "VertexFitterSimple::get_PrimaryTracks("
                     "EFlowTrack_1, true, 4.5, 20e-3, 300, 0., 0., 0.)")
@@ -138,12 +143,10 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
                     "VertexFitterSimple::VertexFitter_Tk("
                     "1, PrimaryTracks, true, 4.5, 20e-3, 300, "
                     "0., 0., 0., false)"))
-    df = (df.Alias("SelectedMuonIndices", "Muon#0.index")
-            .Alias("SelectedPhotonIndices", "Photon#0.index")
-            .Define("InputSelection",
-                    "FCCAnalyses::BsMuMuGammaBuilder::inspect("
-                    "ReconstructedParticles, PrimaryVertexObject, "
-                    "SelectedMuonIndices, SelectedPhotonIndices)"))
+    df = df.Define("InputSelection",
+                   "FCCAnalyses::BsMuMuGammaBuilder::inspect("
+                   f"{view.particles}, PrimaryVertexObject, "
+                   f"{view.muons}, {view.photons})")
     for name, field in (
             ("input_has_pv", "has_pv"),
             ("input_n_muons", "n_muons"),
@@ -163,24 +166,19 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
         # Full reconstructed event, including the candidate daughters;
         # future global-event scenarios must document any exclusions.
         "Algorithms::calculate_thrust()("
-        "ReconstructedParticle::get_px(ReconstructedParticles), "
-        "ReconstructedParticle::get_py(ReconstructedParticles), "
-        "ReconstructedParticle::get_pz(ReconstructedParticles))")
-    df = (df.Alias("AssocReco", "MCRecoAssociations#0.index")
-            .Alias("AssocMC", "MCRecoAssociations#1.index")
-            .Alias("MCParents", "Particle#0.index")
-            .Define("event_entry",
-                    "static_cast<unsigned long long>(rdfentry_)")
-            .Define("candidates",
-                    "FCCAnalyses::BsMuMuGammaBuilder::build("
-                    "ReconstructedParticles, EFlowTrack_1, "
-                    "PrimaryVertexObject, PrimaryTrackMask, "
-                    "SelectedMuonIndices, SelectedPhotonIndices, "
-                    "EventThrust, " + config_expression + ")"))
+        f"ReconstructedParticle::get_px({view.particles}), "
+        f"ReconstructedParticle::get_py({view.particles}), "
+        f"ReconstructedParticle::get_pz({view.particles}))")
+    df = df.Define("candidates",
+                   "FCCAnalyses::BsMuMuGammaBuilder::build("
+                   f"{view.particles}, EFlowTrack_1, "
+                   "PrimaryVertexObject, PrimaryTrackMask, "
+                   f"{view.muons}, {view.photons}, "
+                   "EventThrust, " + config_expression + ")")
     df = df.Define("candidate_truth",
                    "FCCAnalyses::BsMuMuGammaTruth::label("
-                   "candidates, ReconstructedParticles, Particle, "
-                   "AssocReco, AssocMC, MCParents, " +
+                   f"candidates, {view.particles}, Particle, "
+                   f"{view.assoc_reco}, {view.assoc_mc}, MCParents, " +
                    str(TRUTH_PARENT_PDG) + ")")
     candidate_fields = [f for f in _COUNTS + _DIMUON + _BS
                         if not f.startswith("input_")]
@@ -196,14 +194,15 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
             f"{sc.get('stochastic', -1.)!r}, {sc.get('constant', -1.)!r}, "
             f"{sc.get('electronics', -1.)!r}, {sc.get('angular', -1.)!r})")
     df = calo_designs.attach(df, CALO_DESIGNS, "emulate_mumu", "bs")
-    df = truth_pid.attach(df, CONFIG, "bs")
+    df = truth_pid.attach(df, CONFIG, "bs", view)
     if filter_empty_candidates:
         # After candidate construction on purpose: an event can only be
         # rejected once the fully selected Bs list is known. It reduces
         # downstream output/flattening, not fit CPU time.
         df = df.Filter("n_bs > 0", "at least one selected Bs candidate")
     # MVA training features (off unless mva_features is set), after the candidate filter.
-    df = mva_features.attach(df, CONFIG, "bs")
+    df = mva_features.attach(df, CONFIG, "bs", particles=view.particles,
+                             tag_particles=calo_stage1.tag_particles(SCENARIO, view))
     return df
 
 
@@ -220,4 +219,4 @@ class RDFanalysis:
                 _TRUTH +
                 [f"bs_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS] +
                 calo_designs.branches(CALO_DESIGNS, "bs") + truth_pid.branches(CONFIG, "bs") +
-                mva_features.branches(CONFIG, "bs"))
+                mva_features.branches(CONFIG, "bs") + calo_stage1.branches(SCENARIO))

@@ -62,12 +62,13 @@ def _ensure_pv(df):
     return df
 
 
-def _flavour_tagging(df, prefix, b):
+def _flavour_tagging(df, prefix, b, tag_particles):
     """Weaver two-jet tagging as in flavour_tagging_v5, with candidate columns of this chain."""
     import flavour_tagging_v5 as ft  # lazy: loads the FastJet / ONNX helpers only when enabled
     from addons.ONNXRuntime.jetFlavourHelper import JetFlavourHelper
     from addons.FastJet.jetClusteringHelper import ExclusiveJetClusteringHelper
     from examples.FCCee.weaver.config import collections
+    collections = dict(collections, PFParticles=tag_particles)
     clusterer = ExclusiveJetClusteringHelper(collections["PFParticles"], ft.NJETS, ft.TAG)
     df = clusterer.define(df)
     df = (df.Define("mva_ft_primary_vertex_data", "VertexingUtils::get_VertexData(PrimaryVertexObject)")
@@ -92,13 +93,13 @@ _BRANCHES = {}
 
 
 def attach(df, config, prefix, ecm=91.188, cone=0.2,
-           particles="ReconstructedParticles"):
+           particles="ReconstructedParticles", tag_particles="ReconstructedParticles"):
     """Attach MVA features for one candidate collection.
 
     The optional ``particles`` column lets the container-emulation path
     evaluate isolation and hemisphere multiplicity on a rebuilt collection
     while keeping the tracker/PV and flavour-tag collections consistent with
-    the input sample.
+    the input sample. ``tag_particles`` is what the flavour tagger reads.
     """
     if not enabled(config):
         return df
@@ -125,7 +126,7 @@ def attach(df, config, prefix, ecm=91.188, cone=0.2,
     for f in FIELDS_F + FIELDS_I:
         df = df.Define(f"{prefix}_mva_{f}", f"mva_{prefix}.{f}")
         names.append(f"{prefix}_mva_{f}")
-    df, ftb = _flavour_tagging(df, prefix, s["b"])
+    df, ftb = _flavour_tagging(df, prefix, s["b"], tag_particles)
     _BRANCHES[prefix] = names + ftb
     return df
 

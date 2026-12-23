@@ -24,6 +24,7 @@ import argparse
 import datetime as dt
 import glob
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -206,16 +207,37 @@ class Study:
         # Zbb files after a BDT training slice)
         return list(enumerate(chunks))[int(s.get("first_chunk", 0)):]
 
-    def stage1_output(self, name, chunk):
-        return self.out / "stage1" / name / f"chunk_{chunk}.root"
+    def calo_designs(self, name):
+        """Whole-event calorimeter designs of a sample (stage1.calo_design: one name or a list); [None] = as simulated."""
+        value = self.samples[name].get("calo_design", self.cfg.get("stage1", {}).get("calo_design"))
+        designs = value if isinstance(value, list) else [value]
+        if not designs or len(set(designs)) != len(designs):
+            raise ValueError(f"{name}: calo_design must be a name or a list of different names")
+        return designs
+
+    @staticmethod
+    def design_dir(name, design):
+        return f"{name}__{design}" if design else name
+
+    def stage1_output(self, name, chunk, design=None):
+        return self.out / "stage1" / self.design_dir(name, design) / f"chunk_{chunk}.root"
 
     def stage1_jobs(self, names):
         st = self.cfg.get("stage1", {})
         for name in names:
             s = self.samples[name]
-            for chunk, files in self.stage1_inputs(name):
-                out = self.stage1_output(name, chunk)
+            for (chunk, files), design in itertools.product(self.stage1_inputs(name), self.calo_designs(name)):
+                out = self.stage1_output(name, chunk, design)
                 env = {"LB_NCPUS": str(st.get("ncpus", 4))}
+                # whole-event calorimeter emulation, analysis/emulation/stage1.py
+                if design:
+                    env["CALO_DESIGN"] = str(design)
+                for key, var in (("calo_design_table", "CALO_DESIGN_TABLE"),
+                                 ("photon_threshold_gev", "CALO_PHOTON_THRESHOLD"),
+                                 ("soft_photon_min_gev", "CALO_SOFT_PHOTON_MIN"),
+                                 ("flavour_tag_input", "CALO_FLAVOUR_TAG_INPUT")):
+                    if design not in (None, "delphes") and s.get(key, st.get(key)) is not None:
+                        env[var] = str(s.get(key, st.get(key)))
                 reco_config = s.get("reco_config", st.get("reco_config"))  # per-sample override
                 if reco_config:
                     env["LB_RECO_CONFIG"] = str(REPO / reco_config)
@@ -255,25 +277,25 @@ class Study:
                         env["STAGE1_BDT_MODEL_DIR"] = os.path.expandvars(str(bf["model_dir"]))
                     stage_out.append(["stage1_v5.root.bdt.json", str(out) + ".bdt.json"])
                     outputs.append(str(out) + ".bdt.json")
-                yield {"id": f"{name}_chunk{chunk}",
+                yield {"id": f"{self.design_dir(name, design)}_chunk{chunk}",
                        "args": [name, int(s.get("max_events", 0))] + [to_xrootd(f) for f in files],
                        "env": env, "stage_out": stage_out, "outputs": outputs,
                        "meta": {"sample": name, "chunk": chunk, "inputs": files,
-                                "detector_scenario": scenario_name}}
+                                "detector_scenario": scenario_name, "calo_design": design}}
 
     # ---------------- stage 2 ----------------
-    def stage2_output(self, name, chunk):
-        return self.out / "stage2" / name / f"chunk_{chunk}.root"
+    def stage2_output(self, name, chunk, design=None):
+        return self.out / "stage2" / self.design_dir(name, design) / f"chunk_{chunk}.root"
 
     def stage2_jobs(self, names):
         for name in names:
             s = self.samples[name]
-            for chunk, files in self.stage1_inputs(name):
-                out = self.stage2_output(name, chunk)
-                job = {"id": f"{name}_chunk{chunk}",
-                       "args": [name, s["stage2_label"], str(self.stage1_output(name, chunk)), str(out)],
+            for (chunk, files), design in itertools.product(self.stage1_inputs(name), self.calo_designs(name)):
+                out = self.stage2_output(name, chunk, design)
+                job = {"id": f"{self.design_dir(name, design)}_chunk{chunk}",
+                       "args": [name, s["stage2_label"], str(self.stage1_output(name, chunk, design)), str(out)],
                        "outputs": [str(out), str(out) + ".stage2.json"],
-                       "meta": {"sample": name, "chunk": chunk}}
+                       "meta": {"sample": name, "chunk": chunk, "calo_design": design}}
                 # Re-processing of a trained sample: key the BDT train/validation/test split
                 # on the production Stage-1 path of the same Stage-0 file, so held-out events
                 # stay held out (split key = sample label, Stage-1 path, Stage-1 row).
@@ -341,6 +363,9 @@ class Study:
                   "model_dir": self.cfg["stage2"]["model_dir"], "samples": {}}
         for name, s in self.samples.items():
             role = s.get("role", "background")
+            if not s.get("stage2_dir") and self.calo_designs(name) != [None]:
+                raise SystemExit(f"{name}: yields per calo_design need an explicit stage2_dir "
+                                 f"(outputs: {[str(self.stage2_output(name, 0, d).parent) for d in self.calo_designs(name)]})")
             sdir = Path(os.path.expandvars(s["stage2_dir"])) if s.get("stage2_dir") else self.out / "stage2" / name
             files = sorted(f for f in sdir.glob("*.root") if Path(str(f) + ".stage2.json").is_file())
             if not files:
@@ -437,6 +462,7 @@ def main():
     t, jobs = study.task(a.stage, names)
     print(f"{a.stage}: {len(jobs)} jobs in {t.dir}")
     study.record(a.stage, {"task_dir": str(t.dir), "samples": names, "n_jobs": len(jobs),
+                           "calo_designs": {n: study.calo_designs(n) for n in names} if a.stage != "stage0" else None,
                            "output_root": t.spec["output_root"]})
     if a.action == "local":
         failed = t.run_local(a.state, a.ids, a.jobs)

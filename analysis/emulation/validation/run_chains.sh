@@ -6,7 +6,7 @@
 # CODE_DIR : checkout (or `git archive` export) whose analysis/, config/ and scripts/ are run
 # OUT_DIR  : outputs, one <case>.root and <case>.log per case (keep on EOS or local disk, not AFS)
 # Env      : FCCANA_DIR (required when CODE_DIR has no external/FCCAnalyses), NCPUS (1), NEVENTS (1000),
-#            JOBS (4 cases at a time)
+#            JOBS (4 cases at a time), V6=1 (whole-event configs, design from CALO_DESIGN)
 # Single-threaded by default: event_entry (rdfentry_), which seeds the frozen per-candidate emulation,
 # is not reproducible with implicit multithreading.
 set -euo pipefail
@@ -33,8 +33,15 @@ run_case() {
     gg_container) module=analysis_preselection_b2gammagamma; config=b2gammagamma_reco_v6_container
                  input=$(first "$C/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks/*_IDEA_edm4hep.root") ;;
     kst_zbb)     module=analysis_preselection_bkstgamma; config=bkstgamma_reco_v5_mva_calo_v3; input=$ZBB ;;
+    lb_zbb)      module=analysis_preselection_v5; config=lb_reco_v5_calo_designs_v3; input=$ZBB ;;
+    mumu_zbb)    module=analysis_preselection_bs2mumugamma; config=bs_reco_v5_mva_calo_v3; input=$ZBB ;;
+    gg_zbb)      module=analysis_preselection_b2gammagamma; config=b2gammagamma_reco_v5_mva_calo_v3; input=$ZBB ;;
     *) echo "unknown case $name" >&2; return 2 ;;
   esac
+  # V6=1: whole-event emulation configs; the design comes from CALO_DESIGN (unset = input detector)
+  if [[ -n ${V6:-} ]]; then case $name in
+    lb_*) config=lb_reco_v6 ;; kst_*) config=bkstgamma_reco_v6 ;; mumu_*) config=bs2mumugamma_reco_v6 ;; gg_*) config=b2gammagamma_reco_v6_calo ;;
+  esac; fi
   local host=eoslhcb; [[ $input == /eos/experiment/* ]] && host=eospublic
   local w; w=$(mktemp -d "${TMPDIR:-/tmp}/chain_${name}_XXXX")
   ( cd "$w"

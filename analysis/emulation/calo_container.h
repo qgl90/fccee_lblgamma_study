@@ -34,6 +34,7 @@ using edm4hep::ReconstructedParticleData;
 struct Event {
   RVec<ReconstructedParticleData> particles;
   RVec<int> selected_photons, electrons, assoc_reco, assoc_mc;
+  RVec<int> new_index;  // input index -> rebuilt index, -1 for the removed photons
   // aligned with particles; -999 / 0 = no pointing measurement
   RVec<float> pointing_theta, pointing_phi, pointing_sigma_theta, pointing_sigma_phi;
   RVec<float> pointing_hit_x, pointing_hit_y, pointing_hit_z;
@@ -154,7 +155,8 @@ inline Event rebuild(const RVec<ReconstructedParticleData>& reco, const RVec<MCP
   out.n_clusters = static_cast<int>(clusters.size());
 
   // Everything that is not a photon, unchanged, with its truth links.
-  std::vector<int> new_index(n_reco, -1);
+  auto& new_index = out.new_index;
+  new_index.assign(n_reco, -1);
   for (size_t r = 0; r < n_reco; ++r) {
     if (is_photon[r]) continue;
     new_index[r] = static_cast<int>(out.particles.size());
@@ -193,6 +195,32 @@ inline Event rebuild(const RVec<ReconstructedParticleData>& reco, const RVec<MCP
   }
   out.n_selected = static_cast<int>(out.selected_photons.size());
   return out;
+}
+
+// Links of a copied collection (e.g. Muon#0.index) in the rebuilt event.
+inline RVec<int> remap(const RVec<int>& input, const RVec<int>& new_index) {
+  RVec<int> out;
+  for (int i : input)
+    if (valid(i, new_index.size()) && new_index[i] >= 0) out.push_back(new_index[i]);
+  return out;
+}
+
+inline RVec<int> photons_above(const RVec<ReconstructedParticleData>& p, double energy) {
+  RVec<int> out;
+  for (size_t i = 0; i < p.size(); ++i)
+    if (p[i].type == 22 && p[i].energy > energy) out.push_back(static_cast<int>(i));
+  return out;
+}
+inline RVec<float> photon_energy(const RVec<ReconstructedParticleData>& p, const RVec<int>& index) {
+  return ROOT::VecOps::Map(index, [&](int i) { return p[i].energy; });
+}
+inline RVec<float> photon_theta(const RVec<ReconstructedParticleData>& p, const RVec<int>& index) {
+  return ROOT::VecOps::Map(index, [&](int i) {
+    return static_cast<float>(std::atan2(std::hypot(p[i].momentum.x, p[i].momentum.y), p[i].momentum.z)); });
+}
+inline RVec<float> photon_phi(const RVec<ReconstructedParticleData>& p, const RVec<int>& index) {
+  return ROOT::VecOps::Map(index, [&](int i) {
+    return static_cast<float>(std::atan2(p[i].momentum.y, p[i].momentum.x)); });
 }
 
 }  // namespace FCCAnalyses::CaloContainer

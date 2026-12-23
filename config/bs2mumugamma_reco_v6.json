@@ -1,0 +1,22 @@
+{
+ "muon_mass_gev": 0.1056584,
+ "vertex_max_chi2": 25.0,
+ "require_nonprimary_tracks": false,
+ "min_track_d0sig": 0.0,
+ "min_flight_xyz_mm": 0.0,
+ "min_vertex_flight_xyz_sig": 3.0,
+ "dimuon_mass_min_gev": -1.0,
+ "dimuon_mass_max_gev": -1.0,
+ "bs_mass_min_gev": 4.5,
+ "bs_mass_max_gev": 6.5,
+ "require_same_hemisphere": true,
+ "comment": "Bs->mumu gamma v5-scale development defaults: perfect muon ID (Delphes Muon collection), dimuon vertex chi2 <= 25, 3D flight significance >= 3 (Bs is displaced at Z-pole boosts), broad 4.5-6.5 GeV storage window, sign-invariant dimuon x photon same-hemisphere rule. Tighten in named scenarios, never in place.",
+ "charged_pid_flag": true,
+ "charged_pid_note": "Perfect charged PID scenario: per-candidate <prefix>_pid_ok from the unique reco->MC |PDG| (truth_pid.h); no Stage-1 selection on it. Apply pid_ok == 1 offline; all candidates = no-PID scenario.",
+ "mva_features": true,
+ "mva_features_note": "MVA training features (analysis/studies/mva_features.py/.h); list and units in config/mva_features_v1.json.",
+ "photon_threshold_gev": 0.2,
+ "photon_threshold_note": "Signal photons stored from 0.2 GeV for the emulated designs (high-q2 region); cut on bs_photon_energy offline. The Delphes detector itself stops at 2 GeV.",
+ "soft_photon_min_gev": 0.2,
+ "calo_note": "Whole-event calorimeter emulation (analysis/emulation/stage1.py). The design is chosen per job: stage1.calo_design in the study YAML or CALO_DESIGN; without it the input Delphes detector is used. Reconstruction cuts identical to config/bs_reco_v5_mva_calo_v3.json."
+}

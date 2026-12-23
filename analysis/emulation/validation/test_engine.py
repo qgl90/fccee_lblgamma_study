@@ -75,6 +75,14 @@ def synthetic():
     assert [p.type for p in ev.particles] == [0, 22] and energies(ev) == [10.]
     assert list(ev.selected_photons) == [1] and list(ev.electrons) == [0]
     assert (list(ev.assoc_reco), list(ev.assoc_mc)) == ([0, 1], [0, 0])
+    # objects after a removed photon move up: muon and electron indices follow them
+    declare("""namespace T { CaloContainer::Event shifted() { Mc mc; photon(mc, 10., 0., 0.); Reco reco(3);
+        reco[0].type = 22; reco[0].energy = 5.f; reco[1].charge = 1; reco[1].energy = 7.f; reco[2].charge = -1; reco[2].energy = 8.f;
+        return CaloContainer::rebuild(reco, mc, {0}, {0}, {0}, {2}, {}, {}, 0, %s); } }""" % calo.cpp_design(PERFECT))
+    ev = ROOT.T.shifted()
+    muons = ROOT.FCCAnalyses.CaloContainer.remap(ROOT.VecOps.RVec("int")([1, 2, 0]), ev.new_index)
+    assert list(ev.new_index) == [-1, 0, 1] and list(muons) == [0, 1] and list(ev.electrons) == [1]
+    assert [round(ev.particles[i].energy, 3) for i in muons] == [7., 8.]
     # distance merging at R = 2250 mm: 1 mrad = 2.25 mm merges for a 5 mm cell, 4 mrad = 9 mm does not
     assert energies(event([(10., 0., 0.), (3., 0., 0.001)])) == [13.]
     assert energies(event([(10., 0., 0.), (3., 0., 0.004)])) == [10., 3.]

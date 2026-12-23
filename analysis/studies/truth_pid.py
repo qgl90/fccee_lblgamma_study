@@ -24,15 +24,17 @@ def check(config, prefix):
                          "(keep both p/pi assignments so the correct one survives)")
 
 
-def attach(df, config, prefix):
+def attach(df, config, prefix, view=None):
     if not enabled(config):
         return df
     check(config, prefix)
     first, second, a, b = SPECS[prefix]
+    particles, assoc_reco, assoc_mc = ((view.particles, view.assoc_reco, view.assoc_mc) if view else
+                                       ("ReconstructedParticles", "AssocReco", "AssocMC"))
     cols = [str(c) for c in df.GetColumnNames()]
     if "reco_true_abs_pdg" not in cols:
         df = df.Define("reco_true_abs_pdg", "FCCAnalyses::TruthPID::reco_true_abs_pdg("
-                       "ReconstructedParticles.size(), AssocReco, AssocMC, Particle)")
+                       f"{particles}.size(), {assoc_reco}, {assoc_mc}, Particle)")
     return df.Define(f"{prefix}_pid_ok", f"FCCAnalyses::TruthPID::pair_ok(candidates.{first}, "
                      f"candidates.{second}, reco_true_abs_pdg, {a}, {b})")
 

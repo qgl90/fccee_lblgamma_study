@@ -18,8 +18,9 @@ REPO = Path(__file__).resolve().parents[2]
 INCLUDE_DIR = Path(__file__).resolve().parent
 HEADERS = ("calo_response.h", "calo_container.h")
 
-View = namedtuple("View", "design particles photons electrons assoc_reco assoc_mc")
-NOMINAL = View(None, "ReconstructedParticles", "SelectedPhotonIndices", "ElectronIndices", "AssocReco", "AssocMC")
+View = namedtuple("View", "design particles photons electrons assoc_reco assoc_mc muons")
+NOMINAL = View(None, "ReconstructedParticles", "SelectedPhotonIndices", "ElectronIndices", "AssocReco", "AssocMC",
+               "SelectedMuonIndices")
 
 
 def _choice(**codes):
@@ -118,6 +119,7 @@ _ALIASES = {
     "MCDaughters": "Particle#1.index",
     "SelectedPhotonIndices": "Photon#0.index",
     "ElectronIndices": "Electron#0.index",
+    "SelectedMuonIndices": "Muon#0.index",
 }
 
 
@@ -129,7 +131,7 @@ def ensure_inputs(df):
             continue
         if raw in have:
             df = df.Alias(alias, raw)
-        elif alias == "ElectronIndices":
+        elif alias in ("ElectronIndices", "SelectedMuonIndices"):
             df = df.Define(alias, "ROOT::VecOps::RVec<int>()")
         else:
             raise KeyError(f"input has no {raw!r}")
@@ -164,7 +166,9 @@ def attach(df, design, prefix="calo"):
         df = df.Define(f"{prefix}_{column}_{name}", f"{event}.{field}")
     for field in COUNTERS + POINTING:
         df = df.Define(f"{prefix}_{field}_{name}", f"{event}.{field}")
-    return df, View(name, *(f"{prefix}_{column}_{name}" for column in _VIEW_FIELDS))
+    muons = f"{prefix}_muons_{name}"
+    df = df.Define(muons, f"FCCAnalyses::CaloContainer::remap(SelectedMuonIndices, {event}.new_index)")
+    return df, View(name, *(f"{prefix}_{column}_{name}" for column in _VIEW_FIELDS), muons)
 
 
 def counter_branches(design, prefix="calo"):

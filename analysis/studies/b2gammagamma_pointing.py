@@ -41,9 +41,10 @@ def _invalid_arrays():
     )
 
 
-def attach(df, container_design=None):
-    if container_design is not None:
-        c = cce.columns(container_design)
+def attach(df, container_design=None, view=None):
+    if container_design is not None or (view is not None and view.design):
+        # both emulations name their pointing columns calo_<field>_<design>
+        c = cce.columns(container_design or view.design)
         expr = (
             "FCCAnalyses::B2GammaGammaPointing::from_arrays("
             f"{c['pointing_theta']}, {c['pointing_phi']}, "

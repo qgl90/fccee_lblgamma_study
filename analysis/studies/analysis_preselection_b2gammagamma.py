@@ -29,7 +29,8 @@ batch.include_paths = ["b2gammagamma_candidate_builder.h",
                        "b2gammagamma_pointing.h", "photon_smearing.h",
                        "calo_emulation.h", "calo_container_emulation.h",
                        "b2gammagamma_preselection.h"] + \
-    _gg_module.mva_features.includes(_gg_module.CONFIG)
+    _gg_module.mva_features.includes(_gg_module.CONFIG) + \
+    _gg_module.calo_stage1.includes(_gg_module.SCENARIO)
 include_paths = batch.include_paths
 batch.DEFAULT_OUTPUT_EOS = (
     "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/"

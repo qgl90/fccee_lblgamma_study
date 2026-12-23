@@ -14,6 +14,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from emulation import calo_container as calo, stage1 as calo_stage1  # noqa: E402
 import calo_designs  # noqa: E402
 import truth_pid  # noqa: E402
 import mva_features  # noqa: E402
@@ -37,6 +39,8 @@ VALUES = [float(CONFIG[k]) for k in _KEYS]
 REQUIRE_SAME_HEMISPHERE = bool(CONFIG["require_same_hemisphere"])
 TRUTH_PARENT_PDG = int(CONFIG.get("truth_parent_pdg_abs", 511))
 CALO_DESIGNS = calo_designs.load(CONFIG)
+SCENARIO = calo_stage1.scenario(CONFIG)  # whole-event emulation, off by default
+includePaths = includePaths + calo_stage1.includes(SCENARIO)
 if not (all(math.isfinite(v) for v in VALUES) and VALUES[8] < VALUES[9] and VALUES[3] > 0.):
     raise ValueError(f"Invalid B -> K* gamma reconstruction config: {CONFIG_PATH}")
 CPP_CONFIG = ("FCCAnalyses::BKstGammaBuilder::Config{" + ", ".join(repr(v) for v in VALUES) +
@@ -55,13 +59,13 @@ _TRUTH = ["reco_mc_index", "reco_mc_pdg", "reco_mc_parent_index", "reco_mc_paren
 
 def build_dataframe(df, config_expression, filter_empty_candidates=True):
     """Same PV/thrust/association plumbing as bs2mumu_gamma_reco.build_dataframe."""
+    df, view = calo_stage1.attach(df, SCENARIO)
     df = (df.Define("PrimaryTracks", "VertexFitterSimple::get_PrimaryTracks("
                     "EFlowTrack_1, true, 4.5, 20e-3, 300, 0., 0., 0.)")
             .Define("PrimaryVertexObject", "VertexFitterSimple::VertexFitter_Tk("
                     "1, PrimaryTracks, true, 4.5, 20e-3, 300, 0., 0., 0., false)"))
-    df = (df.Alias("SelectedPhotonIndices", "Photon#0.index")
-            .Define("InputSelection", "FCCAnalyses::BKstGammaBuilder::inspect("
-                    "ReconstructedParticles, EFlowTrack_1, PrimaryVertexObject, SelectedPhotonIndices)"))
+    df = df.Define("InputSelection", "FCCAnalyses::BKstGammaBuilder::inspect("
+                   f"{view.particles}, EFlowTrack_1, PrimaryVertexObject, {view.photons})")
     for name, field in (("input_has_pv", "has_pv"), ("input_n_plus", "n_plus"), ("input_n_minus", "n_minus"),
                         ("input_n_photons", "n_photons")):
         df = df.Define(name, "InputSelection." + field)
@@ -70,28 +74,25 @@ def build_dataframe(df, config_expression, filter_empty_candidates=True):
             .Filter("input_n_plus >= 1 && input_n_minus >= 1", "opposite-charge tracks available"))
     df = df.Define("PrimaryTrackMask", "VertexFitterSimple::IsPrimary_forTracks(EFlowTrack_1, PrimaryTracks)")
     df = df.Define("EventThrust", "Algorithms::calculate_thrust()("
-                   "ReconstructedParticle::get_px(ReconstructedParticles), "
-                   "ReconstructedParticle::get_py(ReconstructedParticles), "
-                   "ReconstructedParticle::get_pz(ReconstructedParticles))")
-    df = (df.Alias("AssocReco", "MCRecoAssociations#0.index")
-            .Alias("AssocMC", "MCRecoAssociations#1.index")
-            .Alias("MCParents", "Particle#0.index")
-            .Define("event_entry", "static_cast<unsigned long long>(rdfentry_)")
-            .Define("candidates", "FCCAnalyses::BKstGammaBuilder::build(ReconstructedParticles, EFlowTrack_1, "
-                    "PrimaryVertexObject, PrimaryTrackMask, SelectedPhotonIndices, EventThrust, " +
-                    config_expression + ")"))
-    df = df.Define("candidate_truth", "FCCAnalyses::BKstGammaTruth::label(candidates, ReconstructedParticles, "
-                   f"Particle, AssocReco, AssocMC, MCParents, {TRUTH_PARENT_PDG})")
+                   f"ReconstructedParticle::get_px({view.particles}), "
+                   f"ReconstructedParticle::get_py({view.particles}), "
+                   f"ReconstructedParticle::get_pz({view.particles}))")
+    df = df.Define("candidates", f"FCCAnalyses::BKstGammaBuilder::build({view.particles}, EFlowTrack_1, "
+                   f"PrimaryVertexObject, PrimaryTrackMask, {view.photons}, EventThrust, " +
+                   config_expression + ")")
+    df = df.Define("candidate_truth", f"FCCAnalyses::BKstGammaTruth::label(candidates, {view.particles}, "
+                   f"Particle, {view.assoc_reco}, {view.assoc_mc}, MCParents, {TRUTH_PARENT_PDG})")
     for name in _COUNTS + _KST + _BK:
         df = df.Define(name, "candidates." + name)
     for name in _TRUTH:
         df = df.Define(name, "candidate_truth." + name)
     df = calo_designs.attach(df, CALO_DESIGNS, "emulate_kpi", "bk")
-    df = truth_pid.attach(df, CONFIG, "bk")
+    df = truth_pid.attach(df, CONFIG, "bk", view)
     if filter_empty_candidates:
         df = df.Filter("n_bk > 0", "at least one selected B -> K* gamma candidate")
     # MVA training features (off unless mva_features is set), after the candidate filter.
-    df = mva_features.attach(df, CONFIG, "bk")
+    df = mva_features.attach(df, CONFIG, "bk", particles=view.particles,
+                             tag_particles=calo_stage1.tag_particles(SCENARIO, view))
     return df
 
 
@@ -102,4 +103,4 @@ class RDFanalysis:
 
     @staticmethod
     def output():
-        return ["event_entry"] + _COUNTS + _KST + _BK + _TRUTH + calo_designs.branches(CALO_DESIGNS, "bk") + truth_pid.branches(CONFIG, "bk") + mva_features.branches(CONFIG, "bk")
+        return ["event_entry"] + _COUNTS + _KST + _BK + _TRUTH + calo_designs.branches(CALO_DESIGNS, "bk") + truth_pid.branches(CONFIG, "bk") + mva_features.branches(CONFIG, "bk") + calo_stage1.branches(SCENARIO)
