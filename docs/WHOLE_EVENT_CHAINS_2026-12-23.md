@@ -57,7 +57,7 @@ Same first 1,000 generated events in every column, full reconstruction, photons 
 
 ## Limits
 
-- Width changes below about 5% and count changes below about 1% cannot be seen.
+- Width changes below about 10% and count changes below about 1–2% cannot be established with these samples.
 - The background comparison cannot show differences below about 10–20% (K*γ, γγ), and says nothing for Λγ and μμγ.
 - BDT scores and vetoes were not compared, and no BDT was retrained.
 - Tracker, vertex and PID are those of the reference detector in every design.
