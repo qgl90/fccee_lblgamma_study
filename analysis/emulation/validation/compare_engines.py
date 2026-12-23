@@ -40,6 +40,8 @@ def signal(path, prefix, energy, mass=None):
 
 
 def background(path, prefix, energy):
+    if uproot.open(path)["events"].num_entries == 0:  # nothing selected: ROOT writes no branches
+        return {"candidates": 0, "events": 0}
     m, e, t = read(path, prefix, energy, f"{prefix}_mass")
     n = ak.to_numpy(ak.sum(e & ~t, axis=1))
     return {"candidates": int(n.sum()), "events": int((n > 0).sum())}

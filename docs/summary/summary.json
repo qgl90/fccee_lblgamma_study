@@ -261,6 +261,7 @@
    "updated": "2026-12-23",
    "page": "calo_designs.html",
    "bullets": [
+    "All four chains run on the whole-event engine with design table v4 (2026-12-23, 1,000 events per sample): matched-event counts within 2.3% of the old engine, no significant change of mass width; without emulation the outputs are identical and the published Λb yields reproduce",
     "Truth-level emulation closes on Delphes IDEA; per-design lineshapes, Bs/B0 separation, vetoes and limit reach on the calorimeter-designs page (exploratory ECAL models; full simulation may be needed)",
     "Reference = our IDEA card, the card of the central Z→qq̄ samples (PI 2026-12-06); all other options are variants, by emulation on these samples or by rerunning Delphes with updated cards. The v3 table is canonical: crystal uses the upstream IDEA angular model, GRAiNITA uses the ALFA card (1.7%/√E + 1.5%, energy-dependent angle), CLD 15% and ALLEGRO 7.5% stochastic; CLD/ALLEGRO angular terms are explicit assumptions with bands",
     "Published per-design shapes are the complete v3 100k outputs for all modes and designs (Λb, μμγ, γγ, K*γ); the v1 figures and tables are frozen separately under plots/calo and are not overwritten",
@@ -279,7 +280,8 @@
     "presentations/calo_designs_v3_20261206/limit_reach_summary.json",
     "docs/data/gg_sm_reach_20261210.json",
     "docs/CALO_V4_REVIEW.md",
-    "docs/data/calo_v4_review_20261223.json"
+    "docs/data/calo_v4_review_20261223.json",
+    "docs/WHOLE_EVENT_CHAINS_2026-12-23.md"
    ]
   },
   {

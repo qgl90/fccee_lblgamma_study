@@ -28,6 +28,7 @@ term and the design-aware veto remain open.
 ## Whole-event calorimeter emulation and common chain (2026-12-23)
 
 - Review of every mode from simulation to sensitivity: `docs/PROJECT_REVIEW_2026-12-23.md`.
+- PI review 2, all four chains on the whole-event engine against the old one: `docs/WHOLE_EVENT_CHAINS_2026-12-23.md`.
 - New-physics reach and literature inputs per mode, Bs→φγ first: `docs/NEW_PHYSICS_REVIEW_2026-12-23.md`.
 - Bs→φγ decay-time resolution, 1k pilot: `docs/PHIGAMMA_DECAY_TIME_2026-12-23.md`, `studies/phigamma/`.
 - Standard detector table: `config/calo_designs_v4.json`. All four chains run on it with `config/*_reco_v6.json` and
