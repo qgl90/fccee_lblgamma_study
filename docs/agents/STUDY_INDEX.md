@@ -20,6 +20,47 @@ verified 2026-11-11).
 | yields | `presentations/v5_analysis_strategy_20261007/fom_scan_20261007.json` |
 | fit | `rootfit_mh/studies/fccee_v5_shapes/out_score0p99684_dscb_bkgangle0p9_alpha0p82/` |
 
+Per-design Λb → Λγ signal, Λπ⁰/Λη feed-down and nominal Z→qq background:
+`docs/LB_CALO_DESIGN_BACKGROUND_20261214.md`,
+`docs/data/lb_calo_v3_design_yields_20261214.json`; the design-dependent Z→qq
+term and the design-aware veto remain open.
+
+## B0/Bs -> gamma gamma feasibility and backgrounds (2026-12-10/12)
+
+- Frozen all-flavour reach and full method: `docs/GG_B0_BS_GAMMAGAMMA_STUDY.md`,
+  `docs/data/gg_sm_reach_20261212.json`, the all-flavour model
+  `docs/data/gg_flavour_bdt_20261212.json`, and the `Bq->gamma gamma` page.
+  The 2026-12-10 Zbb-only reach is historical.
+- E3 analytic response and E5 simultaneous-fit pilots:
+  `docs/data/gg_detector_response_20261212.json`,
+  `docs/data/gg_simultaneous_fit_20261212.json`, and the standalone
+  `gg_systematics.html` page.
+- Prepared feed-down/specific-background execution plan:
+  `docs/agents/GG_FEEDDOWN_BACKGROUND_PLAN.md` with machine-readable
+  `docs/data/gg_background_plan_20261212.json`; the 1k MVA pilot is
+  `config/studies/b2gammagamma_v5_mva_pilot.yaml` (validated with the
+  study driver, not executed). The five missing 100k neutral Stage-0 modes
+  require PI approval before generation.
+- Complete step-by-step summary and sensitivity page: `b2gg_study.html`
+  (source `tools/radiative_site/gg_full_study_page.py`), combining the frozen
+  answer with E3/E5, BG-1, the explicit tag and the BF-ratio projection.
+- E4 exact test-only selection validation: `docs/data/gg_test_split_validation_20261211.json`;
+  E2 mass-only pilot: `docs/data/gg_feeddown_pilot_20261211.json`.
+- BG-1 background decomposition and explicit tag:
+  `docs/data/gg_background_decomposition_20261212.json`,
+  `docs/data/gg_flavour_tag_background_20261212.json`,
+  `docs/data/gg_btag_reach_20261212.json`; frozen BF-ratio and lambda-ratio
+  projection in `docs/data/gg_flavour_ratio_20261212.json`.
+- Staged B2gg Stage-1 checkpoint (2026-12-18): frozen six-design table
+  `config/gg_calo_designs_frozen_20261218.json`, container-emulated
+  Stage-1 v6 configs `config/b2gammagamma_reco_v6_container.json` and
+  `config/bd2gammagamma_reco_v6_container.json`, proposed truth-blind
+  preselection `config/gg_preselection_v1.json`, review note
+  `docs/GG_STAGE1_PRESELECTION_REVIEW_2026-12-18.md`, bounded scan
+  `docs/data/gg_preselection_20261218.json`, and 1k integration validation
+  `docs/data/gg_stage1_v6_validation_20261218.json`. The production rerun
+  and retrained BDT are pending PI review of the cut definition.
+
 ## Historical v3/v4 entries (superseded by v5; kept for provenance)
 
 The remainder of this index describes the v3 and v4 campaigns. Their notes

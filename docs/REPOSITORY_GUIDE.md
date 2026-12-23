@@ -60,7 +60,78 @@ FCCAnalyses build's `CMakeCache.txt`, while flattening and BDT scripts use
 build uses Python 3.10 and the analysis environment uses Python 3.11. The build
 script checks the pinned FCCAnalyses checkout and records its revision. Do not
 source the generation stack in the shell that launches Snakemake;
-`produce_chunk.sh` sources it inside each generation job.
+`produce_chunk.sh` sources it inside each generation job. Do not source
+`external/FCCAnalyses/setup.sh` in the same shell as `myenv/bin/python` either:
+it exports the Key4hep Python 3.10 paths and breaks the analysis environment
+imports. Use separate shells or `env -u PYTHONPATH -u PYTHONHOME myenv/bin/python`.
+
+The shared detector, software and central-sample contract is
+`config/central_configuration.json` (v1.1). New calorimeter scans use
+`config/calo_designs_v3.json` (reference `idea_delphes`); v1/v2 and the budget
+table are frozen historical inputs. Run
+`env -u PYTHONPATH -u PYTHONHOME myenv/bin/python scripts/check_central_configuration.py --check-eos` to verify
+the active v3 reco configs, the pinned checkout and the central EDM4hep sample
+inventory; add `--check-stacks` to verify the local generation stacks and the
+field-aware FCCAnalyses revision. The central Winter2023 IDEA Z samples share
+one 321-branch EDM4hep schema with the local forced samples; they are already
+detector-simulated with the 2 GeV IDEA photon collection and cannot be
+re-simulated by changing the emulation table. See the central configuration
+file for the per-flavour metadata-audit status.
+
+### Central card and detector-scenario registry
+
+`config/central_configuration.json` is the single answer to which cards, stacks
+and operations belong to which study:
+
+- `detector_cards` registers every legacy, namespace-converted, frozen
+  historical and probe card with path, SHA-256, syntax, required stack,
+  magnetic field, photon threshold, status and notes. Old IDEA-style cards run
+  only on the 2023-04-08 stack; PR #226 cards use `$::` namespace syntax and
+  the local `delphes_pr226` stack. `config/delphes/card_ALFA_pr226_0f85523.tcl`
+  is upstream source only, and `config/delphes/card_IDEA_B3T.tcl` does not model
+  3 T tracking on the legacy stack.
+- `output_cards` registers the shared EDM4hep branch map. `cards/edm4hep_IDEA.tcl`
+  is the 321-branch schema; ALFA omits `ClusterCounting`-derived quantities.
+- `software.generation.stacks` records the reference Key4hep 2023-04-08 stack
+  and the local PR #226 stack (`delphes_pr226`, commit `0f85523`, k4SimDelphes
+  `2861c3e`, namespace Tcl, 3 T tracking). The field-aware FCCAnalyses copy
+  `/localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz` reads `FCCANA_BZ` and is
+  recorded with its upstream revision file.
+- `generation_scenarios` are named Stage-0/Stage-1 combinations. Use
+  `reference_idea_2t` for central-sample-compatible production, or one of
+  `pr226_idea_ourcard_2t`, `pr226_idea_ourcard_3t`, `pr226_idea_upstream_2t`,
+  `pr226_alfa_grainita_3t`, `idea_gran010_2t` and the unused probe scenarios.
+  Set `detector_scenario` in a study YAML; `scripts/fccstudy.py` resolves the
+  stack, Delphes/EDM4hep card, field-aware FCCAnalyses directory, field and
+  output tag. Scenario output names carry the tag (`_<tag>_edm4hep.root`)
+  instead of the historical hard-coded `_IDEA_edm4hep.root`.
+- `emulation_operations` records what recombination/smearing/whole-event
+  operations can and cannot change. None of them recovers tracking, field,
+  material or the 2 GeV photon collection threshold; never label an emulated
+  sample as a regenerated detector sample.
+- `calo_production_recipes` is the launch matrix for the radiative modes. It
+  separates the five simulated production scenarios (reference + four PR #226
+  variants) and six probes from the ten canonical v3 emulated designs, and
+  records per-mode signals, decay files, reference outputs, reco/Stage-1
+  configs and blockers. For `kstgamma`, reference 100k/species Stage 0 and v3
+  Stage 1 are complete (100 B0 + 84 Bs original, 16 Bs recovered in
+  `bkstgamma_bs_recovery`; combine by Stage-0 seed). For `phigamma`, the
+  `evtgen/Bs2PhiGamma.dec` Stage-0 recipe is ready but Stage 1 is blocked until
+  a K+K- candidate builder, `config/bs2phigamma_reco_v5_mva_calo_v3.json` and
+  a Stage-1 study YAML exist; the existing 1k `bs2phigamma` pilot is only a
+  K*gamma misID background under the K pi hypothesis. The generated webpage
+  summary is `detector_setups.html` under the radiative-b site.
+- `production_inventory` and `regeneration_policy` record the 2026-12-16 local
+  audit: 507 production logs, of which 75 chunks / 28 samples use the frozen
+  reference card, 428 legacy Lb2Lambda* chunks lack hashes, and 4 gran010
+  chunks are a named probe. The reference samples do not need regeneration;
+  the legacy samples are reference-by-default and need regeneration only for
+  strict hash provenance. See `docs/data/stage0_provenance_inventory_20261216.json`.
+
+Central Winter2023 samples are directly reusable for reference IDEA, truth
+calorimeter emulation and flavour-tag/background studies. Any new card or stack
+that changes tracking, magnetic field, material, conversion, acceptance or the
+photon threshold requires private production under a named scenario.
 
 ## 1. Event generation
 

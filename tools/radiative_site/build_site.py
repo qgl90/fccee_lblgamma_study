@@ -7,10 +7,13 @@ Pages (written to the site folder, default /eos/user/r/rquaglia/www/workshare/bm
   inputs.html         inputs and assumptions shared by all tasks
   lb2lgamma.html      Lambda_b -> Lambda gamma (v5 chain, alpha_gamma sensitivity)
   bmumugamma.html     B(s) -> mu mu gamma (sections 1-7 of the 2026-11-29 page, unchanged)
+  bplus_lnugamma.html B+ -> l+ nu gamma (charged rate and detector feasibility)
   bgammagamma.html    B(s) -> gamma gamma (section 7b of that page + calorimeter-design results)
   bkstgamma.html      B(s) -> K*0 gamma
   calo_designs.html   calorimeter-design emulation, validation, cross-mode comparison
-  detector_setups.html new Delphes, 3 T, upstream IDEA and ALFA cards on the signal modes (detector_setups.py)
+  gg_systematics.html B_q -> gamma gamma: E3/E5 pilot and feed-down/background plan
+  detector_setups.html central detector setup and calorimeter-variation registry; production recipes (detector_setups.py)
+  variant_choices.html configuration retention catalogue: keep, bracket, retire or archive (variant_choices.py)
   status.html         dated log
 Every task page has the same blocks: Question, Inputs, Method, Results, Assumptions and
 limitations, Reproduce, Status, so material can be lifted into slides.
@@ -30,9 +33,13 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import primer  # noqa: E402
 import detector_setups  # noqa: E402
+import variant_choices  # noqa: E402
 import mva_page  # noqa: E402
 import b2pill_page  # noqa: E402
+import bplus_lnugamma_page  # noqa: E402
 import summary_page  # noqa: E402
+import gg_systematics_page  # noqa: E402
+import gg_full_study_page  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = Path("/eos/user/r/rquaglia/www/workshare/bmumugamma_fccee")
@@ -42,14 +49,15 @@ DECK_V3 = REPO / "presentations/calo_designs_v3_20261206"
 TALK = REPO / "presentations/v5_sensitivity_talk_20261007"
 STRAT = REPO / "presentations/v5_analysis_strategy_20261007"
 FIT = REPO / "rootfit_mh/studies/fccee_v5_shapes/out_score0p99684_dscb_bkgangle0p9_alpha0p82"
-UPDATED = "2026-12-11"
+UPDATED = "2026-12-18"
 LR_CACHE, REF_CACHE = {}, {}
 
 CSS = """
   body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
          max-width: 1060px; margin: 0 auto 2em; padding: 0 1em; color: #1b1b1b; line-height: 1.5; }
-  nav { position: sticky; top: 0; background: #0053a1; margin: 0 -1em 1em; padding: .45em 1em; z-index: 5; }
-  nav a { color: #fff; text-decoration: none; margin-right: 1.1em; font-size: .92em; white-space: nowrap; }
+  nav { position: sticky; top: 0; background: #0053a1; margin: 0 -1em 1em; padding: .45em 1em; z-index: 5;
+        display: flex; flex-wrap: wrap; column-gap: 1.1em; row-gap: .2em; }
+  nav a { color: #fff; text-decoration: none; font-size: .92em; white-space: nowrap; }
   nav a.here { font-weight: bold; text-decoration: underline; }
   h1 { font-size: 1.5em; border-bottom: 3px solid #0053a1; padding-bottom: .3em; }
   h2 { font-size: 1.2em; color: #0053a1; margin-top: 1.6em; border-bottom: 1px solid #ccc; padding-bottom: .2em;}
@@ -58,6 +66,9 @@ CSS = """
   th, td { border: 1px solid #bbb; padding: .25em .6em; text-align: right; }
   th { background: #eef3f8; text-align: center; }
   td:first-child, th:first-child { text-align: left; }
+  table.text td, table.text th { text-align: left; }
+  table.text td:first-child, table.text th:first-child { white-space: nowrap; }
+  table.sample-table td code { overflow-wrap: anywhere; }
   img { max-width: 100%; border: 1px solid #ddd; padding: 4px; background: #fff; }
   .warn { background: #fff4e5; border-left: 4px solid #e8912d; padding: .5em .8em; margin: .8em 0; }
   .note { background: #eef6ee; border-left: 4px solid #3a9d4e; padding: .5em .8em; margin: .8em 0; }
@@ -70,12 +81,16 @@ CSS = """
   .done { background: #3a9d4e; } .run { background: #e8912d; } .todo { background: #888; }
   code, pre { font-family: "SF Mono", Consolas, monospace; font-size: .9em; }
   pre { background: #f6f6f6; padding: .6em; overflow-x: auto; border: 1px solid #ddd; }
+  #charged-reproduce code { overflow-wrap: anywhere; }
   .upd { font-size: .9em; color: #444; }
+  [id] { scroll-margin-top: 5em; }
 """
 NAV = [("index.html", "Overview"), ("summary.html", "Summary"), ("inputs.html", "Inputs & assumptions"), ("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"),
        ("bmumugamma.html", "B<sub>q</sub>&rarr;&mu;&mu;&gamma;"), ("bgammagamma.html", "B<sub>q</sub>&rarr;&gamma;&gamma;"),
+       (bplus_lnugamma_page.FILENAME, bplus_lnugamma_page.TITLE),
+       ("b2gg_study.html", "&gamma;&gamma; full study"),
        ("bkstgamma.html", "B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma;"), ("b2pill.html", "B&rarr;&pi;&ell;&ell;"), ("calo_primer.html", "Calorimetry primer"),
-       ("calo_designs.html", "Calorimeter designs"), ("detector_setups.html", "Detector setups"), ("mva.html", "BDTs"), ("status.html", "Status log")]
+       ("calo_designs.html", "Calorimeter designs"), ("gg_systematics.html", "&gamma;&gamma; systematics"), ("detector_setups.html", "Setups &amp; calorimeters"), ("variant_choices.html", "Config choices"), ("mva.html", "BDTs"), ("status.html", "Status log")]
 MAIN = ["idea_delphes", "idea_crystal", "cld", "allegro", "grainita", "best"]
 LAB = {"nominal": "Delphes IDEA (nominal)", "idea_delphes": "IDEA towers (emulated)", "idea_crystal": "IDEA crystal, 10 mm",
        "cld": "CLD Si-W, 5 mm", "allegro": "ALLEGRO LAr, 5 mm", "grainita": "GRAiNITA, 10 mm", "best": "best case, 5 mm"}
@@ -103,7 +118,10 @@ def block(title, html, anchor=None):
 def img(path, cap, width=None):
     src = {"plots/calo": DECK / "figures", "plots/calov3": DECK_V3 / "figures", "plots/mumu": DECK / "figures",
            "plots/lb": TALK / "figures", "plots/gg": REPO / "studies/calo_designs/figures",
+           "plots/config": REPO / "studies/calo_designs/figures",
            "plots/mva": REPO / "studies/mva/figures", "plots/b2pill": REPO / "studies/b2pill/figures"}.get(str(Path(path).parent))
+    if Path(path).parent == Path("plots/bplus_lnugamma"):
+        src = REPO / "docs/data"
     if src is not None and not (src / Path(path).name).exists():
         return f'<p class="upd"><i>{cap} &mdash; pending: the study outputs for this figure are not complete yet.</i></p>'
     w = f' style="max-width:{width}px"' if width else ""
@@ -148,7 +166,10 @@ def index(cal, lr, ref, fom):
          "&sigma;(&alpha;<sub>&gamma;</sub>) = 0.0042 at &alpha;<sub>&gamma;</sub>=0.82 (statistical, toys). Per-design sensitivity: in progress."),
         ("bmumugamma.html", "B<sub>s</sub>, B<sup>0</sup>&rarr;&mu;&mu;&gamma;", "run",
          "Chains validated, 100k q&sup2; scans: 59% efficiency, peak 106 MeV RMS; SM B<sub>s</sub> yield ~32 events. Measured Zbb background: 2&times;10<sup>&minus;4</sup> fakes per Z&rarr;b&#772;b event, ~10<sup>6</sup> more rejection needed (BDT next)."),
-        ("bgammagamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;&gamma;&gamma;", "run", gg_txt + ". v3 100k shapes and SM reach with measured Z&rarr;bb/cc/ss/ud backgrounds (2026-12-10)."),
+        ("bgammagamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;&gamma;&gamma;", "run", gg_txt + ". v3 100k shapes; frozen 2026-12-12 all-flavour BDT and measured Z&rarr;bb/cc/ss/ud backgrounds with a per-design precision cut."),
+        (bplus_lnugamma_page.FILENAME, bplus_lnugamma_page.TITLE + ": radiative leptonic feasibility", "run",
+         "Separate electron and muon channels with a neutrino. Independent IDEA pilot: corrected mass, "
+         "neutral veto and BDT; a first template fit on the verified partial inclusive sample."),
         ("bkstgamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;", "run", ks_txt + "."),
         ("b2pill.html", "B<sup>0</sup>&rarr;&pi;<sup>0</sup>&ell;&ell;, B<sup>+</sup>&rarr;&pi;<sup>+</sup>&ell;&ell;: R(&pi;) and CP", "run",
          "New mode (2026-12-06). Best limits B(&pi;<sup>0</sup>&mu;&mu;) &lt; 6.9&times;10<sup>&minus;8</sup> (BaBar); SM &asymp; 0.94&times;10<sup>&minus;8</sup>. "
@@ -156,12 +177,20 @@ def index(cal, lr, ref, fom):
          "B<sup>+</sup> A<sub>CP</sub> to &plusmn;0.015 against SM &minus;0.14."),
         ("calo_designs.html", "Calorimeter designs across the modes", "run",
          "Truth-level emulation incl. &pi;<sup>0</sup> merging, closes on Delphes IDEA (79 vs 79 MeV); signal widths, separation, vetoes per design."),
+        ("gg_systematics.html", "B<sub>q</sub>&rarr;&gamma;&gamma;: response, fit and backgrounds", "run",
+         "Frozen 2026-12-12 all-flavour reference: with the named veto every design reaches 5&sigma; for B<sup>0</sup> (nominal 6.20, CLD 5.56); without it nominal/CLD are limits. &sigma;(r<sub>&lambda;</sub>)/r<sub>&lambda;</sub> = 4.8&ndash;11.3%. E3/E5, BG-1 and the explicit tag remain named stress tests or calibrations."),
         ("mva.html", "Per-mode BDTs vs Z&rarr;b&#772;b", "run",
          "&gamma;&gamma; (final, 440 Zbb files): test AUC 0.99994, score &gt; 0.05 keeps 99.96% of signal and 0.66% of Zbb candidates; "
          "&mu;&mu;&gamma; and K<sup>*0</sup>&gamma; preliminary. A soft BDT cut in the Stage 1 job makes the full Zbb sample ~15 GB instead of ~110 GB."),
-        ("detector_setups.html", "Detector setups: new Delphes, upstream IDEA, ALFA", "run",
-         "Preliminary (1k signal events): the new Delphes alone changes nothing; the upstream IDEA photon pointing narrows the B peaks ~3&times;; "
-         "ALFA loses ~25% of &Lambda;<sub>b</sub> (no tracking layers at 4&ndash;77 cm) and has a worse photon energy resolution above a few GeV."),
+        ("detector_setups.html", "Detector setups and calorimeter variations", "done",
+         "Central registry: 5 simulated production scenarios + 6 probes, 10 v3 emulated designs, and launch recipes for "
+         "K<sup>*0</sup>&gamma; and &phi;&gamma;. K<sup>*0</sup>&gamma; reference 100k/species Stage 0 and v3 Stage 1 complete "
+         "(16 recovered B<sub>s</sub> chunks); &phi;&gamma; Stage 0 ready, Stage 1 blocked by the missing K<sup>+</sup>K<sup>&minus;</sup> builder. "
+         "Frozen 1k validation preserved."),
+        ("variant_choices.html", "Configuration choices: what to keep and what to retire", "run",
+         "Decision catalogue over all 13 cards, 11 scenarios and 10 v3 rows. Proposes one reference, four emulated ECAL "
+         "proxies, angular brackets and an idealised benchmark; retires code-only/field-only cards, the invalid 3 T card, "
+         "unused probes and historical tables from the general menu. PI confirmation pending; no files deleted."),
         ("inputs.html", "Inputs and assumptions", "done", "Samples, detector card, normalisation, branching fractions (PDG 2026 and labelled assumptions), statistics methods."),
     ]
     status = {"done": ("done", "frozen"), "run": ("run", "in progress"), "todo": ("todo", "planned")}
@@ -174,7 +203,10 @@ def index(cal, lr, ref, fom):
                   '<b><a href="summary.html">Summary page</a></b>: ongoing work and slide-ready results.</p>')
             + f'<div class="cards">{c}</div>'
             + pending_block(compact=True)
-            + block("Slides", '<ul><li><a href="slides/b0_gammagamma_feasibility_20261211.pdf">B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma; feasibility (2026-12-11)</a>: full measured Z&rarr;bb/cc/ss/ud background, B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> fakes, per-design mass resolution and named &pi;<sup>0</sup>/&eta; veto scenario; expected Asimov significance, not an observation</li>'
+            + block("Slides", '<ul><li><a href="b2gg_study.html">B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma;: complete step-by-step study and sensitivity</a>: frozen result, E3/E5 stress tests, BG-1 background decomposition, explicit b-tag and BF-ratio projection; expected Asimov sensitivities, not observations</li>'
+                    '<li><a href="slides/b0_gammagamma_flavour_20261218.pdf">B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma;: all-flavour BDT, geometry, fit toys and BF-ratio precision (2026-12-18)</a>: current 38-frame snapshot</li>'
+                    '<li><a href="slides/b0_gammagamma_flavour_20261212.pdf">Historical B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma;: all-flavour BDT and BF-ratio precision (2026-12-12)</a>: 13-frame baseline before the discriminant and scan additions</li>'
+                    '<li><a href="slides/b0_gammagamma_feasibility_20261211.pdf">Historical B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma; feasibility review (2026-12-11)</a>: measured Z&rarr;bb/cc/ss/ud background with the old Zbb-trained BDT, and the calorimeter and veto methods</li>'
                     '<li><a href="slides/calo_designs_20261205.pdf">Calorimeter options for the radiative-b programme (2026-12-05)</a></li>'
                     '<li><a href="slides/lb2lgamma_v5_sensitivity_20261007.pdf">&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;: v5 selection and &alpha;<sub>&gamma;</sub> sensitivity (2026-10-07)</a>; '
                     'Overleaf source <a href="https://github.com/qgl90/Fccee_presentation">github.com/qgl90/Fccee_presentation</a></li></ul>'))
@@ -185,9 +217,10 @@ def index(cal, lr, ref, fom):
 PENDING = [
     ("Background samples", "Zbb v5 full statistics for the four modes done: training slice (files 0-439) unfiltered; files 440-4397 with the soft BDT cut in the Stage 1 job (Lambda_b v5 > 0.4, K* gamma > 0.05, gamma gamma > 0.05; mu mu gamma unfiltered); on EOS lbdt3", "done", "mva.html"),
     ("Background samples", "Zcc, Zss, Zud 10% (500 files each, ~50M events per flavour) for the four modes with the same storage cuts: 6,000 jobs all done 2026-12-07/08, 500/500 files per flavour and mode on EOS lbdt3; used in the gamma gamma SM reach with per-flavour weights (Zud = uubar + ddbar = 0.272)", "done", "bgammagamma.html"),
-    ("Signal samples", "100k v3 signal Stage 1 of mu mu gamma, K* gamma and gamma gamma (+ B0 -> pi0 pi0) and Lambda_b Stage 2 done; v3 width/separation refresh and limit reach frozen in presentations/calo_designs_v3_20261206; 16 Bs -> K* gamma Stage 0 chunks to regenerate (lost to the AFS quota)", "run", "calo_designs.html"),
+    ("Signal samples", "100k v3 signal Stage 1 of mu mu gamma, K* gamma and gamma gamma (+ B0 -> pi0 pi0) and Lambda_b Stage 2 done; v3 width/separation refresh and limit reach frozen in presentations/calo_designs_v3_20261206; the 16 missing Bs -> K* gamma chunks were recovered in bkstgamma_bs_recovery and reconstructed separately (combine by Stage-0 seed)", "done", "detector_setups.html"),
     ("Peaking backgrounds", "100k samples per design: B -> pi0 pi0, pi0 eta, eta eta (gamma gamma); B0 -> K*0 pi0, eta K*0, Bs -> phi gamma, B0 -> rho0 gamma (K* gamma); 1k pilots done", "todo", "bkstgamma.html"),
-    ("MVA", "Per-mode XGBoost (studies/mva/train_mode_bdt.py) on signal vs the Zbb training slice: flavour tagging, vertex and displacement, isolation, energy/momentum balance, hemisphere multiplicities; no mass inputs; mu mu gamma first. K* gamma: scan the displacement preselection (flight significance 2-3, K/pi d0 significance) at fixed Zbb rejection on the training slice. Then working points by expected S/sqrt(S+B) (later + Zcc, Zss, Zqq)", "run", "bmumugamma.html"),
+    ("Peaking backgrounds", "BG-1 truth decomposition complete and exact to the frozen Z yield; explicit b-tag measured on all inclusive candidates. Remaining: five missing 100k neutral Stage-0 modes, 1k MVA score closure, radiative/partially reconstructed fakes from inclusive truth", "run", "gg_systematics.html"),
+    ("MVA", "Per-mode XGBoost (studies/mva/train_mode_bdt.py) on signal vs the Zbb training slice: flavour tagging, vertex and displacement, isolation, energy/momentum balance, hemisphere multiplicities; no mass inputs; mu mu gamma first. K* gamma: scan the displacement preselection (flight significance 2-3, K/pi d0 significance) at fixed Zbb rejection on the training slice. Then working points by expected S/sqrt(S+B). The light-flavour samples are application samples for the frozen model. The 2026-12-12 all-flavour model (Zbb/cc/ss/ud, equal training weight; per-design precision cut on the physical cocktail) is the frozen reference on mva.html#all-flavour", "run", "bmumugamma.html"),
     ("Lambda_b", "Lambda_b Stage 2 (frozen BDT) on the Zbb v5 campaign; per-design combinatorial; per-design sigma(alpha_gamma) with the Lambda eta component and the per-design background", "todo", "lb2lgamma.html"),
     ("Projections", "Per design, PID scenario and eps_eff: expected limits/significance and sigma(B) for B -> gamma gamma, K* gamma, mu mu gamma; sigma(A_CP) for K* gamma (self-tagged) and B0 -> gamma gamma (tagged, eps_eff 23.6-50%)", "todo", "inputs.html#ft"),
     ("Calorimetry", "Photon-threshold axis (1.0, 0.5 GeV) on the signal side, and the private re-Delphes cards under config/delphes for the background side", "todo", "calo_primer.html"),
@@ -195,9 +228,10 @@ PENDING = [
     ("Inputs to verify", "Z-pole f_d, f_s, f(Lambda_b) against PDG/HFLAV; GRAiNITA resolution targets with the GRAiNITA group; LHCb Upgrade II projections", "check", "inputs.html"),
     ("Inputs to verify", "Lambda_b residual background: confirm the Lambda* gamma (not Sigma0 gamma) origin from the stored ancestry; fix the label in the October material", "check", "inputs.html"),
     ("Physics models", "Physics decay model for B -> mu mu gamma (BTOSLLBALL-type) instead of phase space", "todo", "bmumugamma.html"),
-    ("Detector setups", "New Delphes (PR #226) stack built locally; 1k signal comparison of original / new Delphes / 3 T / upstream IDEA / ALFA done (preliminary). reference = our IDEA card (central samples, PI 2026-12-06); upstream IDEA and ALFA are rerun-Delphes variants. PI to decide: 10k samples, private Zbb with the new cards", "run", "detector_setups.html"),
-    ("Inputs to verify", "GRAiNITA emulation row (11%/sqrt(E), 3 mrad) vs the ALFA card: an ALFA-card row now exists (config/calo_designs_v2.json, closes 47 vs 44 MeV on Lambda_b); revise the GRAiNITA row; re-base the design table on the upstream IDEA photon pointing", "check", "calo_designs.html"),
-    ("Delivery", "v3 site blocks published 2026-12-10; next: a presentation of inputs and assumptions from the site blocks", "todo", "index.html"),
+    ("Detector setups", "Central registry published (2026-12-16): 5 simulated production scenarios + 6 probes, 10 v3 emulated designs, and K*gamma/phigamma production recipes. K*gamma reference 100k/species Stage 0 and v3 Stage 1 complete; phigamma Stage 0 ready but Stage 1 blocked by missing K+K- builder/config. PI to decide: 10k samples, private Zbb with new cards, and whether to build the phigamma chain", "run", "detector_setups.html"),
+    ("Detector configurations", "Configuration decision catalogue published (2026-12-16): proposes keeping reference + four v3 ECAL proxies, angular brackets and benchmark; retiring code-only/field-only cards, invalid legacy 3 T card, unused probes and historical tables from the general menu. PI to confirm keep/retire set and whether to add disposition metadata to the registry; no files deleted", "run", "variant_choices.html"),
+    ("Inputs to verify", "v3 canonical table already rebased: crystal = upstream IDEA photon angular model, GRAiNITA = ALFA card (1.7%/sqrt(E) + 1.5%, energy-dependent angle), CLD 15% and ALLEGRO 7.5% stochastic; CLD/ALLEGRO angular terms are explicit assumptions with bands. Remaining: confirm GRAiNITA response with the GRAiNITA group", "check", "detector_setups.html"),
+    ("Delivery", "Frozen 2026-12-12 all-flavour B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma; reference, ratio reach and background closure published; next: a consolidated all-flavour review deck", "todo", "b2gg_study.html"),
 ]
 
 
@@ -316,6 +350,71 @@ def lb_design_toys():
             "<p class='upd'>Per-design signal DSCB (and &Lambda;&eta; shape) refitted on the same 28k held-out candidates (<code>derive_design_inputs.py</code>); combinatorial, acceptance and BDT nominal; &Lambda;&eta; not in configuration A.</p>")
 
 
+def lb_design_block():
+    """v3 per-design signal, Lambda pi0/eta feed-down and fixed nominal Zqq."""
+    p = REPO / "docs/data/lb_calo_v3_design_yields_20261214.json"
+    if not p.exists():
+        return "<p>Per-design feed-down yields: pending.</p>"
+    d = load(p)
+    designs = ["nominal"] + MAIN
+    rows, widths = [], []
+    for name in designs:
+        x = d["by_design"][name]
+        rows.append(
+            f"<tr><td>{LAB[name]}</td><td>{x['signal_expected']:,.0f}</td>"
+            f"<td>{x['feeddown_eta']:,.0f}</td><td>{x['feeddown_pi0']:,.0f}</td>"
+            f"<td>{100 * x['feeddown_over_signal']:.1f}%</td>"
+            f"<td>{x['zbb_nominal'] + x['zcc_nominal'] + x['zss_nominal']:,.0f}</td>"
+            f"<td>{x['background_total']:,.0f}</td><td>{x['S_over_B']:.2f}</td>"
+            f"<td>{x['signal_width_gev'] * 1000:.0f}</td></tr>")
+    nominal = d["by_design"]["nominal"]
+    best = d["by_design"]["best"]
+    crystal = d["by_design"]["idea_crystal"]
+    return (
+        "<h3 id=\"per-design-background\">Per-design signal, feed-down and expected background (v3 100k)</h3>"
+        "<p>Common v5 selection: <code>lambda3_arm_narrow</code>, BDT &gt; 0.9968377, "
+        "5.4&ndash;5.9 GeV, <b>no &pi;<sup>0</sup>/&eta; veto applied</b>. "
+        "Signal and &Lambda;<sub>b</sub>&rarr;&Lambda;&pi;<sup>0</sup>/&Lambda;&eta; "
+        "use the completed v3 Stage-2 campaign; only the diphoton response changes "
+        "with the design.</p>"
+        "<table><tr><th>design</th><th>S</th><th>&Lambda;&eta;</th><th>&Lambda;&pi;<sup>0</sup></th>"
+        "<th>feed-down / S</th><th>Z&rarr;qq nominal</th><th>B total</th><th>S/B</th>"
+        "<th>&sigma;<sub>m</sub> [MeV]</th></tr>"
+        + "".join(rows) +
+        "</table>"
+        "<p class='upd'>Expected Asimov yields at N<sub>Z</sub> = 6&times;10<sup>12</sup>; "
+        "&sigma;<sub>m</sub> is the IQR/1.35 width of the selected signal. "
+        "The Z&rarr;bb/cc/ss column is the frozen nominal production value, "
+        "not reprocessed per design; the design-dependent Z&rarr;qq background "
+        "is the remaining missing piece.</p>"
+        f"<p><b>What changes:</b> the signal width falls from {nominal['signal_width_gev']*1000:.0f} MeV "
+        f"(nominal) to {best['signal_width_gev']*1000:.0f} MeV (best) and "
+        f"{crystal['signal_width_gev']*1000:.0f} MeV (IDEA crystal), but the total expected "
+        f"background at this fixed selection changes by only "
+        f"{100 * (best['background_total'] / nominal['background_total'] - 1):+.1f}% "
+        f"(best) because the Z&rarr;qq term is held fixed and the &Lambda;&eta; feed-down "
+        f"is not reduced. &Lambda;&pi;<sup>0</sup> falls from {nominal['feeddown_pi0']:.0f} to "
+        f"{crystal['feeddown_pi0']:.0f} in the high-resolution designs; &Lambda;&eta; "
+        f"({nominal['feeddown_eta']:,.0f}) dominates the feed-down and has a broad "
+        f"({nominal['eta_width_gev']*1000:.0f} MeV) distribution centred below the signal.</p>"
+        "<p><b>Design-aware veto:</b> applying the 20 MeV &pi;<sup>0</sup> and 50 MeV &eta; windows "
+        f"reduces the high-resolution feed-down only from {crystal['feeddown_total']:,.0f} to "
+        f"{crystal['veto_feeddown_total']:,.0f} (IDEA crystal) and from "
+        f"{best['feeddown_total']:,.0f} to {best['veto_feeddown_total']:,.0f} (best); "
+        f"the signal loss is {100*best['veto_signal_loss']:.2f}% and the total expected "
+        f"background falls by about 1%. The &Lambda;&eta; partner is often lost or not resolved, "
+        "so this veto does not remove the feed-down.</p>"
+        "<p><b>Interpretation:</b> a cleaner signal peak is demonstrated, but a lower "
+        "background level is not demonstrated by this table alone. A design-aware "
+        "&pi;<sup>0</sup>/&eta; veto and a per-design Z&rarr;qq Stage-2 campaign are required "
+        "before claiming background reduction.</p>"
+        + img("plots/calov3/lb_design_feeddowns_20261214.png",
+              "Unit-normalised v3 signal and feed-down line shapes per design, same nominal selection.", 980)
+        + "<p class='upd'>Numbers: <code>docs/data/lb_calo_v3_design_yields_20261214.json</code>; "
+        "producer <code>studies/calo_designs/lb_design_yields.py</code>; "
+        "figure <code>presentations/calo_designs_v3_20261206/figures/lb_design_feeddowns_20261214.png</code>.</p>")
+
+
 def lb_page(fom, fit, scale, cal, cal_v3):
     c = fom["scenarios"]["lambda3_arm_narrow"]["chosen_on_validation"]; t = c["test"]
     y = fit["lambda3_arm_narrow"]["yields_fit_range"]
@@ -350,11 +449,16 @@ Fit range 4.7&ndash;6.5 GeV: S {y['signal']:,.0f}, combinatorial {y['background_
 <li>The signal DSCB describes the selected peak only approximately (&chi;<sup>2</sup>/ndf &asymp; 40); &Lambda;<sub>b</sub> and anti-&Lambda;<sub>b</sub> merged; &alpha;<sub>&Lambda;</sub> = 0.754 in the fit PDF.</li>
 <li>Residual-background label: see the caveat on <a href="inputs.html">inputs</a> (&Lambda;<sup>*</sup>&gamma;, not &Sigma;<sup>0</sup>&gamma;).</li></ul>""")
             + v3_block(cal_v3, "lb2lgamma", "plots/calov3/lb_signal_designs.png", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; 100k v3 signal per design.")
+            + lb_design_block()
             + block("Reproduce", f"""<pre>scripts/fccstudy.py config/studies/lbgamma_v5_production.yaml yields          # reproduces the yields above
+studies/calo_designs/lb_design_yields.py                                    # per-design signal and feed-down yields
 rootfit_mh/studies/fccee_v5_shapes/README.md                                  # fit inputs, toys, feed-down</pre>
 <p class="upd">Numbers: <code>{(STRAT / 'fom_scan_20261007.json').relative_to(REPO)}</code>, <code>{FIT.relative_to(REPO)}/fit_inputs_summary.json</code>,
 <code>{(TALK / 'figures/sigma_vs_dataset_size.json').relative_to(REPO)}</code>, slides <a href="slides/lb2lgamma_v5_sensitivity_20261007.pdf">2026-10-07</a>; chain record <code>docs/agents/V5_NOMINAL_CHAIN.md</code>.</p>""")
-            + block("Status", '<p><span class="tag done">frozen</span> v5 result (2026-10-07). <span class="tag run">in progress</span> per-design sensitivity, Zbb reprocessing per design.</p>'))
+            + block("Status", '<p><span class="tag done">frozen</span> v5 result (2026-10-07). '
+                    '<span class="tag done">done</span> v3 per-design signal and Λπ<sup>0</sup>/Λη feed-down yields (2026-12-14). '
+                    '<span class="tag run">in progress</span> design-aware π<sup>0</sup>/η veto; per-design Zbb reprocessing; '
+                    're-run of the α<sub>γ</sub> toys with the measured feed-down.</p>'))
     return page("lb2lgamma.html", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; photon polarisation", body)
 
 
@@ -406,20 +510,38 @@ def sm_reach_block(sm):
               f"Zcc {zqq.get('zcc', 0):,}, Zss {zqq.get('zss', 0):,}, Zud {zqq.get('zud', 0):,}; "
               f"weights per candidate: Zbb {inp['zbb_weight_per_candidate']:.2e}, "
               + ", ".join(f"{k} {v:.2e}" for k, v in w.items()))
-    return block("Frozen SM-reach fit: background composition and bookkeeping (2026-12-10)",
+    return block("Frozen SM-reach fit: background composition and bookkeeping (2026-12-12, all-flavour)",
                  "<p>Binned Poisson fit in m(&gamma;&gamma;) = 4.6&ndash;6.0 GeV: B<sup>0</sup>&rarr;&gamma;&gamma; (SM 1.35&times;10<sup>&minus;8</sup>), "
                  "B<sub>s</sub>&rarr;&gamma;&gamma; (2.96&times;10<sup>&minus;7</sup>), fixed B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> fakes and measured inclusive Z&rarr;qq&#772; "
-                 "background (one weighted exponential per flavour, total normalisation free). BDT cut chosen per design on the B<sup>0</sup> significance with the named veto. "
+                 "background (one weighted exponential per flavour, total normalisation free). Per-design reference cut: minimum expected &sigma;(ln(B<sub>s</sub>/B<sup>0</sup>)) at Z(B<sup>0</sup>) &ge; 5; otherwise maximum B<sup>0</sup> significance. "
                  "The per-design result and the interpretation are in <a href='#feasibility'>B<sup>0</sup>&rarr;&gamma;&gamma; feasibility</a> below.</p>"
-                 + img("plots/gg/gg_sm_reach.png", "Frozen expected &gamma;&gamma; reach per design with measured Z&rarr;bb, cc, ss, ud backgrounds.", 980)
-                 + "<p>Z&rarr;ud dominates the expected background. The Z&rarr;bb-only collection gives 24.9/43.1 for best at its own best cut (0.9998): "
-                   "the light flavours change the physics conclusion and must stay in the reference background. Tight-cut shapes have few raw events per flavour, "
-                   "so the extrapolation carries an unquantified MC-shape uncertainty.</p>"
+                 + img("plots/gg/gg_sm_reach_20261212.png", "Frozen expected &gamma;&gamma; reach per design with the all-flavour BDT, measured Z&rarr;bb/cc/ss/ud backgrounds, detector response and named veto. The reference cut per design is the precision-optimized cut.", 980)
+                 + "<p>At the frozen reference the Z background is dominated by Z&rarr;bb; Z&rarr;cc/ss/ud are retained and bounded. The 2026-12-10 Zbb-only application gave the larger light-flavour leakage and is retained only as history. Tight-cut shapes have few raw events per flavour, so the extrapolation carries an unquantified MC-shape uncertainty.</p>"
                  + f"<p class='upd'>Inputs: {counts}. B(Z&rarr;cc) = 0.1203, B(Z&rarr;ss) = 0.156, B(Z&rarr;ud) = 0.272 (uubar + ddbar, equal-down-type assumption). "
-                   "Frozen <code>docs/data/gg_sm_reach_20261210.json</code>; Zbb-only comparison "
-                   "<code>docs/data/gg_sm_reach_comparison_20261210.json</code>; review <code>docs/GG_SM_REACH_REVIEW_2026-12-10.md</code>. "
+                   "Frozen <code>docs/data/gg_sm_reach_20261212.json</code>; historical Zbb-only reference "
+                   "<code>docs/data/gg_sm_reach_20261210.json</code>; review <code>docs/GG_SM_REACH_REVIEW_2026-12-10.md</code>. "
                    "Veto: <code>pi0_0p2_eta_1p0</code>; light-flavour veto efficiency is assumed equal to Zbb by factorisation.</p>")
 
+
+def training_scope_block(sm):
+    """Show the all-flavour reference training, retaining the Zbb-only history."""
+    import json as _json
+    from pathlib import Path as _Path
+    bt = _json.loads((_Path(REPO) / "docs/data/gg_flavour_bdt_20261212.json").read_text())
+    rows = ""
+    for f, lab in (("zbb", "Z&rarr;b&#772;b"), ("zcc", "Z&rarr;c&#772;c"), ("zss", "Z&rarr;s&#772;s"), ("zud", "Z&rarr;u&#772;u+d&#772;d")):
+        e99 = bt["matched_signal_efficiency"]["0.99"]["background"][f]["eff"]
+        e95 = bt["matched_signal_efficiency"]["0.95"]["background"][f]["eff"]
+        rows += (f"<tr><td>{lab}</td><td>{bt['training']['counts']['train'][f]:,}</td>"
+                 f"<td>{bt['auc_signal_vs_flavour'][f]:.5f}</td><td>{100*e99:.3f}%</td><td>{100*e95:.3f}%</td></tr>")
+    return ("<p class='note'><b>Reference training scope (2026-12-12).</b> The reference &gamma;&gamma; BDT is trained on "
+            "truth-matched signal and <b>all four</b> Z&rarr;qq flavours, with equal total weight per flavour. The ten "
+            "<code>gg_ft_*</code> opposite-hemisphere scores are inputs; no explicit rectangular b-tag is applied. "
+            "The 2026-12-05 Zbb-only model remains frozen as history.</p>"
+            "<table><tr><th>training class</th><th>train candidates</th><th>test AUC</th>"
+            "<th>kept at 99% signal</th><th>kept at 95% signal</th></tr>" + rows + "</table>"
+            + img("plots/mva/gg_flavour_bdt_20261212.png",
+                  "All-flavour model: test ROC per Z flavour, background kept at matched signal efficiency and training gain. Zbb remains the irreducible residual; the light flavours are suppressed by the tag and closure inputs.", 1080))
 
 def feasibility_block(sm, cal_v3, feas):
     """Accessible B0/Bs -> gamma gamma method, weights and per-design answer."""
@@ -431,7 +553,7 @@ def feasibility_block(sm, cal_v3, feas):
     rows = []
     for d in designs:
         r = sm["designs"][d]
-        c = r["best_cut_B0"]; cut = r["cuts"][str(c)]
+        c = r.get("reference_cut", r.get("best_cut_ratio_precision", r["best_cut_B0"])); cut = r["cuts"][str(c)]
         n = cut["none"]; v = cut["pi0_0p2_eta_1p0"]
         width = 1000 * cal_v3["modes"]["bd2gammagamma"]["designs"][d]["width_gev"]
         rows.append(
@@ -454,19 +576,20 @@ def feasibility_block(sm, cal_v3, feas):
     best = sm["designs"]["best"]
     b9999 = best["cuts"]["0.9999"]["info"]["zbb"]
     b99995 = best["cuts"]["0.99995"]["info"]["zbb"]
-    zraw = ", ".join(f"{f} {b9999['raw_by_flavour'][f]}" for f in ("zbb", "zcc", "zss", "zud"))
-    zexp = ", ".join(f"{f} {b9999['expected_by_flavour'][f]/1e6:.3f}M" for f in ("zbb", "zcc", "zss", "zud"))
-    zraw2 = ", ".join(f"{f} {b99995['raw_by_flavour'][f]}" for f in ("zbb", "zcc", "zss", "zud"))
-    zexp2 = ", ".join(f"{f} {b99995['expected_by_flavour'][f]/1e6:.3f}M" for f in ("zbb", "zcc", "zss", "zud"))
-    return block("B<sup>0</sup>&rarr;&gamma;&gamma; feasibility: full method and answer (100k v3, 2026-12-11)",
-                 "<p class='note'><b>Expected Asimov discovery significance, not an observation.</b> Under the frozen full-background model, "
-                 "only the idealised <b>best</b> design crosses the 5&sigma; benchmark: <b>5.89</b> with the named &pi;<sup>0</sup>/&eta; veto scenario. "
-                 "IDEA crystal is nearest at <b>4.73</b>. Without the veto no design reaches 5&sigma; (best 3.13). This is not by itself proof of a feasible measurement.</p>"
-                 + img("plots/gg/gg_feas_significance_scan.png", "Expected Asimov B0 discovery significance versus BDT cut per design, with and without the veto.", 1100)
-                 + "<h3>Per-design answer at each selected BDT working point</h3>" + reach_table
+    zraw = ", ".join(f"{f} {b9999['raw_by_flavour'].get(f, 0)}" for f in ("zbb", "zcc", "zss", "zud"))
+    zexp = ", ".join(f"{f} {b9999['expected_by_flavour'].get(f, 0)/1e6:.3f}M" for f in ("zbb", "zcc", "zss", "zud"))
+    zraw2 = ", ".join(f"{f} {b99995['raw_by_flavour'].get(f, 0)}" for f in ("zbb", "zcc", "zss", "zud"))
+    zexp2 = ", ".join(f"{f} {b99995['expected_by_flavour'].get(f, 0)/1e6:.3f}M" for f in ("zbb", "zcc", "zss", "zud"))
+    return block("B<sup>0</sup>&rarr;&gamma;&gamma; feasibility: full method and answer (100k v3, frozen 2026-12-12)",
+                 "<p class='note'><b>Expected Asimov discovery significance, not an observation.</b> Under the frozen full-information model "
+                 "(all-flavour BDT, measured Z background, detector response and named &pi;<sup>0</sup>/&eta; veto), every design reaches at least "
+                 "5&sigma; for B<sup>0</sup> with the veto. Without the veto nominal IDEA, IDEA towers and CLD are "
+                 "below 5&sigma; (3.96, 3.99 and 3.32). This is not by itself proof of a feasible measurement.</p>"
+                 + img("plots/gg/gg_sm_reach_20261212.png", "Frozen all-flavour reference: expected B0 significance, Bs precision and B0 upper limit per design, with and without the named veto.", 1100)
+                 + "<h3>Per-design answer at the frozen reference working point</h3>" + reach_table
                  + "<p>DSCB &sigma; is the Gaussian-core width in the frozen fit; the IQR/1.35 column is the v3 summary diagnostic. "
-                   "Only the best design crosses 5&sigma;, and only with the veto. The best-design vetoed expected 95% CL upper limit is 4.49&times;10<sup>&minus;9</sup>. "
-                   "All selected profile fits converged; no systematics are included.</p>"
+                   "The reference cut minimizes expected &sigma;(ln(B<sub>s</sub>/B<sup>0</sup>)) among cuts with Z(B<sup>0</sup>) &ge; 5; if no cut reaches that regime, it is the maximum-significance cut and the quoted B<sup>0</sup> result is a limit. "
+                   "At <code>best</code> the vetoed expected 95% CL upper limit is 6.43&times;10<sup>&minus;10</sup>. All selected profile fits converged; no detector or background-shape systematics are included.</p>"
                  + "<h3>Samples and denominators</h3>"
                  + "<ol><li><b>Forced 100k v3 signal and feed-down</b>: 100 files each of B<sub>s</sub>&rarr;&gamma;&gamma;, B<sup>0</sup>&rarr;&gamma;&gamma; and B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> "
                    "(both &pi;<sup>0</sup>&rarr;&gamma;&gamma; forced); denominator = 100,000 generated decays per mode, numerator = distinct (file,event entry) pairs after the actual BDT and fit-range requirements. "
@@ -479,11 +602,12 @@ def feasibility_block(sm, cal_v3, feas):
                  + "<p>Two Delphes Photon objects in the same original-thrust hemisphere, 4.0&ndash;6.5 GeV storage (4.6&ndash;6.0 GeV fit), perfect photon ID and no misID yet. "
                    "Candidate construction precedes truth labelling; |parent PDG| = 511/531 is attached afterwards for efficiency and composition only, never as an observable cut. "
                    "No decay vertex, &pi;<sup>0</sup>/&eta; mass, opening angle, merged-cluster flag or veto enters the candidate definition.</p>"
-                 + "<p>The nominal 25-input BDT has photon energies/angles, isolation, event balance, hemisphere multiplicities and ten associated/other-jet Weaver scores. "
-                   "<b>There is no explicit b-jet requirement or rectangular b-tag veto</b>: the scores are BDT inputs and the classifier was trained against Z&rarr;bb candidates only, "
-                   "so Z&rarr;cc/ss/ud are not removed as b-tagged. It has no candidate mass, no explicit &pi;<sup>0</sup>&rarr;&gamma;&gamma;/&gamma; classifier and is not retrained per design; the fake-Z mass shape stays nominal for every design. "
+                 + "<p>The frozen 25-input BDT has photon energies/angles, isolation, event balance, hemisphere multiplicities and ten associated/other-jet Weaver scores. "
+                   "<b>There is no explicit b-jet requirement or rectangular b-tag veto</b>: the scores are inputs. The 2026-12-12 reference trains against all four Z&rarr;qq flavours, so the light flavours are suppressed by the tag and closure inputs rather than merely applied. "
+                   "It has no candidate mass, no explicit &pi;<sup>0</sup>&rarr;&gamma;&gamma;/&gamma; classifier and is not retrained per design; the fake-Z mass shape stays nominal for every design. "
                    "Per-design effects instead come from truth-level ECAL emulation: own-parent photon/sibling merging, one energy smearing, energy-weighted direction or uniform tower position, "
                    "2 GeV cluster threshold and the resolved partner cluster for veto studies. It is not regenerated Delphes.</p>"
+                 + training_scope_block(sm)
                  + img("plots/gg/gg_feas_mass_and_fakes.png", "v3 100k mass widths, B_s/B0 separation and pi0pi0 fake diagnostic per design.", 1100)
                  + "<h3>B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> fakes and the rest of the fit</h3>"
                  + fake_table
@@ -491,10 +615,15 @@ def feasibility_block(sm, cal_v3, feas):
                    "The older v1 1k tables remain below as frozen history and are not the current result.</p>"
                  + "<p>Fit components: 70-bin Poisson fit with 20 MeV bins over 4.6&ndash;6.0 GeV; per-design DSCB B<sup>0</sup>/B<sub>s</sub> shapes (internal 5 MeV fit bins, 1 MeV integration grid), KDE &pi;<sup>0</sup>&pi;<sup>0</sup> shape, and one weighted exponential per measured Z flavour. "
                    "B<sup>0</sup>, B<sub>s</sub> and total Z normalisations float; &pi;<sup>0</sup>&pi;<sup>0</sup> is <b>fixed</b>. The profile likelihood gives expected Z = &radic;(2&Delta;NLL), the Fisher matrix the yield precision, "
-                   "and the B<sup>0</sup> limit is the expected 95% CL bound with its yield set to zero. The BDT cut is selected per design on Z(B<sup>0</sup>) with the veto.</p>"
+                   "and the B<sup>0</sup> limit is the expected 95% CL bound with its yield set to zero. The reference BDT cut is selected per design for the best expected BF-ratio precision, with the veto; the significance-only cut is retained in the JSON.</p>"
+                 + "<p><b>BF-ratio and inverse-moment reach.</b> The expected precision on "
+                   "R<sub>&gamma;&gamma;</sub>=&#8492;(B<sub>s</sub>&rarr;&gamma;&gamma;)/&#8492;(B<sup>0</sup>&rarr;&gamma;&gamma;) "
+                   "and r<sub>&lambda;</sub>=&lambda;<sub>B<sub>d</sub></sub>/&lambda;<sub>B<sub>s</sub></sub>, "
+                   "with the estimation method, per-design table and plot, is in "
+                   "<a href='gg_systematics.html#ratio-reach'>the &gamma;&gamma; systematics page</a>.</p>"
                  + "<p>The inclusive Z collections include other radiative B-hadron fakes insofar as they occur; there is no separate exhaustive physics-cocktail decomposition, no photon-misID scenario and no non-Z background set. "
                    "Forced &pi;<sup>0</sup>&pi;<sup>0</sup> counts are not an inclusive Z&rarr;bb yield.</p>"
-                 + img("plots/gg/gg_feas_component_yields.png", "Expected physical component yields and significance at the selected BDT points.", 1100)
+                 + img("plots/gg/gg_feas_component_yields.png", "Historical 2026-12-10 component yields and significance at the Zbb-trained BDT working points.", 1100)
                  + "<h3>Physical normalisation and MC weights</h3>"
                  + "<p>N<sub>Z</sub> = 6&times;10<sup>12</sup>; B(Z&rarr;bb/cc/ss/ud) = 0.15 / 0.1203 / 0.156 / 0.272. Repository conventions f<sub>d</sub> = 0.4, f<sub>s</sub> = 0.1 and two b hadrons per Z&rarr;bb give "
                    "N(B<sup>0</sup>) = 7.2&times;10<sup>11</sup>, N(B<sub>s</sub>) = 1.8&times;10<sup>11</sup>. Assumed B(B<sup>0</sup>&rarr;&gamma;&gamma;) = 1.352&times;10<sup>&minus;8</sup>, "
@@ -504,9 +633,9 @@ def feasibility_block(sm, cal_v3, feas):
                  + "<p>Zbb effective normalisation = 394,779,453 soft + 0.25 &times; 43,959,184 slice = 405,769,249; w<sub>bb</sub> = 9&times;10<sup>11</sup> / 405,769,249 = 2218.009 per candidate. "
                    "Slice candidates get 4w<sub>bb</sub> = 8872.038. Zcc/Zss/Zud weights are 14,446.689 / 18,771.244 / 32,755.150. Expected flavour yield at a cut = raw surviving rows in the fit range &times; weight. "
                    "The total Z normalisation then floats.</p>"
-                 + img("plots/gg/gg_feas_zflavour.png", "Raw and expected Z-flavour composition at BDT 0.9999 and 0.99995.", 1050)
-                 + f"<p>At BDT 0.9999: raw {zraw}; expected {zexp}. At 0.99995: raw {zraw2}; expected {zexp2}. Z&rarr;ud dominates. "
-                   "The 0.99998 point is MC-limited and is not a working point.</p>"
+                 + img("plots/gg/gg_feas_zflavour.png", "Raw and expected Z-flavour composition at BDT 0.9999 and 0.99995, after applying the Zbb-trained BDT. Zcc/Zss/Zud are application samples and were not in training.", 1050)
+                 + f"<p>All-flavour BDT application at illustrative cuts: at 0.9999 raw {zraw}, weighted {zexp}; at 0.99995 raw {zraw2}, weighted {zexp2}. "
+                   "Zeros mean that no candidates survived in the available MC, not that the physical background vanishes.</p>"
                  + "<h3>Named &pi;<sup>0</sup>/&eta; veto scenario and factorisation</h3>"
                  + "<p><code>pi0_0p2_eta_1p0</code> means a resolved partner cluster with mass in the &pi;<sup>0</sup> window and E &gt; 0.2 GeV, or the &eta; window and E &gt; 1.0 GeV. "
                    "Signal and Zbb efficiencies are measured; Zcc/Zss/Zud are assumed equal to Zbb. Factors are measured at BDT &gt; 0.4 and factorised to the tighter selected cut. "
@@ -515,18 +644,21 @@ def feasibility_block(sm, cal_v3, feas):
                  + img("plots/gg/gg_feas_veto_factors.png", "Measured veto scale factors and net significance gain per design.", 1050)
                  + "<h3>Interpretation and PI decision</h3>"
                  + "<p>Fine energy and angular resolution separates the twin peaks, reduces the high-mass background under B<sup>0</sup>, and resolves the soft partner of fake &pi;<sup>0</sup>/&eta; photons. "
-                   "The veto improves significance because fake rejection outweighs signal loss. CLD shows why granularity alone is insufficient: its stochastic term and broad response leave it near 1&sigma;. "
-                   "No design reaches 5&sigma; without the veto.</p>"
-                 + "<p class='warn'>Before a measurement proposal: direct light-flavour veto measurement or endorsement of factorisation; larger tight-cut background MC and shape-uncertainty treatment; independent signal production; "
-                   "per-design fake-shape strategy; defined cluster builder with resource estimate and acceptance criteria; systematics, fit-model, photon-misID and non-Z background studies. "
-                   "A larger Zbb cluster-prototype run is not justified without those definitions. See <code>docs/GG_B0_FEASIBILITY_REVIEW_2026-12-11.md</code>.</p>"
-                 + "<p class='upd'>Review deck: <a href='slides/b0_gammagamma_feasibility_20261211.pdf'>B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma; feasibility, 2026-12-11</a> (PDF). "
-                   "Figures generated from the frozen JSON by <code>studies/calo_designs/gg_b0_feasibility.py</code>; full method, source hashes and reproduction in the deck README. "
-                   "No generation, reconstruction, BDT training, veto measurement or frozen reach fit was rerun.</p>", anchor="feasibility")
+                   "CLD has a broad mass response despite its fine granularity, leaving its projection sensitive to the veto.</p>"
+                 + "<p class='warn'>The Zcc/Zss/Zud projection reuses BDT training events. Before a measurement proposal, "
+                   "validate the tight-cut leakage and veto on held-out events, propagate the limited MC shape statistics, "
+                   "and include feed-down and detector nuisances on the new selection.</p>"
+                 + "<p class='upd'>Slides: <a href='slides/b0_gammagamma_flavour_20261218.pdf'>current all-flavour, geometry, toy and BF-ratio snapshot</a>; "
+                   "<a href='slides/b0_gammagamma_flavour_20261212.pdf'>2026-12-12 all-flavour snapshot</a>; "
+                   "<a href='slides/b0_gammagamma_feasibility_20261211.pdf'>historical full-method deck</a>.</p>", anchor="feasibility")
 
 
 def gg_page(orig, cal, lr, ref, cal_v3, lr_v3, sm, feas):
     body = (block("Question", "<p>Can FCC-ee separate B<sub>s</sub>&rarr;&gamma;&gamma; from B<sup>0</sup>&rarr;&gamma;&gamma; (87 MeV apart), how far below the current limits can it go, and how much do merged &pi;<sup>0</sup> from B&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> pollute the peaks, per calorimeter design?</p>")
+            + block("Complete study summary", "<p class='note'>Step-by-step guide and all sensitivity scenarios: "
+                    "<a href='b2gg_study.html'><b>B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma;: complete study and sensitivity</b></a>. "
+                    "It covers the frozen reach, E3/E5 stress tests, BG-1 background decomposition, the explicit b tag and the "
+                    "BF-ratio projection. Every number is an expected Asimov sensitivity, not an observation.</p>")
             + block("Inputs", '<p>Forced PHSP B<sub>s</sub>&rarr;&gamma;&gamma; (10<sup>5</sup>), B<sup>0</sup>&rarr;&gamma;&gamma;, B<sup>0</sup>/B<sub>s</sub>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup>, &pi;<sup>0</sup>&eta;, &eta;&eta; (&pi;<sup>0</sup>/&eta; forced to &gamma;&gamma;); branching fractions on <a href="inputs.html">inputs</a>.</p>')
             + block("First look (2026-11-29)", '<p class="warn">Correction: the SM value quoted below for B<sub>s</sub>&rarr;&gamma;&gamma; (&asymp;3&times;10<sup>&minus;10</sup>) appears copied from B<sub>s</sub>&rarr;&mu;&mu;&gamma;; SM predictions are of order 10<sup>&minus;7</sup>&ndash;10<sup>&minus;6</sup> (to cite, see <a href="inputs.html">open rechecks</a>). The current limits are B<sub>s</sub>&rarr;&gamma;&gamma; &lt; 3.1&times;10<sup>&minus;6</sup> and B<sup>0</sup>&rarr;&gamma;&gamma; &lt; 6.4&times;10<sup>&minus;8</sup> (PDG 2026).</p>' + orig.get("7b", "").split("</h2>", 1)[-1])
             + block("CP measurements", '<p class="note">B&rarr;&gamma;&gamma; has no decay vertex, so no decay time: B<sub>s</sub>&rarr;&gamma;&gamma; CP asymmetries are washed out by the fast B<sub>s</sub> oscillation (dilution 0.0014); '
@@ -541,13 +673,9 @@ def gg_page(orig, cal, lr, ref, cal_v3, lr_v3, sm, feas):
             + v3_block(cal_v3, "bs2gammagamma", "plots/calov3/gammagamma_bs_b0_designs.png", "B<sub>s</sub> and B<sup>0</sup>&rarr;&gamma;&gamma; 100k v3 signal per design.")
             + v3_limit_block(lr_v3, "gammagamma", "3e-07", "plots/calov3/limit_reach_gammagamma.png", "v3 100k expected limit vs flat background; B<sub>s</sub> yield precision.")
             + block("Assumptions and limitations", "<ul><li>PHSP decays; the limit-reach scan above has no BDT and a flat combinatorial; the SM reach block uses the measured Z&rarr;qq&#772; background with the per-mode BDT.</li><li>BDT inputs and the fake background mass are nominal Delphes for every design. The BDT uses associated/opposite-jet flavour tags and opposite-hemisphere activity, but no explicit &pi;<sup>0</sup>/&gamma; classifier or &pi;<sup>0</sup>-mass input.</li><li>Per-design energy/angular resolution and granularity determine merged versus resolved &pi;<sup>0</sup> topology, the signal mass shapes and efficiencies, and the measured &pi;<sup>0</sup>/&eta; veto factors. The &pi;<sup>0</sup>/&eta; veto on Z&rarr;cc/ss/ud is assumed to equal the measured Z&rarr;bb efficiency (factorisation, not measured); veto factors measured at BDT &gt; 0.4 are factorised to the tighter working points.</li><li>No systematics; shapes assumed known; emulation is truth-level, not a regenerated Delphes sample.</li></ul>")
-            + block("Reproduce", """<pre>myenv/run python studies/calo_designs/gg_sm_reach.py collect --zqq --out /tmp/rquaglia@cern.ch/gg_sm_reach/cands_with_zqq.parquet --workers 24
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 myenv/run python studies/calo_designs/gg_sm_reach.py analyze --cands /tmp/rquaglia@cern.ch/gg_sm_reach/cands_with_zqq.parquet --out docs/data/gg_sm_reach_20261210.json --fig studies/calo_designs/figures/gg_sm_reach.png
-# Zbb-only comparison: collect without --zqq into cands.parquet, then the same analyze command with --cands cands.parquet
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 myenv/run python studies/calo_designs/gg_sm_reach.py analyze --cands /tmp/rquaglia@cern.ch/gg_sm_reach/cands.parquet --out /tmp/rquaglia@cern.ch/gg_sm_reach/zbb_only_20261210.json --fig /tmp/rquaglia@cern.ch/gg_sm_reach/zbb_only_20261210.png
- bash presentations/calo_designs_20261205/build.sh     # v1 signal_designs.py, limit_reach.py, deck
- tools/radiative_site/build_site.py</pre>""")
-            + block("Status", '<p><span class="tag run">in progress</span> B<sup>0</sup>&rarr;&gamma;&gamma; and &pi;<sup>0</sup>&pi;<sup>0</sup> at 10<sup>5</sup>; v3 100k shapes and limit reach done; SM reach with measured Z&rarr;bb/cc/ss/ud backgrounds done 2026-12-10. Named veto scenario <code>pi0_0p2_eta_1p0</code> (signal and Z&rarr;bb measured; light-flavour efficiency assumed equal to Z&rarr;bb); PI endorsement pending.</p>'))
+            + block("Reproduce", "<p>See <code>docs/GG_B0_BS_GAMMAGAMMA_STUDY.md</code> for the current all-flavour cache, "
+                    "fit and ratio commands. Build the pages from existing results with <code>tools/radiative_site/build_site.py</code>.</p>")
+            + block("Status", '<p><span class="tag run">in progress</span> B<sup>0</sup>&rarr;&gamma;&gamma; and &pi;<sup>0</sup>&pi;<sup>0</sup> at 10<sup>5</sup>; v3 100k shapes and limit reach done; frozen all-flavour SM reach with measured Z&rarr;bb/cc/ss/ud backgrounds and the precision/limit boundary done 2026-12-12. Named veto scenario <code>pi0_0p2_eta_1p0</code> (signal and Z&rarr;bb measured; light-flavour efficiency assumed equal to Z&rarr;bb); PI endorsement pending. E3/E5 pilot and the prepared feed-down plan are on <a href="gg_systematics.html">the systematics page</a>.</p>'))
     return page("bgammagamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;&gamma;&gamma;", body)
 
 
@@ -572,14 +700,63 @@ def pid_block():
                  "<p class='upd'><code>config/studies/pid_pilot_*.yaml</code> &rarr; <code>studies/calo_designs/pid_pilot_summary.py</code>.</p>")
 
 
+KST_UNBINNED = "kstar_calo_unbinned"
+
+
+def kst_teraz_block():
+    fit = REPO / "docs/data" / f"{KST_UNBINNED}.json"
+    if not fit.is_file():
+        return ""
+    a = load(fit)
+    n = a["normalization"]
+    labels = {"nominal": "IDEA nominal", "idea_delphes": "IDEA towers (emulated)",
+              "cld": "CLD", "allegro": "ALLEGRO", "grainita": "GRAiNITA",
+              "idea_crystal": "IDEA crystal", "best": "Best-case R&amp;D (aspirational)"}
+    rows = []
+    for d, lab in labels.items():
+        case = a["designs"][d]
+        f = case["floating_shapes_with_mc_only"]
+        lo, hi = f["bs_profile_delta_1"]
+        rows.append(f"<tr><td>{lab}</td><td>{case['fixed_shapes']['sqrt_q0']:.2f}</td>"
+                    f"<td>{f['sqrt_q0']:.2f}</td><td>{100*f['relative_local_bs_over_bd']:.1f}%</td>"
+                    f"<td>{lo/1000:.1f}&ndash;{hi/1000:.1f}k</td></tr>")
+    return ("<section id='tera-z-unbinned'>" + block("Tera-Z expected spectra and unbinned fit",
+            f"<p>At 10<sup>12</sup> Z decays: {n['bd_selected_once']:,.0f} B<sup>0</sup> and "
+            f"{n['bs_selected_proxy']:,.0f} B<sub>s</sub> in the selected-yield benchmark. "
+            "Separate Stage-1 signal mass densities enter a simultaneous extended unbinned Asimov fit. "
+            "The plot uses a linear vertical axis and display bins only, with no additional background scaling. "
+            "Both signal yields, both background yields and the smooth background slope/curvature float. In the MC-profiled column the signal shapes also float, "
+            "constrained by finite signal MC; this is not a validated data calibration.</p>"
+            + img(f"plots/kst/{KST_UNBINNED}.svg", "Expected Tera-Z K&pi;&gamma; mass spectra under the ECAL hypotheses.", 980)
+            + "<table><tr><th>ECAL response</th><th>&radic;q<sub>0,A</sub>, fixed shapes</th>"
+              "<th>&radic;q<sub>0,A</sub>, MC-profiled shapes</th><th>Relative yield-ratio precision</th>"
+              "<th>B<sub>s</sub> profile interval (2&Delta;NLL &le; 1)</th></tr>"
+            + "".join(rows) + "</table>"
+            + "<p class='warn'>Conditional shape comparison, not a discovery projection. The B<sub>s</sub> "
+              "normalization uses the LHCb partial-rate ratio with equal selected efficiencies assumed. "
+              "Every design uses the same archive-scaled background proxies, not detector-specific Z&rarr;bb&#772; "
+              "background estimates. The forced B<sup>0</sup> shape does not include a calibrated photon-first route.</p>"
+            + "<p>The plotted selection uses a 200 MeV full reconstructed K<sup>+</sup>&pi;<sup>&minus;</sup> "
+              "window centred on m(K<sup>*0</sup>), and the charge conjugate. Compare it with a 100 MeV full window "
+              "before locking the selection. Audit the combinatorial "
+              "Z&rarr;bb&#772; component separately from real signal and peaking cross-feed. "
+              "Optimize the BDT threshold on validation files by the physically normalized "
+              "S/&radic;(S+B), check mass sculpting, and measure the working point on independent test files. "
+              "An &Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; working point is a rejection benchmark, "
+              "not a transferable K&pi;&gamma; background estimate.</p>"
+            + "<p class='upd'><code>studies/calo_designs/kstar_calo_unbinned.py</code>; "
+              "<code>docs/RADIATIVE_FLAVOUR_TRACKER.md</code>.</p>") + "</section>")
+
+
 def kst_page(cal, lr, ref, cal_v3, lr_v3):
     k_twin = f"{ref['modes']['B0_Kst0gamma']['value']:.3g}"
-    body = (block("Question", "<p>Can FCC-ee isolate the b&rarr;d mode B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; next to the ~30&times; more abundant B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;, per calorimeter design, and what does it give for the ratio, A<sub>CP</sub> and polarisation observables?</p>")
+    body = (block("Question", "<p>Can FCC-ee isolate the suppressed b&rarr;d mode B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; next to the dominant B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;, and what precision can a simultaneous fit deliver?</p>")
             + block("Inputs", '<p>Forced B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma; and B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; (K<sup>*0</sup>&rarr;K&pi; forced); B(B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;) = 4.21&times;10<sup>&minus;5</sup> (PDG 2026); B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; not in PDG 2026, U-spin estimate ~1.5&times;10<sup>&minus;6</sup> (assumption).</p>')
+            + kst_teraz_block()
             + block("CP measurements", '<p class="note">B<sup>0</sup>&rarr;K<sup>*0</sup>(&rarr;K<sup>+</sup>&pi;<sup>&minus;</sup>)&gamma; and B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma; tag themselves through the kaon charge: the direct A<sub>CP</sub> needs no flavour tagging, '
                     'but a swapped K/&pi; assignment flips the tag (dilution 1 &minus; 2w, w &asymp; 25% without PID, &asymp; 0 with perfect PID). The photon polarisation S (K<sup>*0</sup>&rarr;K<sub>S</sub>&pi;<sup>0</sup>) would need flavour tagging and the decay time. See <a href="inputs.html#ft">flavour tagging</a>.</p>')
             + block("Method", "<p>Two opposite-charge tracks from a common vertex with m(K&pi;) within &plusmn;100 MeV of the K<sup>*0</sup> mass, both K/&pi; assignments kept (no PID in IDEA Delphes); photon rebuilt per design. Limit as for &gamma;&gamma;, with B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma; as the twin.</p>")
-            + block("Results", f"<h3>Separation</h3>{sep_table(cal, 'kstgamma')}" + img("plots/calo/kstgamma_bs_b0_designs.png", "B<sub>s</sub> and B<sup>0</sup> peaks per design, unit-normalised.", 980)
+            + block("Historical v1 results", f"<h3>Separation</h3>{sep_table(cal, 'kstgamma')}" + img("plots/calo/kstgamma_bs_b0_designs.png", "B<sub>s</sub> and B<sup>0</sup> peaks per design, unit-normalised.", 980)
                     + "<h3>Limit reach on B(B<sub>s</sub>&rarr;K&#772;<sup>*0</sup>&gamma;)</h3>" + limit_table(lr, "kstgamma", k_twin)
                     + img("plots/calo/limit_reach_kstgamma.png", "Expected limit vs flat background; B<sup>0</sup> yield precision.", 980)
                     + f"<p class='upd'>Samples: {source_note(cal, ['bd2kstgamma', 'bs2kstgamma'])}. About 25% of truth-matched candidates have the K/&pi; assignment swapped.</p>")
@@ -588,7 +765,7 @@ def kst_page(cal, lr, ref, cal_v3, lr_v3):
             + v3_limit_block(lr_v3, "kstgamma", k_twin, "plots/calov3/limit_reach_kstgamma.png", "v3 100k expected limit vs flat background; B<sup>0</sup> yield precision.")
             + block("Assumptions and limitations", "<ul><li>The reach is set by the fitted (DSCB) tail of the ~10<sup>7</sup>-event B<sup>0</sup> peak under the B<sub>s</sub> peak: poorly constrained by 10<sup>3</sup>-event shapes.</li><li>Bs&rarr;&phi;&gamma; with K&harr;&pi; misidentification and K<sup>*</sup>&pi;<sup>0</sup>/K<sup>*</sup>&eta; merged backgrounds not yet included; no combinatorial measured; no systematics.</li><li>Polarisation observables (A<sub>&Delta;</sub>, S from flavour-tagged decay times) not yet studied.</li></ul>")
             + block("Reproduce", "<pre>config/studies/bkstgamma_v5_calo_pilot.yaml, bkstgamma_v5_calo_100k.yaml\nbash presentations/calo_designs_20261205/build.sh\ntools/radiative_site/build_site.py</pre>")
-            + block("Status", '<p><span class="tag run">in progress</span> 10<sup>5</sup> per mode in production; figures above from the 10<sup>3</sup> pilot until then.</p>'))
+            + block("Status", '<p><span class="tag run">in progress</span> Expected Tera-Z shape comparison; detector-specific Zbb background and the BDT working point are not yet validated.</p>'))
     return page("bkstgamma.html", "B<sub>s</sub> vs B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;", body)
 
 
@@ -687,13 +864,6 @@ def comparative(cal, lr, ref, toys):
 
 
 def calo_page(orig, cal, cal_v3):
-    rows = []
-    for d in cal["designs"]:
-        if d["name"].startswith("scan_") and d["name"] not in ("scan_d5", "scan_d45"):
-            continue
-        ang = "uniform in 0.02 tower" if d["angular"] < 0 else f"{1000 * d['angular']:.1f} mrad"
-        merge = "same 0.02 &eta;&ndash;&phi; tower" if d["merge_mode"] == "tower" else f"{d['merge_size']:.0f} mm"
-        rows.append(f"<tr><td>{LAB.get(d['name'], d['name'])}</td><td>{100 * d['stochastic']:.1f}%</td><td>{ang}</td><td>{merge}</td></tr>")
     modes = [(m, l) for m, l in (("lb2lgamma", "&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;"), ("bs2mumugamma", "B<sub>s</sub>&rarr;&mu;&mu;&gamma;"),
                                  ("bd2mumugamma", "B<sup>0</sup>&rarr;&mu;&mu;&gamma;"), ("bs2gammagamma", "B<sub>s</sub>&rarr;&gamma;&gamma;"),
                                  ("bd2gammagamma", "B<sup>0</sup>&rarr;&gamma;&gamma;"), ("bd2kstgamma", "B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma;"),
@@ -701,15 +871,19 @@ def calo_page(orig, cal, cal_v3):
     wt = "<table><tr><th>design</th>" + "".join(f"<th>{l}</th>" for _, l in modes) + "</tr>" + "".join(
         f"<tr><td>{LAB[d]}</td>" + "".join(f"<td>{mev(cal['modes'][m]['designs'][d]['width_gev'])}</td>" for m, _ in modes) + "</tr>" for d in ["nominal"] + MAIN) + "</table>"
     body = (block("Question", "<p>How do alternative ECAL designs change the signal peaks of the radiative modes, and the photons from &pi;<sup>0</sup>/&eta; that fake or feed down into them?</p>"
-                  '<p class="note">New to calorimetry? Start with the <a href="calo_primer.html">calorimetry primer</a>: what each design changes physically, and why.</p>')
-            + block("Inputs", "<p>The forced signal and feed-down samples of every task (Stage 1 outputs), the design set below, and the Delphes IDEA card as reference.</p>"
-                    + f"<table><tr><th>design</th><th>stochastic</th><th>angular</th><th>&pi;<sup>0</sup> merge rule</th></tr>{''.join(rows)}</table>"
-                    + "<p class='upd'>Constant 0.5%, noise 2 MeV, threshold 2 GeV for all; indicative concept values; merge distance scanned 2&ndash;45 mm (<code>config/calo_designs_v1.json</code>).</p>")
+                  '<p class="note">New to calorimetry? Start with the <a href="calo_primer.html">calorimetry primer</a>: what each design changes physically, and why. '
+                  'Exact current parameters and the production recipes are on <a href="detector_setups.html">detector setups and calorimeter variations</a>.</p>')
+            + block("Inputs", "<p>The forced signal and feed-down samples of every task (Stage 1 outputs), the canonical design table, and the Delphes IDEA card as reference.</p>"
+                    + "<p><b>Current canonical table:</b> <a href='detector_setups.html#emulated'><code>config/calo_designs_v3.json</code></a> "
+                    "(10 designs, exact energy, angular, merge and threshold terms; reference <code>idea_delphes</code>).</p>"
+                    + "<p class='warn'>The comparative summary, validation and 2026-12-05 figures below were produced with the frozen historical v1 table "
+                    "(<code>config/calo_designs_v1.json</code>); they are kept for the record. New scans use the v3 block and the central setup table.</p>")
             + block("Method", """<ol><li>Rebuild each candidate neutral from <em>all</em> its MC links plus the photons of its &pi;<sup>0</sup>/&eta; parent (<code>analysis/studies/calo_emulation.h</code>).</li>
 <li>Merge if in the same 0.02 &eta;&ndash;&phi; tower (Delphes IDEA) or closer than the design's distance on the ECAL front face (r = 2250 mm, |z| = 2500 mm).</li>
 <li>Smear each cluster: &sigma;<sub>E</sub><sup>2</sup> = s<sup>2</sup>E + c<sup>2</sup>E<sup>2</sup> + n<sup>2</sup>; direction with Gaussian noise, or uniform inside the tower as Delphes; 2 GeV threshold.</li>
 <li>The resolved sibling gives the mass a &pi;<sup>0</sup>/&eta; veto would see.</li></ol>
-<p class="note">Earlier method (2026-11-29, below) rebuilt only photons with a unique MC match; Delphes-merged &pi;<sup>0</sup> have two links and were dropped.</p>""")
+<p class="note">Earlier method (2026-11-29, below) rebuilt only photons with a unique MC match; Delphes-merged &pi;<sup>0</sup> have two links and were dropped.</p>
+<p class="note"><b>Whole-event container emulation (2026-12-17):</b> the newer <code>calo_container_emulation.h</code> path rebuilds the complete photon collection and scenario-suffixed containers from truth; see <a href="detector_setups.html#container-emulation">technical description and twin-peak closure</a>. It is closed on the 1k B<sub>s</sub>/B<sup>0</sup>&rarr;&gamma;&gamma; twins and wired only for B&rarr;&gamma;&gamma; so far; the other mode builders below still use the candidate-level path.</p>""")
             + block("Comparative summary: what each design changes", comparative(cal, LR_CACHE, REF_CACHE, design_toys()))
             + block("Validation against Delphes", "<p>Same-tower rule = Delphes merging for 99.7% of &pi;<sup>0</sup> (1k &Lambda;<sub>b</sub>&rarr;&Lambda;&pi;<sup>0</sup>, 8,470 &pi;<sup>0</sup>); Delphes merges 0% below 15 GeV, 8/17/31% at 15&ndash;20/20&ndash;30/30&ndash;50 GeV.</p>"
                     + img("plots/calo/closure_idea_delphes.png", "Emulated IDEA towers vs nominal Delphes reconstruction.", 980))
@@ -785,7 +959,15 @@ This replaces the 2026-11-30 partial estimate (1,198 chunks) quoted in the log; 
 
 def status_page(orig):
     new = f"""<ul class="upd">
-<li><b>2026-12-11</b>: B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma; feasibility review (<a href="bgammagamma.html#feasibility">full method and result</a>, <a href="slides/b0_gammagamma_feasibility_20261211.pdf">review deck</a>): measured Z&rarr;bb/cc/ss/ud background, fixed B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> component and calorimeter-dependent mass/merged-&pi;<sup>0</sup> response. Expected Asimov significance only: idealised <code>best</code> reaches 5.89 with the named <code>pi0_0p2_eta_1p0</code> veto, IDEA crystal 4.73; no design reaches 5&sigma; without the veto. Light-flavour veto efficiency is assumed equal to Zbb; PI endorsement pending.</li>
+<li><b>2026-12-17</b>: <a href="detector_setups.html#container-emulation">Truth-based whole-event ECAL container emulation and twin-peak closure</a> added. The emulator rebuilds the complete photon collection, selected-photon indices and electron indices per design as scenario-suffixed containers; it preserves non-photon objects and truth. On 1k B<sub>s</sub>/B<sup>0</sup>&rarr;&gamma;&gamma; IDEA twins, card vs rebuilt photon counts and candidate mass close statistically (KS p = 0.90 B<sub>s</sub>, 0.50 B<sup>0</sup>; energy/angle residual p = 0.19/0.46 and 0.058/0.46). Wired for B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma;; other decay builders still use the candidate-level path. Not a new Delphes sample. <a href="detector_setups.html#fixed-card-samples">Fixed-card Stage-0 sample inventory</a> added: five central Z samples and the high-stat reference-card forced samples, plus the 1k new-card closure pilots. Photon pointing is now rebuilt for the PR226 designs and exposed per B&rarr;&gamma;&gamma; candidate (<code>gg_mass_pointing</code>, per-photon pointing/resolution and impact-parameter diagnostics); the official k4SimDelphes Cluster mapping is documented, while old card pilots return <code>-999</code>.</li>
+<li><b>2026-12-16</b>: <a href="variant_choices.html#neutral-veto-power">Z&rarr;b&#772;b &pi;<sup>0</sup>/&eta; rates and mass-window veto power per detector scenario</a> added. The first 1,000 central events give 10.19 &pi;<sup>0</sup>&rarr;&gamma;&gamma; and 0.432 &eta;&rarr;&gamma;&gamma; per Z&rarr;b&#772;b event (9.17&times;10<sup>12</sup> and 3.89&times;10<sup>11</sup> at Tera-Z); 20.9% / 44.0% have a leading truth photon &gt;2 GeV. Pair reconstruction is 54% / 84%. For vetoable pairs at W=&plusmn;10 MeV, conditional mass-window efficiency is 49.9% (reference 0.02 tower), 57.1% (CLD), 77.6% (ALLEGRO), 99.0% (crystal), 99.6% (GRAiNITA); &plusmn;50 MeV recovers 96.4% even for the reference. Truth-level; random-coincidence signal loss and shower shape not modelled.</li>
+<li><b>2026-12-16</b>: <a href="variant_choices.html#zbb-merging-modes">Z&rarr;b&#772;b &pi;<sup>0</sup>/&eta; merging and mode-photon proxy</a> added to the configuration choices page. High-stat truth kinematics with the exact v3 merge rules plus the first 1,000 central Z&rarr;b&#772;b events show the reference 0.02 tower merges 0.07% of Z&rarr;b&#772;b &pi;<sup>0</sup> above 2 GeV (2/3,003), other kept granularities 0/3,003, and all designs 0/251 &eta;; frozen v3 signal-photon energies overlap the region where a coarse tower merges a &pi;<sup>0</sup> (proxy 2.7&ndash;8.6% for the reference, 0.09&ndash;0.55% for GRAiNITA, 0 for 10/5 mm; &eta; proxy 0). Truth-level proxy, not a background rate; no detector response.</li>
+<li><b>2026-12-16</b>: <a href="variant_choices.html">Configuration choices: what to keep and what to retire</a> published. Decision catalogue over all 13 cards, 11 scenarios and 10 v3 emulated rows: proposes keeping the reference, four v3 ECAL proxies, two angular brackets and the idealised benchmark; retiring code-only/field-only cards, the invalid legacy 3 T card, unused probes and historical tables from the general menu. Added numerical energy/angular resolution-term breakdown, per-design references with evidence caveats, response-parameter, &pi;<sup>0</sup>&rarr;&gamma;&gamma; granularity (with sample and resolved/merged encoding), typical &pi;<sup>0</sup> energy spectra from central Z&rarr;qq and forced B-decay samples, and frozen-v3 signal-width figures. PI confirmation pending; no file or registry entry changed.</li>
+<li><b>2026-12-16</b>: <a href="detector_setups.html">Detector setups and calorimeter variations</a> rebuilt as the live central registry: 5 simulated production scenarios + 6 probes, 10 v3 emulated designs, exact energy/angular/merge/threshold terms, and production recipes for K<sup>*0</sup>&gamma; and &phi;&gamma;. K<sup>*0</sup>&gamma; has 100k/species reference Stage 0 (84+16 recovered B<sub>s</sub> chunks) and complete v3 Stage 1; &phi;&gamma; Stage 0 is ready but Stage 1 is blocked by the missing K<sup>+</sup>K<sup>&minus;</sup> builder/reco config. The 1k validation is preserved as a frozen section. No new physics result.</li>
+<li><b>2026-12-13</b>: <a href="bplus_lnugamma.html">B<sup>+</sup>&rarr;&ell;<sup>+</sup>&nu;&gamma;</a> added: independent IDEA selection pilot, a <a href="bplus_lnugamma.html#interim-fit">full-coverage rate-only template fit</a> with 436.0 million verified central Z&rarr;bb&#772; events (22 metadata-unusable inputs excluded), and a <a href="bplus_lnugamma.html#detector-sensitivity">paired ECAL response scan</a>. The scan finds m<sub>corr</sub> is neutrino/direction-limited (3.43&ndash;3.44 GeV in every design); design differences are in E<sub>&gamma;</sub><sup>*</sup> resolution and resolved &pi;<sup>0</sup>/&eta; acceptance. No final sensitivity claim.</li>
+<li><b>2026-12-12</b>: B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma; profile-likelihood toy pseudo-experiments on the historical Zbb-only templates (<a href="b2gg_study.html#step6b">full study, Step 6b</a>): the Asimov fit closes to Z(B<sup>0</sup>) = 5.892, Z(B<sub>s</sub>) = 31.600 and a B<sup>0</sup> 95% CL limit of 4.49&times;10<sup>&minus;9</sup>. One SM toy gives 5.560 and 4,082 &plusmn; 736 B<sup>0</sup>; 500 B-only toys give a median limit of 4.59&times;10<sup>&minus;9</sup> [2.92, 6.72]&times;10<sup>&minus;9</sup>. These are pseudo-experiments, not collision data or a full CL<sub>s</sub> calibration.</li>
+<li><b>2026-12-12</b>: B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma; E3/E5 pilot and background plan (<a href="gg_systematics.html">systematics page</a>): analytic response closes to 0.91&ndash;1.02 of the same-chunk emulated width; the simultaneous fit reproduces the frozen 11-point closure and the <code>best</code> veto point falls from Z(B<sup>0</sup>) = 5.89 to 5.50 with all nuisances. Five neutral 100k Stage-0 modes are still missing; the 1k MVA pilot is prepared but not executed. Not a frozen result and not a 5&sigma; claim.</li>
+<li><b>2026-12-11 (historical)</b>: B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma; feasibility review (<a href="bgammagamma.html#feasibility">full method and result</a>, <a href="slides/b0_gammagamma_feasibility_20261211.pdf">review deck</a>): measured Z&rarr;bb/cc/ss/ud background, fixed B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> component and calorimeter-dependent mass/merged-&pi;<sup>0</sup> response. Expected Asimov significance only: idealised <code>best</code> reaches 5.89 with the named <code>pi0_0p2_eta_1p0</code> veto, IDEA crystal 4.73; no design reaches 5&sigma; without the veto. Light-flavour veto efficiency is assumed equal to Zbb; PI endorsement pending.</li>
 <li><b>2026-12-07</b>: new mode B&rarr;&pi;&ell;&ell; for R(&pi;<sup>0</sup>) and CP (<a href="b2pill.html">page</a>): references (BaBar/Belle limits, LHCb, lattice and HKR SM), 18 decay files and 1k pilots, rough efficiency and yields per q&sup2; bin, CP sensitivity. Calorimeter design table v3 with 100k signal production and limit reach.</li>
 <li><b>2026-12-05 (night)</b>: per-mode BDTs: &gamma;&gamma; final, &mu;&mu;&gamma; and K<sup>*0</sup>&gamma; preliminary (<a href="mva.html">BDT page</a>); full Zbb statistics and the 10% Zcc/Zss/Zud campaigns submitted with soft BDT storage cuts. K<sup>*0</sup>&gamma; efficiency drop with upstream IDEA traced to the flight-significance cut.</li>
 <li><b>2026-12-05 (evening)</b>: Zbb campaign restructured (PI): files 0&ndash;439 unfiltered as BDT training slice for all modes; the remaining 3,958 files per mode run with a soft BDT cut in the Stage 1 job. &Lambda;<sub>b</sub> (frozen v5 BDT &gt; 0.4) submitted; on a test file 3 of 368 Zbb candidates pass. Signal Stage 1 with MVA features submitted; per-mode BDT trainer and in-job filter committed and tested.</li>
@@ -816,32 +998,72 @@ def main():
     scale = load(TALK / "figures/sigma_vs_dataset_size.json")
     cal_v3 = load(DECK_V3 / "signal_designs_summary.json")
     lr_v3 = load(DECK_V3 / "limit_reach_summary.json") if (DECK_V3 / "limit_reach_summary.json").exists() else {}
-    sm = load(REPO / "docs/data/gg_sm_reach_20261210.json") if (REPO / "docs/data/gg_sm_reach_20261210.json").exists() else None
+    sm = load(REPO / "docs/data/gg_sm_reach_20261212.json") if (REPO / "docs/data/gg_sm_reach_20261212.json").exists() else None
     feas = load(REPO / "presentations/b0_gammagamma_feasibility_20261211/figures/gg_b0_feasibility_summary.json")
     global LR_CACHE, REF_CACHE
     LR_CACHE, REF_CACHE = lr, ref
     pages = {"index.html": index(cal, lr, ref, fom), "inputs.html": inputs(ref, fit), "lb2lgamma.html": lb_page(fom, fit, scale, cal, cal_v3),
              "bmumugamma.html": mumu_page(orig, cal_v3), "bgammagamma.html": gg_page(orig, cal, lr, ref, cal_v3, lr_v3, sm, feas), "bkstgamma.html": kst_page(cal, lr, ref, cal_v3, lr_v3),
              "calo_designs.html": calo_page(orig, cal, cal_v3), "status.html": status_page(orig),
-             "detector_setups.html": detector_setups.page_html(dict(page=page, block=block, load=load), REPO),
+             "gg_systematics.html": gg_systematics_page.page_html(dict(page=page, block=block, img=img), REPO),
+             "b2gg_study.html": gg_full_study_page.page_html(dict(page=page, block=block, img=img), REPO),
+             "detector_setups.html": detector_setups.page_html(dict(page=page, block=block, img=img, load=load), REPO),
+             "variant_choices.html": variant_choices.page_html(dict(page=page, block=block, img=img), REPO),
              "mva.html": mva_page.page_html(dict(page=page, block=block, img=img), REPO),
              "b2pill.html": b2pill_page.page_html(dict(page=page, block=block, img=img), REPO),
+             bplus_lnugamma_page.FILENAME: bplus_lnugamma_page.page_html(dict(page=page, block=block, img=img, load=load), REPO),
              "summary.html": summary_page.page_html(dict(page=page, block=block), REPO),
              "calo_primer.html": primer.primer_page(dict(page=page, block=block, img=img, load=load, DECK=DECK, LAB=LAB, MAIN=MAIN), cal, design_toys())}
     figs = {"plots/calo": (DECK / "figures", ["primer_energy_resolution.png", "primer_pi0_merging.png", "primer_mass_budget.png", "closure_idea_delphes.png", "summary_width_designs.png", "lb_signal_designs.png",
                                               "mumugamma_bs_b0_designs.png", "gammagamma_bs_b0_designs.png", "kstgamma_bs_b0_designs.png",
                                               "merging_scan.png", "veto_designs.png", "limit_reach_gammagamma.png", "limit_reach_kstgamma.png"]),
-            "plots/calov3": (DECK_V3 / "figures", ["lb_signal_designs.png", "mumugamma_bs_b0_designs.png", "gammagamma_bs_b0_designs.png",
+            "plots/calov3": (DECK_V3 / "figures", ["lb_signal_designs.png", "lb_design_feeddowns_20261214.png", "mumugamma_bs_b0_designs.png", "gammagamma_bs_b0_designs.png",
                                                    "kstgamma_bs_b0_designs.png", "summary_width_designs.png", "veto_designs.png", "closure_idea_delphes.png",
                                                    "limit_reach_gammagamma.png", "limit_reach_kstgamma.png"]),
-            "plots/gg": (REPO / "studies/calo_designs/figures", ["gg_sm_reach.png", "gg_feas_significance_scan.png", "gg_feas_component_yields.png", "gg_feas_zflavour.png", "gg_feas_mass_and_fakes.png", "gg_feas_veto_factors.png"]),
+            "plots/gg": (REPO / "studies/calo_designs/figures", ["gg_sm_reach.png", "gg_sm_reach_20261212.png", "gg_feas_significance_scan.png", "gg_feas_component_yields.png", "gg_feas_zflavour.png", "gg_feas_mass_and_fakes.png", "gg_feas_veto_factors.png", "gg_detector_response_20261212.png", "gg_simultaneous_fit_20261212.png", "gg_background_decomposition_20261212.png", "gg_flavour_tag_background_20261212.png", "gg_btag_reach_20261212.png", "gg_flavour_ratio_20261212.png", "gg_flavour_reach_20261212.png",
+                                              "gg_toy_sm_fit_20261212.png", "gg_toy_limit_fit_20261212.png", "gg_toy_ensemble_20261212.png", "calo_container_closure_twins_20261217.png", "calo_container_multi_design_20261217.png", "calo_container_closure_upstream_20261217.png", "calo_container_closure_alfa_20261217.png", "calo_container_emulation_flow_20261217.svg", "calo_photon_truth_vectors_20261217.svg", "gg_discriminant_groups_20261217.png", "gg_calo_scan_20261217.png",
+                                              "calo_container_closure_bs2gg_20261218.png", "calo_container_closure_bd2gg_20261218.png", "calo_container_closure_zbb_20261218.png", "calo_container_multi_design_20261218.png", "calo_container_closure_upstream_20261218.png", "calo_container_closure_alfa_20261218.png", "gg_pi0pi0_rejection_20261218.png", "gg_expected_datasets_20261218.png", "gg_bdt_efficiency_curves_20261218.png", "gg_zbb_postbdt_truth_20261218.png", "gg_zbb_postbdt_mass_20261218.png", "gg_isolation_cone_20261218.png", "gg_zbb_filtered_campaign_20261218.png"]),
+            "plots/config": (REPO / "studies/calo_designs/figures",
+                             ["config_choices_parameters_20261216.png",
+                              "config_choices_pi0_merging_20261216.png",
+                              "config_choices_pi0_energy_spectrum_20261216.png",
+                              "config_choices_zbb_neutral_merging_modes_20261216.png",
+                              "config_choices_signal_effect_20261216.png",
+                              "gg_neutral_veto_power_20261216.png"]),
             "plots/mumu": (DECK / "figures", ["zbb_mumugamma_background.png"]),
-            "plots/mva": (REPO / "studies/mva/figures", ["mode_bdt_mumu.png", "mode_bdt_kst.png", "mode_bdt_gg.png", "gg_pi0_followups.png", "gg_pi0_veto_cost.png", "gg_pi0_veto_designs.png", "gg_pi0_veto_designs_angular.png"]),
+            "plots/kst": (REPO / "docs/data", [f"{KST_UNBINNED}.svg"]),
+            "plots/mva": (REPO / "studies/mva/figures", ["mode_bdt_mumu.png", "mode_bdt_kst.png", "mode_bdt_gg.png", "gg_bdt_training_application_20261212.png", "gg_flavour_bdt_20261212.png", "gg_pi0_followups.png", "gg_pi0_veto_cost.png", "gg_pi0_veto_designs.png", "gg_pi0_veto_designs_angular.png"]),
             "plots/b2pill": (REPO / "studies/b2pill/figures", ["b2pill_truth_acceptance.png"]),
+            "plots/bplus_lnugamma": (REPO / "docs/data", [bplus_lnugamma_page.FIGURE,
+                                                          bplus_lnugamma_page.FIT_FIGURE,
+                                                          bplus_lnugamma_page.CALO_FIGURE,
+                                                          bplus_lnugamma_page.EXCLUSIVE_FIGURE,
+                                                          bplus_lnugamma_page.TOY_FIGURE,
+                                                          bplus_lnugamma_page.LARGE_STABILITY_FIGURE,
+                                                          bplus_lnugamma_page.RECO_FIGURE,
+ bplus_lnugamma_page.DIFF_E_FIGURE,
+ bplus_lnugamma_page.DIFF_MU_FIGURE,
+                                                          bplus_lnugamma_page.GLOBAL_FIGURE,
+                                                          bplus_lnugamma_page.STABILITY_FIGURE,
+                                                          bplus_lnugamma_page.TAGGED_FIGURE]),
+            "data": (REPO / "docs/data", ["calo_container_closure_twins_20261217.json", "calo_container_closure_audit_20261217.json", "calo_container_multi_design_20261217.json", "calo_container_closure_upstream_20261217.json", "calo_container_closure_alfa_20261217.json", "fixed_card_samples_20261217.json", "gg_discriminant_review_20261217.json", "gg_calo_scan_20261217.json", "calo_container_closure_bs2gg_20261218.json", "calo_container_closure_bd2gg_20261218.json", "calo_container_closure_zbb_20261218.json", "calo_container_multi_design_20261218.json", "calo_container_closure_upstream_20261218.json", "calo_container_closure_alfa_20261218.json", "gg_pi0pi0_rejection_20261218.json", "gg_postbdt_diagnostics_20261218.json", "gg_zbb_truth_links_tight_20261218.json", "gg_zbb_filtered_20261218.json", bplus_lnugamma_page.SNAPSHOT, bplus_lnugamma_page.FIT_SNAPSHOT,
+                                         bplus_lnugamma_page.CONTROL_SNAPSHOT, bplus_lnugamma_page.CALO_SNAPSHOT,
+                                         bplus_lnugamma_page.RECO_SNAPSHOT,
+ bplus_lnugamma_page.DIFF_E_SNAPSHOT,
+ bplus_lnugamma_page.DIFF_MU_SNAPSHOT,
+ bplus_lnugamma_page.GLOBAL_SNAPSHOT,
+                                         bplus_lnugamma_page.STABILITY_SNAPSHOT,
+                                         bplus_lnugamma_page.EXCLUSIVE_SNAPSHOT,
+                                         bplus_lnugamma_page.COMBINED_SNAPSHOT,
+                                         bplus_lnugamma_page.TOY_SNAPSHOT,
+                                         bplus_lnugamma_page.TAGGED_SNAPSHOT,
+                                         bplus_lnugamma_page.LARGE_STABILITY_SNAPSHOT]),
             "plots/lb": (TALK / "figures", ["fom_lambda3_arm_narrow_mass_with_feeddown.png", "toy_fit_example.png",
                                             "sigma_vs_dataset_size.png", "feeddown_model_components.png"])}
     slides = {"slides/calo_designs_20261205.pdf": DECK / "calo_designs_20261205.pdf",
               "slides/b0_gammagamma_feasibility_20261211.pdf": REPO / "presentations/b0_gammagamma_feasibility_20261211/b0_gammagamma_feasibility_20261211.pdf",
+              "slides/b0_gammagamma_flavour_20261212.pdf": REPO / "presentations/b0_gammagamma_flavour_20261212/b0_gammagamma_flavour_20261212.pdf",
+              "slides/b0_gammagamma_flavour_20261218.pdf": REPO / "presentations/b0_gammagamma_flavour_20261218/b0_gammagamma_flavour_20261218.pdf",
               "slides/lb2lgamma_v5_sensitivity_20261007.pdf": TALK / "v5_sensitivity_talk_20261007.pdf"}
     if a.dry_run:
         for n, h in pages.items():

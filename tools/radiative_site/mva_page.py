@@ -66,6 +66,9 @@ def page_html(h, repo):
     page, block, img = h["page"], h["block"], h["img"]
     defs = _defs(repo)
     S = {m: json.loads((Path(repo) / f"docs/data/mode_bdt_{m}_20261205.json").read_text()) for m, *_ in MODES}
+    reach = json.loads((Path(repo) / "docs/data/gg_sm_reach_20261210.json").read_text())
+    bg1 = json.loads((Path(repo) / "docs/data/gg_background_decomposition_20261212.json").read_text())
+    flav = json.loads((Path(repo) / "docs/data/gg_flavour_bdt_20261212.json").read_text())
     x = S["gg"]["xgboost"]
     q = block("Question and approach",
               "<p>Can a simple per-mode classifier reject the inclusive Z&rarr;b&#772;b background of the B&rarr;&mu;&mu;&gamma;, "
@@ -75,9 +78,10 @@ def page_html(h, repo):
               "<li><b>Training</b>: truth-matched signal candidates from the 100k signal samples vs all Zbb slice candidates without a truth match.</li>"
               "<li><b>Soft cut</b>: files 440&ndash;4397 (and the light-flavour samples) run with the BDT applied in the Stage 1 job "
               "(<code>stage1.bdt_filter</code>); kept events retain all their candidates and the score.</li></ol>"
-              '<p class="warn"><b>Scope.</b> The &mu;&mu;&gamma; model is background-limited. Only Z&rarr;bb is used in BDT training; '
-              "Zcc, Zss and Zud are not training inputs. Their 10% samples are stored with soft BDT cuts and enter the measured-background "
-              "&gamma;&gamma; reach. The working points are mode-specific: the &gamma;&gamma; reach selects BDT &gt; 0.9999 or 0.99995 per design.</p>")
+              '<p class="warn"><b>Scope.</b> The &mu;&mu;&gamma; model is background-limited. <b>All three per-mode models use only '
+              "Z&rarr;bb in the training background.</b> Zcc, Zss and Zud are not training inputs: their 10% samples are independent "
+              "application samples used in the measured-background &gamma;&gamma; reach. A separate all-flavour &gamma;&gamma; model now exists as a named scenario and is documented below. The working points are mode-specific: the "
+              "frozen &gamma;&gamma; reach selects BDT &gt; 0.9999 or 0.99995 per design.</p>")
     samples = "".join(f"<tr><td>{t}</td><td style='text-align:left'>{sig}</td><td>{s['inputs']['zbb_files']}</td>"
                       f"<td>{s['counts']['train']['signal']:,} / {s['counts']['train']['zbb']:,}</td>"
                       f"<td>{s['counts']['validation']['signal']:,} / {s['counts']['validation']['zbb']:,}</td>"
@@ -104,12 +108,105 @@ def page_html(h, repo):
                  "normally the opposite jet with two exclusive jets. The five <code>other</code> scores are therefore genuine "
                  "opposite-hemisphere flavour-tagging inputs. The opposite hemisphere also enters through <code>delta_e</code>, "
                  "<code>delta_p</code> and <code>n_opp_hemi</code>. <b>There is no explicit b-jet requirement or rectangular b-tag veto.</b> "
-                 "These scores are classifier inputs, and the &gamma;&gamma; classifier was trained against Z&rarr;bb candidates only; "
-                 "Z&rarr;cc/ss/ud are not removed as b-tagged. There is no &pi;<sup>0</sup>/&eta; mass, opening angle, merged-cluster "
+                 "These scores are classifier inputs. The frozen &gamma;&gamma; classifier was trained against Z&rarr;bb candidates only; "
+                 "the all-flavour model below trains on Z&rarr;cc/ss/ud as well, and the application cut is optimized on the physical cocktail. There is no &pi;<sup>0</sup>/&eta; mass, opening angle, merged-cluster "
                  "label or veto observable among the inputs, and no dedicated &pi;<sup>0</sup>&rarr;&gamma;&gamma;/&gamma; classifier. "
                  "Resolved fakes can be rejected indirectly through photon isolation. Explicit merged/resolved &pi;<sup>0</sup> separation "
                  "is instead emulated per calorimeter design and applied through the offline &pi;<sup>0</sup>/&eta; veto below; the BDT "
                  "inputs are not recomputed per design.</p>")
+    zz = reach["designs"]["nominal"]["cuts"]["0.9999"]["info"]["zbb"]
+    raw = zz["raw_by_flavour"]; exp = zz["expected_by_flavour"]
+    stored = {f: bg1["by_sample"][f]["cache_rows"] for f in ("zbb", "zcc", "zss", "zud")}
+    w = {"zbb": reach["inputs"]["zbb_weight_per_candidate"],
+         **reach["inputs"]["zqq_weight_per_candidate"]}
+    role = {"zbb": "training background", "zcc": "application only", "zss": "application only", "zud": "application only"}
+    rows = "".join(
+        f"<tr><td>Z&rarr;{ {'zbb':'b&#772;b','zcc':'c&#772;c','zss':'s&#772;s','zud':'u&#772;u+d&#772;d'}[f] }</td>"
+        f"<td>{role[f]}</td><td>{w[f]:,.0f}</td><td>{stored[f]:,}</td><td>{raw.get(f, 0):,}</td>"
+        f"<td>{100 * raw.get(f, 0) / stored[f]:.3f}</td><td>{exp.get(f, 0) / 1e6:.2f}M</td></tr>"
+        for f in ("zbb", "zcc", "zss", "zud"))
+    train_app = block(
+        "Historical Zbb-only model versus the frozen all-flavour reference",
+        f"<p><b>Historical Zbb-only model (2026-12-05).</b> The &gamma;&gamma; classifier was trained on "
+        f"{S['gg']['counts']['train']['signal']:,} truth-matched signal candidates and {S['gg']['counts']['train']['zbb']:,} "
+        f"Z&rarr;b&#772;b candidates from the 440-file central Zbb slice. It did <b>not</b> train on Z&rarr;cc, Z&rarr;ss or "
+        f"Z&rarr;ud. The 10% light-flavour campaigns are scored afterwards with the same frozen model and enter the measured "
+        f"background; they are application samples, not training inputs. A mixed-flavour retraining is a new named scenario and "
+        f"was not part of the frozen model. The separate all-flavour retraining is documented in the next block.</p>"
+        f"<p>At BDT &gt; 0.9999 the measured light-flavour survival is not zero, and Z&rarr;ud dominates the expected "
+        f"background because its per-candidate normalisation is 14.8&times; the Zbb one, not because the classifier was trained "
+        f"on Z&rarr;ud. In the stored samples below, Z&rarr;ud actually survives less often than Zbb (0.152% vs 0.254%); "
+        f"Z&rarr;cc and Z&rarr;ss are smaller still. The physical yield is the raw count times the flavour weight. The Zbb weight "
+        f"is 2,218 per candidate (4&times; for the slice); Zcc/Zss/Zud are 14,447/18,771/32,755.</p>"
+        "<table><tr><th>component</th><th>role</th><th>weight/candidate</th><th>stored candidates</th>"
+        "<th>raw pass &gt;0.9999</th><th>fraction [%]</th><th>expected yield</th></tr>" + rows + "</table>"
+        "<p class='upd'>Raw pass is in the 4.6&ndash;6.0 GeV fit range; stored candidates are the candidate rows retained by the "
+        "collection (score &gt;0.05 for the soft/Zqq samples). The fractions are conditional on that stored sample and are not "
+        "absolute Z branching ratios. Zbb is the only training background; the light-flavour fractions test generalisation. "
+        "The explicit <code>gg_ft_B_other &gt; 0.5</code> scenario, which does suppress Zud below Zbb, is a separate measured "
+        "selection on <a href='gg_systematics.html#tag-scenario'>the systematics page</a>.</p>"
+        + img("plots/mva/gg_bdt_training_application_20261212.png",
+              "Left: test-sample score distributions for the training classes (signal, dashed Zbb) and the independent Zcc/Zss/Zud "
+              "application samples. Right: fraction above each cut for the stored candidates. The light flavours never enter training.",
+              1050),
+        anchor="training-application")
+    flav_rows = ""
+    for fl in ("zbb", "zcc", "zss", "zud"):
+        a = flav["auc_signal_vs_flavour"][fl]
+        e99 = flav["matched_signal_efficiency"]["0.99"]["background"][fl]
+        o99 = flav["matched_signal_efficiency"]["0.99"]["old_background"][fl]
+        e95 = flav["matched_signal_efficiency"]["0.95"]["background"][fl]
+        flav_rows += (f"<tr><td>{fl}</td><td>{a:.5f}</td><td>{100*e99['eff']:.3f}</td>"
+                      f"<td>{100*e95['eff']:.3f}</td><td>{100*o99['eff']:.2f}</td></tr>")
+    tag_rows = "".join(
+        f"<tr><td>&gt; {t}</td><td>{100*v['signal']:.1f}</td><td>{100*v['zbb']:.1f}</td>"
+        f"<td>{100*v['zcc']:.2f}</td><td>{100*v['zss']:.2f}</td><td>{100*v['zud']:.2f}</td></tr>"
+        for t, v in flav["tag_only_gg_ft_B_other"].items())
+    c = flav["training"]["counts"]
+    mixed = block(
+        "All-flavour retraining: Zcc, Zss and Zud in the background",
+        f"<p><b>Current frozen reference (2026-12-12).</b> The 2026-12-05 Zbb-only model is historical; this model is the full-information "
+        f"retraining on the same Stage-1 candidates with all four Z&rarr;q&#772;q final states in the background. It contains "
+        f"<b>{sum(c['train'].values()):,}</b> training candidates: "
+        f"{c['train']['bd2gammagamma']:,} + {c['train']['bs2gammagamma']:,} truth-matched signal, "
+        f"{c['train']['zbb']:,} Zbb, {c['train']['zcc']:,} Zcc, {c['train']['zss']:,} Zss and {c['train']['zud']:,} Zud. "
+        f"The event-hash test split contains {c['test']['zbb']:,} Zbb, {c['test']['zcc']:,} Zcc, "
+        f"{c['test']['zss']:,} Zss and {c['test']['zud']:,} Zud candidates. The ROC is held out; the reach uses the full "
+        f"Zcc/Zss/Zud samples, which include training events.</p>"
+        f"<p>Training gives each Z flavour <b>equal total weight</b>, so Zud does not dominate the loss; the signal total weight "
+        "equals the background total. Per design, the application cut minimizes the projected BF-ratio error on "
+        "the physical Z cocktail among cuts giving Z(B<sup>0</sup>) &ge; 5. The model has 25 inputs: "
+        "five flavour scores for the associated jet and five for the other jet (normally in the opposite hemisphere). "
+        "Training composition and weights: <code>docs/data/gg_flavour_bdt_20261212.json</code>.</p>"
+        "<table><tr><th>flavour</th><th>test AUC vs signal</th><th>background kept at 99% signal [%]</th>"
+        "<th>background kept at 95% signal [%]</th><th>frozen model at 99% signal [%]</th></tr>"
+        + flav_rows + "</table>"
+        "<p>The new model reduces the light-flavour background at matched signal efficiency by two orders of magnitude relative "
+        "to the frozen Zbb-only model. Zbb remains the largest irreducible class because a true b&#772;b event can contain the "
+        "same opposite-hemisphere b tag and closure topology as signal. Zero surviving MC candidates at a tight cut "
+        "do not imply zero physical light-flavour background.</p>"
+        "<h3>Flavour tag alone (no BDT cut)</h3>"
+        "<table><tr><th><code>gg_ft_B_other</code></th><th>signal [%]</th><th>Zbb [%]</th><th>Zcc [%]</th><th>Zss [%]</th><th>Zud [%]</th></tr>"
+        + tag_rows + "</table>"
+        "<p class='upd'>The tag alone keeps 93% of signal at 0.5 but only 0.27% of Zud; the BDT adds the closure and isolation "
+        "information. The tag is not independent of the other classifier inputs and no data/MC scale factor is applied. The "
+        "figures above are not relabelled: they are the old Zbb-only model; the all-flavour model is the frozen reference used for the "
+        "updated BF-ratio projection.</p>"
+        + img("plots/mva/gg_flavour_bdt_20261212.png",
+              "All-flavour model: test ROC for the four Z flavours, efficiency at matched signal, and training gain. "
+              "Zbb remains the dominant irreducible background; the light flavours are suppressed by the tag and closure inputs.", 1100)
+        + "<h3>Inputs and definitions (new model, ranked by gain)</h3>"
+        + _feature_table(flav, defs)
+        + "<p class='upd'>Definitions: <code>config/mva_features_v1.json</code>; selection: "
+          "<code>config/mode_bdt_features.json</code>. The two leading gains are the energy/momentum closure (<code>delta_p</code>) "
+          "and the leading-photon energy; <code>gg_ft_B_other</code> and <code>gg_ft_Q_associated</code> follow. No candidate mass "
+          "or mass-reconstructing pair is an input.</p>"
+          "<p><b>Group ablation, thrust and energy asymmetry:</b> the bounded test on the nominal-IDEA Stage-1 "
+          "candidates is in <a href='b2gg_study.html#discriminants'>Step 4b of the B<sup>0</sup>/B<sub>s</sub> "
+          "study</a>. Removing flavour tagging costs the most among the available groups; the energy asymmetry "
+          "is redundant with the two photon energies and is not a 25-input BDT variable.</p>",
+        anchor="all-flavour")
+    var = "".join(f"<h3>{t}</h3>{_feature_table(S[m], defs)}" for m, t, *_ in MODES)
     var = "".join(f"<h3>{t}</h3>{_feature_table(S[m], defs)}" for m, t, *_ in MODES)
     var = block("Input variables (ranked by gain)", "<p>Definitions from <code>config/mva_features_v1.json</code>; "
                 "selection in <code>config/mode_bdt_features.json</code>. Gain is the frozen training-summary share of total gain. "
@@ -120,9 +217,10 @@ def page_html(h, repo):
     perf = ""
     for m, t, st, _, cut in MODES:
         s = S[m]
+        extra = (" Training background is Zbb only; the light-flavour curves are application samples." if m == "gg" else "")
         perf += (f"<h3>{t} &mdash; {st}</h3><p>AUC train / validation / test: {s['auc']['train']:.5f} / {s['auc']['validation']:.5f} / "
                  f"{s['auc']['test']:.5f}. Soft cut: {cut}.</p>" + _perf_table(s)
-                 + img(f"plots/mva/mode_bdt_{m}.png", f"{t}: test-sample score distributions and the Zbb mass shape before/after the cut"))
+                 + img(f"plots/mva/mode_bdt_{m}.png", f"{t}: test-sample score distributions and the Zbb mass shape before/after the cut.{extra}"))
     perf = block("Performance (test sample)", perf + "<p>Efficiencies are per candidate, on the test split.</p>")
     lb = block("&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;", "<p>Uses the frozen v5 BDT (27 inputs, XGBoost 900 trees, depth 3; "
                'see <a href="lb2lgamma.html">&Lambda;<sub>b</sub> page</a>) unchanged, with the v5 storage cut score &gt; 0.4 in the Stage 1 job: '
@@ -298,14 +396,15 @@ def page_html(h, repo):
                 "<li>After tight cuts the surviving Zbb candidates move to low mass (partially reconstructed b-hadron decays); statistics are small.</li>"
                 "<li>Signal is private production (key4hep 2023-04-08, our IDEA card), Zbb the central winter2023 production: the card "
                 "equivalence is to be confirmed (the same pairing is used by the &Lambda;<sub>b</sub> v5 BDT).</li>"
-                "<li>Only Zbb is in the training; Zcc, Zss and Zud are not training inputs. Their completed 10% samples are used in the measured-background &gamma;&gamma; reach.</li></ul>")
+                "<li>The frozen model uses only Zbb in training; Zcc, Zss and Zud are application samples. The separate all-flavour 2026-12-12 model now includes all four flavours as a named scenario; it is not the frozen baseline and still lacks data/MC tag scale factors.</li></ul>")
     rep = block("Reproduce", "<pre>config/studies/sig_v5_mva_{mumu,kst,gg}.yaml      signal Stage 1 (Condor)\n"
                 "config/studies/zbb_v5_mva_{mumu,kst,gg,lb}.yaml  Zbb training slice (files 0-439) [mumu: all files]\n"
                 "myenv/run python studies/mva/train_mode_bdt.py --mode &lt;mode&gt; --out /tmp/...   (--max-bkg-chunk 439)\n"
                 "myenv/bin/python studies/mva/plot_mode_bdt.py --model-dir ... --mode &lt;mode&gt; --out studies/mva/figures/mode_bdt_&lt;mode&gt;.png\n"
+                "myenv/bin/python studies/mva/plot_gg_training_application.py --out studies/mva/figures/gg_bdt_training_application_20261212.png\n"
                 "config/studies/zbb_v5_bdt_{kst,gg,lb}.yaml       Zbb files 440-4397 with the soft cut (models in .../zbb_v5_bdt_&lt;mode&gt;/model)\n"
                 "config/studies/zqq_v5_{lb,mumu,kst,gg}.yaml      Zcc, Zss, Zud, 500 files each\n"
                 "frozen: docs/data/mode_bdt_{mumu,kst,gg}_20261205.json</pre>")
     st = block("Status", "<p>&gamma;&gamma; final; &mu;&mu;&gamma; trained on the full slice (retrain on all files when they are processed); K<sup>*0</sup>&gamma; final on the full slice (soft cut in the campaign from the preliminary model, final model applied offline). "
-               "The &gamma;&gamma; SM reach selects 0.9999/0.99995 per calorimeter design with measured Z&rarr;bb, Z&rarr;cc, Z&rarr;ss and Z&rarr;ud; other mode working points, mixed-flavour training, and the K<sup>*0</sup>&gamma; displacement-preselection scan remain open.</p>")
-    return page("mva.html", "Per-mode BDTs and the soft-cut background campaigns", q + inp + meth + var + perf + ggd + ggx + lb + lim + rep + st)
+               "The frozen &gamma;&gamma; SM reach selects 0.9999/0.99995 per calorimeter design; the all-flavour 2026-12-12 model and its BF-ratio projection are a separate named scenario. Other mode working points and the K<sup>*0</sup>&gamma; displacement-preselection scan remain open.</p>")
+    return page("mva.html", "Per-mode BDTs and the soft-cut background campaigns", q + inp + meth + train_app + mixed + var + perf + ggd + ggx + lb + lim + rep + st)

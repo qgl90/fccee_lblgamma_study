@@ -31,7 +31,8 @@ def primer_page(h, cal, toys):
         block("Why this page", """<p>The analyses on this site compare several candidate electromagnetic calorimeters (ECAL) for FCC-ee. This page explains, without assuming any
 calorimetry background, <b>what an ECAL measures for a photon, which design choices control each quantity, and how each quantity feeds into the observables</b> of the
 &Lambda;<sub>b</sub>&rarr;&Lambda;&gamma;, B<sub>q</sub>&rarr;&mu;&mu;&gamma;, B<sub>q</sub>&rarr;&gamma;&gamma; and B<sub>q</sub>&rarr;K<sup>*0</sup>&gamma; studies.
-The numbers per design are on <a href="calo_designs.html">calorimeter designs</a>.</p>""")
+The numbers per design are on <a href="calo_designs.html">calorimeter designs</a>; the exact current parameters are in
+<a href="detector_setups.html#emulated">the central setup table</a>. The quantitative primer figures use the frozen historical v1 table and are schematic.</p>""")
         + block("1. What the calorimeter measures for a photon", """<p>A photon entering the ECAL starts an electromagnetic <b>shower</b>: a cascade of electrons, positrons and photons
 that deposits all of the photon's energy within a few tens of centimetres in depth and a few centimetres sideways. The calorimeter is divided into cells, and from the energy
 collected in them it reconstructs two quantities:</p>
@@ -87,8 +88,9 @@ so its resolution, and the veto efficiency, is set by the direction term: a 2 mr
 <tr><td>ALLEGRO</td><td>sampling: noble liquid (LAr) with fine strips</td><td>medium energy (10%/&radic;E); fine direction (2 mrad)</td></tr>
 <tr><td>GRAiNITA</td><td>crystal grains in a liquid, light read by wavelength-shifting fibres</td><td>assumed 11%/&radic;E and 3 mrad (indicative, to confirm with the GRAiNITA group)</td></tr>
 <tr><td>best case</td><td>idealised target</td><td>1.5%/&radic;E, 2 mrad, 5 mm: an upper bound on what any design could give</td></tr></table>
-<p class="upd">The resolution values are the indicative concept values used in this study (<code>config/calo_designs_v1.json</code>): design targets, not measured performance; they are listed
-among the <a href="inputs.html">open rechecks</a>. The merge distance is also scanned from 2 to 45 mm to show how much the conclusions depend on it.</p>""")
+<p class="upd">The quantitative values in this primer use the frozen historical v1 table (<code>config/calo_designs_v1.json</code>): design targets, not measured performance. The exact current v3 parameters
+(upstream IDEA angular model for crystal, ALFA/GRAiNITA 1.7%/&radic;E + 1.5%, CLD 15% and ALLEGRO 7.5% stochastic, energy-dependent angles) are in the
+<a href="detector_setups.html#emulated">central setup table</a>. The merge distance is also scanned from 2 to 45 mm to show how much the conclusions depend on it.</p>""")
         + block("8. What to expect per observable", f"""<table><tr><th>observable</th><th>calorimeter property that controls it</th><th>what the study finds</th></tr>
 <tr><td>&Lambda;<sub>b</sub> and B mass-peak width</td><td>direction term mostly, energy term second</td><td>best case &asymp;2.5&times; narrower than IDEA; CLD widest (energy term)</td></tr>
 <tr><td>&alpha;<sub>&gamma;</sub> precision (&Lambda;<sub>b</sub>)</td><td>weakly, only through the signal/background separation in mass</td><td>&sigma;(&alpha;<sub>&gamma;</sub>) {sig_txt}: the information is in the angular distribution</td></tr>
