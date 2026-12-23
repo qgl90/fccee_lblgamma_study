@@ -37,13 +37,18 @@
     "Before any BDT: 14 of 1,000 Z→bb events have a candidate in the B peak (reference); B0→K*0γ taken as φγ is about 3% of the signal and disappears with a ±10 MeV φ window (small samples)",
     "Statistical reach at 6e12 Z without background, 23.6% tagging power: σ(S) ≈ σ(C) ≈ 0.0023 (reference), 0.0021 (best) to 0.0028 (CLD); 0.0046 with the vertex-only time. Up to 1.9 times worse with CEPC-like efficiency and background",
     "σ(A_ΔΓ) is the same in all designs and set by the Bs lifetime inputs: 0.063 with today's Γs and ΔΓs, 0.023 with CEPC-era errors",
-    "Reference tracker in every design; no BDT yet, tagging power assumed; needs a full-simulation check of the two close kaon tracks"
+    "Background rejection, tested on a stand-in (Z→bb candidates of the K*0γ chain): at 95% signal efficiency a BDT leaves 5e-4 of Z→bb events without decay-length variables and 6e-5 with them; the latter lose 15% of decays below 0.5 ps",
+    "That is enough for storage, not for the measurement: σ(S) grows 2 to 4 times once this background is counted",
+    "New fast preselection (B energy above 15 GeV): 98% of the signal, about 1–5 ms per event instead of 130, full Z→bb sample in 150–550 CPU hours and about 6 GB (from 6 kept events)",
+    "Reference tracker in every design; tagging power assumed; needs a full-simulation check of the two close kaon tracks"
    ],
    "sources": [
     "docs/PHIGAMMA_DECAY_TIME_2026-12-23.md",
     "docs/BS2PHIGAMMA_CHAIN_2026-12-23.md",
     "docs/data/bs2phigamma_chain_20261223.json",
     "docs/BS2PHIGAMMA_CP_PROJECTION_2026-12-23.md",
+    "docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md",
+    "docs/data/bs2phigamma_bdt_groups_20261223.json",
     "docs/data/bs2phigamma_cp_projection_20261223.json",
     "docs/data/phigamma_decay_time_20261223.json",
     "studies/phigamma/decay_time_resolution.py",
@@ -381,6 +386,7 @@
   }
  ],
  "decisions": [
+  "Bs→φγ: run the new preselection on 100 central Z→bb files (10M events) and simulate 100k signal decays, to train the BDT on the right background; store with a BDT that ignores the decay length",
   "10k-event samples for the upstream IDEA and ALFA variants (Λb sensitivity, m(pπ) width); private Z→bb with the new cards",
   "γγ SM reach: endorse the named veto scenario pi0_0p2_eta_1p0 (signal and Zbb measured; Zcc/Zss/Zud = Zbb by factorisation) and the 0.9999/0.99995 BDT working-point family, or request direct light-flavour veto measurement and larger tight-cut background production before quoting numbers",
   "π→μ misID (0.5%) weighted pass for μμγ on B0→π+π−π0 and the Z→bb slice",
