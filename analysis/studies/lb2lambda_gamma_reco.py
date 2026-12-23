@@ -27,13 +27,13 @@ analysis/studies folder
 """
 
 import json
-import zlib
 import math
 import os
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import calo_designs  # noqa: E402
 import truth_pid  # noqa: E402
 from lb2lambda_gamma_baseline import (build_dataframe, RDFanalysis as Baseline,
                                      _INPUT)
@@ -48,7 +48,8 @@ includePaths = ["lb_event_selection.h", "lb_candidate_builder.h",
                 "lb_candidate_truth.h", "lb_candidate_observables.h",
                 "photon_pointing_v4.h", "flavour_tagging_v5.h",
                 "photon_smearing.h", "calo_emulation.h", "truth_pid.h"]
-CONFIG_PATH = Path(os.environ.get("LB_RECO_CONFIG",Path(__file__).resolve().parents[2] / "config" / "lb_reco.json"))
+REPO_ROOT = Path(__file__).resolve().parents[2]
+CONFIG_PATH = Path(os.environ.get("LB_RECO_CONFIG", REPO_ROOT / "config" / "lb_reco.json"))
 CONFIG = json.loads(CONFIG_PATH.read_text())
 # Keep this positional mapping synchronized with LbCandidateBuilder::Config.
 # A changed threshold requires a new output name and a paired baseline run;
@@ -132,43 +133,17 @@ def attach_smearing(df):
 # Calorimeter-design emulation (calo_emulation.h): per design, the candidate
 # neutral is rebuilt from all its MC links, with pi0/eta photon merging
 # decided by the design's cell size. Empty by default (nominal chain unchanged).
-CALO_DESIGNS = CONFIG.get("calo_designs", [])
+# The table path and branch plumbing are shared with the other radiative chains.
+CALO_DESIGNS = calo_designs.load(CONFIG, repo_root=REPO_ROOT)
 truth_pid.check(CONFIG, "lb")
-_MERGE_MODES = {"tower": 0, "distance": 1}
-for _d in CALO_DESIGNS:
-    if not isinstance(_d.get("name"), str) or not _d["name"].replace("_", "").isalnum():
-        raise ValueError(f"Invalid calo design name: {_d}")
-    if _d.get("merge_mode", "tower") not in _MERGE_MODES:
-        raise ValueError(f"merge_mode must be tower or distance: {_d}")
-_CALO_FIELDS = (("mass", "lb_mass_calo"), ("neutral_energy", "lb_gamma_e_calo"),
-                ("n_merged", "lb_gamma_nmerged_calo"), ("veto_mass", "lb_gamma_vetomass_calo"))
 
 
 def attach_calo(df):
-    if not CALO_DESIGNS:
-        return df
-    if "MCDaughters" not in [str(c) for c in df.GetColumnNames()]:
-        df = df.Alias("MCDaughters", "Particle#1.index")
-    for d in CALO_DESIGNS:
-        tag = zlib.crc32(d["name"].encode())
-        df = df.Define(
-            f"calo_{d['name']}",
-            "FCCAnalyses::CaloEmulation::emulate_lb(candidates, "
-            "ReconstructedParticles.size(), Particle, AssocReco, AssocMC, MCParents, "
-            f"MCDaughters, event_entry, {d.get('stochastic', 0.03)!r}, "
-            f"{d.get('constant', 0.005)!r}, {d.get('electronics', 0.002)!r}, "
-            f"{d.get('angular', -1.)!r}, {_MERGE_MODES[d.get('merge_mode', 'tower')]}, "
-            f"{float(d.get('merge_size', 0.02))!r}, {float(d.get('threshold_gev', 2.0))!r}, "
-            f"{tag}ULL"
-            + (f", {float(d['angular_a'])!r}, {float(d.get('angular_b', 0.))!r}, {float(d.get('angular_c', 0.))!r}"
-               if "angular_a" in d else "") + ")")
-        for field, branch in _CALO_FIELDS:
-            df = df.Define(f"{branch}_{d['name']}", f"calo_{d['name']}.{field}")
-    return df
+    return calo_designs.attach(df, CALO_DESIGNS, "emulate_lb", "lb")
 
 
 def calo_branches():
-    return [f"{branch}_{d['name']}" for d in CALO_DESIGNS for _, branch in _CALO_FIELDS]
+    return calo_designs.branches(CALO_DESIGNS, "lb")
 
 
 class RDFanalysis:

@@ -1,0 +1,7 @@
+{
+  "Zbb_reference": "outputs/analysis/studies/calo_container_multi_zbb_alltruth_1000.root",
+  "Bs2gg_reference": "outputs/analysis/studies/calo_container_multi_bs_alltruth_1000.root",
+  "Bd2gg_reference": "outputs/analysis/studies/calo_container_multi_bd_alltruth_1000.root",
+  "Bs2gg_upstream_idea_card": "outputs/analysis/studies/calo_container_multi_bs_upstream_alltruth_1000.root",
+  "Bs2gg_alfa_card": "outputs/analysis/studies/calo_container_multi_bs_alfa_alltruth_1000.root"
+}

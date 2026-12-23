@@ -1,0 +1,86 @@
+{
+  "samples": {
+    "Bs2gg": {
+      "stage0": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/bs2gammagamma_v5_smoke/stage0/bs2gammagamma_phsp/chunks/bs2gammagamma_phsp_nev1000_chunk0_IDEA_edm4hep.root",
+      "closure": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/analysis/studies/calo_container_closure_bs_1000.root",
+      "events": 1000,
+      "inputs": {
+        "input_reco_photons": 19397,
+        "selected_input_photons": 3417,
+        "matched_reco_photons": 19371,
+        "unmatched_reco_photons": 26,
+        "linked_truth_photons": 19416,
+        "pi0_eta_sibling_truth_photons": 59,
+        "sibling_truth_above_threshold": 11,
+        "truth_pool_total": 19475
+      },
+      "selected": {
+        "emulated": 3469,
+        "linked_truth": 3459,
+        "sibling_only": 10,
+        "nominal": 3417,
+        "nominal_truth_matched": 3413,
+        "nominal_without_truth": 4,
+        "difference_emu_minus_nominal": 52
+      },
+      "closure_diagnostics": {
+        "emulated_n_mc_photons": 19475,
+        "emulated_n_clusters": 19434,
+        "emulated_n_merged": 38,
+        "emulated_n_reco_photons": 19397,
+        "emulated_n_unmatched_reco_photons": 26,
+        "emulated_n_input_selected": 3417,
+        "nominal_n_gg": 931,
+        "emulated_n_gg": 951
+      },
+      "assumptions": {
+        "card_photon_efficiency": 0.99,
+        "card_efficiency_loss_on_emulated": 34.69000000000003,
+        "eta_max": 3.0,
+        "threshold_gev": 2.0
+      },
+      "interpretation": "Emulated selected photons include pi0/eta sibling-only clusters and omit the card's 99% photon efficiency; both act to raise the rebuilt selected count. The remaining difference is small and consistent with independent smearing seeds, tower boundaries and threshold crossings; it is not evidence for an energy-response bug."
+    },
+    "Bd2gg": {
+      "stage0": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_calo_pilot/stage0/bd2gammagamma/chunks/bd2gammagamma_nev1000_chunk0_IDEA_edm4hep.root",
+      "closure": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/analysis/studies/calo_container_closure_bd_1000.root",
+      "events": 1000,
+      "inputs": {
+        "input_reco_photons": 20128,
+        "selected_input_photons": 3491,
+        "matched_reco_photons": 20109,
+        "unmatched_reco_photons": 19,
+        "linked_truth_photons": 20135,
+        "pi0_eta_sibling_truth_photons": 59,
+        "sibling_truth_above_threshold": 8,
+        "truth_pool_total": 20194
+      },
+      "selected": {
+        "emulated": 3513,
+        "linked_truth": 3505,
+        "sibling_only": 8,
+        "nominal": 3491,
+        "nominal_truth_matched": 3489,
+        "nominal_without_truth": 2,
+        "difference_emu_minus_nominal": 22
+      },
+      "closure_diagnostics": {
+        "emulated_n_mc_photons": 20194,
+        "emulated_n_clusters": 20157,
+        "emulated_n_merged": 30,
+        "emulated_n_reco_photons": 20128,
+        "emulated_n_unmatched_reco_photons": 19,
+        "emulated_n_input_selected": 3491,
+        "nominal_n_gg": 941,
+        "emulated_n_gg": 959
+      },
+      "assumptions": {
+        "card_photon_efficiency": 0.99,
+        "card_efficiency_loss_on_emulated": 35.13000000000003,
+        "eta_max": 3.0,
+        "threshold_gev": 2.0
+      },
+      "interpretation": "Emulated selected photons include pi0/eta sibling-only clusters and omit the card's 99% photon efficiency; both act to raise the rebuilt selected count. The remaining difference is small and consistent with independent smearing seeds, tower boundaries and threshold crossings; it is not evidence for an energy-response bug."
+    }
+  }
+}

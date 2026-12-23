@@ -1,0 +1,14 @@
+{
+  "gammagamma_mass_min_gev": 4.0,
+  "gammagamma_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 511,
+  "comment": "B2gg Stage1 v6 clean container-emulated processing for B0 -> gamma gamma. Identical to config/b2gammagamma_reco_v6_container.json except truth-parent PDG 511 for the B0 twin. One frozen ECAL design per job via GG_CONTAINER_DESIGN.",
+  "calo_designs": [],
+  "mva_features": true,
+  "mva_features_note": "MVA training features; list and units in config/mva_features_v1.json.",
+  "container_design": "idea_delphes",
+  "container_design_table": "config/gg_calo_designs_frozen_20261218.json",
+  "container_eta_max": 3.0,
+  "preselection_config": "config/gg_preselection_v1.json"
+}

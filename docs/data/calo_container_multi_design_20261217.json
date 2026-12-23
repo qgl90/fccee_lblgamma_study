@@ -1,0 +1,2110 @@
+{
+  "scope": "Same-event candidate building with the kept v3 calorimeter layouts (reference IDEA towers, IDEA crystal, CLD, ALLEGRO, GRAiNITA, idealised best). Nominal is the input card output; rebuilt branches use calo_container_emulation.h. Only reference IDEA, upstream IDEA and ALFA/GRAiNITA cards exist for direct card comparison; no ALLEGRO or CLD Delphes card exists in the repository.",
+  "config": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/config/calo_container_multi_design_zbb.json",
+  "design_table": "config/calo_designs_v3.json",
+  "design_order": [
+    "idea_delphes",
+    "idea_crystal",
+    "cld",
+    "allegro",
+    "grainita",
+    "best"
+  ],
+  "samples": {
+    "Zbb_reference": {
+      "root": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/analysis/studies/calo_container_multi_zbb_1000.root",
+      "events": 1000,
+      "nominal": {
+        "selected_photons": 2798,
+        "diphoton_candidates_n_gg": 34,
+        "events_with_diphoton_candidate": 27,
+        "candidate_mass_gev": {
+          "n": 34,
+          "mean": 4.893732155070586,
+          "std": 0.6327658198866007,
+          "median": 4.715935230255127,
+          "q16": 4.376052570343018,
+          "q84": 5.653892498016357,
+          "half68": 0.6389199638366696,
+          "min": 4.02429723739624,
+          "max": 6.3753838539123535
+        },
+        "relative_energy_residual": {
+          "n": 2793,
+          "mean": 0.0005602323430384979,
+          "std": 0.017083754788401177,
+          "median": 0.00038017652799122054,
+          "q16": -0.015715337657192064,
+          "q84": 0.01652541146968977,
+          "half68": 0.01612037456344092,
+          "min": -0.06035714697856024,
+          "max": 0.07456920610244924
+        },
+        "angular_residual_mrad": {
+          "n": 2793,
+          "mean": 7.7488049234020595,
+          "std": 4.766685658910768,
+          "median": 7.085587584252652,
+          "q16": 2.8416732822599844,
+          "q84": 12.713339079530328,
+          "half68": 4.935832898635172,
+          "min": 0.075690436201165,
+          "max": 46.39108718688465
+        }
+      },
+      "designs": {
+        "idea_delphes": {
+          "design": {
+            "name": "idea_delphes",
+            "stochastic": 0.03,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": -1.0,
+            "merge_mode": "tower",
+            "merge_size": 0.02,
+            "threshold_gev": 2.0,
+            "note": "REFERENCE: our IDEA card (central winter2023 samples; PI 2026-12-06). 0.02 eta-phi towers, direction uniform in the tower as Delphes (closure). Unchanged from v1."
+          },
+          "selected_photons": 2847,
+          "selected_photons_ratio_to_nominal": 1.0175125089349535,
+          "selected_photons_difference": 49,
+          "clusters": 23538,
+          "merged_clusters": 49,
+          "mc_photons": 23590,
+          "unmatched_input_photons": 23,
+          "diphoton_candidates_n_gg": 32,
+          "events_with_diphoton_candidate": 27,
+          "candidate_count_ratio_to_nominal": 0.9411764705882353,
+          "candidate_mass_gev": {
+            "n": 32,
+            "mean": 4.852182045578957,
+            "std": 0.5942136280298584,
+            "median": 4.720422744750977,
+            "q16": 4.327599010467529,
+            "q84": 5.419666194915771,
+            "half68": 0.5460335922241208,
+            "min": 4.0146589279174805,
+            "max": 6.4364542961120605
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.09558823529411764,
+            "pvalue": 0.9925439843406892
+          },
+          "relative_energy_residual": {
+            "n": 2847,
+            "mean": 0.0005411102297677678,
+            "std": 0.017863858601224924,
+            "median": 0.0002133561697105031,
+            "q16": -0.01644761183711802,
+            "q84": 0.017454784356313566,
+            "half68": 0.016951198096715796,
+            "min": -0.0708861338331843,
+            "max": 0.07132411127221919
+          },
+          "angular_residual_mrad": {
+            "n": 2847,
+            "mean": 7.5236090689870885,
+            "std": 4.6158175758795545,
+            "median": 6.756757213272192,
+            "q16": 2.7368802472240388,
+            "q84": 12.38782450179213,
+            "half68": 4.825472127284046,
+            "min": 0.10047566704351173,
+            "max": 24.071793294784356
+          }
+        },
+        "idea_crystal": {
+          "design": {
+            "name": "idea_crystal",
+            "stochastic": 0.03,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 0.78,
+            "angular_b": 0.68,
+            "angular_c": 0.07,
+            "merge_mode": "distance",
+            "merge_size": 10.0,
+            "threshold_gev": 2.0,
+            "note": "IDEA crystal ECAL. Energy terms: IDEA card ECalResolutionFormula (3%/sqrt(E) + 0.5% + 2 MeV; same in the upstream card). Angle: upstream IDEA card PhotonThetaResolutionFormula, barrel (Delphes PR #226 head 0f85523, config/delphes/card_IDEA_pr226_0f85523.tcl). 1x1 cm2 crystals -> 10 mm merge (indicative). v1 used a constant 7.5 mrad (superseded tower value)."
+          },
+          "selected_photons": 2843,
+          "selected_photons_ratio_to_nominal": 1.016082916368835,
+          "selected_photons_difference": 45,
+          "clusters": 23579,
+          "merged_clusters": 6,
+          "mc_photons": 23590,
+          "unmatched_input_photons": 23,
+          "diphoton_candidates_n_gg": 34,
+          "events_with_diphoton_candidate": 28,
+          "candidate_count_ratio_to_nominal": 1.0,
+          "candidate_mass_gev": {
+            "n": 34,
+            "mean": 4.86303869415732,
+            "std": 0.6123468738717208,
+            "median": 4.734882354736328,
+            "q16": 4.327746658325196,
+            "q84": 5.491226615905761,
+            "half68": 0.5817399787902828,
+            "min": 4.001708030700684,
+            "max": 6.428187847137451
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.08823529411764706,
+            "pvalue": 0.9996092466549565
+          },
+          "relative_energy_residual": {
+            "n": 2843,
+            "mean": 0.000450817653206105,
+            "std": 0.0178379015571696,
+            "median": 0.00031447538107016765,
+            "q16": -0.016715593526633894,
+            "q84": 0.017219245255506124,
+            "half68": 0.016967419391070007,
+            "min": -0.06214165314815096,
+            "max": 0.06741269114797967
+          },
+          "angular_residual_mrad": {
+            "n": 2843,
+            "mean": 0.5978073541455408,
+            "std": 0.35275369652518834,
+            "median": 0.5365354699369362,
+            "q16": 0.2594221176228394,
+            "q84": 0.9454797853696494,
+            "half68": 0.343028833873405,
+            "min": 0.02206710541273254,
+            "max": 2.6777258767101793
+          }
+        },
+        "cld": {
+          "design": {
+            "name": "cld",
+            "stochastic": 0.15,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 2.0,
+            "angular_b": 1.0,
+            "angular_c": 0.3,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "CLD Si-W ECAL. Stochastic 15%/sqrt(E) from the CLD note (arXiv:1911.12230); constant and noise as v1 (not sourced). 5x5 mm2 pixels -> 5 mm merge. Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in cld_ang0p8 / cld_ang4."
+          },
+          "selected_photons": 2860,
+          "selected_photons_ratio_to_nominal": 1.0221586847748392,
+          "selected_photons_difference": 62,
+          "clusters": 23315,
+          "merged_clusters": 0,
+          "mc_photons": 23590,
+          "unmatched_input_photons": 23,
+          "diphoton_candidates_n_gg": 37,
+          "events_with_diphoton_candidate": 28,
+          "candidate_count_ratio_to_nominal": 1.088235294117647,
+          "candidate_mass_gev": {
+            "n": 37,
+            "mean": 4.825263719300966,
+            "std": 0.6117705367702627,
+            "median": 4.756404399871826,
+            "q16": 4.17735710144043,
+            "q84": 5.481211605072021,
+            "half68": 0.6519272518157955,
+            "min": 4.0024518966674805,
+            "max": 6.279130935668945
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.17726550079491257,
+            "pvalue": 0.5603991262263561
+          },
+          "relative_energy_residual": {
+            "n": 2860,
+            "mean": 0.014775944546228707,
+            "std": 0.08666117383996655,
+            "median": 0.01011991353262355,
+            "q16": -0.0666775726946265,
+            "q84": 0.0968666608140591,
+            "half68": 0.0817721167543428,
+            "min": -0.29079468623168464,
+            "max": 0.38162171291535785
+          },
+          "angular_residual_mrad": {
+            "n": 2860,
+            "mean": 1.5019161948357753,
+            "std": 0.871924091130935,
+            "median": 1.3475320852048651,
+            "q16": 0.6576358069970829,
+            "q84": 2.3858326067871976,
+            "half68": 0.8640983998950573,
+            "min": 0.0030587696011841778,
+            "max": 7.154008637193451
+          }
+        },
+        "allegro": {
+          "design": {
+            "name": "allegro",
+            "stochastic": 0.075,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 2.0,
+            "angular_b": 1.0,
+            "angular_c": 0.3,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "ALLEGRO noble-liquid (LAr) ECAL. Stochastic ~7.5%/sqrt(E) from the FCC Feasibility Study Report Vol. 1 (arXiv:2505.00272; LKr < 5%); constant and noise as v1 (not sourced). 5 mm effective merge (fine theta strips; indicative, v1). Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in allegro_ang0p8 / allegro_ang4."
+          },
+          "selected_photons": 2834,
+          "selected_photons_ratio_to_nominal": 1.012866333095068,
+          "selected_photons_difference": 36,
+          "clusters": 23547,
+          "merged_clusters": 0,
+          "mc_photons": 23590,
+          "unmatched_input_photons": 23,
+          "diphoton_candidates_n_gg": 32,
+          "events_with_diphoton_candidate": 27,
+          "candidate_count_ratio_to_nominal": 0.9411764705882353,
+          "candidate_mass_gev": {
+            "n": 32,
+            "mean": 4.817475855350494,
+            "std": 0.5008257782539032,
+            "median": 4.733948230743408,
+            "q16": 4.324487342834472,
+            "q84": 5.283574085235595,
+            "half68": 0.47954337120056145,
+            "min": 4.080067157745361,
+            "max": 5.998215198516846
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.14522058823529413,
+            "pvalue": 0.8039775960490853
+          },
+          "relative_energy_residual": {
+            "n": 2834,
+            "mean": 0.005526713001439085,
+            "std": 0.041592549786366305,
+            "median": 0.005269560626176078,
+            "q16": -0.035126095894025086,
+            "q84": 0.04534399218868058,
+            "half68": 0.040235044041352835,
+            "min": -0.14248042002747763,
+            "max": 0.2044093798735418
+          },
+          "angular_residual_mrad": {
+            "n": 2834,
+            "mean": 1.4667850503042996,
+            "std": 0.8302369165012217,
+            "median": 1.3360413807393587,
+            "q16": 0.6541303362915705,
+            "q84": 2.276412785086412,
+            "half68": 0.8111412243974208,
+            "min": 0.02865592094622443,
+            "max": 5.800013572935608
+          }
+        },
+        "grainita": {
+          "design": {
+            "name": "grainita",
+            "stochastic": 0.017,
+            "constant": 0.015,
+            "electronics": 0.0,
+            "angular": 0.0,
+            "angular_a": 0.8,
+            "angular_b": 0.52,
+            "angular_c": 0.15,
+            "merge_mode": "tower",
+            "merge_size": 0.01,
+            "threshold_gev": 2.0,
+            "note": "GRAiNITA ECAL as in the ALFA card (Delphes PR #226 head 0f85523, config/delphes/card_ALFA_pr226_0f85523.tcl): ECalResolutionFormula 1.7%/sqrt(E) + 1.5%, 0.01 eta-phi towers, PhotonThetaResolutionFormula (barrel). Same as the v2 alfa_card row. The card's 0.2 GeV photon threshold is not applied here (see threshold_axis)."
+          },
+          "selected_photons": 2840,
+          "selected_photons_ratio_to_nominal": 1.015010721944246,
+          "selected_photons_difference": 42,
+          "clusters": 23578,
+          "merged_clusters": 12,
+          "mc_photons": 23590,
+          "unmatched_input_photons": 23,
+          "diphoton_candidates_n_gg": 34,
+          "events_with_diphoton_candidate": 27,
+          "candidate_count_ratio_to_nominal": 1.0,
+          "candidate_mass_gev": {
+            "n": 34,
+            "mean": 4.82867236698375,
+            "std": 0.626179799016713,
+            "median": 4.739670753479004,
+            "q16": 4.175585479736328,
+            "q84": 5.438212738037109,
+            "half68": 0.6313136291503905,
+            "min": 4.011703014373779,
+            "max": 6.489338397979736
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.11764705882352941,
+            "pvalue": 0.9761919111193307
+          },
+          "relative_energy_residual": {
+            "n": 2840,
+            "mean": 0.00037943113558615705,
+            "std": 0.017799550479103747,
+            "median": 0.00014796162920381546,
+            "q16": -0.01748529385731795,
+            "q84": 0.017759449115169485,
+            "half68": 0.017622371486243717,
+            "min": -0.06528539992831321,
+            "max": 0.06253154512981252
+          },
+          "angular_residual_mrad": {
+            "n": 2840,
+            "mean": 0.6175275439469454,
+            "std": 0.34946953834619593,
+            "median": 0.560013830927901,
+            "q16": 0.2737489207954166,
+            "q84": 0.9684530171134125,
+            "half68": 0.34735204815899795,
+            "min": 0.0021758246762109443,
+            "max": 2.4290617001753168
+          }
+        },
+        "best": {
+          "design": {
+            "name": "best",
+            "stochastic": 0.015,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 0.8,
+            "angular_b": 0.6,
+            "angular_c": 0.1,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "Best case (idealised): 1.5%/sqrt(E), 5 mm cells, angle 0.8 mrad/sqrt(E) (card-like)."
+          },
+          "selected_photons": 2844,
+          "selected_photons_ratio_to_nominal": 1.0164403145103647,
+          "selected_photons_difference": 46,
+          "clusters": 23588,
+          "merged_clusters": 0,
+          "mc_photons": 23590,
+          "unmatched_input_photons": 23,
+          "diphoton_candidates_n_gg": 32,
+          "events_with_diphoton_candidate": 28,
+          "candidate_count_ratio_to_nominal": 0.9411764705882353,
+          "candidate_mass_gev": {
+            "n": 32,
+            "mean": 4.815857231616974,
+            "std": 0.5385281538578554,
+            "median": 4.730180263519287,
+            "q16": 4.346686611175537,
+            "q84": 5.238450489044189,
+            "half68": 0.44588193893432626,
+            "min": 4.026859283447266,
+            "max": 6.150635242462158
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.11397058823529412,
+            "pvalue": 0.9560074801387362
+          },
+          "relative_energy_residual": {
+            "n": 2844,
+            "mean": 0.00032850069239313996,
+            "std": 0.009685396563213175,
+            "median": 0.0003642220141754234,
+            "q16": -0.009042498211401353,
+            "q84": 0.009495348582948813,
+            "half68": 0.009268923397175083,
+            "min": -0.035082811046714735,
+            "max": 0.031837679016437324
+          },
+          "angular_residual_mrad": {
+            "n": 2844,
+            "mean": 0.6134157937899017,
+            "std": 0.35109177098321315,
+            "median": 0.5597751332694151,
+            "q16": 0.27214596706096505,
+            "q84": 0.9525065516117536,
+            "half68": 0.34018029227539426,
+            "min": 0.0127855696963518,
+            "max": 2.147131549372307
+          }
+        }
+      }
+    },
+    "Bs2gg_reference": {
+      "root": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/analysis/studies/calo_container_multi_bs_1000.root",
+      "events": 1000,
+      "nominal": {
+        "selected_photons": 3417,
+        "diphoton_candidates_n_gg": 931,
+        "events_with_diphoton_candidate": 853,
+        "candidate_mass_gev": {
+          "n": 931,
+          "mean": 5.327788730441052,
+          "std": 0.2768723349206363,
+          "median": 5.357339859008789,
+          "q16": 5.197220420837402,
+          "q84": 5.503336715698242,
+          "half68": 0.15305814743042,
+          "min": 4.001113414764404,
+          "max": 6.4253716468811035
+        },
+        "relative_energy_residual": {
+          "n": 3413,
+          "mean": 0.00042147239152974254,
+          "std": 0.014235976111853092,
+          "median": 0.00034818899261766545,
+          "q16": -0.012442999954395297,
+          "q84": 0.012670854148675477,
+          "half68": 0.012556927051535386,
+          "min": -0.05423828350638627,
+          "max": 0.06816535007765226
+        },
+        "angular_residual_mrad": {
+          "n": 3413,
+          "mean": 7.823469339270519,
+          "std": 4.7878695704006375,
+          "median": 7.083634322967146,
+          "q16": 3.0204735203585398,
+          "q84": 12.704874868261891,
+          "half68": 4.842200673951676,
+          "min": 0.05639592063543626,
+          "max": 50.124292587853354
+        }
+      },
+      "designs": {
+        "idea_delphes": {
+          "design": {
+            "name": "idea_delphes",
+            "stochastic": 0.03,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": -1.0,
+            "merge_mode": "tower",
+            "merge_size": 0.02,
+            "threshold_gev": 2.0,
+            "note": "REFERENCE: our IDEA card (central winter2023 samples; PI 2026-12-06). 0.02 eta-phi towers, direction uniform in the tower as Delphes (closure). Unchanged from v1."
+          },
+          "selected_photons": 3469,
+          "selected_photons_ratio_to_nominal": 1.0152180275095113,
+          "selected_photons_difference": 52,
+          "clusters": 19434,
+          "merged_clusters": 38,
+          "mc_photons": 19475,
+          "unmatched_input_photons": 26,
+          "diphoton_candidates_n_gg": 951,
+          "events_with_diphoton_candidate": 872,
+          "candidate_count_ratio_to_nominal": 1.021482277121375,
+          "candidate_mass_gev": {
+            "n": 951,
+            "mean": 5.328690796620462,
+            "std": 0.27414281325225265,
+            "median": 5.359129428863525,
+            "q16": 5.193171977996826,
+            "q84": 5.492162227630615,
+            "half68": 0.14949512481689453,
+            "min": 4.004578113555908,
+            "max": 6.494890213012695
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.025967351908387462,
+            "pvalue": 0.8968707892958138
+          },
+          "relative_energy_residual": {
+            "n": 3469,
+            "mean": -0.00017421224746262012,
+            "std": 0.013907131608371258,
+            "median": -0.0003269207161908136,
+            "q16": -0.01262567013719472,
+            "q84": 0.012339369552898358,
+            "half68": 0.012482519845046539,
+            "min": -0.05879667806605466,
+            "max": 0.06434707276205434
+          },
+          "angular_residual_mrad": {
+            "n": 3469,
+            "mean": 7.827182807956169,
+            "std": 4.666424529445078,
+            "median": 7.081314132694121,
+            "q16": 2.9015008572398298,
+            "q84": 13.007443812269177,
+            "half68": 5.0529714775146735,
+            "min": 0.03836864113060419,
+            "max": 23.620256375212104
+          }
+        },
+        "idea_crystal": {
+          "design": {
+            "name": "idea_crystal",
+            "stochastic": 0.03,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 0.78,
+            "angular_b": 0.68,
+            "angular_c": 0.07,
+            "merge_mode": "distance",
+            "merge_size": 10.0,
+            "threshold_gev": 2.0,
+            "note": "IDEA crystal ECAL. Energy terms: IDEA card ECalResolutionFormula (3%/sqrt(E) + 0.5% + 2 MeV; same in the upstream card). Angle: upstream IDEA card PhotonThetaResolutionFormula, barrel (Delphes PR #226 head 0f85523, config/delphes/card_IDEA_pr226_0f85523.tcl). 1x1 cm2 crystals -> 10 mm merge (indicative). v1 used a constant 7.5 mrad (superseded tower value)."
+          },
+          "selected_photons": 3462,
+          "selected_photons_ratio_to_nominal": 1.0131694468832309,
+          "selected_photons_difference": 45,
+          "clusters": 19457,
+          "merged_clusters": 13,
+          "mc_photons": 19475,
+          "unmatched_input_photons": 26,
+          "diphoton_candidates_n_gg": 944,
+          "events_with_diphoton_candidate": 867,
+          "candidate_count_ratio_to_nominal": 1.0139634801288937,
+          "candidate_mass_gev": {
+            "n": 944,
+            "mean": 5.338971390562542,
+            "std": 0.2379170067380642,
+            "median": 5.36566162109375,
+            "q16": 5.319555683135986,
+            "q84": 5.410681915283203,
+            "half68": 0.04556311607360852,
+            "min": 4.002128601074219,
+            "max": 6.456864356994629
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.25729578182745,
+            "pvalue": 8.933925739444843e-28
+          },
+          "relative_energy_residual": {
+            "n": 3462,
+            "mean": 0.0005015171487172815,
+            "std": 0.0142665048941927,
+            "median": 0.00022474025566086698,
+            "q16": -0.012060105850981506,
+            "q84": 0.013074563688276567,
+            "half68": 0.012567334769629037,
+            "min": -0.057892216739348225,
+            "max": 0.08606866336038746
+          },
+          "angular_residual_mrad": {
+            "n": 3462,
+            "mean": 0.44304596362918724,
+            "std": 0.3264531770561244,
+            "median": 0.3542414348881654,
+            "q16": 0.15490721001768412,
+            "q84": 0.7470822602407046,
+            "half68": 0.2960875251115102,
+            "min": 0.0045923145021445,
+            "max": 2.332480835838936
+          }
+        },
+        "cld": {
+          "design": {
+            "name": "cld",
+            "stochastic": 0.15,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 2.0,
+            "angular_b": 1.0,
+            "angular_c": 0.3,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "CLD Si-W ECAL. Stochastic 15%/sqrt(E) from the CLD note (arXiv:1911.12230); constant and noise as v1 (not sourced). 5x5 mm2 pixels -> 5 mm merge. Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in cld_ang0p8 / cld_ang4."
+          },
+          "selected_photons": 3486,
+          "selected_photons_ratio_to_nominal": 1.0201931518876208,
+          "selected_photons_difference": 69,
+          "clusters": 19204,
+          "merged_clusters": 6,
+          "mc_photons": 19475,
+          "unmatched_input_photons": 26,
+          "diphoton_candidates_n_gg": 957,
+          "events_with_diphoton_candidate": 872,
+          "candidate_count_ratio_to_nominal": 1.0279269602577874,
+          "candidate_mass_gev": {
+            "n": 957,
+            "mean": 5.345424583837655,
+            "std": 0.2982212572185757,
+            "median": 5.365474700927734,
+            "q16": 5.174591579437256,
+            "q84": 5.537584743499756,
+            "half68": 0.18149658203124996,
+            "min": 4.001051425933838,
+            "max": 6.470576286315918
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.06603050393561154,
+            "pvalue": 0.030666774992699927
+          },
+          "relative_energy_residual": {
+            "n": 3486,
+            "mean": 0.007983607684331148,
+            "std": 0.06974250326810622,
+            "median": 0.0030301823880099672,
+            "q16": -0.04968868642961229,
+            "q84": 0.06402108527030592,
+            "half68": 0.05685488584995911,
+            "min": -0.28805197122305365,
+            "max": 0.3802728402803937
+          },
+          "angular_residual_mrad": {
+            "n": 3486,
+            "mean": 1.140278251493653,
+            "std": 0.7818697028960132,
+            "median": 0.9512967937629804,
+            "q16": 0.4306506360991918,
+            "q84": 1.8886076777086178,
+            "half68": 0.728978520804713,
+            "min": 0.0003075565016351696,
+            "max": 5.232973898027254
+          }
+        },
+        "allegro": {
+          "design": {
+            "name": "allegro",
+            "stochastic": 0.075,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 2.0,
+            "angular_b": 1.0,
+            "angular_c": 0.3,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "ALLEGRO noble-liquid (LAr) ECAL. Stochastic ~7.5%/sqrt(E) from the FCC Feasibility Study Report Vol. 1 (arXiv:2505.00272; LKr < 5%); constant and noise as v1 (not sourced). 5 mm effective merge (fine theta strips; indicative, v1). Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in allegro_ang0p8 / allegro_ang4."
+          },
+          "selected_photons": 3472,
+          "selected_photons_ratio_to_nominal": 1.01609599063506,
+          "selected_photons_difference": 55,
+          "clusters": 19425,
+          "merged_clusters": 6,
+          "mc_photons": 19475,
+          "unmatched_input_photons": 26,
+          "diphoton_candidates_n_gg": 949,
+          "events_with_diphoton_candidate": 866,
+          "candidate_count_ratio_to_nominal": 1.0193340494092373,
+          "candidate_mass_gev": {
+            "n": 949,
+            "mean": 5.337246936540835,
+            "std": 0.2600117061812817,
+            "median": 5.369594097137451,
+            "q16": 5.260462970733642,
+            "q84": 5.458533744812011,
+            "half68": 0.09903538703918446,
+            "min": 4.016455173492432,
+            "max": 6.499396324157715
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.10831006463924375,
+            "pvalue": 2.890942093733736e-05
+          },
+          "relative_energy_residual": {
+            "n": 3472,
+            "mean": 0.001787054153465638,
+            "std": 0.03297316891519744,
+            "median": 0.0010561323363253202,
+            "q16": -0.026043216605428264,
+            "q84": 0.029376001668569865,
+            "half68": 0.027709609136999064,
+            "min": -0.13865690119714946,
+            "max": 0.1507369728901044
+          },
+          "angular_residual_mrad": {
+            "n": 3472,
+            "mean": 1.1311383864808355,
+            "std": 0.7652607400946594,
+            "median": 0.9449805678489365,
+            "q16": 0.4429758679587861,
+            "q84": 1.856464715479845,
+            "half68": 0.7067444237605295,
+            "min": 0.026464722378865015,
+            "max": 6.101689985616796
+          }
+        },
+        "grainita": {
+          "design": {
+            "name": "grainita",
+            "stochastic": 0.017,
+            "constant": 0.015,
+            "electronics": 0.0,
+            "angular": 0.0,
+            "angular_a": 0.8,
+            "angular_b": 0.52,
+            "angular_c": 0.15,
+            "merge_mode": "tower",
+            "merge_size": 0.01,
+            "threshold_gev": 2.0,
+            "note": "GRAiNITA ECAL as in the ALFA card (Delphes PR #226 head 0f85523, config/delphes/card_ALFA_pr226_0f85523.tcl): ECalResolutionFormula 1.7%/sqrt(E) + 1.5%, 0.01 eta-phi towers, PhotonThetaResolutionFormula (barrel). Same as the v2 alfa_card row. The card's 0.2 GeV photon threshold is not applied here (see threshold_axis)."
+          },
+          "selected_photons": 3471,
+          "selected_photons_ratio_to_nominal": 1.015803336259877,
+          "selected_photons_difference": 54,
+          "clusters": 19461,
+          "merged_clusters": 14,
+          "mc_photons": 19475,
+          "unmatched_input_photons": 26,
+          "diphoton_candidates_n_gg": 945,
+          "events_with_diphoton_candidate": 869,
+          "candidate_count_ratio_to_nominal": 1.0150375939849625,
+          "candidate_mass_gev": {
+            "n": 945,
+            "mean": 5.337196882944259,
+            "std": 0.24796425009054726,
+            "median": 5.366718769073486,
+            "q16": 5.29225721359253,
+            "q84": 5.436207847595215,
+            "half68": 0.07197531700134263,
+            "min": 4.009061336517334,
+            "max": 6.451240062713623
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.17809603373513147,
+            "pvalue": 1.7589925594430573e-13
+          },
+          "relative_energy_residual": {
+            "n": 3471,
+            "mean": 0.0006512043204451198,
+            "std": 0.017170395583620948,
+            "median": 0.0008490155080023648,
+            "q16": -0.016375274317861715,
+            "q84": 0.017447797258350987,
+            "half68": 0.01691153578810635,
+            "min": -0.05892840042388242,
+            "max": 0.07225935499514609
+          },
+          "angular_residual_mrad": {
+            "n": 3471,
+            "mean": 0.4651447203291672,
+            "std": 0.31018916174118416,
+            "median": 0.38900006860558667,
+            "q16": 0.18043620149365577,
+            "q84": 0.7688759584594765,
+            "half68": 0.29421987848291037,
+            "min": 0.00677850530622515,
+            "max": 2.036747404306222
+          }
+        },
+        "best": {
+          "design": {
+            "name": "best",
+            "stochastic": 0.015,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 0.8,
+            "angular_b": 0.6,
+            "angular_c": 0.1,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "Best case (idealised): 1.5%/sqrt(E), 5 mm cells, angle 0.8 mrad/sqrt(E) (card-like)."
+          },
+          "selected_photons": 3463,
+          "selected_photons_ratio_to_nominal": 1.0134621012584137,
+          "selected_photons_difference": 46,
+          "clusters": 19467,
+          "merged_clusters": 6,
+          "mc_photons": 19475,
+          "unmatched_input_photons": 26,
+          "diphoton_candidates_n_gg": 941,
+          "events_with_diphoton_candidate": 866,
+          "candidate_count_ratio_to_nominal": 1.0107411385606875,
+          "candidate_mass_gev": {
+            "n": 941,
+            "mean": 5.338609613343582,
+            "std": 0.2329550785874657,
+            "median": 5.364642143249512,
+            "q16": 5.332769393920898,
+            "q84": 5.3948362350463865,
+            "half68": 0.031033420562744052,
+            "min": 4.006129264831543,
+            "max": 6.477864742279053
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.3016650476959059,
+            "pvalue": 4.126320793282477e-38
+          },
+          "relative_energy_residual": {
+            "n": 3463,
+            "mean": -0.00018366555029573464,
+            "std": 0.008508244058733067,
+            "median": -0.0003447888482020785,
+            "q16": -0.008026466730767587,
+            "q84": 0.007714682569031013,
+            "half68": 0.0078705746498993,
+            "min": -0.031948120179691744,
+            "max": 0.03878226774469621
+          },
+          "angular_residual_mrad": {
+            "n": 3463,
+            "mean": 0.45676936890066655,
+            "std": 0.33059570375651726,
+            "median": 0.3701689068026813,
+            "q16": 0.16474990848843318,
+            "q84": 0.7636779431396862,
+            "half68": 0.2994640173256265,
+            "min": 0.0023631381283935,
+            "max": 2.4328532063298085
+          }
+        }
+      }
+    },
+    "Bd2gg_reference": {
+      "root": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/analysis/studies/calo_container_multi_bd_1000.root",
+      "events": 1000,
+      "nominal": {
+        "selected_photons": 3491,
+        "diphoton_candidates_n_gg": 941,
+        "events_with_diphoton_candidate": 868,
+        "candidate_mass_gev": {
+          "n": 941,
+          "mean": 5.255342404469927,
+          "std": 0.26104040945341184,
+          "median": 5.275172233581543,
+          "q16": 5.119939136505127,
+          "q84": 5.406492233276367,
+          "half68": 0.1432765483856202,
+          "min": 4.010961055755615,
+          "max": 6.486299991607666
+        },
+        "relative_energy_residual": {
+          "n": 3489,
+          "mean": 0.000518839677466057,
+          "std": 0.014360663172053438,
+          "median": 0.0002392096025270562,
+          "q16": -0.012176597961575709,
+          "q84": 0.013295222466076857,
+          "half68": 0.012735910213826283,
+          "min": -0.06688682964803802,
+          "max": 0.056438199163661
+        },
+        "angular_residual_mrad": {
+          "n": 3489,
+          "mean": 7.877835860493249,
+          "std": 4.7771341172540875,
+          "median": 7.269298756557816,
+          "q16": 3.0345545694043117,
+          "q84": 12.913959602337982,
+          "half68": 4.939702516466835,
+          "min": 0.04898934817105753,
+          "max": 57.317243190454604
+        }
+      },
+      "designs": {
+        "idea_delphes": {
+          "design": {
+            "name": "idea_delphes",
+            "stochastic": 0.03,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": -1.0,
+            "merge_mode": "tower",
+            "merge_size": 0.02,
+            "threshold_gev": 2.0,
+            "note": "REFERENCE: our IDEA card (central winter2023 samples; PI 2026-12-06). 0.02 eta-phi towers, direction uniform in the tower as Delphes (closure). Unchanged from v1."
+          },
+          "selected_photons": 3513,
+          "selected_photons_ratio_to_nominal": 1.0063019192208535,
+          "selected_photons_difference": 22,
+          "clusters": 20157,
+          "merged_clusters": 30,
+          "mc_photons": 20194,
+          "unmatched_input_photons": 19,
+          "diphoton_candidates_n_gg": 959,
+          "events_with_diphoton_candidate": 882,
+          "candidate_count_ratio_to_nominal": 1.0191285866099893,
+          "candidate_mass_gev": {
+            "n": 959,
+            "mean": 5.261839762221288,
+            "std": 0.26789439818119953,
+            "median": 5.280576705932617,
+            "q16": 5.116632385253906,
+            "q84": 5.426406478881836,
+            "half68": 0.1548870468139647,
+            "min": 4.00171422958374,
+            "max": 6.4855499267578125
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.03736180200106602,
+            "pvalue": 0.5041741151664947
+          },
+          "relative_energy_residual": {
+            "n": 3513,
+            "mean": -0.00031535810199611437,
+            "std": 0.014524161049508443,
+            "median": -0.0004139439414598303,
+            "q16": -0.013207011909983532,
+            "q84": 0.012513416016060794,
+            "half68": 0.012860213963022164,
+            "min": -0.05954553588323198,
+            "max": 0.07640442887884247
+          },
+          "angular_residual_mrad": {
+            "n": 3513,
+            "mean": 7.920256895913132,
+            "std": 4.670506134609485,
+            "median": 7.3234381791241505,
+            "q16": 3.0526468224312566,
+            "q84": 13.009162575016637,
+            "half68": 4.97825787629269,
+            "min": 0.08001851970739642,
+            "max": 24.46524771734099
+          }
+        },
+        "idea_crystal": {
+          "design": {
+            "name": "idea_crystal",
+            "stochastic": 0.03,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 0.78,
+            "angular_b": 0.68,
+            "angular_c": 0.07,
+            "merge_mode": "distance",
+            "merge_size": 10.0,
+            "threshold_gev": 2.0,
+            "note": "IDEA crystal ECAL. Energy terms: IDEA card ECalResolutionFormula (3%/sqrt(E) + 0.5% + 2 MeV; same in the upstream card). Angle: upstream IDEA card PhotonThetaResolutionFormula, barrel (Delphes PR #226 head 0f85523, config/delphes/card_IDEA_pr226_0f85523.tcl). 1x1 cm2 crystals -> 10 mm merge (indicative). v1 used a constant 7.5 mrad (superseded tower value)."
+          },
+          "selected_photons": 3510,
+          "selected_photons_ratio_to_nominal": 1.0054425665998281,
+          "selected_photons_difference": 19,
+          "clusters": 20176,
+          "merged_clusters": 11,
+          "mc_photons": 20194,
+          "unmatched_input_photons": 19,
+          "diphoton_candidates_n_gg": 954,
+          "events_with_diphoton_candidate": 880,
+          "candidate_count_ratio_to_nominal": 1.0138150903294367,
+          "candidate_mass_gev": {
+            "n": 954,
+            "mean": 5.260595210193338,
+            "std": 0.2292353240736054,
+            "median": 5.277764320373535,
+            "q16": 5.231894264221191,
+            "q84": 5.322585582733154,
+            "half68": 0.04534565925598155,
+            "min": 4.0033392906188965,
+            "max": 6.486318111419678
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.22314679285384878,
+            "pvalue": 3.6027687742090954e-21
+          },
+          "relative_energy_residual": {
+            "n": 3510,
+            "mean": 0.0002539927804261245,
+            "std": 0.014494718370948316,
+            "median": 0.0001159752929291805,
+            "q16": -0.01223893215246355,
+            "q84": 0.013016075899905274,
+            "half68": 0.012627504026184412,
+            "min": -0.07445735671417003,
+            "max": 0.0725628798205583
+          },
+          "angular_residual_mrad": {
+            "n": 3510,
+            "mean": 0.4440901046489025,
+            "std": 0.3263165632985001,
+            "median": 0.34711258965571323,
+            "q16": 0.15575246420431982,
+            "q84": 0.7561421509275894,
+            "half68": 0.3001948433616348,
+            "min": 0.003635028246092912,
+            "max": 2.037709098187673
+          }
+        },
+        "cld": {
+          "design": {
+            "name": "cld",
+            "stochastic": 0.15,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 2.0,
+            "angular_b": 1.0,
+            "angular_c": 0.3,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "CLD Si-W ECAL. Stochastic 15%/sqrt(E) from the CLD note (arXiv:1911.12230); constant and noise as v1 (not sourced). 5x5 mm2 pixels -> 5 mm merge. Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in cld_ang0p8 / cld_ang4."
+          },
+          "selected_photons": 3521,
+          "selected_photons_ratio_to_nominal": 1.008593526210255,
+          "selected_photons_difference": 30,
+          "clusters": 19918,
+          "merged_clusters": 3,
+          "mc_photons": 20194,
+          "unmatched_input_photons": 19,
+          "diphoton_candidates_n_gg": 962,
+          "events_with_diphoton_candidate": 878,
+          "candidate_count_ratio_to_nominal": 1.022316684378321,
+          "candidate_mass_gev": {
+            "n": 962,
+            "mean": 5.2558830929397296,
+            "std": 0.2925747574217743,
+            "median": 5.281052827835083,
+            "q16": 5.0691274070739745,
+            "q84": 5.455756511688232,
+            "half68": 0.1933145523071289,
+            "min": 4.049624919891357,
+            "max": 6.468430042266846
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.08457627905024293,
+            "pvalue": 0.0020365361126691312
+          },
+          "relative_energy_residual": {
+            "n": 3521,
+            "mean": 0.008617937507343045,
+            "std": 0.0687379925318481,
+            "median": 0.005414428799535491,
+            "q16": -0.04962170631351245,
+            "q84": 0.06697027179677156,
+            "half68": 0.05829598905514201,
+            "min": -0.24771017466295944,
+            "max": 0.2978727401141015
+          },
+          "angular_residual_mrad": {
+            "n": 3521,
+            "mean": 1.151985278851546,
+            "std": 0.8047196877068903,
+            "median": 0.9452148236323169,
+            "q16": 0.43767668078942895,
+            "q84": 1.9188301307399027,
+            "half68": 0.7405767249752369,
+            "min": 0.02592074015301784,
+            "max": 5.3627920407937895
+          }
+        },
+        "allegro": {
+          "design": {
+            "name": "allegro",
+            "stochastic": 0.075,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 2.0,
+            "angular_b": 1.0,
+            "angular_c": 0.3,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "ALLEGRO noble-liquid (LAr) ECAL. Stochastic ~7.5%/sqrt(E) from the FCC Feasibility Study Report Vol. 1 (arXiv:2505.00272; LKr < 5%); constant and noise as v1 (not sourced). 5 mm effective merge (fine theta strips; indicative, v1). Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in allegro_ang0p8 / allegro_ang4."
+          },
+          "selected_photons": 3524,
+          "selected_photons_ratio_to_nominal": 1.0094528788312804,
+          "selected_photons_difference": 33,
+          "clusters": 20140,
+          "merged_clusters": 3,
+          "mc_photons": 20194,
+          "unmatched_input_photons": 19,
+          "diphoton_candidates_n_gg": 954,
+          "events_with_diphoton_candidate": 879,
+          "candidate_count_ratio_to_nominal": 1.0138150903294367,
+          "candidate_mass_gev": {
+            "n": 954,
+            "mean": 5.262485674592184,
+            "std": 0.2441933848572068,
+            "median": 5.280308723449707,
+            "q16": 5.174084491729737,
+            "q84": 5.377365760803222,
+            "half68": 0.10164063453674288,
+            "min": 4.00382661819458,
+            "max": 6.497512340545654
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.08524207041440815,
+            "pvalue": 0.0018784392477525754
+          },
+          "relative_energy_residual": {
+            "n": 3524,
+            "mean": 0.0025170500759520383,
+            "std": 0.03438746173264198,
+            "median": 0.001572600994357137,
+            "q16": -0.027099075563847743,
+            "q84": 0.03130434849900716,
+            "half68": 0.02920171203142745,
+            "min": -0.13192783027065833,
+            "max": 0.17349375222809293
+          },
+          "angular_residual_mrad": {
+            "n": 3524,
+            "mean": 1.1561981573724878,
+            "std": 0.7855257999659159,
+            "median": 0.9556597981695389,
+            "q16": 0.4385822640704799,
+            "q84": 1.8864211852486705,
+            "half68": 0.7239194605890953,
+            "min": 0.009179066914921395,
+            "max": 5.916771659132145
+          }
+        },
+        "grainita": {
+          "design": {
+            "name": "grainita",
+            "stochastic": 0.017,
+            "constant": 0.015,
+            "electronics": 0.0,
+            "angular": 0.0,
+            "angular_a": 0.8,
+            "angular_b": 0.52,
+            "angular_c": 0.15,
+            "merge_mode": "tower",
+            "merge_size": 0.01,
+            "threshold_gev": 2.0,
+            "note": "GRAiNITA ECAL as in the ALFA card (Delphes PR #226 head 0f85523, config/delphes/card_ALFA_pr226_0f85523.tcl): ECalResolutionFormula 1.7%/sqrt(E) + 1.5%, 0.01 eta-phi towers, PhotonThetaResolutionFormula (barrel). Same as the v2 alfa_card row. The card's 0.2 GeV photon threshold is not applied here (see threshold_axis)."
+          },
+          "selected_photons": 3507,
+          "selected_photons_ratio_to_nominal": 1.0045832139788027,
+          "selected_photons_difference": 16,
+          "clusters": 20179,
+          "merged_clusters": 12,
+          "mc_photons": 20194,
+          "unmatched_input_photons": 19,
+          "diphoton_candidates_n_gg": 953,
+          "events_with_diphoton_candidate": 880,
+          "candidate_count_ratio_to_nominal": 1.0127523910733263,
+          "candidate_mass_gev": {
+            "n": 953,
+            "mean": 5.253303184589334,
+            "std": 0.23490871458237553,
+            "median": 5.272576332092285,
+            "q16": 5.200297889709472,
+            "q84": 5.341315212249756,
+            "half68": 0.07050866127014199,
+            "min": 4.002269744873047,
+            "max": 6.482086181640625
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.145418071239879,
+            "pvalue": 3.2927310607890172e-09
+          },
+          "relative_energy_residual": {
+            "n": 3507,
+            "mean": 0.00022804770464867897,
+            "std": 0.01699296706585977,
+            "median": 6.230581852471804e-05,
+            "q16": -0.016539324214567844,
+            "q84": 0.017362657107036043,
+            "half68": 0.016950990660801944,
+            "min": -0.07007132498264755,
+            "max": 0.0640045597345583
+          },
+          "angular_residual_mrad": {
+            "n": 3507,
+            "mean": 0.4830713697558865,
+            "std": 0.3287658609209985,
+            "median": 0.4043942194085783,
+            "q16": 0.18324187738379016,
+            "q84": 0.7815928130019258,
+            "half68": 0.29917546780906784,
+            "min": 0.008630782921478635,
+            "max": 2.649758915883135
+          }
+        },
+        "best": {
+          "design": {
+            "name": "best",
+            "stochastic": 0.015,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 0.8,
+            "angular_b": 0.6,
+            "angular_c": 0.1,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "Best case (idealised): 1.5%/sqrt(E), 5 mm cells, angle 0.8 mrad/sqrt(E) (card-like)."
+          },
+          "selected_photons": 3516,
+          "selected_photons_ratio_to_nominal": 1.0071612718418792,
+          "selected_photons_difference": 25,
+          "clusters": 20187,
+          "merged_clusters": 3,
+          "mc_photons": 20194,
+          "unmatched_input_photons": 19,
+          "diphoton_candidates_n_gg": 959,
+          "events_with_diphoton_candidate": 880,
+          "candidate_count_ratio_to_nominal": 1.0191285866099893,
+          "candidate_mass_gev": {
+            "n": 959,
+            "mean": 5.252941370258988,
+            "std": 0.24269993904672202,
+            "median": 5.277828693389893,
+            "q16": 5.2479052734375,
+            "q84": 5.30787109375,
+            "half68": 0.02998291015625032,
+            "min": 4.001585483551025,
+            "max": 6.493595600128174
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.28313122839833826,
+            "pvalue": 4.714992449198037e-34
+          },
+          "relative_energy_residual": {
+            "n": 3516,
+            "mean": -2.365407800914985e-05,
+            "std": 0.008455580638300812,
+            "median": -0.00014246827959852546,
+            "q16": -0.00784648907821898,
+            "q84": 0.007795069703237602,
+            "half68": 0.00782077939072829,
+            "min": -0.03653055288439144,
+            "max": 0.035291221706408755
+          },
+          "angular_residual_mrad": {
+            "n": 3516,
+            "mean": 0.4632661782534921,
+            "std": 0.3300785564587591,
+            "median": 0.38027668237995216,
+            "q16": 0.16627489837188208,
+            "q84": 0.7784313143393289,
+            "half68": 0.3060782079837234,
+            "min": 0.008653328961696507,
+            "max": 2.1494205259496857
+          }
+        }
+      }
+    },
+    "Bs2gg_upstream_idea_card": {
+      "root": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/analysis/studies/calo_container_multi_bs_upstream_1000.root",
+      "events": 1000,
+      "nominal": {
+        "selected_photons": 3443,
+        "diphoton_candidates_n_gg": 940,
+        "events_with_diphoton_candidate": 848,
+        "candidate_mass_gev": {
+          "n": 940,
+          "mean": 5.325861727430465,
+          "std": 0.23877633320060296,
+          "median": 5.360161304473877,
+          "q16": 5.307303619384766,
+          "q84": 5.405498218536377,
+          "half68": 0.049097299575805664,
+          "min": 4.0348124504089355,
+          "max": 6.474524021148682
+        },
+        "relative_energy_residual": {
+          "n": 3442,
+          "mean": 1.496534096162541e-05,
+          "std": 0.013981259192219242,
+          "median": -8.961072058624996e-05,
+          "q16": -0.012605100364408454,
+          "q84": 0.01256323236951644,
+          "half68": 0.012584166366962447,
+          "min": -0.05919064249052912,
+          "max": 0.07358441106989676
+        },
+        "angular_residual_mrad": {
+          "n": 3442,
+          "mean": 0.6814180905609468,
+          "std": 1.5685204539801902,
+          "median": 0.43322265673088717,
+          "q16": 0.19079006325558645,
+          "q84": 0.9075476571814504,
+          "half68": 0.35837879696293196,
+          "min": 0.015977005297404617,
+          "max": 47.58931363219395
+        }
+      },
+      "designs": {
+        "idea_delphes": {
+          "design": {
+            "name": "idea_delphes",
+            "stochastic": 0.03,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": -1.0,
+            "merge_mode": "tower",
+            "merge_size": 0.02,
+            "threshold_gev": 2.0,
+            "note": "REFERENCE: our IDEA card (central winter2023 samples; PI 2026-12-06). 0.02 eta-phi towers, direction uniform in the tower as Delphes (closure). Unchanged from v1."
+          },
+          "selected_photons": 3477,
+          "selected_photons_ratio_to_nominal": 1.0098751089166424,
+          "selected_photons_difference": 34,
+          "clusters": 19658,
+          "merged_clusters": 37,
+          "mc_photons": 19700,
+          "unmatched_input_photons": 13,
+          "diphoton_candidates_n_gg": 963,
+          "events_with_diphoton_candidate": 869,
+          "candidate_count_ratio_to_nominal": 1.024468085106383,
+          "candidate_mass_gev": {
+            "n": 963,
+            "mean": 5.331817297177894,
+            "std": 0.2687110835167356,
+            "median": 5.3624138832092285,
+            "q16": 5.2100901031494145,
+            "q84": 5.4922472190856935,
+            "half68": 0.1410785579681395,
+            "min": 4.002963066101074,
+            "max": 6.358222961425781
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.23538476834360708,
+            "pvalue": 1.285095003104162e-23
+          },
+          "relative_energy_residual": {
+            "n": 3477,
+            "mean": 0.0007296695465978478,
+            "std": 0.014267838288203286,
+            "median": 0.00042669183274657654,
+            "q16": -0.011612240114561946,
+            "q84": 0.013239504429787786,
+            "half68": 0.012425872272174867,
+            "min": -0.06207557298811834,
+            "max": 0.07361778220172736
+          },
+          "angular_residual_mrad": {
+            "n": 3477,
+            "mean": 7.683786558274167,
+            "std": 4.599415430491448,
+            "median": 7.008093316198653,
+            "q16": 2.9114866621603124,
+            "q84": 12.570983362894157,
+            "half68": 4.8297483503669225,
+            "min": 0.04359081996858886,
+            "max": 23.953289200299267
+          }
+        },
+        "idea_crystal": {
+          "design": {
+            "name": "idea_crystal",
+            "stochastic": 0.03,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 0.78,
+            "angular_b": 0.68,
+            "angular_c": 0.07,
+            "merge_mode": "distance",
+            "merge_size": 10.0,
+            "threshold_gev": 2.0,
+            "note": "IDEA crystal ECAL. Energy terms: IDEA card ECalResolutionFormula (3%/sqrt(E) + 0.5% + 2 MeV; same in the upstream card). Angle: upstream IDEA card PhotonThetaResolutionFormula, barrel (Delphes PR #226 head 0f85523, config/delphes/card_IDEA_pr226_0f85523.tcl). 1x1 cm2 crystals -> 10 mm merge (indicative). v1 used a constant 7.5 mrad (superseded tower value)."
+          },
+          "selected_photons": 3475,
+          "selected_photons_ratio_to_nominal": 1.00929422015684,
+          "selected_photons_difference": 32,
+          "clusters": 19687,
+          "merged_clusters": 7,
+          "mc_photons": 19700,
+          "unmatched_input_photons": 13,
+          "diphoton_candidates_n_gg": 966,
+          "events_with_diphoton_candidate": 871,
+          "candidate_count_ratio_to_nominal": 1.0276595744680852,
+          "candidate_mass_gev": {
+            "n": 966,
+            "mean": 5.3267385826347775,
+            "std": 0.24863239098066978,
+            "median": 5.364321708679199,
+            "q16": 5.312831592559815,
+            "q84": 5.40907621383667,
+            "half68": 0.048122310638427646,
+            "min": 4.003530502319336,
+            "max": 6.444345951080322
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.06523501167349456,
+            "pvalue": 0.03259526564621538
+          },
+          "relative_energy_residual": {
+            "n": 3475,
+            "mean": 0.0004707188862075973,
+            "std": 0.014435516782657183,
+            "median": 0.00040606643945954076,
+            "q16": -0.012082652558171368,
+            "q84": 0.01310285787171002,
+            "half68": 0.012592755214940694,
+            "min": -0.06123539047285071,
+            "max": 0.05940981311350644
+          },
+          "angular_residual_mrad": {
+            "n": 3475,
+            "mean": 0.45036943824230363,
+            "std": 0.3324888180894132,
+            "median": 0.35717602715203023,
+            "q16": 0.15554741587957568,
+            "q84": 0.7585946691064881,
+            "half68": 0.3015236266134562,
+            "min": 0.012514323069997568,
+            "max": 2.096084722554734
+          }
+        },
+        "cld": {
+          "design": {
+            "name": "cld",
+            "stochastic": 0.15,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 2.0,
+            "angular_b": 1.0,
+            "angular_c": 0.3,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "CLD Si-W ECAL. Stochastic 15%/sqrt(E) from the CLD note (arXiv:1911.12230); constant and noise as v1 (not sourced). 5x5 mm2 pixels -> 5 mm merge. Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in cld_ang0p8 / cld_ang4."
+          },
+          "selected_photons": 3488,
+          "selected_photons_ratio_to_nominal": 1.0130699970955561,
+          "selected_photons_difference": 45,
+          "clusters": 19448,
+          "merged_clusters": 1,
+          "mc_photons": 19700,
+          "unmatched_input_photons": 13,
+          "diphoton_candidates_n_gg": 967,
+          "events_with_diphoton_candidate": 865,
+          "candidate_count_ratio_to_nominal": 1.028723404255319,
+          "candidate_mass_gev": {
+            "n": 967,
+            "mean": 5.337320016113408,
+            "std": 0.30720667047590206,
+            "median": 5.368237018585205,
+            "q16": 5.152372894287109,
+            "q84": 5.554070663452149,
+            "half68": 0.20084888458251982,
+            "min": 4.011023998260498,
+            "max": 6.499278545379639
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.295659970516403,
+            "pvalue": 2.8843402632864485e-37
+          },
+          "relative_energy_residual": {
+            "n": 3488,
+            "mean": 0.007796008149483551,
+            "std": 0.06789546680405026,
+            "median": 0.004181321019723327,
+            "q16": -0.048397899136362374,
+            "q84": 0.06384930833648364,
+            "half68": 0.05612360373642301,
+            "min": -0.23931558211083606,
+            "max": 0.32787404508005374
+          },
+          "angular_residual_mrad": {
+            "n": 3488,
+            "mean": 1.1656828408256925,
+            "std": 0.8048222352682113,
+            "median": 0.9840650908194966,
+            "q16": 0.4351917373344552,
+            "q84": 1.9440066955297508,
+            "half68": 0.7544074790976478,
+            "min": 0.0028645132798444514,
+            "max": 6.172206896080672
+          }
+        },
+        "allegro": {
+          "design": {
+            "name": "allegro",
+            "stochastic": 0.075,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 2.0,
+            "angular_b": 1.0,
+            "angular_c": 0.3,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "ALLEGRO noble-liquid (LAr) ECAL. Stochastic ~7.5%/sqrt(E) from the FCC Feasibility Study Report Vol. 1 (arXiv:2505.00272; LKr < 5%); constant and noise as v1 (not sourced). 5 mm effective merge (fine theta strips; indicative, v1). Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in allegro_ang0p8 / allegro_ang4."
+          },
+          "selected_photons": 3482,
+          "selected_photons_ratio_to_nominal": 1.0113273308161488,
+          "selected_photons_difference": 39,
+          "clusters": 19654,
+          "merged_clusters": 1,
+          "mc_photons": 19700,
+          "unmatched_input_photons": 13,
+          "diphoton_candidates_n_gg": 974,
+          "events_with_diphoton_candidate": 875,
+          "candidate_count_ratio_to_nominal": 1.0361702127659576,
+          "candidate_mass_gev": {
+            "n": 974,
+            "mean": 5.326453890888598,
+            "std": 0.26382382494933054,
+            "median": 5.36459755897522,
+            "q16": 5.244185371398926,
+            "q84": 5.468756237030029,
+            "half68": 0.11228543281555181,
+            "min": 4.00212287902832,
+            "max": 6.415131568908691
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.20091965572982656,
+            "pvalue": 2.191992697101452e-17
+          },
+          "relative_energy_residual": {
+            "n": 3482,
+            "mean": 0.001268402995708314,
+            "std": 0.03474455395475824,
+            "median": 0.0009583844097219624,
+            "q16": -0.028637449756980626,
+            "q84": 0.030684941763460732,
+            "half68": 0.02966119576022068,
+            "min": -0.15433227609173972,
+            "max": 0.25772882249968593
+          },
+          "angular_residual_mrad": {
+            "n": 3482,
+            "mean": 1.1489117768995902,
+            "std": 0.8100230712285883,
+            "median": 0.9121891851363912,
+            "q16": 0.44248187486322277,
+            "q84": 1.8933395003789564,
+            "half68": 0.7254288127578667,
+            "min": 0.012410842508443874,
+            "max": 5.6643786414953805
+          }
+        },
+        "grainita": {
+          "design": {
+            "name": "grainita",
+            "stochastic": 0.017,
+            "constant": 0.015,
+            "electronics": 0.0,
+            "angular": 0.0,
+            "angular_a": 0.8,
+            "angular_b": 0.52,
+            "angular_c": 0.15,
+            "merge_mode": "tower",
+            "merge_size": 0.01,
+            "threshold_gev": 2.0,
+            "note": "GRAiNITA ECAL as in the ALFA card (Delphes PR #226 head 0f85523, config/delphes/card_ALFA_pr226_0f85523.tcl): ECalResolutionFormula 1.7%/sqrt(E) + 1.5%, 0.01 eta-phi towers, PhotonThetaResolutionFormula (barrel). Same as the v2 alfa_card row. The card's 0.2 GeV photon threshold is not applied here (see threshold_axis)."
+          },
+          "selected_photons": 3483,
+          "selected_photons_ratio_to_nominal": 1.01161777519605,
+          "selected_photons_difference": 40,
+          "clusters": 19687,
+          "merged_clusters": 13,
+          "mc_photons": 19700,
+          "unmatched_input_photons": 13,
+          "diphoton_candidates_n_gg": 964,
+          "events_with_diphoton_candidate": 869,
+          "candidate_count_ratio_to_nominal": 1.025531914893617,
+          "candidate_mass_gev": {
+            "n": 964,
+            "mean": 5.330371918519997,
+            "std": 0.25500186017577925,
+            "median": 5.363243103027344,
+            "q16": 5.290553684234619,
+            "q84": 5.43491834640503,
+            "half68": 0.07218233108520522,
+            "min": 4.0005669593811035,
+            "max": 6.4657111167907715
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.11579412024366557,
+            "pvalue": 5.030668376079951e-06
+          },
+          "relative_energy_residual": {
+            "n": 3483,
+            "mean": 0.0003810684204790322,
+            "std": 0.01672239954852398,
+            "median": -8.064826154207705e-05,
+            "q16": -0.016000139798956647,
+            "q84": 0.016648382679728135,
+            "half68": 0.016324261239342393,
+            "min": -0.06201317419049161,
+            "max": 0.059465559703157846
+          },
+          "angular_residual_mrad": {
+            "n": 3483,
+            "mean": 0.4770239320144195,
+            "std": 0.3241276067701042,
+            "median": 0.3994942148849387,
+            "q16": 0.17987298166798135,
+            "q84": 0.7866566261246108,
+            "half68": 0.30339182222831473,
+            "min": 0.00674838368325942,
+            "max": 2.353592208686842
+          }
+        },
+        "best": {
+          "design": {
+            "name": "best",
+            "stochastic": 0.015,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 0.8,
+            "angular_b": 0.6,
+            "angular_c": 0.1,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "Best case (idealised): 1.5%/sqrt(E), 5 mm cells, angle 0.8 mrad/sqrt(E) (card-like)."
+          },
+          "selected_photons": 3473,
+          "selected_photons_ratio_to_nominal": 1.0087133313970376,
+          "selected_photons_difference": 30,
+          "clusters": 19698,
+          "merged_clusters": 1,
+          "mc_photons": 19700,
+          "unmatched_input_photons": 13,
+          "diphoton_candidates_n_gg": 963,
+          "events_with_diphoton_candidate": 871,
+          "candidate_count_ratio_to_nominal": 1.024468085106383,
+          "candidate_mass_gev": {
+            "n": 963,
+            "mean": 5.328019808633552,
+            "std": 0.23669648976141852,
+            "median": 5.36322546005249,
+            "q16": 5.331663570404053,
+            "q84": 5.39427267074585,
+            "half68": 0.031304550170898615,
+            "min": 4.001513481140137,
+            "max": 6.296526908874512
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.14031506153200327,
+            "pvalue": 1.2192636518416877e-08
+          },
+          "relative_energy_residual": {
+            "n": 3473,
+            "mean": 1.0785501694950248e-05,
+            "std": 0.008084877573426859,
+            "median": 6.893590581437844e-05,
+            "q16": -0.0075000382496123695,
+            "q84": 0.007389672403560373,
+            "half68": 0.007444855326586371,
+            "min": -0.032295865335072546,
+            "max": 0.041573127071318806
+          },
+          "angular_residual_mrad": {
+            "n": 3473,
+            "mean": 0.4588550976201592,
+            "std": 0.32277166941399643,
+            "median": 0.37093894551617435,
+            "q16": 0.17032112531656698,
+            "q84": 0.7804733278481187,
+            "half68": 0.3050761012657759,
+            "min": 0.008861894828963435,
+            "max": 2.224743851695552
+          }
+        }
+      }
+    },
+    "Bs2gg_alfa_card": {
+      "root": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/analysis/studies/calo_container_multi_bs_alfa_1000.root",
+      "events": 1000,
+      "nominal": {
+        "selected_photons": 13902,
+        "diphoton_candidates_n_gg": 1538,
+        "events_with_diphoton_candidate": 945,
+        "candidate_mass_gev": {
+          "n": 1538,
+          "mean": 5.183892877886292,
+          "std": 0.4840296948498519,
+          "median": 5.3402791023254395,
+          "q16": 4.557710266113281,
+          "q84": 5.437095012664795,
+          "half68": 0.43969237327575694,
+          "min": 4.000726222991943,
+          "max": 6.494307518005371
+        },
+        "relative_energy_residual": {
+          "n": 13899,
+          "mean": 0.000514710558389596,
+          "std": 0.027733832592410593,
+          "median": 0.00018249290337404327,
+          "q16": -0.02413389198493346,
+          "q84": 0.024811371950000723,
+          "half68": 0.02447263196746709,
+          "min": -0.1313779841451475,
+          "max": 0.987324833905532
+        },
+        "angular_residual_mrad": {
+          "n": 13899,
+          "mean": 2.238841694607128,
+          "std": 5.2690495546579275,
+          "median": 1.2011141606287306,
+          "q16": 0.39455904769543276,
+          "q84": 3.0874545032578764,
+          "half68": 1.346447727781222,
+          "min": 0.011116675725437588,
+          "max": 222.69210537864495
+        }
+      },
+      "designs": {
+        "idea_delphes": {
+          "design": {
+            "name": "idea_delphes",
+            "stochastic": 0.03,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": -1.0,
+            "merge_mode": "tower",
+            "merge_size": 0.02,
+            "threshold_gev": 2.0,
+            "note": "REFERENCE: our IDEA card (central winter2023 samples; PI 2026-12-06). 0.02 eta-phi towers, direction uniform in the tower as Delphes (closure). Unchanged from v1."
+          },
+          "selected_photons": 3517,
+          "selected_photons_ratio_to_nominal": 0.25298518198820313,
+          "selected_photons_difference": -10385,
+          "clusters": 19878,
+          "merged_clusters": 30,
+          "mc_photons": 19941,
+          "unmatched_input_photons": 3,
+          "diphoton_candidates_n_gg": 966,
+          "events_with_diphoton_candidate": 866,
+          "candidate_count_ratio_to_nominal": 0.6280884265279584,
+          "candidate_mass_gev": {
+            "n": 966,
+            "mean": 5.340322059133778,
+            "std": 0.279496914883608,
+            "median": 5.3617846965789795,
+            "q16": 5.20804386138916,
+            "q84": 5.513778400421143,
+            "half68": 0.1528672695159914,
+            "min": 4.029008865356445,
+            "max": 6.499209403991699
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.19064311425932956,
+            "pvalue": 2.4557522033787785e-19
+          },
+          "relative_energy_residual": {
+            "n": 3517,
+            "mean": 0.0005639967608613973,
+            "std": 0.014148160753090467,
+            "median": 0.0003872767641197299,
+            "q16": -0.011882572615555545,
+            "q84": 0.012963429753972999,
+            "half68": 0.012423001184764273,
+            "min": -0.06420199331842047,
+            "max": 0.06542974390638939
+          },
+          "angular_residual_mrad": {
+            "n": 3517,
+            "mean": 7.930088641282964,
+            "std": 4.649604379282061,
+            "median": 7.420992440428999,
+            "q16": 3.0356443824974884,
+            "q84": 12.927762843484057,
+            "half68": 4.946059230493285,
+            "min": 0.13138707472039796,
+            "max": 25.014403033443056
+          }
+        },
+        "idea_crystal": {
+          "design": {
+            "name": "idea_crystal",
+            "stochastic": 0.03,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 0.78,
+            "angular_b": 0.68,
+            "angular_c": 0.07,
+            "merge_mode": "distance",
+            "merge_size": 10.0,
+            "threshold_gev": 2.0,
+            "note": "IDEA crystal ECAL. Energy terms: IDEA card ECalResolutionFormula (3%/sqrt(E) + 0.5% + 2 MeV; same in the upstream card). Angle: upstream IDEA card PhotonThetaResolutionFormula, barrel (Delphes PR #226 head 0f85523, config/delphes/card_IDEA_pr226_0f85523.tcl). 1x1 cm2 crystals -> 10 mm merge (indicative). v1 used a constant 7.5 mrad (superseded tower value)."
+          },
+          "selected_photons": 3517,
+          "selected_photons_ratio_to_nominal": 0.25298518198820313,
+          "selected_photons_difference": -10385,
+          "clusters": 19901,
+          "merged_clusters": 1,
+          "mc_photons": 19941,
+          "unmatched_input_photons": 3,
+          "diphoton_candidates_n_gg": 961,
+          "events_with_diphoton_candidate": 866,
+          "candidate_count_ratio_to_nominal": 0.6248374512353706,
+          "candidate_mass_gev": {
+            "n": 961,
+            "mean": 5.340387759173946,
+            "std": 0.24041397422891056,
+            "median": 5.364412784576416,
+            "q16": 5.318657112121582,
+            "q84": 5.413346290588379,
+            "half68": 0.04734458923339835,
+            "min": 4.006819248199463,
+            "max": 6.479098320007324
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.27136814301314327,
+            "pvalue": 7.906470615647686e-39
+          },
+          "relative_energy_residual": {
+            "n": 3517,
+            "mean": 0.00045911822936253434,
+            "std": 0.014067187985070395,
+            "median": 9.762843578215425e-05,
+            "q16": -0.011913320774278393,
+            "q84": 0.012945067286520062,
+            "half68": 0.012429194030399228,
+            "min": -0.051068032630318616,
+            "max": 0.0755611856149545
+          },
+          "angular_residual_mrad": {
+            "n": 3517,
+            "mean": 0.45046247376471876,
+            "std": 0.32224411428750754,
+            "median": 0.36557584954797234,
+            "q16": 0.16196491872588098,
+            "q84": 0.753670439849554,
+            "half68": 0.2958527605618365,
+            "min": 0.012294135291852477,
+            "max": 2.0301397864089172
+          }
+        },
+        "cld": {
+          "design": {
+            "name": "cld",
+            "stochastic": 0.15,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 2.0,
+            "angular_b": 1.0,
+            "angular_c": 0.3,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "CLD Si-W ECAL. Stochastic 15%/sqrt(E) from the CLD note (arXiv:1911.12230); constant and noise as v1 (not sourced). 5x5 mm2 pixels -> 5 mm merge. Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in cld_ang0p8 / cld_ang4."
+          },
+          "selected_photons": 3534,
+          "selected_photons_ratio_to_nominal": 0.2542080276219249,
+          "selected_photons_difference": -10368,
+          "clusters": 19606,
+          "merged_clusters": 0,
+          "mc_photons": 19941,
+          "unmatched_input_photons": 3,
+          "diphoton_candidates_n_gg": 967,
+          "events_with_diphoton_candidate": 867,
+          "candidate_count_ratio_to_nominal": 0.628738621586476,
+          "candidate_mass_gev": {
+            "n": 967,
+            "mean": 5.338476085860086,
+            "std": 0.3069690889097139,
+            "median": 5.355907440185547,
+            "q16": 5.15081829071045,
+            "q84": 5.553912162780762,
+            "half68": 0.20154693603515605,
+            "min": 4.020817279815674,
+            "max": 6.484245777130127
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.18036020940718617,
+            "pvalue": 2.355554134687402e-17
+          },
+          "relative_energy_residual": {
+            "n": 3534,
+            "mean": 0.00830586141077603,
+            "std": 0.06865717195316529,
+            "median": 0.004388055251794552,
+            "q16": -0.05168249294937802,
+            "q84": 0.0662532285342117,
+            "half68": 0.05896786074179486,
+            "min": -0.255340456536428,
+            "max": 0.3808123253840174
+          },
+          "angular_residual_mrad": {
+            "n": 3534,
+            "mean": 1.1370756583715902,
+            "std": 0.7663783213687242,
+            "median": 0.9572569725521454,
+            "q16": 0.43680331759701985,
+            "q84": 1.8694633295299925,
+            "half68": 0.7163300059664863,
+            "min": 0.013168251502718381,
+            "max": 5.37399548038309
+          }
+        },
+        "allegro": {
+          "design": {
+            "name": "allegro",
+            "stochastic": 0.075,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 2.0,
+            "angular_b": 1.0,
+            "angular_c": 0.3,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "ALLEGRO noble-liquid (LAr) ECAL. Stochastic ~7.5%/sqrt(E) from the FCC Feasibility Study Report Vol. 1 (arXiv:2505.00272; LKr < 5%); constant and noise as v1 (not sourced). 5 mm effective merge (fine theta strips; indicative, v1). Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in allegro_ang0p8 / allegro_ang4."
+          },
+          "selected_photons": 3530,
+          "selected_photons_ratio_to_nominal": 0.2539202992375198,
+          "selected_photons_difference": -10372,
+          "clusters": 19864,
+          "merged_clusters": 0,
+          "mc_photons": 19941,
+          "unmatched_input_photons": 3,
+          "diphoton_candidates_n_gg": 956,
+          "events_with_diphoton_candidate": 863,
+          "candidate_count_ratio_to_nominal": 0.6215864759427828,
+          "candidate_mass_gev": {
+            "n": 956,
+            "mean": 5.341174592532872,
+            "std": 0.2534638940168505,
+            "median": 5.363259553909302,
+            "q16": 5.254044723510742,
+            "q84": 5.4631610870361325,
+            "half68": 0.10455818176269505,
+            "min": 4.00186014175415,
+            "max": 6.3404645919799805
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.20319683771240157,
+            "pvalue": 8.740428301143064e-22
+          },
+          "relative_energy_residual": {
+            "n": 3530,
+            "mean": 0.0019139827545993924,
+            "std": 0.03484563933566953,
+            "median": 0.0010890202040395804,
+            "q16": -0.02821941991130204,
+            "q84": 0.03141402362931118,
+            "half68": 0.029816721770306608,
+            "min": -0.13389322126600253,
+            "max": 0.16627669496922298
+          },
+          "angular_residual_mrad": {
+            "n": 3530,
+            "mean": 1.1373125622262077,
+            "std": 0.759157746063621,
+            "median": 0.9510164960974918,
+            "q16": 0.4439670962251603,
+            "q84": 1.8579131909913655,
+            "half68": 0.7069730473831026,
+            "min": 0.02199129705927091,
+            "max": 4.909973710550861
+          }
+        },
+        "grainita": {
+          "design": {
+            "name": "grainita",
+            "stochastic": 0.017,
+            "constant": 0.015,
+            "electronics": 0.0,
+            "angular": 0.0,
+            "angular_a": 0.8,
+            "angular_b": 0.52,
+            "angular_c": 0.15,
+            "merge_mode": "tower",
+            "merge_size": 0.01,
+            "threshold_gev": 2.0,
+            "note": "GRAiNITA ECAL as in the ALFA card (Delphes PR #226 head 0f85523, config/delphes/card_ALFA_pr226_0f85523.tcl): ECalResolutionFormula 1.7%/sqrt(E) + 1.5%, 0.01 eta-phi towers, PhotonThetaResolutionFormula (barrel). Same as the v2 alfa_card row. The card's 0.2 GeV photon threshold is not applied here (see threshold_axis)."
+          },
+          "selected_photons": 3521,
+          "selected_photons_ratio_to_nominal": 0.25327291037260824,
+          "selected_photons_difference": -10381,
+          "clusters": 19934,
+          "merged_clusters": 5,
+          "mc_photons": 19941,
+          "unmatched_input_photons": 3,
+          "diphoton_candidates_n_gg": 957,
+          "events_with_diphoton_candidate": 864,
+          "candidate_count_ratio_to_nominal": 0.6222366710013004,
+          "candidate_mass_gev": {
+            "n": 957,
+            "mean": 5.3386041786727985,
+            "std": 0.2404091173517394,
+            "median": 5.362275123596191,
+            "q16": 5.294520988464355,
+            "q84": 5.431769981384277,
+            "half68": 0.06862449645996094,
+            "min": 4.014869213104248,
+            "max": 6.392173767089844
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.220022746635903,
+            "pvalue": 1.6480210258670416e-25
+          },
+          "relative_energy_residual": {
+            "n": 3521,
+            "mean": 0.000413147938840631,
+            "std": 0.016334365736507036,
+            "median": 0.00037022193814434927,
+            "q16": -0.01529342228272947,
+            "q84": 0.016244092336404656,
+            "half68": 0.01576875730956706,
+            "min": -0.05426027086731015,
+            "max": 0.05183430156998543
+          },
+          "angular_residual_mrad": {
+            "n": 3521,
+            "mean": 0.4802958392486447,
+            "std": 0.31570160295645416,
+            "median": 0.4101204559246399,
+            "q16": 0.19008876492742607,
+            "q84": 0.771350350439929,
+            "half68": 0.2906307927562514,
+            "min": 0.0040344739141617335,
+            "max": 2.093386143301667
+          }
+        },
+        "best": {
+          "design": {
+            "name": "best",
+            "stochastic": 0.015,
+            "constant": 0.005,
+            "electronics": 0.002,
+            "angular": 0.0,
+            "angular_a": 0.8,
+            "angular_b": 0.6,
+            "angular_c": 0.1,
+            "merge_mode": "distance",
+            "merge_size": 5.0,
+            "threshold_gev": 2.0,
+            "note": "Best case (idealised): 1.5%/sqrt(E), 5 mm cells, angle 0.8 mrad/sqrt(E) (card-like)."
+          },
+          "selected_photons": 3512,
+          "selected_photons_ratio_to_nominal": 0.25262552150769674,
+          "selected_photons_difference": -10390,
+          "clusters": 19912,
+          "merged_clusters": 0,
+          "mc_photons": 19941,
+          "unmatched_input_photons": 3,
+          "diphoton_candidates_n_gg": 960,
+          "events_with_diphoton_candidate": 865,
+          "candidate_count_ratio_to_nominal": 0.6241872561768531,
+          "candidate_mass_gev": {
+            "n": 960,
+            "mean": 5.338990618785222,
+            "std": 0.24590423017806692,
+            "median": 5.366825342178345,
+            "q16": 5.334637641906738,
+            "q84": 5.39530818939209,
+            "half68": 0.03033527374267564,
+            "min": 4.001034259796143,
+            "max": 6.496710300445557
+          },
+          "candidate_mass_ks_vs_nominal": {
+            "statistic": 0.33953863242306026,
+            "pvalue": 6.20619894520516e-61
+          },
+          "relative_energy_residual": {
+            "n": 3512,
+            "mean": 6.249245728319219e-05,
+            "std": 0.008254790065837798,
+            "median": 7.929030049437353e-06,
+            "q16": -0.0075372506833515885,
+            "q84": 0.007567971471167665,
+            "half68": 0.0075526110772596265,
+            "min": -0.03385416551812346,
+            "max": 0.03463209746547797
+          },
+          "angular_residual_mrad": {
+            "n": 3512,
+            "mean": 0.4611700033733106,
+            "std": 0.3294432405744133,
+            "median": 0.37770360586788726,
+            "q16": 0.1656451283556354,
+            "q84": 0.7661178641669683,
+            "half68": 0.30023636790566643,
+            "min": 0.004967140653967389,
+            "max": 2.125930631796652
+          }
+        }
+      }
+    }
+  }
+}

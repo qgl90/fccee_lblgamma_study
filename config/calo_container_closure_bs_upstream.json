@@ -1,0 +1,14 @@
+{
+  "input_file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/delphes_setups_gg/stage0/s3_new_idea/chunks/s3_new_idea_nev1000_chunk0_IDEA_edm4hep.root",
+  "event_limit": 1000,
+  "design_table": "config/calo_designs_card_closure.json",
+  "designs": [
+    "idea_upstream_card"
+  ],
+  "eta_max": 3.0,
+  "gammagamma_mass_min_gev": 4.0,
+  "gammagamma_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 531,
+  "note": "Card-vs-emulation closure on the 1k upstream IDEA PR226 B_s -> gamma gamma pilot. Nominal is the card output; rebuilt branch uses the matching card response row."
+}

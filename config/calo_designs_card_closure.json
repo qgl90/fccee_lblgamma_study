@@ -1,0 +1,49 @@
+{
+  "version": "card-closure-v1",
+  "date": "2026-12-17",
+  "purpose": "Exact emulator rows for the two existing Delphes PR226 card-injected B_s -> gamma gamma pilot samples. These rows are for card-vs-emulation closure, not replacements for the frozen v3 physics design rows.",
+  "sources": {
+    "upstream_idea_card": "config/delphes/card_IDEA_pr226_0f85523.tcl",
+    "alfa_card": "config/delphes/card_ALFA_pr226_0f85523_tclns.tcl"
+  },
+  "designs": [
+    {
+      "name": "idea_upstream_card",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": -1.0,
+      "angular_model": 1,
+      "merge_mode": "tower",
+      "merge_size": 0.02,
+      "threshold_gev": 2.0,
+      "eta_max": 3.0,
+      "energy_max_gev": 1e300,
+      "ecal_min_significance": 2.0,
+      "efficiency": 0.99,
+      "geometry_r_mm": 2250.0,
+      "geometry_z_mm": 2500.0,
+      "pointing_model": 1,
+      "note": "Exact upstream IDEA PR226 card photon response: 2 GeV threshold, 99% efficiency, ECalMinSignificance=2, 0.02 eta-phi towers, separate theta/phi energy-dependent smearing around the impact-point ray; pointing is stored by Delphes and now rebuilt by the emulator (old k4SimDelphes pilots left EDM4hep Cluster fields zero); it is not a photon 4-momentum input."
+    },
+    {
+      "name": "alfa_card",
+      "stochastic": 0.017,
+      "constant": 0.015,
+      "electronics": 0.0,
+      "angular": -1.0,
+      "angular_model": 2,
+      "merge_mode": "tower",
+      "merge_size": 0.01,
+      "threshold_gev": 0.2,
+      "eta_max": 2.4,
+      "energy_max_gev": 1e300,
+      "ecal_min_significance": 2.0,
+      "efficiency": 0.99,
+      "geometry_r_mm": 2200.0,
+      "geometry_z_mm": 2400.0,
+      "pointing_model": 2,
+      "note": "Exact ALFA/GRAiNITA PR226 card photon response: 0.2 GeV threshold, 99% efficiency, ECalMinSignificance=2, 0.01 eta-phi towers, EtaMax=2.4, separate theta/phi energy-dependent smearing around the impact-point ray; pointing is now rebuilt by the emulator and exposed downstream (old k4SimDelphes pilots left EDM4hep Cluster fields zero); it is not a photon 4-momentum input."
+    }
+  ]
+}

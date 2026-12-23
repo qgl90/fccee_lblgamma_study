@@ -43,6 +43,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <vector>
 
 #include "ROOT/RVec.hxx"
@@ -66,6 +67,14 @@ struct Design {
   // sigma_theta = 1e-3 * sqrt(ang_a^2/E + ang_b^2/E^2 + ang_c^2) rad, E in GeV, a/b/c in mrad;
   // ang_a < 0 disables it (then `angular` applies).
   double ang_a = -1., ang_b = 0., ang_c = 0.;
+  // Card-closure controls.  Defaults preserve the v3 emulation behaviour.
+  double energy_max = std::numeric_limits<double>::infinity(); // selected-photon upper cut
+  double ecal_min_significance = 0.; // Delphes ECalMinSignificance after energy smearing
+  double efficiency = 1.;            // photon efficiency applied to selected list
+  int angular_model = 0;             // 0 generic; 1 upstream IDEA card; 2 ALFA card
+  double geometry_r = 2250.;         // ECAL front-face radius [mm] for impact point
+  double geometry_z = 2500.;         // ECAL front-face half-length [mm]
+  int pointing_model = 0;            // 0 off, 1 IDEA PR226 card, 2 ALFA PR226 card
 };
 
 struct Cluster {
@@ -74,6 +83,16 @@ struct Cluster {
   bool ok = false;
   double partner_px = 0., partner_py = 0., partner_pz = 0., partner_energy = 0.;
   bool partner_ok = false;  // resolved sibling cluster above threshold
+};
+
+// Delphes PR226 photon pointing fields (Candidate::PositionError/DecayPosition
+// -> TreeWriter Tower fields).  theta/phi are the vertex-agnostic pointing
+// direction; sigma_* are their Gaussian resolutions; hit_* is the emulated
+// impact point used as the line anchor.
+struct Pointing {
+  bool valid = false;
+  double theta = 0., phi = 0., sigma_theta = 0., sigma_phi = 0.;
+  double hit_x = 0., hit_y = 0., hit_z = 0.;
 };
 
 // Reco index -> linked MC indices, built once per event.
@@ -98,20 +117,106 @@ inline double energy_of(const edm4hep::MCParticleData& p) {
 }
 
 // Impact on the ECAL front face (mm) of a straight photon from its vertex.
-inline void impact(const edm4hep::MCParticleData& p, double& x, double& y,
-                   double& z) {
-  constexpr double kR = 2250., kZ = 2500.;
+inline void impact(const edm4hep::MCParticleData& p, double R, double Z,
+                   double& x, double& y, double& z) {
   const double vx = p.vertex.x, vy = p.vertex.y, vz = p.vertex.z;
   const double e = energy_of(p);
   const double ux = p.momentum.x / e, uy = p.momentum.y / e,
                uz = p.momentum.z / e;
   // barrel: |v + t u|_T = R
   const double a = ux * ux + uy * uy, b = 2. * (vx * ux + vy * uy),
-               c = vx * vx + vy * vy - kR * kR;
+               c = vx * vx + vy * vy - R * R;
   double t = a > 1e-12 ? (-b + std::sqrt(std::max(b * b - 4. * a * c, 0.))) / (2. * a)
                        : 1e12;
-  if (std::abs(vz + t * uz) > kZ) t = ((uz > 0 ? kZ : -kZ) - vz) / uz;
+  if (std::abs(vz + t * uz) > Z) t = ((uz > 0 ? Z : -Z) - vz) / uz;
   x = vx + t * ux; y = vy + t * uy; z = vz + t * uz;
+}
+
+inline void impact(const edm4hep::MCParticleData& p, double& x, double& y,
+                   double& z) {
+  impact(p, 2250., 2500., x, y, z);
+}
+
+inline double sigma_energy(double energy, const Design& d) {
+  if (!(energy > 0.)) return 0.;
+  return std::sqrt(d.stochastic * d.stochastic * energy +
+                   d.constant * d.constant * energy * energy +
+                   d.electronics * d.electronics);
+}
+
+// Delphes PhotonTheta/PhiResolutionFormula for the two card models.
+// eta is the tower-centre eta and energy is the reconstructed photon energy.
+inline void card_angular_sigma(const Design& d, double eta, double energy,
+                               double& sigma_theta, double& sigma_phi) {
+  sigma_theta = 0.; sigma_phi = 0.;
+  if (!(energy > 0.) || !std::isfinite(eta)) return;
+  const double ae = std::abs(eta);
+  if (d.angular_model == 1) {
+    // config/delphes/card_IDEA_pr226_0f85523.tcl
+    if (ae <= 0.88) {
+      sigma_theta = 1e-3 * std::sqrt(0.78 * 0.78 / energy +
+                                     0.68 * 0.68 / (energy * energy) +
+                                     0.07 * 0.07);
+      sigma_phi = 1e-3 * std::sqrt(0.85 * 0.85 / energy +
+                                   1.20 * 1.20 / (energy * energy) +
+                                   0.12 * 0.12);
+    } else if (ae <= 3.0) {
+      sigma_theta = 1e-3 * std::sqrt(0.73 * 0.73 / energy + 0.10 * 0.10);
+      const double term = 0.18 + 0.06 * std::pow(ae, 2.98);
+      sigma_phi = 1e-3 * std::sqrt(1.62 * 1.62 / energy + term * term);
+    }
+  } else if (d.angular_model == 2) {
+    // config/delphes/card_ALFA_pr226_0f85523_tclns.tcl
+    if (ae <= 2.4) {
+      sigma_theta = 1e-3 * std::sqrt(0.80 * 0.80 / energy +
+                                     0.52 * 0.52 / (energy * energy) +
+                                     0.15 * 0.15);
+      sigma_phi = 1e-3 * std::sqrt(0.84 * 0.84 / energy +
+                                   0.56 * 0.56 / (energy * energy) +
+                                   0.15 * 0.15);
+    }
+  }
+}
+
+// Delphes PR226 PhotonPointing formulas.  delta is the angle between the
+// energy-weighted true flight vector and the energy-weighted impact vector.
+inline void card_pointing_sigma(const Design& d, double eta, double energy,
+                                double delta, double& sigma_theta_p,
+                                double& sigma_phi_p) {
+  sigma_theta_p = 0.; sigma_phi_p = 0.;
+  if (!(energy > 0.) || !std::isfinite(eta) || !std::isfinite(delta)) return;
+  const double ae = std::abs(eta);
+  if (d.pointing_model == 1) {
+    // config/delphes/card_IDEA_pr226_0f85523.tcl
+    if (ae <= 3.0) {
+      sigma_theta_p = 1e-3 * std::sqrt(111.9 * 111.9 / energy + 21.0 * 21.0);
+      sigma_phi_p = 1e-3 * std::sqrt(139.4 * 139.4 / energy + 23.8 * 23.8);
+    }
+  } else if (d.pointing_model == 2) {
+    // config/delphes/card_ALFA_pr226_0f85523_tclns.tcl (GRAiNITA inverted pointing)
+    if (ae <= 0.91 || (ae > 0.91 && ae <= 2.4)) {
+      const double c = ae <= 0.91 ? std::abs(std::tanh(eta)) : 0.7211;
+      const double x = 10. * delta;
+      const double theta_a = 27.2359 + 11.5932 * c;
+      const double theta_b = 33.7430 - 8.2470 * c;
+      const double theta_d = -2.4053 + 13.1219 * c;
+      const double theta_k = 12.3425 - 3.3200 * c;
+      const double theta_p = 1.0302 + 0.5491 * c;
+      sigma_theta_p = 1e-3 * std::sqrt(
+          theta_a * theta_a / energy + (theta_b / energy) * (theta_b / energy) +
+          theta_d * theta_d + (theta_k * std::pow(x, theta_p)) *
+              (theta_k * std::pow(x, theta_p)));
+      const double phi_a = 28.7741 + 3.0523 * c;
+      const double phi_b = 32.1703 - 2.6984 * c;
+      const double phi_d = -1.1921 + 4.5678 * c;
+      const double phi_k = 11.6720 + 0.5006 * c;
+      const double phi_p = 1.0873 + 0.1168 * c;
+      sigma_phi_p = std::cosh(eta) * 1e-3 * std::sqrt(
+          phi_a * phi_a / energy + (phi_b / energy) * (phi_b / energy) +
+          phi_d * phi_d + (phi_k * std::pow(x, phi_p)) *
+              (phi_k * std::pow(x, phi_p)));
+    }
+  }
 }
 
 inline bool merged(const edm4hep::MCParticleData& seed,
@@ -138,24 +243,59 @@ inline bool merged(const edm4hep::MCParticleData& seed,
 inline bool smear_cluster(const std::vector<int>& members,
                           const RVec<edm4hep::MCParticleData>& mc,
                           uint64_t& state, const Design& d, double& px,
-                          double& py, double& pz, double& energy) {
+                          double& py, double& pz, double& energy,
+                          Pointing* pointing = nullptr) {
+  if (pointing) *pointing = Pointing{};
   double sx = 0., sy = 0., sz = 0., se = 0.;
+  double ix = 0., iy = 0., iz = 0., impact_weight = 0.;
+  const bool need_impact = d.angular_model != 0 || d.pointing_model != 0;
   for (int m : members) {
-    sx += mc[m].momentum.x; sy += mc[m].momentum.y; sz += mc[m].momentum.z;
-    se += energy_of(mc[m]);
+    const auto& p = mc[m];
+    sx += p.momentum.x; sy += p.momentum.y; sz += p.momentum.z;
+    const double e = energy_of(p);
+    se += e;
+    if (need_impact && e > 0.) {
+      double x, y, z;
+      impact(p, d.geometry_r, d.geometry_z, x, y, z);
+      ix += e * x; iy += e * y; iz += e * z; impact_weight += e;
+    }
   }
   if (members.empty() || se <= 0.) return false;
-  const double rel = std::sqrt(d.stochastic * d.stochastic / se +
-                               d.constant * d.constant +
-                               d.electronics * d.electronics / (se * se));
-  energy = se * (1. + gauss2(state).first * rel);
+  energy = se + gauss2(state).first * sigma_energy(se, d);
+  if (!(energy > 0.) || !std::isfinite(energy)) return false;
+  if (d.ecal_min_significance > 0. &&
+      !(energy > d.ecal_min_significance * sigma_energy(energy, d)))
+    return false;
   if (!(energy > d.threshold) || !std::isfinite(energy)) return false;
   double n = std::sqrt(sx * sx + sy * sy + sz * sz);
   double dx = sx / n, dy = sy / n, dz = sz / n;
   const double ang = d.ang_a >= 0. ? 1e-3 * std::sqrt(d.ang_a * d.ang_a / se + d.ang_b * d.ang_b / (se * se) +
                                                       d.ang_c * d.ang_c)
                                    : d.angular;
-  if (d.merge_mode == 0 && ang < 0.) {
+  bool card_smeared = false;
+  if (d.angular_model != 0 && impact_weight > 0.) {
+    const double pt_true = std::hypot(sx, sy);
+    const double eta_true = std::asinh(sz / pt_true);
+    const double eta_tower = (std::floor(eta_true / d.merge_size) + 0.5) * d.merge_size;
+    double sigma_theta = 0., sigma_phi = 0.;
+    card_angular_sigma(d, eta_tower, energy, sigma_theta, sigma_phi);
+    if (sigma_theta > 0. && sigma_phi > 0.) {
+      const double theta0 = std::atan2(std::hypot(ix, iy), iz);
+      const double phi0 = std::atan2(iy, ix);
+      const auto g = gauss2(state);
+      const double theta = std::min(std::max(theta0 + g.first * sigma_theta, 1e-6),
+                                    M_PI - 1e-6);
+      double phi = phi0 + g.second * sigma_phi;
+      phi = std::atan2(std::sin(phi), std::cos(phi));
+      dx = std::sin(theta) * std::cos(phi);
+      dy = std::sin(theta) * std::sin(phi);
+      dz = std::cos(theta);
+      card_smeared = true;
+    }
+  }
+  if (card_smeared) {
+    // direction already set from the card angular model
+  } else if (d.merge_mode == 0 && ang < 0.) {
     // Delphes tower: a uniformly random point inside the cluster's eta-phi bin.
     const double pt = std::hypot(sx, sy);
     const double eta = (std::floor(std::asinh(sz / pt) / d.merge_size) +
@@ -177,6 +317,43 @@ inline bool smear_cluster(const std::vector<int>& members,
     dz += ang * (g.first * uz + g.second * vz);
     n = std::sqrt(dx * dx + dy * dy + dz * dz);
     dx /= n; dy /= n; dz /= n;
+  }
+  // Delphes PR226 pointing: smear the true flight direction, with delta
+  // measured between energy-weighted flight and impact vectors.
+  if (pointing && d.pointing_model > 0 && impact_weight > 0. && se > 0.) {
+    const double flight_norm = std::sqrt(sx * sx + sy * sy + sz * sz);
+    const double impact_norm = std::sqrt(ix * ix + iy * iy + iz * iz);
+    if (flight_norm > 0. && impact_norm > 0.) {
+      double cos_delta = (sx * ix + sy * iy + sz * iz) /
+                         (flight_norm * impact_norm);
+      cos_delta = std::min(1.0, std::max(-1.0, cos_delta));
+      const double delta = std::acos(cos_delta);
+      const double pt_true = std::hypot(sx, sy);
+      const double eta_true = pt_true > 0. ? std::asinh(sz / pt_true) : 0.;
+      const double eta_formula = d.merge_mode == 0
+          ? (std::floor(eta_true / d.merge_size) + 0.5) * d.merge_size
+          : eta_true;
+      double sigma_theta_p = 0., sigma_phi_p = 0.;
+      card_pointing_sigma(d, eta_formula, energy, delta, sigma_theta_p,
+                          sigma_phi_p);
+      if (sigma_theta_p > 0. && sigma_phi_p > 0.) {
+        const auto g = gauss2(state);
+        const double theta_flight = std::atan2(pt_true, sz);
+        const double phi_flight = std::atan2(sy, sx);
+        double theta_p = theta_flight + g.first * sigma_theta_p;
+        theta_p = std::min(std::max(theta_p, 1e-6), M_PI - 1e-6);
+        double phi_p = phi_flight + g.second * sigma_phi_p;
+        phi_p = std::atan2(std::sin(phi_p), std::cos(phi_p));
+        pointing->valid = true;
+        pointing->theta = theta_p;
+        pointing->phi = phi_p;
+        pointing->sigma_theta = sigma_theta_p;
+        pointing->sigma_phi = sigma_phi_p;
+        pointing->hit_x = ix / impact_weight;
+        pointing->hit_y = iy / impact_weight;
+        pointing->hit_z = iz / impact_weight;
+      }
+    }
   }
   px = dx * energy; py = dy * energy; pz = dz * energy;
   return true;

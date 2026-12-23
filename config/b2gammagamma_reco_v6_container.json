@@ -1,0 +1,14 @@
+{
+  "gammagamma_mass_min_gev": 4.0,
+  "gammagamma_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 531,
+  "comment": "B2gg Stage1 v6 clean container-emulated processing for Bs -> gamma gamma. Uses one fixed-card input sample and one frozen truth-based ECAL container design per job (GG_CONTAINER_DESIGN overrides container_design). Candidate building, pointing, truth labels and MVA features all read the rebuilt ReconstructedParticles_<design> collection. Rectangular preselection is truth-blind and keeps unselected candidates with gg_presel_pass=0.",
+  "calo_designs": [],
+  "mva_features": true,
+  "mva_features_note": "MVA training features; list and units in config/mva_features_v1.json.",
+  "container_design": "idea_delphes",
+  "container_design_table": "config/gg_calo_designs_frozen_20261218.json",
+  "container_eta_max": 3.0,
+  "preselection_config": "config/gg_preselection_v1.json"
+}

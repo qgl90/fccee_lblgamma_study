@@ -91,7 +91,15 @@ def _flavour_tagging(df, prefix, b):
 _BRANCHES = {}
 
 
-def attach(df, config, prefix, ecm=91.188, cone=0.2):
+def attach(df, config, prefix, ecm=91.188, cone=0.2,
+           particles="ReconstructedParticles"):
+    """Attach MVA features for one candidate collection.
+
+    The optional ``particles`` column lets the container-emulation path
+    evaluate isolation and hemisphere multiplicity on a rebuilt collection
+    while keeping the tracker/PV and flavour-tag collections consistent with
+    the input sample.
+    """
     if not enabled(config):
         return df
     s = _spec(prefix)
@@ -111,7 +119,7 @@ def attach(df, config, prefix, ecm=91.188, cone=0.2):
         charged, sv = [zero] * 3, [miss] * 3
     mem = [m if m else neg for m in s["members"]]
     g = [x if x else neg for x in s["g"]]
-    df = df.Define(f"mva_{prefix}", "FCCAnalyses::MVAFeatures::compute(ReconstructedParticles, EventThrust, "
+    df = df.Define(f"mva_{prefix}", f"FCCAnalyses::MVAFeatures::compute({particles}, EventThrust, "
                    + ", ".join(s["b"]) + ", " + ", ".join(mem) + ", " + ", ".join(g) + ", " + ", ".join(charged) + ", "
                    + ", ".join(sv) + ", " + ", ".join(PV) + f", {cone!r}, {ecm!r})")
     for f in FIELDS_F + FIELDS_I:

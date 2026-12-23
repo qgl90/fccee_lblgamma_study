@@ -53,3 +53,131 @@ The standalone uproot/awkward plotting code and its 200,000-pair workflow are in
 ## Displaced V0 daughter study
 
 `displaced_daughters.py` produces one vector entry for each stable direct proton or pion daughter of a generated Lambda0, or each stable direct pion daughter of a generated K0S. It records MC parent identity, true production vertex `(x, y, z, Rxy)` in millimetres, kinematics, the charged track match flag, and momentum residuals. Use `--nevents 10` for the native small run; see the [standalone plotting instructions](../../studies/resolutions/README.md#displaced-lambda0-and-k0s-daughters) for complete commands and output definitions.
+
+## Truth-based full ECAL-container emulation
+
+`calo_container_emulation.h` rebuilds the complete ECAL neutral collection
+from final-state MC photons instead of smearing one candidate. The Python
+helper `calo_container_emulation.py` exposes the Define-chain entry point:
+
+```python
+import calo_container_emulation as cce
+df = cce.attach(df, designs, prefix="calo", eta_max=3.0)
+```
+
+Per design it creates `calo_particles_<name>`, `calo_photons_<name>`,
+`calo_assoc_reco_<name>`, `calo_assoc_mc_<name>` and diagnostic counters
+(`calo_n_mc_photons_<name>`, `calo_n_clusters_<name>`, `calo_n_selected_<name>`,
+`calo_n_merged_<name>`, ...). Non-photon reconstructed particles are copied
+with their association pairs; photon entries are removed and regenerated from
+the truth pool. The pool contains photons linked to an input reco photon plus
+final-state photon siblings of a linked pi0/eta parent, so each design can
+resolve or re-merge pi0/eta showers. The deterministic seed is
+`(event_entry, seed MC photon, design tag)`. `calo_emulation.h` is reused for
+the energy/angular response, tower/impact clustering and threshold.
+
+`calo_designs.attach` (per-candidate smearing) remains the default for the
+legacy outputs. For a whole rebuilt collection, downstream modules use
+`cce.columns(name)`. In the B->gamma gamma chain,
+`b2gammagamma_reco.build_dataframe(..., container_design=name)` accepts the
+emulated columns; `calo_container_emulation.attach` must run first.
+Candidate-level `calo_designs` is rejected in `container_design` mode;
+`mva_features` is supported, using the rebuilt particles for isolation and
+hemisphere features and the raw tracker/jets/PV for flavour tagging. The
+module is intentionally limited: it does not rebuild tracking, vertices,
+conversions, neutral-hadron response or detector reconstruction efficiencies.
+
+### B2gg Stage-1 v6 and rectangular preselection
+
+For a clean B->gamma gamma Stage-1 rerun, use
+`config/bd2gammagamma_reco_v6_container.json` (B0) or
+`config/b2gammagamma_reco_v6_container.json` (Bs), select one frozen design
+with `GG_CONTAINER_DESIGN`, and run
+`analysis/studies/analysis_preselection_b2gammagamma.py`. The path rebuilds
+`ReconstructedParticles_<design>`, builds candidates/features from it, and
+writes `gg_container_design_id` plus the aligned truth-blind
+`gg_presel_pass` mask. It preserves unselected candidates in retained events;
+downstream training/fits select `gg_presel_pass == 1`. The six frozen layouts
+and exact cut definition are in `config/gg_calo_designs_frozen_20261218.json`,
+`config/gg_preselection_v1.json` and
+`docs/GG_STAGE1_PRESELECTION_REVIEW_2026-12-18.md`. Bounded 1k validation is
+recorded in `docs/data/gg_stage1_v6_validation_20261218.json`; the existing
+frozen 2026-12-12 samples are not modified.
+
+### Bounded closure on central Z->bb
+
+`config/calo_container_closure_zbb.json` fixes the first closure on 1,000
+central winter2023 IDEA Z->bb events with the reference `idea_delphes` design.
+The analysis module `calo_container_closure_zbb.py` keeps both the nominal
+Delphes photons and the rebuilt container in the same event:
+
+```bash
+source external/FCCAnalyses/setup.sh
+fccanalysis run analysis/studies/calo_container_closure_zbb.py \
+  --files-list /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root \
+  --output calo_container_closure_zbb_1000.root --nevents 1000 --ncpus 4
+
+env -u PYTHONPATH -u PYTHONHOME myenv/bin/python \
+  studies/calo_designs/check_calo_container_closure.py \
+  --input outputs/analysis/studies/calo_container_closure_zbb_1000.root
+```
+
+Observed 1k closure: nominal/rebuilt selected photons 2,798/2,847 (+1.75%,
+125 events with a count difference), type-22 photons 23,473/23,538, merged
+clusters 49, unmatched input photons 23; candidate mass KS p = 0.99, energy
+residual KS p = 0.76, angular residual KS p = 0.26. Candidate statistics are
+limited (27 events with a diphoton candidate in both branches); the response
+closure is dominated by ~2.8k selected photons. Full numbers:
+`docs/data/calo_container_closure_zbb_20261217.json`; figure:
+`studies/calo_designs/figures/calo_container_closure_zbb_20261217.png`.
+
+### Scenario-suffixed containers and electron indices
+
+`cce.attach` now defines both the short `calo_*_<name>` columns and explicit
+scenario names, and defines `ElectronIndices` from `Electron#0.index` (or an
+empty vector when an input has no electron collection):
+
+| Raw EDM4hep input | Scenario output |
+|---|---|
+| `ReconstructedParticles` | `ReconstructedParticles_<name>` (`calo_particles_<name>`) |
+| `Photon#0.index` | `SelectedPhotons_<name>` (`calo_photons_<name>`) |
+| `Electron#0.index` | `Electrons_<name>` (`calo_electrons_<name>`) |
+| `MCRecoAssociations#0.index` | `AssocReco_<name>` (`calo_assoc_reco_<name>`) |
+| `MCRecoAssociations#1.index` | `AssocMC_<name>` (`calo_assoc_mc_<name>`) |
+| emulated pointing arrays | `calo_pointing_<field>_<name>` (aligned with `ReconstructedParticles_<name>`) |
+| `Particle`, `Particle#0/1.index` | unchanged shared truth |
+
+The rebuilt photon collection keeps non-photon card particles, remaps their
+association pairs and remaps electron indices; it does **not** re-smear
+electrons, rebuild tracking/vertices, or replace the raw `EFlowPhoton`,
+`Photon#0` or `Electron#0` card collections. `b2gammagamma_reco.py` reads the
+scenario aliases when `container_design` is set. Per-design `eta_max` is
+supported; `threshold_gev` remains the low-energy selection threshold.
+Photon pointing is rebuilt for `pointing_model` 1/2 and exposed per B -> gamma
+gamma candidate by `b2gammagamma_pointing.h` (`gg_mass_pointing`,
+per-photon pointing direction/sigma and pointing-vs-reco/IP diagnostics);
+card samples need the official k4SimDelphes Cluster pointing mapping.
+Technical details and limitations:
+`docs/CALO_CONTAINER_EMULATION_2026-12-17.md`.
+
+### Twin-peak closure: Bs/B0 -> gamma gamma
+
+The same module was run on the 1k DELPHES IDEA card samples (same
+`idea_delphes` scenario) with:
+
+```bash
+source external/FCCAnalyses/setup.sh
+CALO_CONTAINER_CLOSURE_CONFIG="$PWD/config/calo_container_closure_bs2gg.json" \
+  fccanalysis run analysis/studies/calo_container_closure_zbb.py \
+  --files-list outputs/studies/bs2gammagamma_v5_smoke/stage0/bs2gammagamma_phsp/chunks/bs2gammagamma_phsp_nev1000_chunk0_IDEA_edm4hep.root \
+  --output calo_container_closure_bs_1000.root --nevents 1000 --ncpus 4
+# same with config/calo_container_closure_bd2gg.json and the Bd 1k file
+env -u PYTHONPATH -u PYTHONHOME myenv/bin/python \
+  studies/calo_designs/check_calo_container_closure_twins.py
+```
+
+Results: Bs selected photons 3,417 (card) vs 3,469 (rebuilt), energy
+residual KS p = 0.19, angular KS p = 0.46, candidate mass KS p = 0.90; Bd
+3,491 vs 3,513, energy KS p = 0.058, angular KS p = 0.46, mass KS p = 0.50.
+Full JSON: `docs/data/calo_container_closure_twins_20261217.json`; figure:
+`studies/calo_designs/figures/calo_container_closure_twins_20261217.png`.

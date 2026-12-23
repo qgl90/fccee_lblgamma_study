@@ -1,0 +1,14 @@
+{
+  "input_file": "outputs/studies/b2gammagamma_v5_calo_pilot/stage0/bd2gammagamma/chunks/bd2gammagamma_nev1000_chunk0_IDEA_edm4hep.root",
+  "event_limit": 1000,
+  "design_table": "config/calo_designs_v3.json",
+  "designs": [
+    "idea_delphes"
+  ],
+  "eta_max": 3.0,
+  "gammagamma_mass_min_gev": 4.0,
+  "gammagamma_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 511,
+  "note": "Twin-peak closure, B0 -> gamma gamma 1k DELPHES IDEA card sample (cards/card_IDEA.tcl). Reference design idea_delphes matches the input card."
+}

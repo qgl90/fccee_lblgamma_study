@@ -1,0 +1,39 @@
+{
+  "version": "gg_preselection_v1_20261218",
+  "date": "2026-12-18",
+  "status": "PROPOSED_FOR_PI_REVIEW; not yet applied to a production campaign",
+  "applies_to": "B0/Bs -> gamma gamma Stage1 candidate tuples reconstructed with calo_container_emulation; mass variable gg_mass is the design-specific rebuilt mass",
+  "truth_blind": true,
+  "mass_window_gev": {
+    "default": [4.6, 6.0],
+    "by_design": {
+      "idea_delphes": [4.6, 6.0],
+      "idea_crystal": [4.6, 6.0],
+      "cld": [4.6, 6.0],
+      "allegro": [4.6, 6.0],
+      "grainita": [4.6, 6.0],
+      "best": [4.6, 6.0]
+    },
+    "note": "This is the fit-range mass window, not a truth cut. The broad Stage1 storage window remains 4.0-6.5 GeV; the fit uses 4.6-6.0 GeV."
+  },
+  "cuts": {
+    "photon1_energy_min_gev": 8.0,
+    "photon2_energy_min_gev": 2.2,
+    "opening_angle_max_rad": 1.2,
+    "delta_e_min_gev": -30.0,
+    "iso_g1_all_e_max_gev": 10.0,
+    "iso_g2_all_e_max_gev": 10.0,
+    "ft_B_other_min": -1.0,
+    "note": "ft_B_other_min=-1 disables the optional flavour-tag preselection so the retrained BDT keeps the full flavour-tag input; the measured tagged variant is ft_B_other_min=0.1."
+  },
+  "optional_tag_variant": {
+    "ft_B_other_min": 0.1,
+    "status": "named comparison only; not the baseline preselection"
+  },
+  "denominators": {
+    "signal": "truth-matched candidate efficiency relative to the no-preselection Stage1 candidate sample; event efficiency relative to events with at least one Stage1 candidate",
+    "background": "all Stage1 candidates/events in the bounded sample; truth labels are diagnostic only",
+    "caveat": "The bounded evaluation uses existing nominal-feature Stage1 outputs; container-emulated per-design features must be re-evaluated on the 1k validation sample before production."
+  },
+  "evaluation_script": "studies/calo_designs/gg_preselection_scan.py"
+}
