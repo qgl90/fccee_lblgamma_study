@@ -43,6 +43,29 @@ The two kaons open by only 28 mrad. Their vertex is precise across the flight (1
 - Delphes tracking has no pattern-recognition errors for close tracks. Two kaons 28 mrad apart need a check in full simulation.
 - Tails remain: the RMS is about 75–90 fs with the direction.
 
+## Is a dedicated FCC-ee study worth it?
+
+**Yes, if it is about decay time and calorimeter choice.** Repeating the CEPC projection would add little.
+Closest work: CEPC [arXiv:2512.23992, v2 of 17 November 2026]. No FCC-ee study of this mode was found in a limited search.
+
+| | CEPC paper | What we would add |
+|---|---|---|
+| Calorimeter | one, 17%/√E ⊕ 1%, no comparison | six designs on the same events |
+| Decay time | vertex distance, 76 fs | flight-direction constraint, 18–46 fs |
+| Largest error on S | time resolution, 0.008 of 0.010 systematic | the resolution itself improves |
+| Backgrounds | Z→qq̄ with weights of about 3,000 | exclusive K*γ, φπ0, B0→φγ |
+
+Scaling the CEPC statistical error on S (0.010) by the amplitude kept and to 6×10¹² Z, with their efficiency, purity and tagging:
+
+| | vertex only | CLD | reference | best |
+|---|---|---|---|---|
+| σ(S), statistical | about 0.009 | 0.005 | 0.004 | 0.004 |
+
+- CLD to best is a factor 1.4 in σ(S), or 1.9 in data. This is a scaling, not a fit.
+- **A_ΔΓ gains little:** it needs no oscillation, and Γs, ΔΓs and the background shape limit it.
+- **Theory may limit S first:** the SM value is quoted to ±0.002, but a cautious charm-loop error is about ±0.03.
+- **First gate:** the direction constraint and the two close kaon tracks must hold in full simulation.
+
 ## Next steps
 
 1. φγ candidate builder (K⁺K⁻ in a φ window), from the K*γ one, with the direction constraint as a second decay time next to the standard one.

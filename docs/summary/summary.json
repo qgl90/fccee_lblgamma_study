@@ -2,6 +2,24 @@
  "comment": "Source of the site summary page (tools/radiative_site/summary_page.py). One entry per study; status done|run|todo|check. Bullets are slide-ready; every number must cite a frozen file or committed config in 'sources'. Update the entry (and 'updated') when a study produces new results; keep superseded statements out (they stay in the review notes).",
  "entries": [
   {
+   "id": "alpha_gamma",
+   "area": "Reach",
+   "title": "Λb→Λγ: precision on the photon polarisation α_γ",
+   "status": "done",
+   "updated": "2026-12-23",
+   "bullets": [
+    "σ(α_γ) = 0.0042, statistical, 6e12 Z, reference detector, f(Λb) = 0.10, generated at α_γ = 0.82 (64 toys, pull width 1.06 ± 0.09); 0.0040–0.0044 for α_γ between 0 and 1; 0.0044 with a floating Λη feed-down",
+    "With f(Λb) = 0.084: about 0.0047, scaled with S/√(S+B) (490.6 → 438.6). New toys are needed; the original toy outputs were lost",
+    "Comparison: LHCb today 0.82 +0.17 −0.26 (stat.), projection 0.038 with 300 fb⁻¹. |C7′/C7| of about 0.05 shifts α_γ by one σ",
+    "Not included: the α_Λ uncertainty (about 0.004 on α_γ, as large as the statistical error), cos θp resolution, Λb polarisation, model systematics. Only 15 + 3 + 1 simulated Z→bb/cc/ss events survive the selection"
+   ],
+   "sources": [
+    "docs/agents/V5_NOMINAL_CHAIN.md",
+    "docs/data/lbgamma_v5_flb0084_yields_20261223.json",
+    "docs/NEW_PHYSICS_REVIEW_2026-12-23.md"
+   ]
+  },
+  {
    "id": "phigamma_time",
    "area": "Reach",
    "title": "Bs→φγ: decay-time resolution for the C7/C7′ photon-polarisation measurement",
