@@ -32,6 +32,7 @@ score.  To reproduce the historical 2026-12-10 Zbb-only frozen baseline, pass
 """
 import argparse
 import glob
+import datetime
 import json
 import math
 from concurrent.futures import ProcessPoolExecutor
@@ -54,6 +55,18 @@ RANGE = (4.6, 6.0)
 BF = {"bd2gammagamma": 1.352e-8, "bs2gammagamma": 2.964e-7}
 VETO_LABEL = {"idea_delphes": "idea_delphes|tower (closure)", "idea_crystal": "idea_crystal|upstream IDEA card", "cld": "cld|a2",
               "allegro": "allegro|a2", "grainita": "grainita|ALFA card", "best": "best|a0.8", "nominal": "idea_delphes|tower (closure)"}
+
+
+# Weight of a zbb_slice candidate relative to a zbb_soft one. Only the test quarter of the slice is kept, and the
+# exposure counts that quarter (0.25 x slice), so the weights are equal. Results frozen before 2026-12-23 used 4 on top
+# of that, which double counts: their Z->bb yields are 8-10% too high. Those files do not record the factor.
+SLICE_WEIGHT = 1.0
+FROZEN_SLICE_WEIGHT = 4.0
+
+
+def slice_weight_of(reach):
+    """Factor used by a reach JSON, so follow-up studies stay consistent with the file they start from."""
+    return float(reach["inputs"].get("zbb_slice_weight_factor", FROZEN_SLICE_WEIGHT))
 
 
 def staged(study):
@@ -259,19 +272,20 @@ def analyze(a):
     veto = json.loads((REPO / "docs/data/gg_pi0_veto_designs_angular_20261206.json").read_text())["configs"]
     edges = np.arange(RANGE[0], RANGE[1] + 1e-9, 0.02)
     sig = df[df.kind == "signal"]; z = df[df.kind != "signal"].copy()
-    z["w"] = 4 * w_soft
+    z["w"] = a.slice_weight * w_soft
     z.loc[z.kind == "zbb_soft", "w"] = w_soft
     for s, w in w_zqq.items():
         z.loc[(z.kind == "zqq") & (z["sample"] == s), "w"] = w
     res = {"inputs": {"cands": a.cands, "meta": meta, "n_B0": n_b0, "n_Bs": n_bs, "bf": BF, "B0_pi0pi0_x_Bpi0gg2": bpi,
                       "zbb_effective_events": n_eff_zbb, "zbb_weight_per_candidate": w_soft,
+                      "zbb_slice_weight_factor": a.slice_weight,
                       "zqq_effective_events": {fl: ev.get(f"zqq|{fl}", 0) for fl in ("zcc", "zss", "zud")},
                       "zqq_weight_per_candidate": w_zqq,
                       "zqq_branching_fractions": {"zcc": ref["B_Zcc"], "zss": ref["B_Zss"], "zud": ref["B_Zud"]},
                       "z_flavour_training_events_fraction": 0.25,
                       "veto_scenario": "pi0_0p2_eta_1p0 (signal and Zbb measured; Zcc/Zss/Zud = Zbb by factorisation)"},
            "designs": {}, "notes": __doc__.split("Usage")[0],
-           "status": "frozen", "frozen_date": "2026-12-12",
+           "status": "frozen", "frozen_date": a.date,
            "selection": {
                "name": "all_flavour_precision_reference_20261212",
                "model": "gg_flavour_bdt_20261212",
@@ -421,6 +435,8 @@ def main():
                    help="use stored gg_bdt_score (historical Zbb-only cache)")
     n = sp.add_parser("analyze"); n.add_argument("--cands", required=True); n.add_argument("--out", required=True); n.add_argument("--fig")
     n.add_argument("--designs", nargs="*", default=None, help="subset of designs (for parallel scans); omit for all")
+    n.add_argument("--slice-weight", type=float, default=SLICE_WEIGHT, help="4 reproduces the results before 2026-12-23")
+    n.add_argument("--date", default=datetime.date.today().isoformat())
     a = ap.parse_args()
     collect(a) if a.cmd == "collect" else analyze(a)
 

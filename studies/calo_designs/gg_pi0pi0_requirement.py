@@ -75,14 +75,16 @@ def smallest_bf(comps, yields, delta, rejection, z=5.):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cands", default=rej.DEFAULT_CANDS)
+    ap.add_argument("--reach", default=str(rej.DEFAULT_REACH), help="reach JSON the cuts and weights come from")
+    ap.add_argument("--rejection", default=str(rej.DEFAULT_OUT), help="gg_pi0pi0_rejection.py output for that reach")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     df = pd.read_parquet(a.cands)
     meta = json.loads(Path(a.cands + ".meta.json").read_text())
-    frozen = json.loads(rej.DEFAULT_OUT.read_text())["designs"]
+    frozen = json.loads(Path(a.rejection).read_text())["designs"]
     z, _, ref = rej._weighted_background(df, a, meta)
     bf_pipi = ref["modes"]["B0_pi0pi0"]["value"] * ref["B_pi0_gg"]["value"] ** 2
-    out = {"inputs": {"cands": a.cands, "SM_BF": SM, "BF_pi0pi0_x_Bgg2": bf_pipi, "deltas": DELTAS}, "designs": {}}
+    out = {"inputs": {"cands": a.cands, "reach": a.reach, "rejection": a.rejection, "SM_BF": SM, "BF_pi0pi0_x_Bgg2": bf_pipi, "deltas": DELTAS}, "designs": {}}
     for d in rej.DESIGN_ORDER:
         cut, y = frozen[d]["reference_cut"], frozen[d]["baseline"]["yields"]
         comps = rej._components(df, z, None, d, cut, ref, meta)[0]

@@ -377,7 +377,7 @@ class Point:
                 self.z_combined, self.pi0pi0["template"]]
 
 
-def reconstruct_point(frame, meta, ref, design, cut, veto):
+def reconstruct_point(frame, meta, ref, design, cut, veto, slice_weight=None):
     """Rebuild one frozen working point from the candidate cache without any scan."""
     import limit_reach as lr
     edges = bin_edges()
@@ -395,7 +395,9 @@ def reconstruct_point(frame, meta, ref, design, cut, veto):
     w_zqq = {s: nz * ref["z_bf"][s] / ev[f"zqq|{s}"] for s in ref["z_bf"] if ev.get(f"zqq|{s}")}
     sig = frame[frame.kind == "signal"]
     z = frame[frame.kind != "signal"].copy()
-    z["w"] = 4 * w_soft
+    if slice_weight is None:
+        slice_weight = frozen.FROZEN_SLICE_WEIGHT
+    z["w"] = slice_weight * w_soft
     z.loc[z.kind == "zbb_soft", "w"] = w_soft
     for s, w in w_zqq.items():
         z.loc[(z.kind == "zqq") & (z["sample"] == s), "w"] = w
@@ -446,7 +448,7 @@ def reconstruct_point(frame, meta, ref, design, cut, veto):
                  pi0pi0={"template": pp_tpl, "rows": int(len(pin)), "unique_events": pp_events, "yield": n_pk,
                          "generated": gen[PEAK], "efficiency": pp_events / gen[PEAK]},
                  z=zinfo, z_combined=bt, z_total=n_bkg, z_raw_total=n_raw, z_mc_limited=mc_limited,
-                 veto=veto, notes={"weights": {"zbb_soft": w_soft, "zbb_slice": 4 * w_soft, **w_zqq}})
+                 veto=veto, notes={"weights": {"zbb_soft": w_soft, "zbb_slice": slice_weight * w_soft, **w_zqq}})
 
 
 # ----------------------------------------------------------------------------- likelihood model
@@ -1518,7 +1520,8 @@ def run(args):
     }
     for design, cut in points:
         veto = veto_factors(design, args.veto_json)
-        point = reconstruct_point(frame, meta, ref, design, cut, veto)
+        point = reconstruct_point(frame, meta, ref, design, cut, veto,
+                                  slice_weight=frozen.slice_weight_of(frozen_doc))
         report = closure_report(point, frozen_doc, ref)
         enforce_closure(report)
         entry = {"reconstruction": point_summary(point),

@@ -61,7 +61,7 @@ def load_candidate_cache(reach):
     df = pd.read_parquet(path, columns=cols)
     df = df[(df["sample"] == "zbb") & df["kind"].isin(["zbb_soft", "zbb_slice"])].copy()
     w_soft = float(reach["inputs"]["zbb_weight_per_candidate"])
-    df["w"] = np.where(df["kind"] == "zbb_slice", 4.0 * w_soft, w_soft)
+    df["w"] = np.where(df["kind"] == "zbb_slice", reach["inputs"].get("zbb_slice_weight_factor", 4.0) * w_soft, w_soft)
     return df
 
 

@@ -252,13 +252,14 @@ def build(args):
                          on=keycols, how="left", suffixes=("", "_truth"), validate="one_to_one")
     missing = int(merged["class"].isna().sum())
     merged["class"] = merged["class"].fillna("other")
-    # The frozen Zbb cache mixes zbb_slice (weight 4 w_soft) and zbb_soft
+    # The frozen Zbb cache mixes zbb_slice (weight factor of the reach file) and zbb_soft
     # (weight w_soft).  A single per-sample weight would bias the Zbb yield.
     wrow = np.full(len(merged), np.nan, dtype=float)
     for sample, sg in merged.groupby("sample", sort=False):
         idx = sg.index
         if sample == "zbb":
-            wrow[merged.index.get_indexer(idx)] = np.where(sg["kind"] == "zbb_slice", 4.0 * w_soft, w_soft)
+            wrow[merged.index.get_indexer(idx)] = np.where(sg["kind"] == "zbb_slice",
+                                                               inputs.get("zbb_slice_weight_factor", 4.0) * w_soft, w_soft)
         else:
             if sample not in weights:
                 raise KeyError(f"no frozen weight for {sample}")

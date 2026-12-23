@@ -60,7 +60,7 @@ def _weighted_background(df, a, meta):
     bf_zqq = {"zcc": ref["B_Zcc"], "zss": ref["B_Zss"], "zud": ref["B_Zud"]}
     w_zqq = {s: nz / ev[f"zqq|{s}"] * bf_zqq[s] for s in bf_zqq if ev.get(f"zqq|{s}")}
     z = df[df.kind != "signal"].copy()
-    z["w"] = 4 * w_soft
+    z["w"] = gsr.slice_weight_of(json.loads(Path(getattr(a, "reach", DEFAULT_REACH)).read_text())) * w_soft
     z.loc[z.kind == "zbb_soft", "w"] = w_soft
     for s, w in w_zqq.items():
         z.loc[(z.kind == "zqq") & (z["sample"] == s), "w"] = w
