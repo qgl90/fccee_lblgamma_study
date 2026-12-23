@@ -25,6 +25,24 @@ How well can α_γ be measured at 6×10¹² Z when the Λb fraction is 0.084 ins
 - 128 toys per configuration, generated at α_γ = 0.82, full fit range 4.7–6.5 GeV.
 - Cross-check with the original macro at 0.084, no Λη, 64 toys: σ(α_γ) = 0.0047, pull width 0.97 ± 0.09, same as the main toys.
 
+## Does the calorimeter change the reach?
+
+**Yes, moderately: from 0.0051 (CLD) to 0.0040 (best design).** That is 1.6 times more data. A narrower peak has less background under it and separates better from Λη.
+
+| Design (table v4) | Mass width (MeV) | σ(α_γ), no Λη | σ(α_γ), Λη free |
+|---|---|---|---|
+| CLD | 97 | 0.0048 | 0.0051 |
+| reference (Delphes) | 82 | 0.0047 | 0.0049 |
+| ALLEGRO | 58 | 0.0044 | 0.0046 |
+| GRAiNITA | 45 | 0.0043 | 0.0044 |
+| crystal | 30 | 0.0041 | 0.0042 |
+| best | 20 | 0.0040 | 0.0040 |
+
+- **The gain is limited** because the fit already uses the full mass shape. With no background at all, σ(α_γ) would be 0.0037.
+- f(Λb) = 0.084. Direct calculation with the toy-fit model, no new toys. It matches 11 toy results to 0.00002.
+- Only the mass shapes change. Yields, BDT, acceptance and Z→qq̄ background are those of the reference detector, so a selection tuned per design could gain more. Widths come from 1,000 events (about 5%).
+- This replaces the per-design toys of 5 December, made with table v1. There the crystal width was wrong (101 MeV).
+
 ## Limits
 
 - Statistical error only. The Λ decay parameter adds about 0.004.
@@ -32,7 +50,7 @@ How well can α_γ be measured at 6×10¹² Z when the Λb fraction is 0.084 ins
 - Few simulated background events: 224 fix the mass shape in the full range.
 - The fit uses α_Λ = 0.754 and the generator 0.642. This does not affect σ here, but matters for any absolute α_γ.
 - 0.084 ± 0.011 is the fraction of all b baryons, so it is an upper value for Λb alone.
-- Reference detector only. The per-design inputs of 5 December use the old design table v1, and the background has no per-design shape yet.
+- The toys are for the reference detector. The background has no per-design shape or yield yet.
 
 ## Reproduce
 
@@ -42,4 +60,5 @@ myenv/run python $R/rescale_flb.py --reference $REF --output-dir IN
 myenv/run python $R/toys_with_feeddown.py --inputs IN/fit_inputs.json --feeddown IN/feeddown/feeddown_lambda_eta.json \
   --output-dir OUT --configs ref,eta_free,eta_ignored --toys 128 --per-job 4 --seed 31000      # 0.10: REF inputs, seed 21000
 ```
+Mass resolution: `rootfit_mh/studies/fccee_v5_shapes/alpha_vs_mass_resolution.py --out docs/data/lb_alpha_vs_mass_resolution_20261223.json`.
 Numbers: `docs/data/lb_alpha_gamma_toys_flb0084_20261223.json`. All toys: EOS `lblgamma/outputs/toys_flb0084_20261223/`.
