@@ -146,6 +146,12 @@ POINTING = ("pointing_theta", "pointing_phi", "pointing_sigma_theta", "pointing_
             "pointing_hit_x", "pointing_hit_y", "pointing_hit_z", "pointing_valid")
 
 
+def event_expression(design):
+    """C++ expression of the rebuilt event (CaloContainer::Event). Needs the columns of ``ensure_inputs``."""
+    return ("FCCAnalyses::CaloContainer::rebuild(ReconstructedParticles, Particle, AssocReco, AssocMC, "
+            f"SelectedPhotonIndices, ElectronIndices, MCParents, MCDaughters, event_entry, {cpp_design(design)})")
+
+
 def attach(df, design, prefix="calo"):
     """Rebuild the event with ``design`` (None = input detector). Returns the frame and its View."""
     df = ensure_inputs(df)
@@ -153,9 +159,7 @@ def attach(df, design, prefix="calo"):
         return df, NOMINAL
     name = design["name"]
     event = f"{prefix}_event_{name}"
-    df = df.Define(event, "FCCAnalyses::CaloContainer::rebuild(ReconstructedParticles, Particle, AssocReco, AssocMC, "
-                   "SelectedPhotonIndices, ElectronIndices, MCParents, MCDaughters, event_entry, "
-                   + cpp_design(design) + ")")
+    df = df.Define(event, event_expression(design))
     for column, field in _VIEW_FIELDS.items():
         df = df.Define(f"{prefix}_{column}_{name}", f"{event}.{field}")
     for field in COUNTERS + POINTING:

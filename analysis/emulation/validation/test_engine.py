@@ -151,19 +151,15 @@ template <class A, class B> int differences(const A& a, const B& b) {
 def legacy(path, events):
     import calo_container_emulation as old  # frozen engine
     declare(SAME)
-    tables = [("config/calo_designs_v3.json", None), ("config/calo_designs_card_closure.json", None)]
     df = calo.ensure_inputs(ROOT.RDataFrame("events", path).Range(events))
     sums = {}
-    for table, _ in tables:
+    for table in ("config/calo_designs_v3.json", "config/calo_designs_card_closure.json"):
         for name, design in calo.load_table(table).items():
             for pool in ("all", "linked"):
                 row = {**design, "truth_pool": pool}
                 tag = f"{name}_{pool}"
                 df = df.Define(f"old_{tag}", old.expression(row))
-                df = df.Define(f"new_{tag}", old.expression(row).split("rebuild(")[0].replace("CaloContainerEmulation",
-                               "CaloContainer") + "rebuild(ReconstructedParticles, Particle, AssocReco, AssocMC, "
-                               "SelectedPhotonIndices, ElectronIndices, MCParents, MCDaughters, event_entry, "
-                               + calo.cpp_design({**row, "seed": "event_entry"}) + ")")
+                df = df.Define(f"new_{tag}", calo.event_expression({**row, "seed": "event_entry"}))
                 df = df.Define(f"diff_{tag}", f"T::differences(old_{tag}, new_{tag})")
                 df = df.Define(f"n_{tag}", f"new_{tag}.n_clusters")
                 sums[tag] = (df.Sum(f"diff_{tag}"), df.Sum(f"n_{tag}"))

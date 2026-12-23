@@ -34,6 +34,7 @@ using Mc = ROOT::VecOps::RVec<edm4hep::MCParticleData>;
 using Reco = ROOT::VecOps::RVec<edm4hep::ReconstructedParticleData>;
 using Ints = ROOT::VecOps::RVec<int>;
 struct Out { ROOT::VecOps::RVec<double> de, angle, rxy, mass; };
+using Packed = ROOT::VecOps::RVec<double>;  // n_selected, n_response, (de, angle, rxy) x n_response, masses
 bool is_b(int pdg) { const int a = std::abs(pdg); return (a / 100) % 10 == 5 || (a / 1000) % 10 == 5; }
 Out response(const Reco& reco, const Ints& selected, const Ints& ar, const Ints& am, const Mc& mc, const Ints& parents) {
   Out out;
@@ -78,6 +79,22 @@ Out response(const Reco& reco, const Ints& selected, const Ints& ar, const Ints&
   }
   return out;
 }
+Packed pack(const Reco& reco, const Ints& selected, const Ints& ar, const Ints& am, const Mc& mc, const Ints& parents) {
+  const Out o = response(reco, selected, ar, am, mc, parents);
+  Packed p{double(selected.size()), double(o.de.size())};
+  for (const auto* v : {&o.de, &o.angle, &o.rxy, &o.mass}) p.insert(p.end(), v->begin(), v->end());
+  return p;
+}
+// Results go to one flat buffer per design: converting per-event arrays to Python exhausts cling's memory.
+std::vector<std::vector<double>> store(64);
+int keep(int design, const Packed& p) {
+  store[design].push_back(p.size());
+  store[design].insert(store[design].end(), p.begin(), p.end());
+  return 1;
+}
+Packed pack(const FCCAnalyses::CaloContainer::Event& e, const Mc& mc, const Ints& parents) {
+  return pack(e.particles, e.selected_photons, e.assoc_reco, e.assoc_mc, mc, parents);
+}
 }
 """
 
@@ -89,7 +106,7 @@ def half68(x):
 
 def summary(ev, rng):
     de, angle, rxy, mass = (np.concatenate([np.asarray(v, float) for v in ev[k]]) for k in ("de", "angle", "rxy", "mass"))
-    out = {"n_selected": int(np.sum(ev["n"])), "energy_half68_pct": 100 * half68(de),
+    out = {"n_selected": int(np.sum(np.concatenate(ev["n"]))), "energy_half68_pct": 100 * half68(de),
            "angle_median_mrad": float(np.median(angle)), "n_displaced": int((rxy > 1).sum())}
     if (rxy > 1).sum() > 20:
         out["angle_median_displaced_mrad"] = float(np.median(angle[rxy > 1]))
@@ -112,22 +129,35 @@ if __name__ == "__main__":
         ap.error("at most 1000 events")
     assert ROOT.gInterpreter.Declare(CODE)
     df = calo.ensure_inputs(ROOT.RDataFrame("events", a.input).Range(a.events))
-    views = {"delphes_input": calo.NOMINAL}
+    n = calo.NOMINAL
+    expressions = {"delphes_input": f"R::pack({n.particles}, {n.photons}, {n.assoc_reco}, {n.assoc_mc}, "
+                                    "Particle, MCParents)"}
     for table in a.tables:
         tag = Path(table).stem.rsplit("_", 1)[1]
         for name, design in calo.load_table(table).items():
-            df, views[f"{tag}/{name}"] = calo.attach(df, {**design, "seed": "content"}, prefix=tag)
-    columns = []
-    for i, view in enumerate(views.values()):
-        df = df.Define(f"r{i}", f"R::response({view.particles}, {view.photons}, {view.assoc_reco}, {view.assoc_mc}, "
-                                "Particle, MCParents)").Define(f"n{i}", f"(int){view.photons}.size()")
-        for k in ("de", "angle", "rxy", "mass"):
-            df = df.Define(f"{k}{i}", f"r{i}.{k}")
-        columns += [f"{k}{i}" for k in ("n", "de", "angle", "rxy", "mass")]
-    data = df.AsNumpy(columns)
+            event = calo.event_expression({**design, "seed": "content"})
+            expressions[f"{tag}/{name}"] = f"R::pack({event}, Particle, MCParents)"
+    counts = []
+    for i, expression in enumerate(expressions.values()):  # one column per design keeps the JIT small
+        df = df.Define(f"r{i}", f"R::keep({i}, {expression})")
+        counts.append(df.Sum(f"r{i}"))
+    n_events = int(counts[0].GetValue())
+
+    def unpack(design):
+        flat = np.array(ROOT.R.store[design], dtype=float)
+        column, at = [], 0
+        while at < len(flat):
+            column.append(flat[at + 1:at + 1 + int(flat[at])])
+            at += 1 + int(flat[at])
+        assert len(column) == n_events
+        out = {k: [] for k in ("n", "de", "angle", "rxy", "mass")}
+        for row in column:
+            m = int(row[1])
+            for k, v in zip(out, (row[:1], *(row[2 + j * m:2 + (j + 1) * m] for j in range(3)), row[2 + 3 * m:])):
+                out[k].append(v)
+        return out
     rng = np.random.default_rng(1)
-    result = {"sample": a.sample, "input": a.input, "events": len(data["n0"]), "designs": {
-        name: summary({k: data[f"{k}{i}"] for k in ("n", "de", "angle", "rxy", "mass")}, rng)
-        for i, name in enumerate(views)}}
+    result = {"sample": a.sample, "input": a.input, "events": n_events, "designs": {
+        name: summary(unpack(i), rng) for i, name in enumerate(expressions)}}
     Path(a.out).write_text(json.dumps(result, indent=1) + "\n")
     print(a.sample, "ok", result["events"])

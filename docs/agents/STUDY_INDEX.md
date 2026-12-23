@@ -25,6 +25,13 @@ Per-design Λb → Λγ signal, Λπ⁰/Λη feed-down and nominal Z→qq backgr
 `docs/data/lb_calo_v3_design_yields_20261214.json`; the design-dependent Z→qq
 term and the design-aware veto remain open.
 
+## Whole-event calorimeter emulation and common chain (2026-12-23)
+
+- Review of every mode from simulation to sensitivity: `docs/PROJECT_REVIEW_2026-12-23.md`.
+- Package: `analysis/emulation/README.md`. Candidate table v4, PI decision open: `docs/CALO_V4_REVIEW.md`.
+- B0 -> pi0 pi0 rejection needed per B0 -> gamma gamma branching fraction:
+  `studies/calo_designs/gg_pi0pi0_requirement.py`, `docs/data/gg_pi0pi0_requirement_20261223.json`.
+
 ## B0/Bs -> gamma gamma feasibility and backgrounds (2026-12-10/12)
 
 - Frozen all-flavour reach and full method: `docs/GG_B0_BS_GAMMAGAMMA_STUDY.md`,

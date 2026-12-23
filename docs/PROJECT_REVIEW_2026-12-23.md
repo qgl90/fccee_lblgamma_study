@@ -89,7 +89,7 @@ The μμγ SM branching fractions exist only inside a plotting script. No Z cros
 | `preselection` | rectangular cuts in order, applied before the BDT to signal and all backgrounds alike |
 | `selection` | BDT model and cut, vetoes, final mass window |
 | `normalisation` | the names of the factors that multiply to the expected yield |
-| `result` | fit or counting experiment, observable |
+| `result` | observable, bins (q² or decay time), fit or counting experiment, scenario axes (section 6) |
 
 Existing configs stay as they are; the first version of each card reproduces today's selection exactly.
 
@@ -105,12 +105,74 @@ Existing configs stay as they are; the first version of each card reproduces tod
 
 **Rectangular cuts before the BDT.** Stage 1 is smaller than expected: without any BDT cut, all of Z→bb̄ takes about 69 GB for K*γ (157 bytes per input event) and about 19 GB for γγ. So the proposal is to store Stage 1 after the rectangular preselection only, and drop the soft BDT cut. Backgrounds then stay valid when a BDT is retrained, and the efficiency of every cut is known. The preselection is chosen on signal efficiency against each Z→qq̄ flavour, with 95–99% signal efficiency per cut as a starting point.
 
-**New modes** start from a mode card: φγ (K⁺K⁻ in a φ window) and K*0(K_Sπ0)γ (displaced K_S, soft π0, decay time, tagging power 23.6 / 37.4 / 50%).
+**New modes** start from a mode card: φγ (K⁺K⁻ in a φ window) and K*0(K_Sπ0)γ (displaced K_S, soft π0). See section 6.
 
-## 6. Order of work
+## 6. What each measurement needs from the detector
+
+The mode card also says what the final result depends on, so that each scenario varies the right things (PI, 2026-12-23).
+
+| Mode | Result | Drives the result | Scenario axes |
+|---|---|---|---|
+| Λb→Λγ | α_γ | mass resolution, Λ vertex, helicity angle | calorimeter design |
+| K*0(K⁺π⁻)γ, Bs→K*0γ | branching fractions, A_CP (self-tagged) | mass resolution to separate Bs from B0, K/π assignment | calorimeter design, PID |
+| **μμγ** | **reach in dB/dq², in q² bins** | displaced dimuon vertex, **low photon threshold**, mass resolution | calorimeter design × photon threshold, vertex cut |
+| γγ | branching fractions, Bs/B0 separation | **B0→π0π0 rejection needed for a target branching fraction**, mass resolution, π0 veto | calorimeter design × soft-photon threshold |
+| **Bs→φγ** (B0→φγ: limit) | **time-dependent S, C and A_ΔΓ** | **decay-time resolution**, flavour at production, mass resolution | tracker time resolution × tagging × calorimeter design |
+| **B0→K*0(K_Sπ0)γ** (new) | **time-dependent S, C** | B vertex from a displaced K_S, soft π0, flavour at production | K_S vertex resolution × tagging × calorimeter design |
+
+**μμγ: the 2 GeV photon cut removes the high-q² region.** Fraction of signal photons above threshold, from 1,000 generated Bs→μμγ phase-space decays (generator level, no detector):
+
+| q² (GeV²) | Decays | > 0.2 GeV | > 0.5 GeV | > 1 GeV | > 2 GeV |
+|---|---|---|---|---|---|
+| 1–6 | 322 | 100% | 99% | 98% | 94% |
+| 9–15 | 244 | 100% | 99% | 95% | 89% |
+| 15–20 | 140 | 99% | 98% | 94% | 82% |
+| 20–24 | 52 | 98% | 92% | 88% | 69% |
+| 24–27 | 17 | 88% | 65% | 41% | 29% |
+
+So for μμγ the *signal* photon threshold is a scenario axis (0.2, 0.5, 1, 2 GeV), not only the veto photons. This needs the whole-event emulation, because the central samples store no selected photons below 2 GeV. The combinatorial background at low threshold must be measured on the same Z→qq̄ events. μμγ Stage 1 is only about 3 bytes per input event, so there is room.
+
+**Time-dependent modes.** Flavour tagging answers "was it a Bs or an anti-Bs at production?". The final state φγ does not tell, so S and C need a tag; A_ΔΓ can be measured without one. The oscillation amplitude is reduced by exp(−(Δm σ_t)²/2):
+
+| σ_t | Bs (Δm = 17.77 ps⁻¹) | B0 (Δm = 0.507 ps⁻¹) |
+|---|---|---|
+| 20 fs | 0.94 | 1.00 |
+| 50 fs | 0.67 | 1.00 |
+| 80 fs | 0.36 | 1.00 |
+| 100 fs | 0.21 | 1.00 |
+
+- **Bs→φγ** depends strongly on σ_t. The K⁺K⁻ pair from the φ opens very little, which can degrade the vertex along the flight direction. σ_t must therefore be measured with our own φγ simulation, not borrowed from K*γ or μμγ.
+- **K_Sπ0γ** oscillates slowly, so σ_t matters little for Δm; the vertex efficiency and the π0 matter more.
+- The decay time is t = L·m/p. The vertex part (L) comes from the tracker; the calorimeter enters through p.
+
+Injected assumptions, all as named scenarios: σ_t as simulated, and scaled by fixed factors; tagging described by efficiency ε and mistag ω, with ε(1−2ω)² = 23.6%, 37.4% and 50%, plus a scan. Tagging is applied when the toy datasets are made, never in Stage 1.
+
+### γγ: how much π0π0 rejection is needed
+
+B0→π0π0→4γ has a branching fraction of 1.43×10⁻⁶, **105 times** the SM B0→γγ value (1.35×10⁻⁸). Define κ = efficiency(π0π0) / efficiency(γγ) in the 4.6–6.0 GeV window after all cuts. Then the number of π0π0 per signal event is 105 κ at the SM value. This makes the requirement one number per target branching fraction.
+
+Frozen candidates and cuts of 2026-12-12, `studies/calo_designs/gg_pi0pi0_requirement.py`. The π0π0 yield is known to 13% (PDG); the fit uses the mass shape. "5σ" means BF / σ(BF) = 5.
+
+| Design | κ today | π0π0 per SM signal, full window | same, within ±2 mass widths | largest κ for 5σ at SM | smallest BF at 5σ today | same, no π0π0 at all |
+|---|---|---|---|---|---|---|
+| reference | 0.17 | 18 | 6.2 | 0.31 | 1.28×10⁻⁸ | 1.01×10⁻⁸ |
+| CLD | 0.058 | 6.2 | 2.5 | **0.023 (not met)** | 1.48×10⁻⁸ | 1.16×10⁻⁸ |
+| ALLEGRO | 0.079 | 8.3 | 0.95 | > 1 | 5.2×10⁻⁹ | 5.0×10⁻⁹ |
+| GRAiNITA | 0.082 | 8.6 | 0.60 | > 1 | 3.6×10⁻⁹ | 3.4×10⁻⁹ |
+| crystal | 0.075 | 7.9 | 0.22 | > 1 | 2.3×10⁻⁹ | 2.2×10⁻⁹ |
+| best | 0.074 | 7.8 | 0.09 | > 1 | 1.74×10⁻⁹ | 1.65×10⁻⁹ |
+
+- **Only CLD misses the requirement at the SM value.** It needs about 2.6 times more rejection, or a π0π0 yield known to about 2% instead of 13% (for example measured with resolved π0π0). The reference passes with a margin of 1.8. In both, the two mass peaks overlap.
+- **With good mass resolution, π0π0 is separated by mass**: its peak sits near 4.86–4.90 GeV, because two photons are lost. Removing it completely improves the reach by about 5% or less.
+- **Below the last column, π0π0 rejection does not help.** Z→qq̄ background sets that floor. At half the SM value, the reference and CLD fail even with no π0π0.
+- Limits of this estimate: fixed mass shapes, BDT score and Z→qq̄ mass from the reference detector, Z→qq̄ yield 8–10% high, and no gain from the π0 veto counted for π0π0 (it can remove about 27–29% of the π0 pairs). The π0π0 shape in the low-mass tail matters most and has no uncertainty here.
+
+**Proposed use.** The γγ mode card states the target branching fraction first. The required κ follows from it, and preselection, π0 veto and BDT are then tuned to meet it, per design.
+
+## 7. Order of work
 
 1. Mode cards and tables for K*γ first, together with its move to the whole-event emulation. K*γ is the test case because φγ and K_Sπ0γ reuse most of it.
 2. External inputs file, with `published_v5` checked against the published Λb yields.
 3. Λb, μμγ, γγ on the same cards.
-4. φγ and K_Sπ0γ.
+4. φγ: 1k simulation, decay-time resolution, then tagging scenarios. K_Sπ0γ after it.
 5. Large Z→qq̄ production only once the preselections are approved.
