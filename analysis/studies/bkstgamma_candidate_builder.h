@@ -8,6 +8,9 @@
 // kaon, anti-K*0). The vertex fit, flight and same-hemisphere conventions are
 // those of the Bs -> mu mu gamma builder (bs_candidate_builder.h), reused here.
 //
+// The Bs -> phi(-> K+ K-) gamma chain (bs2phigamma_reco.py) reuses this builder with two kaon masses
+// and one assignment.
+//
 // Candidates are built blind of truth; bkstgamma_candidate_truth.h labels them.
 #ifndef BKSTGAMMA_STUDIES_BKSTGAMMA_CANDIDATE_BUILDER_H
 #define BKSTGAMMA_STUDIES_BKSTGAMMA_CANDIDATE_BUILDER_H
@@ -41,6 +44,8 @@ struct Config {
   double b_mass_min_gev = 4.5;
   double b_mass_max_gev = 6.5;
   bool require_same_hemisphere = true;
+  // false: only "positive track = kaon", for two identical masses (phi -> K+ K-), where both would be the same pair
+  bool both_mass_assignments = true;
 };
 
 struct InputCounts {
@@ -148,6 +153,7 @@ inline Result build(
       if (!fit.valid || !fit.good) continue;
       ++out.n_pairs_fit_good;
       for (int hyp : {+1, -1}) {
+        if (hyp < 0 && !config.both_mass_assignments) continue;
         const double m_plus = hyp > 0 ? config.kaon_mass_gev : config.pion_mass_gev;
         const double m_minus = hyp > 0 ? config.pion_mass_gev : config.kaon_mass_gev;
         const FourMomentum kst = add(with_mass(fit.plus_momentum, m_plus), with_mass(fit.minus_momentum, m_minus));

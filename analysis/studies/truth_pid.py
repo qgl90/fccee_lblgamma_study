@@ -10,6 +10,7 @@ correct one can be dropped before the flag is evaluated.
 SPECS = {  # prefix: (first index column, second index column, |PDG| first, |PDG| second)
     "lb": ("lb_proton_index", "lb_pion_index", 2212, 211),
     "bk": ("bk_kaon_index", "bk_pion_index", 321, 211),
+    "bp": ("bk_kaon_index", "bk_pion_index", 321, 321),  # phi -> K+ K- from the K pi builder: K+, K-
     "bs": ("bs_muplus_index", "bs_muminus_index", 13, 13),
 }
 

@@ -9,6 +9,8 @@
 #ifndef BKSTGAMMA_STUDIES_BKSTGAMMA_CANDIDATE_TRUTH_H
 #define BKSTGAMMA_STUDIES_BKSTGAMMA_CANDIDATE_TRUTH_H
 
+// resonance_pdg_abs / second_track_pdg_abs: 313 / 211 for K*0 -> K pi (default), 333 / 321 for phi -> K+ K-.
+
 #include <algorithm>
 #include <cmath>
 #include <vector>
@@ -34,7 +36,8 @@ inline Labels label(const BKstGammaBuilder::Result& candidates,
                     const RVec<edm4hep::ReconstructedParticleData>& reco,
                     const RVec<edm4hep::MCParticleData>& mc,
                     const RVec<int>& assoc_reco, const RVec<int>& assoc_mc,
-                    const RVec<int>& parent_indices, int parent_pdg_abs) {
+                    const RVec<int>& parent_indices, int parent_pdg_abs,
+                    int resonance_pdg_abs = 313, int second_track_pdg_abs = 211) {
   Labels out;
   std::vector<int> reco_links(reco.size(), 0), mc_links(mc.size(), 0), associated(reco.size(), -1);
   const size_t n = std::min(assoc_reco.size(), assoc_mc.size());
@@ -57,11 +60,11 @@ inline Labels label(const BKstGammaBuilder::Result& candidates,
     const int p = out.reco_mc_index[candidates.bk_pion_index[i]];
     const int g = out.reco_mc_index[candidates.bk_photon_index[i]];
     out.bk_hypothesis_correct.push_back(k >= 0 && std::abs(mc[k].PDG) == 321 &&
-                                        p >= 0 && std::abs(mc[p].PDG) == 211 ? 1 : 0);
+                                        p >= 0 && std::abs(mc[p].PDG) == second_track_pdg_abs ? 1 : 0);
     int b = -1;
     const int kp = out.reco_mc_parent_index[candidates.bk_kaon_index[i]];
     const int pp = out.reco_mc_parent_index[candidates.bk_pion_index[i]];
-    if (k >= 0 && p >= 0 && g >= 0 && kp >= 0 && kp == pp && std::abs(mc[kp].PDG) == 313 &&
+    if (k >= 0 && p >= 0 && g >= 0 && kp >= 0 && kp == pp && std::abs(mc[kp].PDG) == resonance_pdg_abs &&
         mc[g].PDG == 22) {
       for (int kb : parents(kp, mc, parent_indices)) {
         if (std::abs(mc[kb].PDG) != parent_pdg_abs) continue;

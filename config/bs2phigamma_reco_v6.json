@@ -1,0 +1,20 @@
+{
+ "kaon_mass_gev": 0.493677,
+ "phi_mass_gev": 1.019461,
+ "phi_half_window_gev": 0.03,
+ "b_mass_gev": 5.36693,
+ "vertex_max_chi2": 25.0,
+ "min_track_d0sig": 0.0,
+ "min_flight_xyz_mm": 0.0,
+ "min_vertex_flight_xyz_sig": 0.0,
+ "b_mass_min_gev": 4.5,
+ "b_mass_max_gev": 6.5,
+ "require_same_hemisphere": true,
+ "truth_parent_pdg_abs": 531,
+ "comment": "Bs -> phi(K+ K-) gamma storage selection, loose, to be tuned. No hadron PID. No flight-significance cut: the phi vertex is poor along the flight, so a cut distorts the decay-time distribution; phi_flight_xyz_sig is stored for the scan.",
+ "charged_pid_flag": true,
+ "charged_pid_note": "Perfect charged PID scenario: bp_pid_ok == 1 offline (both tracks are true kaons). No Stage-1 selection on it.",
+ "mva_features": true,
+ "soft_photon_min_gev": 0.2,
+ "calo_note": "Whole-event calorimeter emulation (analysis/emulation/stage1.py). The design is chosen per job: stage1.calo_design in the study YAML or CALO_DESIGN; without it the input Delphes detector is used."
+}

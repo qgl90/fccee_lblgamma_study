@@ -28,6 +28,10 @@ run_case() {
                  input=$(first "$C/calo_designs/studies/bkstgamma_v5_calo_100k/stage0/bd2kstgamma/chunks/*_IDEA_edm4hep.root") ;;
     mumu_signal) module=analysis_preselection_bs2mumugamma; config=bs_reco_v5_mva_calo_v3
                  input=$(first "$C/lblgamma/afs_outputs_moved_20261205/outputs/studies/bs2mumugamma_v5_q2scan_100k/stage0/bs2mumugamma_phsp/chunks/*_IDEA_edm4hep.root") ;;
+    phi_*)       module=analysis_preselection_bs2phigamma; config=bs2phigamma_reco_v6 ;;&
+    phi_signal)  input=$(first "$C/calo_designs/studies/bs2phigamma_v6_pilot/stage0/bs2phigamma/chunks/*_IDEA_edm4hep.root") ;;
+    phi_kst)     input=$(first "$C/calo_designs/studies/bkstgamma_v5_calo_100k/stage0/bd2kstgamma/chunks/*_IDEA_edm4hep.root") ;;
+    phi_zbb)     input=$ZBB ;;
     gg_signal)   module=analysis_preselection_b2gammagamma; config=b2gammagamma_reco_v5_mva_calo_v3
                  input=$(first "$C/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks/*_IDEA_edm4hep.root") ;;
     gg_container) module=analysis_preselection_b2gammagamma; config=b2gammagamma_reco_v6_container

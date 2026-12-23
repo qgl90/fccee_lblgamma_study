@@ -37,6 +37,8 @@ def _spec(prefix):
                     slot_fields={"vertex_chi2": "kst_vertex_chi2", "flight_xyz": "kst_flight_xyz",
                                  "flight_xyz_sig": "kst_flight_xyz_sig", "track1_d0sig": "kst_kaon_d0sig",
                                  "track2_d0sig": "kst_pion_d0sig"})
+    if prefix == "bp":  # Bs -> phi gamma: candidates of the K* gamma builder, output columns bp_*
+        return dict(_spec("bk"), b=("bp_px", "bp_py", "bp_pz", "bp_energy"))
     if prefix == "gg":
         return dict(b=("gg_px", "gg_py", "gg_pz", "gg_energy"), n=c + "gg_mass.size()",
                     members=(c + "gg_photon1_index", c + "gg_photon2_index", None),

@@ -28,19 +28,17 @@ import sys
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "analysis"))
+sys.path[:0] = [str(REPO / "analysis"), str(REPO / "analysis/studies")]
+import b_decay_time  # noqa: E402
 MODES = {"phigamma": dict(b=531, res=333, d1=321, d2=321, dm=17.765, mass=5.36693),  # dm: ps^-1, HFLAV (radiative_flavour_reference.json)
          "kstgamma": dict(b=511, res=313, d1=321, d2=211, dm=0.5069, mass=5.27972)}
 CPP = r"""
-#include "TMatrixDSym.h"
 namespace DecayTime {
 using ROOT::VecOps::RVec;
 using Reco = RVec<edm4hep::ReconstructedParticleData>;
 using Mc = RVec<edm4hep::MCParticleData>;
 std::vector<std::vector<double>> store(16);
-constexpr double c_mm_per_ps = 0.299792458;
-int parent(int i, const Mc& mc, const RVec<int>& par) {
-  return i >= 0 && mc[i].parents_begin < mc[i].parents_end ? par[mc[i].parents_begin] : -1; }
+using namespace FCCAnalyses::BDecayTime;
 int run(int slot, const Reco& reco, const RVec<edm4hep::TrackState>& tracks, const VertexingUtils::FCCAnalysesVertex& pv,
         const RVec<bool>& mask, const RVec<int>& ar, const RVec<int>& am, const Mc& mc, const RVec<int>& par,
         int pb, int pres, int pd1, int pd2, double mb, double sigma_angle, double sigma_energy) {
@@ -63,39 +61,23 @@ int run(int slot, const Reco& reco, const RVec<edm4hep::TrackState>& tracks, con
   cfg.vertex_max_chi2 = 25.; cfg.min_track_d0sig = 0.; cfg.min_flight_xyz_mm = 0.; cfg.min_vertex_flight_xyz_sig = 0.;
   const auto fit = FCCAnalyses::BsMuMuGammaBuilder::fit_dimuon(reco, tracks, pv, mask, plus, minus, cfg);
   if (!fit.valid) return 0;
-  int origin = b;  // follow Bs -> anti-Bs oscillation back to production
-  for (int p = parent(origin, mc, par); p >= 0 && std::abs(mc[p].PDG) == pb; p = parent(p, mc, par)) origin = p;
-  const TVector3 production(mc[origin].vertex.x, mc[origin].vertex.y, mc[origin].vertex.z);
+  const TVector3 origin = production(b, mc, par);
   const int res = parent(m_track, mc, par);
   const TVector3 decay(mc[res].vertex.x, mc[res].vertex.y, mc[res].vertex.z);
   const TVector3 p_true(mc[b].momentum.x, mc[b].momentum.y, mc[b].momentum.z);
   const auto& g = reco[gamma];
   const TVector3 p_reco = fit.plus_momentum + fit.minus_momentum + TVector3(g.momentum.x, g.momentum.y, g.momentum.z);
-  const TVector3 l_true = decay - production;
+  const TVector3 l_true = decay - origin;
   const auto& v = pv.vertex.position;
   const TVector3 l_reco(fit.x - v.x, fit.y - v.y, fit.z - v.z);
-  const auto t = [&](const TVector3& l, const TVector3& p) { return mb * l.Dot(p) / p.Mag2() / c_mm_per_ps; };
-  const TVector3 u = p_true.Unit(), dv = TVector3(fit.x, fit.y, fit.z) - decay, dp = TVector3(v.x, v.y, v.z) - production;
+  const auto t = [&](const TVector3& l, const TVector3& p) { return time_ps(l, p, mb); };
+  const TVector3 u = p_true.Unit(), dv = TVector3(fit.x, fit.y, fit.z) - decay, dp = TVector3(v.x, v.y, v.z) - origin;
   // pointing estimate
   RVec<edm4hep::TrackState> pair = {tracks[reco[plus].tracks_begin], tracks[reco[minus].tracks_begin]};
-  const auto sc = VertexFitterSimple::VertexFitter_Tk(2, pair).vertex.covMatrix;
-  const auto pc = pv.vertex.covMatrix;
-  const TVector3 w = p_reco.Unit(), kk = fit.plus_momentum + fit.minus_momentum, pg = p_reco - kk;
-  const double pb_reco = p_reco.Mag(), along = l_reco.Dot(w);
-  const double su = std::hypot(sigma_angle * pg.Mag() / pb_reco,
-                               sigma_energy * pg.Mag() * kk.Mag() * std::sin(kk.Angle(pg)) / (pb_reco * pb_reco));
-  TMatrixDSym cov(3);
-  const int at[3][3] = {{0, 1, 3}, {1, 2, 4}, {3, 4, 5}};
-  for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j)
-    cov(i, j) = sc[at[i][j]] + pc[at[i][j]] + (i == j ? along * along * su * su : 0.);
-  double det = 0.;
-  cov.Invert(&det);
-  if (!(det > 0.)) return 0;
-  double ud = 0., uu = 0.;
-  for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) { ud += w[i] * cov(i, j) * l_reco[j]; uu += w[i] * cov(i, j) * w[j]; }
-  const double unit = mb / pb_reco / c_mm_per_ps;
-  const double t_point = ud / uu * unit, st = std::hypot(unit / std::sqrt(uu), t_point * sigma_energy * pg.Mag() / pb_reco);
-  for (double x : {t_point, st, kk.Angle(p_reco),t(l_true, p_true), t(l_reco, p_reco), t(l_reco, p_true), t(l_true, p_reco), dv.Dot(u), dv.Cross(u).Mag(),
+  const auto e = estimate(VertexFitterSimple::VertexFitter_Tk(2, pair), pv, TVector3(g.momentum.x, g.momentum.y, g.momentum.z),
+                          mb, sigma_angle, sigma_energy);
+  if (!e.valid) return 0;
+  for (double x : {e.t_direction, e.t_direction_err, (fit.plus_momentum + fit.minus_momentum).Angle(p_reco),t(l_true, p_true), t(l_reco, p_reco), t(l_reco, p_true), t(l_true, p_reco), dv.Dot(u), dv.Cross(u).Mag(),
                    dp.Dot(u), p_true.Mag(), fit.plus_momentum.Angle(fit.minus_momentum)}) out.push_back(x);
   return 1;
 }
@@ -141,7 +123,7 @@ if __name__ == "__main__":
         ROOT.gSystem.Load(lib)
     ROOT.dummyLoader  # noqa: B018  loads the FCCAnalyses dictionary
     ROOT.gInterpreter.Declare("using namespace FCCAnalyses;")
-    for header in (REPO / "analysis/studies/bs_candidate_builder.h", *(calo.INCLUDE_DIR / h for h in calo.HEADERS)):
+    for header in (REPO / "analysis/studies/bs_candidate_builder.h", REPO / "analysis/studies" / b_decay_time.HEADER, *(calo.INCLUDE_DIR / h for h in calo.HEADERS)):
         assert ROOT.gInterpreter.Declare(f'#include "{header}"')
     assert ROOT.gInterpreter.Declare(CPP)
     m = MODES[a.mode]
@@ -150,12 +132,10 @@ if __name__ == "__main__":
             .Define("PrimaryVertexObject", "VertexFitterSimple::VertexFitter_Tk(1, PrimaryTracks, true, 4.5, 20e-3, 300, 0., 0., 0., false)")
             .Define("PrimaryTrackMask", "VertexFitterSimple::IsPrimary_forTracks(EFlowTrack_1, PrimaryTracks)"))
     table, counts = calo.load_table(a.table), []
-    review = json.loads((REPO / "docs/data/calo_v4_review_20261223.json").read_text())["samples"]["kst"]["designs"]
     names = a.designs
     for i, name in enumerate(names):
         df, v = calo.attach(df, None if name == "delphes" else table[name])
-        res = review["delphes_input" if name == "delphes" else f"v4/{name}"]
-        sigma_a, sigma_e = 1e-3 * res["angle_median_mrad"] / 1.177, 1e-2 * res["energy_half68_pct"]  # 2D median -> 1D sigma
+        sigma_a, sigma_e = b_decay_time.photon_resolution(name, a.table)
         df = df.Define(f"n{i}", f"DecayTime::run({i}, {v.particles}, EFlowTrack_1, PrimaryVertexObject, PrimaryTrackMask, "
                        f"{v.assoc_reco}, {v.assoc_mc}, Particle, MCParents, {m['b']}, {m['res']}, {m['d1']}, {m['d2']}, {m['mass']}, {sigma_a!r}, {sigma_e!r})")
         counts.append(df.Sum(f"n{i}"))
