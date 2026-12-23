@@ -651,8 +651,8 @@ module Efficiency PhotonEfficiency {
   # efficiency formula for photons
   set EfficiencyFormula {
         (energy < 1.0)                                        * (0.000)+
-        (energy >= 2.0) * (abs(eta) <= 0.88)                  * (0.99) +
-        (energy >= 2.0) * (abs(eta) >0.88 && abs(eta) <= 3.0) * (0.99) +
+        (energy >= 1.0) * (abs(eta) <= 0.88)                  * (0.99) +
+        (energy >= 1.0) * (abs(eta) >0.88 && abs(eta) <= 3.0) * (0.99) +
         (abs(eta) > 3.0)                                      * (0.000)
   }
 }

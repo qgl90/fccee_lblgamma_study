@@ -19,7 +19,10 @@ Outputs: outputs/delphes/chunks/ and outputs/logs/.
 Set GEN_SETUP to choose the Key4hep generation setup script.
 Generic decays: any SAMPLE name with LB_DECAY_FILE=<.dec>, optionally
 LB_SIGNAL_PDG (5122), LB_SIGNAL_ALIAS (Lambdab0_SIGNAL), LB_PYTHIA_CARD,
-LB_DELPHES_CARD, LB_EDM4HEP_CARD. Output dir: LB_DELPHES_OUTPUT_DIR/chunks.
+LB_DELPHES_CARD, LB_EDM4HEP_CARD, LB_OUTPUT_TAG (IDEA) and
+LB_DETECTOR_SCENARIO (reference_idea_2t). Output dir: LB_DELPHES_OUTPUT_DIR/chunks.
+Scenario names and card/stack combinations are defined in
+config/central_configuration.json (generation_scenarios).
 EOF
 }
 if [[ ${1:-} == "--help" || ${1:-} == "-h" ]]; then usage; exit 0; fi
@@ -50,6 +53,9 @@ signal_alias=${LB_SIGNAL_ALIAS:-Lambdab0_SIGNAL}
 pythia_card=${LB_PYTHIA_CARD:-cards/p8_ee_Zbb_ecm91_EVTGEN.cmd}
 delphes_card=${LB_DELPHES_CARD:-cards/card_IDEA.tcl}
 edm4hep_card=${LB_EDM4HEP_CARD:-cards/edm4hep_IDEA.tcl}
+output_tag=${LB_OUTPUT_TAG:-IDEA}
+detector_scenario=${LB_DETECTOR_SCENARIO:-unset}
+[[ "$output_tag" =~ ^[A-Za-z0-9_.-]+$ ]] || { echo "Invalid LB_OUTPUT_TAG: $output_tag" >&2; exit 2; }
 for f in "$pythia_card" "$delphes_card" "$edm4hep_card"; do
     [[ -f "$f" ]] || { echo "Card not found: $f" >&2; exit 2; }
 done
@@ -64,7 +70,7 @@ stem="${sample}_nev${total_events}_chunk${chunk}"
 card="work/cards/${stem}.cmd"
 delphes_out_dir=${LB_DELPHES_OUTPUT_DIR:-outputs/delphes}
 production_log_dir=${LB_PRODUCTION_LOG_DIR:-outputs/logs}
-output="$delphes_out_dir/chunks/${stem}_IDEA_edm4hep.root"
+output="$delphes_out_dir/chunks/${stem}_${output_tag}_edm4hep.root"
 partial="${output}.partial.root"
 log="$production_log_dir/${stem}.production.log"
 mkdir -p work/cards "$delphes_out_dir/chunks" "$production_log_dir"
@@ -107,8 +113,8 @@ printf 'sample=%s chunk=%s total_events=%s chunk_events=%s seed=%s\n' \
 for f in "$decay_file" "$pythia_card" "$delphes_card" "$edm4hep_card"; do
     printf 'input=%s sha256=%s\n' "$f" "$(sha256sum "$f" | cut -d' ' -f1)" >> "$log"
 done
-printf 'signal_pdg=%s signal_alias=%s stack=%s host=%s\n' \
-    "$signal_pdg" "$signal_alias" "$stack" "$(hostname)" >> "$log"
+printf 'signal_pdg=%s signal_alias=%s stack=%s host=%s output_tag=%s detector_scenario=%s\n' \
+    "$signal_pdg" "$signal_alias" "$stack" "$(hostname)" "$output_tag" "$detector_scenario" >> "$log"
 set +u
 source "$stack" >> "$log" 2>&1
 set -u

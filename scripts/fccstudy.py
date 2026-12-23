@@ -62,6 +62,16 @@ def git_rev():
         return "unknown"
 
 
+_CENTRAL_CONFIG = None
+
+
+def central_config():
+    global _CENTRAL_CONFIG
+    if _CENTRAL_CONFIG is None:
+        _CENTRAL_CONFIG = json.loads((REPO / "config/central_configuration.json").read_text())
+    return _CENTRAL_CONFIG
+
+
 def to_xrootd(path):
     p = str(path)
     if p.startswith("/eos/"):
@@ -110,11 +120,39 @@ class Study:
         m.setdefault("stages", {})[stage] = dict(payload, recorded=now(), repo_revision=git_rev())
         self.manifest_path().write_text(json.dumps(m, indent=2) + "\n")
 
+    # ---------------- detector scenarios ----------------
+    def scenario_name(self, name):
+        s = self.samples[name]
+        g = self.cfg.get("generation", {})
+        return s.get("detector_scenario", g.get("detector_scenario"))
+
+    def detector_scenario(self, name):
+        scenario_name = self.scenario_name(name)
+        if not scenario_name:
+            return None
+        scenarios = central_config().get("generation_scenarios", {})
+        if scenario_name not in scenarios:
+            raise ValueError(f"{name}: unknown detector_scenario {scenario_name!r}; "
+                             f"known: {sorted(scenarios)}")
+        return scenarios[scenario_name]
+
+    def output_tag(self, name):
+        s = self.samples[name]
+        g = self.cfg.get("generation", {})
+        tag = s.get("output_tag", g.get("output_tag"))
+        if tag is None:
+            scenario = self.detector_scenario(name)
+            tag = scenario.get("output_tag", "IDEA") if scenario else "IDEA"
+        if not tag or any(ch not in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-" for ch in str(tag)):
+            raise ValueError(f"{name}: invalid output_tag {tag!r}")
+        return str(tag)
+
     # ---------------- stage 0 ----------------
     def stage0_output(self, name, chunk):
         s = self.samples[name]
         total = s["events_per_chunk"] * s["chunks"]
-        return self.out / "stage0" / name / "chunks" / f"{name}_nev{total}_chunk{chunk}_IDEA_edm4hep.root"
+        tag = self.output_tag(name)
+        return self.out / "stage0" / name / "chunks" / f"{name}_nev{total}_chunk{chunk}_{tag}_edm4hep.root"
 
     def stage0_jobs(self, names):
         g = self.cfg.get("generation", {})
@@ -122,21 +160,34 @@ class Study:
             s = self.samples[name]
             if s["type"] != "forced":
                 continue
+            scenario = self.detector_scenario(name)
+            scenario_name = self.scenario_name(name)
             total = s["events_per_chunk"] * s["chunks"]
+            tag = self.output_tag(name)
             for chunk in range(s["chunks"]):
                 env = {"LB_DECAY_FILE": s["decay_file"],
                        "LB_DELPHES_OUTPUT_DIR": str(self.out / "stage0" / name),
-                       "LB_PRODUCTION_LOG_DIR": str(self.out / "stage0" / name / "logs")}
+                       "LB_PRODUCTION_LOG_DIR": str(self.out / "stage0" / name / "logs"),
+                       "LB_OUTPUT_TAG": tag}
+                if scenario_name:
+                    env["LB_DETECTOR_SCENARIO"] = str(scenario_name)
                 for key, var in (("signal_pdg", "LB_SIGNAL_PDG"), ("signal_alias", "LB_SIGNAL_ALIAS"),
                                  ("pythia_card", "LB_PYTHIA_CARD"), ("delphes_card", "LB_DELPHES_CARD"),
                                  ("edm4hep_card", "LB_EDM4HEP_CARD"), ("setup", "GEN_SETUP")):
                     val = s.get(key, g.get(key))
+                    if scenario is not None:
+                        # The named scenario is authoritative for card/stack; a stale study
+                        # YAML card must not silently override the central registry.
+                        if key in ("delphes_card", "edm4hep_card"):
+                            val = scenario.get(key)
+                        elif key == "setup":
+                            val = central_config()["software"]["generation"]["stacks"][scenario["stack"]]["setup"]
                     if val is not None:
                         env[var] = str(val)
                 yield {"id": f"{name}_chunk{chunk}",
                        "args": [name, chunk, s["seed_base"] + chunk, s["events_per_chunk"], total],
                        "env": env, "outputs": [str(self.stage0_output(name, chunk))],
-                       "meta": {"sample": name, "chunk": chunk}}
+                       "meta": {"sample": name, "chunk": chunk, "detector_scenario": scenario_name}}
 
     # ---------------- stage 1 ----------------
     def stage1_inputs(self, name):
@@ -170,10 +221,25 @@ class Study:
                     env["LB_RECO_CONFIG"] = str(REPO / reco_config)
                 if st.get("module"):
                     env["LB_STAGE1_MODULE"] = str(REPO / st["module"])
+                # truth-based single-container scenario for the clean B2gg Stage1 path
+                container_design = s.get("container_design", st.get("container_design"))
+                if container_design:
+                    env["GG_CONTAINER_DESIGN"] = str(container_design)
+                container_table = s.get("container_design_table", st.get("container_design_table"))
+                if container_table:
+                    env["GG_CONTAINER_DESIGN_TABLE"] = str(REPO / container_table)
                 # field scenarios: FCCAnalyses copy whose vertexing reads FCCANA_BZ (upstream hard-codes 2 T)
+                scenario = self.detector_scenario(name)
+                scenario_name = self.scenario_name(name)
                 fdir, bz = s.get("fccanalyses_dir", st.get("fccanalyses_dir")), s.get("field_bz", st.get("field_bz"))
+                if scenario is not None:
+                    fdir = scenario.get("fccanalyses_dir")
+                    bz = scenario.get("field_bz")
                 if fdir:
-                    env["FCCANA_DIR"] = os.path.expandvars(str(fdir))
+                    fdir = Path(os.path.expandvars(str(fdir)))
+                    if not fdir.is_absolute():
+                        fdir = REPO / fdir
+                    env["FCCANA_DIR"] = str(fdir)
                 if bz is not None:
                     env["FCCANA_BZ"] = str(float(bz))
                 # exact input-file entry columns input_entry / input_file_hash (analysis/studies/input_entry.py);
@@ -192,7 +258,8 @@ class Study:
                 yield {"id": f"{name}_chunk{chunk}",
                        "args": [name, int(s.get("max_events", 0))] + [to_xrootd(f) for f in files],
                        "env": env, "stage_out": stage_out, "outputs": outputs,
-                       "meta": {"sample": name, "chunk": chunk, "inputs": files}}
+                       "meta": {"sample": name, "chunk": chunk, "inputs": files,
+                                "detector_scenario": scenario_name}}
 
     # ---------------- stage 2 ----------------
     def stage2_output(self, name, chunk):

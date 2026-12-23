@@ -3,8 +3,8 @@ set -euo pipefail
 
 repo_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 fcc_dir="$repo_dir/external/FCCAnalyses"
-expected_branch=pre-edm4hep1
-expected_commit=91c7d6c5a5c8ad5c3848d6d7cf8383e93c9b74e3
+expected_branch=rquaglia/pre-edm4hep1
+expected_commit=0315db1e2941e2886813cb645193e348f3863d5d
 cores=${1:-4}
 
 if [[ ! -d "$fcc_dir/.git" ]]; then
