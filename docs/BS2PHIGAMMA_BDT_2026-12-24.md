@@ -88,7 +88,7 @@ The central sample has about 2.4 times the expected B⁰→K*⁰γ rate (open qu
 ## Models and full sample
 
 - Models, inputs, cuts and test scores: `/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bdt_models/bs2phigamma_vs_zbb/v1_20261224_recov7_refIDEA/` (PI choice of place; a new training gets a new version folder).
-- Rest of the Z→bb̄ sample, preselection only: `config/studies/bs2phigamma_v7_zbb_full_20261224.yaml`, central files 100–4397.
+- Rest of the Z→bb̄ sample, preselection only: `config/studies/bs2phigamma_v7_zbb_full_20261224.yaml`, central files 100–4397. Finished: with files 0–99, 438,738,637 events processed, 2,910,824 kept (0.66%), 4,695,492 candidates, 6.9 GB. 1,574 kept events have a true φγ decay (about 1,176 expected) and must be removed from the background. Counts: `docs/data/bs2phigamma_v7_zbb_full_counts_20261224.json`. The BDTs are not applied to it yet.
 
 ## Reproduce
 
