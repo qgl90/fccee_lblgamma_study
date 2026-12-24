@@ -6,6 +6,7 @@ set -euo pipefail
 if (( $# != 4 )); then echo "Usage: $0 SAMPLE_DIR SAMPLE_LABEL INPUT OUTPUT" >&2; exit 2; fi
 sample_dir=$1; label=$2; input=$3; output=$4
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+source "$repo/scripts/eos_endpoint.sh"
 model_dir=${V5_STAGE2_MODEL_DIR:-/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/model}
 score_cut=${V5_STAGE2_SCORE_CUT:-0.4}
 work=$(mktemp -d "${TMPDIR:-/tmp}/v5_stage2_${sample_dir}.XXXXXX")
@@ -19,7 +20,7 @@ local_out="$work/$(basename "$output")"
 to_xrootd() {
   case "$1" in
     root://*) printf '%s\n' "$1" ;;
-    /eos/*) printf 'root://eoslhcb.cern.ch//%s\n' "${1#/}" ;;
+    /eos/*) printf '%s//%s\n' "$(eos_server "$1")" "${1#/}" ;;
     *) printf '%s\n' "$1" ;;
   esac
 }
@@ -45,9 +46,10 @@ env -u PYTHONPATH -u PYTHONHOME -u ROOTSYS -u LD_LIBRARY_PATH -u KEY4HEP_STACK \
   --training-summary "$work/training_summary.json" \
   --score-cut "$score_cut" --filter --output "$local_out"
 if [[ $output == /eos/* && -n $(command -v xrdcp) ]]; then
-  EOS_MGM_URL=root://eoslhcb.cern.ch eos mkdir -p "$(dirname "$output")"
-  xrdcp -f "$local_out" "root://eoslhcb.cern.ch//${output#/}"
-  xrdcp -f "$local_out.stage2.json" "root://eoslhcb.cern.ch//${output#/}.stage2.json"
+  server=$(eos_server "$output")
+  EOS_MGM_URL=$server eos mkdir -p "$(dirname "$output")"
+  xrdcp -f "$local_out" "$server//${output#/}"
+  xrdcp -f "$local_out.stage2.json" "$server//${output#/}.stage2.json"
 else
   mkdir -p "$(dirname "$output")"; cp -f "$local_out" "$local_out.stage2.json" "$(dirname "$output")/"
 fi

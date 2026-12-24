@@ -341,8 +341,13 @@ class Study:
         else:
             raise ValueError(stage)
         settings.update(common)
-        t = lxhtc.Task.create(self.tasks / stage, name=f"{self.name}_{stage}", overwrite_jobs=True, **settings)
-        t.add_jobs(jobs)
+        t = lxhtc.Task.create(self.tasks / stage, name=f"{self.name}_{stage}", **settings)
+        # Keep the records of jobs that belong to other samples or were already submitted: a queued job reads its own.
+        new = {j["id"] for j in jobs}
+        selected = set(names)
+        submitted = {i for s in lxhtc._read_jsonl(t.dir / "submissions.jsonl") for i in s.get("ids", [])}
+        t.replace_jobs(jobs, keep={j["id"] for j in t.jobs() if j["id"] not in new and
+                                   (j["id"] in submitted or j.get("meta", {}).get("sample") not in selected)})
         return t, jobs
 
     # ---------------- yields ----------------
@@ -369,7 +374,7 @@ class Study:
         model_summary = Path(self.cfg["stage2"]["model_dir"]) / "training_summary.json"
         summary = json.loads(model_summary.read_text())
         result = {"study": self.name, "selection": sel, "created": now(), "repo_revision": git_rev(),
-                  "model_dir": self.cfg["stage2"]["model_dir"], "samples": {}}
+                  "model_dir": self.cfg["stage2"]["model_dir"], "samples": {}, "missing_samples": []}
         for name, s in self.samples.items():
             role = s.get("role", "background")
             if not s.get("stage2_dir") and self.calo_designs(name) != [None]:
@@ -379,6 +384,7 @@ class Study:
             files = sorted(f for f in sdir.glob("*.root") if Path(str(f) + ".stage2.json").is_file())
             if not files:
                 print(f"[{name}] no Stage-2 outputs in {sdir}; skipped")
+                result["missing_samples"].append(name)
                 continue
             num, used = self.numerator(name)
             frame, info = tables.load_files(files, s["stage2_label"], num, summary, workers)
@@ -422,6 +428,9 @@ class Study:
             result["summary"] = {"S": s_, "B_conservative": b_, "feeddown": sum(feed),
                                  "fom_conservative": s_ / math.sqrt(s_ + b_) if s_ + b_ > 0 else None,
                                  "fom_with_feeddown": s_ / math.sqrt(s_ + b_ + sum(feed)) if s_ + b_ > 0 else None}
+            if result["missing_samples"]:   # totals without them would look better than they are
+                result["summary"].update(B_conservative=None, feeddown=None, fom_conservative=None, fom_with_feeddown=None,
+                                         note="no totals: missing " + ", ".join(result["missing_samples"]))
             print(json.dumps(result["summary"], indent=2))
         outdir = self.out / "yields"
         outdir.mkdir(parents=True, exist_ok=True)
@@ -474,11 +483,11 @@ def main():
                            "calo_designs": {n: study.calo_designs(n) for n in names} if a.stage != "stage0" else None,
                            "output_root": t.spec["output_root"]})
     if a.action == "local":
-        failed = t.run_local(a.state, a.ids, a.jobs)
+        failed = t.run_local(a.state, a.ids, a.jobs, among=[j["id"] for j in jobs])
         print(json.dumps(t.summary(), indent=2))
         return 1 if failed else 0
     if a.action == "submit":
-        t.submit(a.state, a.ids, a.dry_run)
+        t.submit(a.state, a.ids, a.dry_run, among=[j["id"] for j in jobs])
     return 0
 
 

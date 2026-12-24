@@ -111,6 +111,7 @@ def _xrootd_url(path, endpoint=None):
 
 class Task:
     """Build, submit and inspect one task directory."""
+    jobs_file = "jobs.jsonl"
 
     def __init__(self, task_dir):
         self.dir = Path(task_dir).resolve()
@@ -140,10 +141,24 @@ class Task:
             (t.dir / "jobs.jsonl").unlink()
         return t
 
+    def replace_jobs(self, jobs, keep):
+        """New job list: `jobs`, plus the current records of the other ids in `keep` (e.g. jobs still in the queue).
+
+        Written to a new file and renamed, so a job starting meanwhile always finds its record."""
+        new = {str(j["id"]) for j in jobs}
+        kept = [j for j in self.jobs() if j["id"] in keep and j["id"] not in new]
+        path = self.dir / "jobs.jsonl"
+        tmp = Task(self.dir)
+        tmp.jobs_file = "jobs.jsonl.new"
+        if (self.dir / tmp.jobs_file).exists():   # left by an interrupted call
+            (self.dir / tmp.jobs_file).unlink()
+        tmp.add_jobs(kept + list(jobs))
+        (self.dir / tmp.jobs_file).replace(path)
+
     def add_jobs(self, jobs):
         """Append jobs: dicts with id, and optional args (list), env, vars, outputs, stage_out."""
         existing = {j["id"] for j in self.jobs()}
-        with open(self.dir / "jobs.jsonl", "a") as fh:
+        with open(self.dir / self.jobs_file, "a") as fh:
             for j in jobs:
                 jid = str(j["id"])
                 if not jid.replace("_", "").replace("-", "").replace(".", "").isalnum():
@@ -171,7 +186,7 @@ class Task:
         return json.loads((self.dir / "task.json").read_text())
 
     def jobs(self):
-        return _read_jsonl(self.dir / "jobs.jsonl")
+        return _read_jsonl(self.dir / self.jobs_file)
 
     def job(self, jid):
         for j in self.jobs():
@@ -184,14 +199,16 @@ class Task:
         return json.loads(p.read_text()) if p.exists() else None
 
     def _condor_active(self):
-        """job id -> condor state for jobs still in the queue (best effort)."""
+        """job id -> condor state for jobs still in the queue. A failed query is an error, not an empty queue."""
         subs = _read_jsonl(self.dir / "submissions.jsonl")
         clusters = [str(s["cluster"]) for s in subs if s.get("cluster")]
         if not clusters or shutil.which("condor_q") is None:
             return {}
         codes = {"1": "idle", "2": "running", "5": "held", "7": "suspended", "3": "removing"}
         out = subprocess.run(["condor_q", *clusters, "-af", "LXHTC_JOBID", "JobStatus", "HoldReason"],
-                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, universal_newlines=True)
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+        if out.returncode != 0:
+            raise SystemExit("condor_q failed, so the state of submitted jobs is unknown; nothing done:\n" + out.stderr)
         active = {}
         for line in out.stdout.splitlines():
             parts = line.split(None, 2)
@@ -221,7 +238,9 @@ class Task:
                 res[j["id"]] = "new"
         return res
 
-    def select(self, state="missing", ids=None):
+    def select(self, state="missing", ids=None, among=None):
+        """Jobs by explicit ids, or by state. `among` restricts the choice to these job ids."""
+        among = None if among is None else set(map(str, among))
         if ids:
             wanted = set(map(str, ids))
             return [j for j in self.jobs() if j["id"] in wanted]
@@ -238,7 +257,7 @@ class Task:
                     if v in ("new", "failed") or (v == "submitted" and can_query)}
         else:
             raise ValueError(state)
-        return [j for j in self.jobs() if j["id"] in keep]
+        return [j for j in self.jobs() if j["id"] in keep and (among is None or j["id"] in among)]
 
     # ---------- submission ----------
     def write_submit(self, ids, n):
@@ -277,8 +296,8 @@ class Task:
         sub.write_text("\n".join(lines) + "\n")
         return sub
 
-    def submit(self, state="missing", ids=None, dry_run=False):
-        jobs = self.select(state, ids)
+    def submit(self, state="missing", ids=None, dry_run=False, among=None):
+        jobs = self.select(state, ids, among)
         if not jobs:
             print("nothing to submit (%s)" % state)
             return None
@@ -295,13 +314,18 @@ class Task:
             return None
         if shutil.which("condor_submit") is None:
             raise SystemExit("condor_submit not found: run on lxplus (or use `local`)")
+        moved = []
         for j in jobs:   # a resubmitted job starts from a clean status
             p = self.dir / "status" / ("%s.json" % j["id"])
             if p.exists():
                 p.rename(p.with_suffix(".json.prev"))
+                moved.append(p)
         out = subprocess.run(["condor_submit", "-terse", str(sub)], stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE, universal_newlines=True)
         if out.returncode != 0:
+            for p in moved:   # nothing was submitted: put the records back
+                if not p.exists():
+                    p.with_suffix(".json.prev").rename(p)
             raise SystemExit("condor_submit failed:\n" + out.stderr)
         cluster = out.stdout.strip().split(".")[0]
         with open(self.dir / "submissions.jsonl", "a") as fh:
@@ -430,8 +454,8 @@ class Task:
                 raise StageError("expected output not produced: %s" % src)
         return plan
 
-    def run_local(self, state="missing", ids=None, jobs=1):
-        sel = self.select(state, ids)
+    def run_local(self, state="missing", ids=None, jobs=1, among=None):
+        sel = self.select(state, ids, among)
         print("running %d jobs locally with %d workers" % (len(sel), jobs))
 
         def one(j):

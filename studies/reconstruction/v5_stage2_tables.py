@@ -110,14 +110,16 @@ def load_sample(sample, stage2_dir=STAGE2, max_files=0, workers=32, cache_dir=No
     files = sorted((Path(stage2_dir) / SAMPLE_DIRS[sample]).glob("*.root"))
     files = [f for f in files if Path(str(f) + ".stage2.json").is_file()][: max_files or None]
     manifest = _file_manifest(files)
+    num, _ = weights_per_generated_event()
     if cache_dir is not None:
         cache = Path(cache_dir) / f"{sample}.parquet"
         meta = Path(cache_dir) / f"{sample}.json"
         if cache.is_file() and meta.is_file():
             stored = json.loads(meta.read_text())
             if stored["manifest"] == manifest and stored.get("branches") == BRANCHES + DERIVED:
-                return pd.read_parquet(cache), stored["info"]
-    num, _ = weights_per_generated_event()
+                frame = pd.read_parquet(cache)   # the weight follows today's rates, not those of the cached run
+                frame["weight"] = num[sample] / stored["info"]["events_processed"]
+                return frame, stored["info"]
     summary = json.loads((Path(stage2_dir) / "model/training_summary.json").read_text())
     frame, info = load_files(files, sample, num[sample], summary, workers)
     if cache_dir is not None:

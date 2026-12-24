@@ -42,10 +42,11 @@ if [[ -n ${STAGE1_BDT_FILTER:-} ]]; then
   clean=(env -u PYTHONPATH -u PYTHONHOME -u ROOTSYS -u LD_LIBRARY_PATH -u KEY4HEP_STACK -u ROOT_INCLUDE_PATH)
   mv stage1_v5.root stage1_unfiltered.root
   # copy the model to the job directory: ROOT 6.36 can segfault reading through the EOS FUSE mount
+  source "$repo/scripts/eos_endpoint.sh"
   fetch_model() {  # fetch_model SRC_DIR FILE...
     local src=$1; shift; mkdir -p bdt_model
     for f in "$@"; do
-      if [[ $src == /eos/* && -n $(command -v xrdcp) ]]; then xrdcp -s -f "root://eoslhcb.cern.ch/$src/$f" "bdt_model/$f"
+      if [[ $src == /eos/* && -n $(command -v xrdcp) ]]; then xrdcp -s -f "$(eos_server "$src")/$src/$f" "bdt_model/$f"
       else cp -f "$src/$f" "bdt_model/$f"; fi
     done
   }

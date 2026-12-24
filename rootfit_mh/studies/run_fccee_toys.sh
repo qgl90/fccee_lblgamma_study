@@ -14,6 +14,10 @@ in=$(cd "$1" && pwd); out=$2; njobs=$3; ntoys=$4; par=${5:-32}
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); src=$(cd "$here/.." && pwd); repo=$(cd "$src/.." && pwd)
 ndata=$(grep -m1 -o "nData (S+B, 4700-6500 MeV) = [0-9]*" "$in/Lb2LG_ForGeneration.input" | awk '{print $NF}')
 [[ -n $ndata ]] || { echo "nData not found in $in/Lb2LG_ForGeneration.input" >&2; exit 1; }
+# hadd merges every job directory it finds, so toys of an earlier run would enter the result.
+if compgen -G "$out/job_*" > /dev/null || [[ -e $out/toys_merged.root ]]; then
+  echo "$out already holds toys: choose a new output directory" >&2; exit 1
+fi
 mkdir -p "$out"
 prepare() {  # dir seed ntoys
   local d=$1 seed=$2 n=$3

@@ -67,7 +67,6 @@ done
 
 stack=${GEN_SETUP:-/cvmfs/sw.hsf.org/spackages7/key4hep-stack/2023-04-08/x86_64-centos7-gcc11.2.0-opt/urwcv/setup.sh}
 stem="${sample}_nev${total_events}_chunk${chunk}"
-card="work/cards/${stem}.cmd"
 delphes_out_dir=${LB_DELPHES_OUTPUT_DIR:-outputs/delphes}
 production_log_dir=${LB_PRODUCTION_LOG_DIR:-outputs/logs}
 output="$delphes_out_dir/chunks/${stem}_${output_tag}_edm4hep.root"
@@ -75,10 +74,19 @@ partial="${output}.partial.root"
 log="$production_log_dir/${stem}.production.log"
 mkdir -p work/cards "$delphes_out_dir/chunks" "$production_log_dir"
 
+# What a chunk was made from: the log must record the same settings, input files (by content) and stack.
+header="sample=$sample chunk=$chunk total_events=$total_events chunk_events=$chunk_events seed=$seed"
+input_hashes=$(sha256sum "$decay_file" "$pythia_card" "$delphes_card" "$edm4hep_card" | cut -d' ' -f1)
+same_provenance() {
+    [[ -f "$log" && $(head -n 1 "$log") == "$header" ]] || return 1
+    [[ $(sed -n '2,5s/^input=.* sha256=//p' "$log") == "$input_hashes" ]] || return 1
+    sed -n 6p "$log" | grep -qF "signal_pdg=$signal_pdg signal_alias=$signal_alias stack=$stack host="
+}
+
 if [[ -e "$output" ]]; then
     [[ -f "$log" ]] || { echo "Existing chunk has no provenance log: $log" >&2; exit 1; }
-    [[ $(head -n 1 "$log") == "sample=$sample chunk=$chunk total_events=$total_events chunk_events=$chunk_events seed=$seed" ]] || {
-        echo "Existing chunk was generated with different settings: $output" >&2; exit 1;
+    same_provenance || {
+        echo "Existing chunk was generated with other settings, input files or stack (or its log does not record them): $output" >&2; exit 1;
     }
     set +u
     source "$stack" >/dev/null 2>&1
@@ -88,8 +96,7 @@ if [[ -e "$output" ]]; then
     exit 0
 fi
 if [[ -e "$partial" ]]; then
-    [[ -f "$log" && $(head -n 1 "$log") == \
-        "sample=$sample chunk=$chunk total_events=$total_events chunk_events=$chunk_events seed=$seed" ]] || {
+    same_provenance || {
         echo "Partial chunk has missing or mismatched provenance: $partial" >&2
         exit 1
     }
@@ -105,11 +112,13 @@ if [[ -e "$partial" ]]; then
     exit 1
 fi
 
+# One card per attempt: studies that share a sample name must not overwrite each other's seed.
+card=$(mktemp "work/cards/${stem}_${output_tag}_XXXXXX.cmd")
+trap 'rm -f -- "$card"' EXIT
 python3 scripts/prepare_pythia_card.py \
     --input "$pythia_card" \
     --output "$card" --nevents "$chunk_events" --seed "$seed"
-printf 'sample=%s chunk=%s total_events=%s chunk_events=%s seed=%s\n' \
-    "$sample" "$chunk" "$total_events" "$chunk_events" "$seed" > "$log"
+echo "$header" > "$log"
 for f in "$decay_file" "$pythia_card" "$delphes_card" "$edm4hep_card"; do
     printf 'input=%s sha256=%s\n' "$f" "$(sha256sum "$f" | cut -d' ' -f1)" >> "$log"
 done
