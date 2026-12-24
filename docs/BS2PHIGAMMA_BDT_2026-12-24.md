@@ -85,6 +85,11 @@ The central sample has about 2.4 times the expected B⁰→K*⁰γ rate (open qu
 2. **Analysis BDT: without decay length, plus event shape**, at about 90% signal.
 3. **Then** the ±10 MeV φ window and kaon identification, which act on what the BDT cannot remove. The full sample gives 44 times more events to measure this.
 
+## Models and full sample
+
+- Models, inputs, cuts and test scores: `/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bdt_models/bs2phigamma_vs_zbb/v1_20261224_recov7_refIDEA/` (PI choice of place; a new training gets a new version folder).
+- Rest of the Z→bb̄ sample, preselection only: `config/studies/bs2phigamma_v7_zbb_full_20261224.yaml`, central files 100–4397.
+
 ## Reproduce
 
 ```
