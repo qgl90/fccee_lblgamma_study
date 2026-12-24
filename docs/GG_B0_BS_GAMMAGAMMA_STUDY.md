@@ -29,7 +29,10 @@ The physics result is an **expected Asimov discovery significance**, not an
 observation. With the named veto every design reaches at least 5σ for B⁰;
 nominal gives 6.199 and CLD 5.563. At the same cuts without the veto, nominal
 IDEA, IDEA towers and CLD are below 5σ (3.960, 3.986 and 3.321). The four other
-main designs remain above 5σ. The veto is **not PI-endorsed**. The reach is
+main designs remain above 5σ. The veto is **not PI-endorsed**. (Update 2026-12-24: with the
+corrected Z→bb̄ weight and without the light-flavour training events, nominal is
+6.41 and CLD 5.65, `docs/data/gg_sm_reach_20261224.json`; see
+`docs/CODE_REVIEW_FIXES_2026-12-24.md`.) The 2026-12-12 reach is
 not a held-out validation: it reuses Zcc/Zss/Zud BDT training events and
 has no MC-shape, detector or complete feed-down uncertainty model.
 

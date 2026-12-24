@@ -1,5 +1,7 @@
 # B+ -> l nu gamma: high-stat exclusive backgrounds and combined fit (2026-12-13)
 
+> **Correction, 2026-12-24:** the exclusive backgrounds were selected harder than the central sample. Corrected rate errors: 3.17% (e) and 2.28% (μ) with fixed templates (was 2.68% and 2.20%), 115% and 88% with finite simulation (`docs/data/bplus_lnugamma_combined_fit_20261224.json`). See `docs/CODE_REVIEW_FIXES_2026-12-24.md`.
+
 ## Question
 
 Do the high-score D0/D*0 tails and the pi0/eta exclusive semileptonic

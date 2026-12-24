@@ -25,6 +25,7 @@ configs; yields for any study come from `scripts/fccstudy.py ... yields`.
 
 Reference (2026-10-07, `lambda3_arm_narrow`, DSCB, α_γ^gen = 0.82, 64 toys):
 σ(α_γ) = 0.0042, pull width 1.06 ± 0.09; f_η free 0.0044.
+Update 2026-12-24: that is for f(Λb) = 0.10; with f(Λb) = 0.084 (PI decision, 2026-12-23) it is 0.0047, or 0.0049 with f_η free: `docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md`.
 
 ## Rules
 

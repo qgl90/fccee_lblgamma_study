@@ -11,6 +11,8 @@ inputs, outputs, yields, the σ(α_γ) = 0.0042 toy result and open issues, and
 `config/studies/lbgamma_v5_smoke.yaml` (all stages, 1k events per sample,
 verified 2026-11-11).
 
+**Update 2026-12-24:** 0.0042 uses f(Λb) = 0.10; with f(Λb) = 0.084 (PI decision, 2026-12-23) it is 0.0047, or 0.0049 with f_η free: `docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md`.
+
 | Stage | v5 output (EOS `/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/`) |
 |---|---|
 | 0 | `stage0_v5_forced_modes_1m_20261006/chunks/` (4 modes × 1M) |
@@ -42,8 +44,10 @@ term and the design-aware veto remain open.
 - f(Λb) = 0.084 yields: `config/studies/lbgamma_v5_flb0084.yaml`, `docs/data/lbgamma_v5_flb0084_yields_20261223.json`.
 - α_γ toys with f(Λb) = 0.084: `docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md`, `docs/data/lb_alpha_gamma_toys_flb0084_20261223.json`.
 - σ(α_γ) against the mass resolution per design (same note): `docs/data/lb_alpha_vs_mass_resolution_20261223.json`.
+- Code review fixes and corrected numbers (γγ, B⁺→ℓνγ, batch tools): `docs/CODE_REVIEW_FIXES_2026-12-24.md`.
+- γγ without the light-flavour training events: `docs/data/gg_sm_reach_20261224.json` (current).
 - γγ with the corrected Z→bb̄ weight: `docs/data/gg_sm_reach_20261223.json`,
-  `docs/data/gg_pi0pi0_requirement_slicefix_20261223.json` (replaces `gg_pi0pi0_requirement_20261223.json`).
+  `docs/data/gg_pi0pi0_requirement_slicefix_20261223.json` (replaces `gg_pi0pi0_requirement_20261223.json`; both superseded by the 20261224 files).
 - Package: `analysis/emulation/README.md`. Table v4 against v3, and the PI decision for v4: `docs/CALO_V4_REVIEW.md`.
 - B0 -> pi0 pi0 rejection needed per B0 -> gamma gamma branching fraction:
   `studies/calo_designs/gg_pi0pi0_requirement.py`, `docs/data/gg_pi0pi0_requirement_20261223.json`.

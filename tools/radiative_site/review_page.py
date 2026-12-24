@@ -18,7 +18,7 @@ SOURCES = {
     "alpha": "docs/data/lb_alpha_vs_mass_resolution_20261223.json",
     "phi": "docs/data/bs2phigamma_chain_20261223.json",
     "cp": "docs/data/bs2phigamma_cp_projection_20261223.json",
-    "gg": "docs/data/gg_sm_reach_20261223.json",
+    "gg": "docs/data/gg_sm_reach_20261224.json",
     "gg_old": "docs/data/gg_sm_reach_20261212.json",
     "v4": "docs/data/calo_v4_review_20261223.json",
     "bdt": "docs/data/bs2phigamma_bdt_groups_20261223.json",
@@ -27,12 +27,13 @@ SOURCES = {
     "plots": "docs/data/review_plot_data_20261223.json",
     "table": "config/calo_designs_v4.json",
     "ref": "config/radiative_bf_reference.json",
-    "pi0": "docs/data/gg_pi0pi0_requirement_slicefix_20261223.json",
+    "pi0": "docs/data/gg_pi0pi0_requirement_20261224.json",
 }
 NOTES = ["docs/PROJECT_REVIEW_2026-12-23.md", "docs/CALO_V4_REVIEW.md", "docs/WHOLE_EVENT_CHAINS_2026-12-23.md",
          "docs/NEW_PHYSICS_REVIEW_2026-12-23.md", "docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md",
          "docs/PHIGAMMA_DECAY_TIME_2026-12-23.md", "docs/BS2PHIGAMMA_CHAIN_2026-12-23.md",
-         "docs/BS2PHIGAMMA_CP_PROJECTION_2026-12-23.md", "docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md"]
+         "docs/BS2PHIGAMMA_CP_PROJECTION_2026-12-23.md", "docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md",
+         "docs/CODE_REVIEW_FIXES_2026-12-24.md"]
 # widest to narrowest mass peak; "delphes" is the reference detector itself
 DESIGNS = {"cld": "CLD", "delphes": "reference", "idea_delphes": "reference, emulated", "allegro": "ALLEGRO",
            "grainita": "GRAiNITA", "idea_crystal": "crystal", "best": "best case"}
@@ -451,8 +452,9 @@ def _gg(D, S):
         km, bf = p["kappa_max_5sigma"]["1.35e-08"]["0.13"], p["bf_5sigma"]["0.13"]
         rows.append([n, f"{_old_z(D, d):.1f}", f"<b>{S['z'][d]:.1f}</b>", f"{p['kappa']:.3f}",
                      "above 1" if km > 1 else f"{km:.3f}" + (" <b>(not met)</b>" if km < p["kappa"] else ""), f"{1e9 * bf['1.0']:.1f}", f"{1e9 * bf['inf']:.1f}"])
-    return (f"<p>Two corrections and one new requirement for {B0GG}.</p>"
-            + _ul([f"<b>Background weight corrected.</b> Part of the {ZBB} sample was counted too often, which made the published reach conservative. Significances rise by 2&ndash;3%.",
+    return (f"<p>Corrections and one new requirement for {B0GG}.</p>"
+            + _ul([f"<b>Background weight corrected.</b> Part of the {ZBB} sample was counted too often, which made the published reach conservative. This correction raises the significances by 2&ndash;3%.",
+                   "<b>Training events removed (24 December).</b> Half of the light-flavour background events had also trained the BDT. Without them the significances move by about 1% or less, up for the reference and down for the other designs.",
                    "<b>How much B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> can be tolerated.</b> This decay is 105 times more frequent than the signal. The table compares the &pi;<sup>0</sup>&pi;<sup>0</sup> efficiency relative to &gamma;&gamma; today "
                    "with the largest value that still gives 5&sigma;. <b>Only CLD misses it.</b>",
                    "<b>The target itself is uncertain</b> by +92% &minus;55%. At its lower edge, 6.1&times;10<sup>&minus;9</sup>, the reference and CLD miss 5&sigma; even without any &pi;<sup>0</sup>&pi;<sup>0</sup>; the other four designs reach it."])
@@ -501,6 +503,9 @@ def _problems():
     done, part, todo = tag("done", "fixed"), tag("run", "partly"), tag("todo", "open")
     rows = [(f"{FLB} = 0.10 was above the measured fraction of all b baryons", done, "0.084 used; yields and fit redone"),
             (f"&gamma;&gamma;: {ZBB} background counted too high", done, "new outputs; the frozen files are unchanged"),
+            ("&gamma;&gamma;: light-flavour events used both to train the BDT and to estimate the background", done, "training half removed; about 1% effect"),
+            ("B<sup>+</sup>&rarr;&ell;&nu;&gamma;: exclusive backgrounds selected harder than the central sample", done, "rate errors 3.2% (e) and 2.3% (&mu;) instead of 2.7% and 2.2%, for exactly known background shapes"),
+            ("&gamma;&gamma;: the first photon is not always the more energetic one", part, "ordered in a new configuration; the BDT must be retrained to use it"),
             ("Very few simulated background events survive", todo, f"15 {ZBB}, 3 Z&rarr;cc&#772; and 1 Z&rarr;ss&#772; for {LB}. This limits every background estimate"),
             ("Design comparisons use the background of the reference detector", todo, "needs background reprocessed per design"),
             ("&gamma;&gamma; preselection table: light flavours not comparable with Z&rarr;bb&#772;", todo, "the light-flavour files already contain a BDT cut"),
@@ -534,7 +539,7 @@ def _replaced(D, S):
     rows = [(f"&sigma;({AG}), reference", "0.0042 (0.0044 with &Lambda;&eta;)", f"{t['ref']['mean_error']:.4f} ({t['eta_free']['mean_error']:.4f} with &Lambda;&eta;)", FLB + " = 0.084"),
             (f"{LB} signal, 5.4&ndash;5.9 GeV", "328,223", f"{S['signal']:,.0f}", FLB + " = 0.084"),
             (f"&sigma;({AG}) per design, 5 December", "0.0037 to 0.0044", f"{S['a0']['best']:.4f} to {S['a0']['cld']:.4f} (no &Lambda;&eta;)", "the old table had a wrong crystal response (101 MeV instead of 30 MeV)"),
-            (f"{B0GG} significance", f"{_old_z(D, 'delphes'):.1f} reference, {_old_z(D, 'cld'):.1f} CLD, {_old_z(D, 'idea_crystal'):.1f} crystal", f"{z['delphes']:.1f}, {z['cld']:.1f}, {z['idea_crystal']:.1f}", f"{ZBB} weight corrected"),
+            (f"{B0GG} significance", f"{_old_z(D, 'delphes'):.1f} reference, {_old_z(D, 'cld'):.1f} CLD, {_old_z(D, 'idea_crystal'):.1f} crystal", f"{z['delphes']:.1f}, {z['cld']:.1f}, {z['idea_crystal']:.1f}", f"{ZBB} weight corrected, training events removed"),
             (f"{PHI}, first estimate", "&sigma;<sub>t</sub> = 83 fs", "29 fs", "B flight direction used")]
     return _table(["Quantity", "Earlier value", "Use now", "Why"], rows, True) + "<p>The older pages keep their original numbers, with a note at the top.</p>"
 

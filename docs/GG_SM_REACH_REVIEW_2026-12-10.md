@@ -15,7 +15,7 @@ SM-reach estimate with measured Z → bb, Z → cc, Z → ss and Z → ud.
 - `studies/calo_designs/gg_sm_reach.py`, input `/tmp/rquaglia@cern.ch/gg_sm_reach/cands_with_zqq.parquet`
   (1,330,816 candidate rows), output `docs/data/gg_sm_reach_20261210.json`, figure
   `studies/calo_designs/figures/gg_sm_reach.png`. Exact reproduction commands are on the
-  [γγ page](../site/bgammagamma.html) source block and in `tools/radiative_site/build_site.py`.
+  [γγ page](https://upgrade2rquaglia.web.cern.ch/bmumugamma_fccee/bgammagamma.html) source block and in `tools/radiative_site/build_site.py`.
 - Binned Poisson model in m(γγ) = 4.6–6.0 GeV, 20 MeV bins. Components: B⁰ → γγ (SM
   1.352×10⁻⁸), B_s → γγ (SM 2.964×10⁻⁷), fixed B⁰ → π⁰π⁰ fakes (PDG rate × B(π⁰ → γγ)²),
   and Z → qq̄ with one weighted exponential per flavour, each normalised before the Asimov fit and

@@ -127,6 +127,8 @@ python derive_feeddown_template.py && python toys_with_feeddown.py --toys 128 --
 σ(α_γ) = **0.0042** at α_γ = 0.82 (64 toys, pull width 1.06 ± 0.09); 0.0040–0.0044 over α_γ ∈ [0,1];
 σ√k ≈ 0.0042 scaling with dataset fraction k; ignoring Λη biases α_γ by −0.050, floating f_η gives 0.0044.
 
+**Update 2026-12-24:** these values use f(Λb) = 0.10; with f(Λb) = 0.084 (PI decision, 2026-12-23) it is 0.0047, or 0.0049 with f_η free: `docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md`.
+
 ## Rerunning and checking
 
 - Recompute the final yields from the frozen EOS Stage 2 outputs (matches the published numbers exactly):

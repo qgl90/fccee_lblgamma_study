@@ -67,8 +67,9 @@ imports. Use separate shells or `env -u PYTHONPATH -u PYTHONHOME myenv/bin/pytho
 
 The shared detector, software and central-sample contract is
 `config/central_configuration.json` (v1.1). New calorimeter scans use
-`config/calo_designs_v3.json` (reference `idea_delphes`); v1/v2 and the budget
-table are frozen historical inputs. Run
+`config/calo_designs_v4.json` with the whole-event emulation
+([`analysis/emulation/README.md`](../analysis/emulation/README.md)) and the `config/*_reco_v6.json` or `_v7.json`
+configs. Tables v1, v2, v3 and the budget table are frozen inputs of earlier results. Run
 `env -u PYTHONPATH -u PYTHONHOME myenv/bin/python scripts/check_central_configuration.py --check-eos` to verify
 the active v3 reco configs, the pinned checkout and the central EDM4hep sample
 inventory; add `--check-stacks` to verify the local generation stacks and the
@@ -115,11 +116,11 @@ and operations belong to which study:
   records per-mode signals, decay files, reference outputs, reco/Stage-1
   configs and blockers. For `kstgamma`, reference 100k/species Stage 0 and v3
   Stage 1 are complete (100 B0 + 84 Bs original, 16 Bs recovered in
-  `bkstgamma_bs_recovery`; combine by Stage-0 seed). For `phigamma`, the
-  `evtgen/Bs2PhiGamma.dec` Stage-0 recipe is ready but Stage 1 is blocked until
-  a K+K- candidate builder, `config/bs2phigamma_reco_v5_mva_calo_v3.json` and
-  a Stage-1 study YAML exist; the existing 1k `bs2phigamma` pilot is only a
-  K*gamma misID background under the K pi hypothesis. The generated webpage
+  `bkstgamma_bs_recovery`; combine by Stage-0 seed). For `phigamma`, Stage 1
+  exists since 2026-12-23: `analysis/studies/analysis_preselection_bs2phigamma.py` with
+  `config/bs2phigamma_reco_v7.json` (table v4). Only a 1k signal pilot
+  (`config/studies/bs2phigamma_v6_pilot.yaml`) has been run; the older 1k sample in
+  `bkstgamma_bkg_pilot` is a K*gamma misID background under the K pi hypothesis. The generated webpage
   summary is `detector_setups.html` under the radiative-b site.
 - `production_inventory` and `regeneration_policy` record the 2026-12-16 local
   audit: 507 production logs, of which 75 chunks / 28 samples use the frozen

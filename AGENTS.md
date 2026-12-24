@@ -36,6 +36,9 @@ selection, detector card, or interpretation.
 The stage gates, current choices, historical questions, and extension contracts
 are detailed in `docs/ANALYSIS_WORKFLOW.md`.
 
+For another calorimeter use the whole-event emulation (`analysis/emulation/README.md`) with table
+`config/calo_designs_v4.json` and the `config/*_reco_v6.json` or `_v7.json` configs; v3 and older are frozen inputs.
+
 The current nominal chain is v5: `docs/agents/V5_NOMINAL_CHAIN.md`. Run
 studies with `scripts/fccstudy.py` and a study YAML in `config/studies/`
 (skill `skills/fcc-decay-study/SKILL.md`); batch work goes through

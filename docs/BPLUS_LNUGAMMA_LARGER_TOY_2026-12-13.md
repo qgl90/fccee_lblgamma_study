@@ -1,5 +1,7 @@
 # B+ -> l+ nu gamma: larger event-level closure, toy fit and freeze decision (2026-12-13)
 
+> **Correction, 2026-12-24:** the exclusive backgrounds were selected harder than the central sample. Corrected rate errors: 3.17% (e) and 2.28% (μ) with fixed templates (was 2.68% and 2.20%), 115% and 88% with finite simulation (`docs/data/bplus_lnugamma_combined_fit_20261224.json`). The toy fit had three faults; with them fixed the pull widths are 1.00 and 0.99, not 0.40 and 0.35. See `docs/CODE_REVIEW_FIXES_2026-12-24.md`.
+
 ## Question
 
 The first binning closure used 326 selected events and could not populate the

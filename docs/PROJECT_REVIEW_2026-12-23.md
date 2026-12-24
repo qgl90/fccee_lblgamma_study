@@ -51,7 +51,7 @@ Common to the first four modes: Delphes `Photon` collection (E ≥ 2 GeV, |η| �
 1. **f(Λb) = 0.10 exceeds the measured fraction of all b baryons at the Z**, 0.084 ± 0.011 (HFLAV, already in `config/gg_b0_bs_theory_20261211.json`) ✔. With 0.084, Λb signal and feed-down fall by at least 16%.
    **Decided: 0.084.** `config/studies/lbgamma_v5_flb0084.yaml`, same frozen v5 selection: signal 328,223 → 275,707, FoM 490.6 → 438.6 (478.5 → 428.3 with feed-down), background unchanged at 119,387. σ(α_γ) = 0.0042 was obtained with 0.10 and needs new toys. 0.084 counts all b baryons, so it is still an upper value for Λb.
 2. **γγ: the Z→bb̄ background is about 8–10% too high** ✔. In `gg_sm_reach.py:255-262` the test candidates get weight 4 and the same events are also counted as a quarter in the exposure. The same pattern was reported in four other γγ scripts. It makes the published reach conservative.
-   **Corrected** in new outputs (`docs/data/gg_sm_reach_20261223.json`); the frozen files are unchanged and still reproduce with `--slice-weight 4`. Z→qq̄ falls by 7–9%, and significances rise by 2–3%: B0 6.2 → 6.3 (reference), 5.6 → 5.7 (CLD), 29.2 → 30.1 (crystal). Check of the weight: at BDT > 0.5 the corrected test slice agrees with the independent files, ratio 0.96 ± 0.04.
+   **Corrected** in new outputs (`docs/data/gg_sm_reach_20261223.json`); the frozen files are unchanged and still reproduce with `--slice-weight 4`. Z→qq̄ falls by 7–9%, and significances rise by 2–3%: B0 6.2 → 6.3 (reference), 5.6 → 5.7 (CLD), 29.2 → 30.1 (crystal). **Update 2026-12-24:** without the light-flavour training events, 6.4, 5.6 and 29.9 (`docs/CODE_REVIEW_FIXES_2026-12-24.md`). Check of the weight: at BDT > 0.5 the corrected test slice agrees with the independent files, ratio 0.96 ± 0.04.
 3. **γγ preselection table: light flavours are not comparable with Z→bb̄** ✔. The Z→cc̄/ss̄/ud files already have the BDT > 0.05 cut, the Z→bb̄ files do not.
 4. **Λb design comparison uses the reference-detector background in every design** ✔ (`lb_design_yields.py`). In γγ, the background mass and the BDT score are also those of the reference detector.
 5. **Very few simulated background events survive.** Λb: 15 Z→bb̄, 3 Z→cc̄, 1 Z→ss̄. K*γ per design: 2–19 in the Bs window. The statistical precision of the background estimate is the limit, not the detector model.
@@ -97,7 +97,7 @@ The μμγ SM branching fractions exist only inside a plotting script. No Z cros
 
 Existing configs stay as they are; the first version of each card reproduces today's selection exactly.
 
-**One file of external inputs**, `config/physics_inputs.json`: value, uncertainty, source and date for every quantity in section 4, as named sets. `published_v5` freezes today's numbers so old results still reproduce. `sourced_2026` holds the PDG/HFLAV values. Scripts read names, never numbers.
+**One file of external inputs**, `config/physics_inputs.json` (proposal, the file does not exist yet): value, uncertainty, source and date for every quantity in section 4, as named sets. `published_v5` freezes today's numbers so old results still reproduce. `sourced_2026` holds the PDG/HFLAV values. Scripts read names, never numbers.
 
 **Tables produced for every mode, sample and calorimeter design**
 

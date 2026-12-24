@@ -1,5 +1,7 @@
 # B+ -> l+ nu gamma: global LCDA sensitivity (2026-12-13)
 
+> **Correction, 2026-12-24:** the charged-channel input errors are now 3.17% and 2.28% instead of 2.68% and 2.20%. The results here change by at most 0.01 percentage points. See `docs/CODE_REVIEW_FIXES_2026-12-24.md`.
+
 ## Question
 
 What do the projected FCC-ee charged and neutral radiative measurements add to
