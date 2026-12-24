@@ -108,7 +108,7 @@ def collect(root: Path, out_dir: Path) -> dict:
         "attempts": attempts,
         "retained": retained,
         "filter_efficiency": retained / attempts if attempts else None,
-        "events_with_candidates": int(all_cand["job"].nunique()) if len(all_cand) else 0,
+        "events_with_candidates": int(len(all_cand[["chunk", "input_entry"]].drop_duplicates())) if len(all_cand) else 0,
         "candidates": candidates,
         "candidates_in_parquet": int(len(all_cand)),
         "cuts": cuts,

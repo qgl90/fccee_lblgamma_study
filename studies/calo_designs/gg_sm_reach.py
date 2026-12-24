@@ -109,6 +109,9 @@ def job(arg):
     if kind == "signal":
         d["truth"] = ak.to_numpy(ak.flatten(a.gg_truth_matched)).astype(np.int8)
     df = pd.DataFrame(d)
+    if kind == "zqq":   # the all-flavour model trains on half of these events (split code 0)
+        code = tm.split_code([sample] * len(n), [Path(path).name] * len(n), ak.to_numpy(a.event_entry))
+        df["trained"] = (code == 0)[df.event.to_numpy()]
     if kind == "zbb_slice":
         test = tm.split_code(["zbb"] * len(n), [Path(path).name] * len(n), ak.to_numpy(a.event_entry)) == 2
         df = df[test[df.event.to_numpy()]]
@@ -146,6 +149,36 @@ def collect(a):
             "model": str(model_dir), "recompute_scores": bool(a.recompute_scores)}
     Path(a.out + ".meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     print("wrote", a.out, out.groupby(["kind", "sample"]).size().to_dict(), meta["events"])
+
+
+def _trained_events(arg):
+    """Rows of one Z->cc/ss/ud file that the all-flavour model was trained on."""
+    import uproot
+    sys.path.insert(0, str(REPO / "studies/mva"))
+    import train_mode_bdt as tm
+    sample, path = arg
+    entry = uproot.open(XRD + path)["events"]["event_entry"].array(library="np")
+    code = tm.split_code([sample] * len(entry), [Path(path).name] * len(entry), entry)
+    return sample, Path(path).name, np.flatnonzero(code == 0)
+
+
+def light_trained_flag(z, workers=16):
+    """Training flag for candidate tables collected before 2026-12-24, which do not store it."""
+    paths = [(s, p) for s, p in staged("zqq_v5_gg")]
+    light = z.kind == "zqq"
+    have = set(map(tuple, z.loc[light, ["sample", "file"]].drop_duplicates().to_numpy()))
+    flag = np.zeros(len(z), bool)
+    groups = z[light].groupby(["sample", "file"]).indices
+    where = np.flatnonzero(light.to_numpy())
+    events = z.event.to_numpy()
+    with ProcessPoolExecutor(workers) as ex:
+        for s, name, rows in ex.map(_trained_events, [x for x in paths if (x[0], Path(x[1]).name) in have], chunksize=8):
+            pos = where[groups[(s, name)]]
+            flag[pos] = np.isin(events[pos], rows)
+            have.discard((s, name))
+    if have:
+        raise SystemExit(f"no Stage 1 file for {len(have)} light-flavour tables, e.g. {sorted(have)[:2]}")
+    return flag
 
 
 # ---------------------------------------------------------------- analysis
@@ -268,10 +301,14 @@ def analyze(a):
     n_eff_zbb = ev["zbb_soft|zbb"] + 0.25 * ev["zbb_slice|zbb"]
     w_soft = nz * ref["B_Zbb"] / n_eff_zbb
     bf_zqq = {"zcc": ref["B_Zcc"], "zss": ref["B_Zss"], "zud": ref["B_Zud"]}
-    w_zqq = {s: nz * bf_zqq[s] / ev[f"zqq|{s}"] for s in bf_zqq if ev.get(f"zqq|{s}")}
+    heldout = 1.0 if a.zqq_split == "all" else 0.5   # events left when the training half is dropped
+    w_zqq = {s: nz * bf_zqq[s] / (heldout * ev[f"zqq|{s}"]) for s in bf_zqq if ev.get(f"zqq|{s}")}
     veto = json.loads((REPO / "docs/data/gg_pi0_veto_designs_angular_20261206.json").read_text())["configs"]
     edges = np.arange(RANGE[0], RANGE[1] + 1e-9, 0.02)
     sig = df[df.kind == "signal"]; z = df[df.kind != "signal"].copy()
+    if a.zqq_split == "heldout":
+        trained = z.trained.eq(True).to_numpy() if "trained" in z else light_trained_flag(z, a.workers)
+        z = z[~trained].copy()
     z["w"] = a.slice_weight * w_soft
     z.loc[z.kind == "zbb_soft", "w"] = w_soft
     for s, w in w_zqq.items():
@@ -279,10 +316,11 @@ def analyze(a):
     res = {"inputs": {"cands": a.cands, "meta": meta, "n_B0": n_b0, "n_Bs": n_bs, "bf": BF, "B0_pi0pi0_x_Bpi0gg2": bpi,
                       "zbb_effective_events": n_eff_zbb, "zbb_weight_per_candidate": w_soft,
                       "zbb_slice_weight_factor": a.slice_weight,
-                      "zqq_effective_events": {fl: ev.get(f"zqq|{fl}", 0) for fl in ("zcc", "zss", "zud")},
+                      "zqq_effective_events": {fl: heldout * ev.get(f"zqq|{fl}", 0) for fl in ("zcc", "zss", "zud")},
                       "zqq_weight_per_candidate": w_zqq,
                       "zqq_branching_fractions": {"zcc": ref["B_Zcc"], "zss": ref["B_Zss"], "zud": ref["B_Zud"]},
-                      "z_flavour_training_events_fraction": 0.25,
+                      "zqq_split": a.zqq_split,
+                      "z_flavour_training_events_fraction": 0.5 if a.zqq_split == "all" else 0.0,
                       "veto_scenario": "pi0_0p2_eta_1p0 (signal and Zbb measured; Zcc/Zss/Zud = Zbb by factorisation)"},
            "designs": {}, "notes": __doc__.split("Usage")[0],
            "status": "frozen", "frozen_date": a.date,
@@ -436,6 +474,10 @@ def main():
     n = sp.add_parser("analyze"); n.add_argument("--cands", required=True); n.add_argument("--out", required=True); n.add_argument("--fig")
     n.add_argument("--designs", nargs="*", default=None, help="subset of designs (for parallel scans); omit for all")
     n.add_argument("--slice-weight", type=float, default=SLICE_WEIGHT, help="4 reproduces the results before 2026-12-23")
+    n.add_argument("--zqq-split", choices=["heldout", "all"], default="heldout",
+                   help="heldout: light-flavour events not used in the BDT training; all: reproduces the results before 2026-12-24 "
+                        "(correct only for a model trained without them)")
+    n.add_argument("--workers", type=int, default=16)
     n.add_argument("--date", default=datetime.date.today().isoformat())
     a = ap.parse_args()
     collect(a) if a.cmd == "collect" else analyze(a)

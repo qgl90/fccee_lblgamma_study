@@ -58,9 +58,13 @@ def _weighted_background(df, a, meta):
     n_eff_zbb = ev["zbb_soft|zbb"] + 0.25 * ev["zbb_slice|zbb"]
     w_soft = nz * ref["B_Zbb"] / n_eff_zbb
     bf_zqq = {"zcc": ref["B_Zcc"], "zss": ref["B_Zss"], "zud": ref["B_Zud"]}
-    w_zqq = {s: nz / ev[f"zqq|{s}"] * bf_zqq[s] for s in bf_zqq if ev.get(f"zqq|{s}")}
+    reach = json.loads(Path(getattr(a, "reach", DEFAULT_REACH)).read_text())
+    heldout = reach["inputs"].get("zqq_split") == "heldout"   # as in the reach: BDT training events left out
+    w_zqq = {s: nz / (ev[f"zqq|{s}"] * (0.5 if heldout else 1.0)) * bf_zqq[s] for s in bf_zqq if ev.get(f"zqq|{s}")}
     z = df[df.kind != "signal"].copy()
-    z["w"] = gsr.slice_weight_of(json.loads(Path(getattr(a, "reach", DEFAULT_REACH)).read_text())) * w_soft
+    if heldout:
+        z = z[~gsr.light_trained_flag(z)].copy()
+    z["w"] = gsr.slice_weight_of(reach) * w_soft
     z.loc[z.kind == "zbb_soft", "w"] = w_soft
     for s, w in w_zqq.items():
         z.loc[(z.kind == "zqq") & (z["sample"] == s), "w"] = w

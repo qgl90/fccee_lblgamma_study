@@ -70,7 +70,9 @@ def fit(n, templates, expected, fixed=None, start=None, itmax=80):
 
     ``templates`` are the B0, Bs and total-Z templates.  The pi0pi0 template is
     added by the caller through ``fixed_pi0`` below.  This function is a
-    projected Fisher-scoring fit; it is used only for the toy study.
+    projected Fisher-scoring fit; it is used only for the toy study.  A yield
+    held at zero leaves the Newton step (active set), so the others still reach
+    their minimum.
     """
     b0, bs, z = templates
     pp = expected["pi0pi0"] * np.asarray(expected["pi0_template"], float)
@@ -93,30 +95,38 @@ def fit(n, templates, expected, fixed=None, start=None, itmax=80):
     for _ in range(itmax):
         mu = th[0] * b0 + th[1] * bs + th[2] * z + pp
         jac = np.vstack([b0, bs, z])
-        g = jac[free] @ (1.0 - n / mu)
-        H = (jac[free] / mu) @ jac[free].T
-        H.flat[:: len(free) + 1] += 1e-10
+        g = jac @ (1.0 - n / mu)
+        active = [i for i in free if not (th[i] <= 0.0 and g[i] >= 0.0)]
         try:
-            delta = np.linalg.solve(H, -g)
+            while active:
+                H = (jac[active] / mu) @ jac[active].T
+                H.flat[:: len(active) + 1] += 1e-10
+                delta = np.linalg.solve(H, -g[active])
+                inward = [i for i, d in zip(active, delta) if th[i] > 0.0 or d > 0.0]
+                if len(inward) == len(active):
+                    break
+                active = inward
         except np.linalg.LinAlgError:
+            break
+        if not active:
             break
         step = 1.0
         accepted = False
         for _ in range(50):
             trial = th.copy()
-            trial[free] = np.maximum(0.0, th[free] + step * delta)
+            trial[active] = np.maximum(0.0, th[active] + step * delta)
             if fixed:
                 for i, value in fixed.items():
                     trial[i] = float(value)
             f1 = nll(trial)
-            if f1 <= f0 + 1.0e-4 * step * float(g @ delta):
+            if f1 <= f0 + 1.0e-4 * min(0.0, float(g @ (trial - th))):
                 accepted = True
                 break
             step *= 0.5
         if not accepted:
             break
-        th, f0 = trial, f1
-        if np.max(np.abs(step * delta)) < 1.0e-7:
+        moved, th, f0 = float(np.max(np.abs(trial - th))), trial, f1
+        if moved < 1.0e-7:
             break
     return th, f0
 
