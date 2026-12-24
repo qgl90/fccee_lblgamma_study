@@ -39,7 +39,8 @@
     "σ(A_ΔΓ) is the same in all designs and set by the Bs lifetime inputs: 0.063 with today's Γs and ΔΓs, 0.023 with CEPC-era errors",
     "BDT on 10M Z→bb events and 100k signal decays (2026-12-24): at 95% signal it leaves 2.2e-5 of Z→bb events without decay length (event shape included, 220 events) and 0.9e-5 with it (91 events). With decay length, only 90% of decays below 0.5 ps are kept, against 96–98% above; without it the efficiency is flat",
     "Full sample, 439M Z→bb events (2026-12-24), 90% signal, no decay length: σ(S) grows by 1.51; 1.34 with a ±10 MeV φ window; 1.16 with perfect kaon identification (upper limit of the gain). With decay length 1.33, 1.23 and 1.10",
-    "The BDT is trained on the reference detector; on the same 1,000 decays it keeps 88.6–89.4% of the signal in all six emulated designs. The background per design is not measured",
+    "The BDT is trained on the reference detector; on the same 1,000 decays it keeps 88.6–89.4% of the signal in all six emulated designs",
+    "Background per design (2026-12-25, 10M Z→bb events each, scaled to the full sample): σ(S) with background, BDT only, is 0.0043 (CLD), 0.0035 (reference), 0.0026 (best); with perfect kaon identification 0.0032, 0.0027 and 0.0022. B0→K*0γ stays under the Bs peak in every design",
     "New fast preselection (B energy above 15 GeV): 98% of the signal, about 1–5 ms per event instead of 130, full Z→bb sample in 150–550 CPU hours and about 7 GB; it keeps 0.67% of Z→bb",
     "Reference tracker in every design; tagging power assumed; needs a full-simulation check of the two close kaon tracks"
    ],
@@ -53,6 +54,8 @@
     "docs/BS2PHIGAMMA_BDT_FULL_ZBB_2026-12-24.md",
     "docs/data/bs2phigamma_bdt_full_zbb_20261224.json",
     "docs/data/bs2phigamma_bdt_designs_20261224.json",
+    "docs/BS2PHIGAMMA_DESIGN_BACKGROUND_2026-12-25.md",
+    "docs/data/bs2phigamma_design_background_20261225.json",
     "docs/data/bs2phigamma_bdt_20261224.json",
     "docs/data/bs2phigamma_cp_projection_20261223.json",
     "docs/data/phigamma_decay_time_20261223.json",
@@ -412,7 +415,7 @@
   }
  ],
  "decisions": [
-  "Bs→φγ: run the preselection on 10M Z→bb events for each of the six emulated designs (about 110 core-hours, 1 GB), to measure the background per design?",
+  "Bs→φγ: run the 100k signal decays through each emulated design (600 jobs, about 150 core-hours), to retrain the BDT per design?",
   "10k-event samples for the upstream IDEA and ALFA variants (Λb sensitivity, m(pπ) width); private Z→bb with the new cards",
   "γγ SM reach: endorse the named veto scenario pi0_0p2_eta_1p0 (signal and Zbb measured; Zcc/Zss/Zud = Zbb by factorisation) and the 0.9999/0.99995 BDT working-point family, or request direct light-flavour veto measurement and larger tight-cut background production before quoting numbers",
   "π→μ misID (0.5%) weighted pass for μμγ on B0→π+π−π0 and the Z→bb slice",

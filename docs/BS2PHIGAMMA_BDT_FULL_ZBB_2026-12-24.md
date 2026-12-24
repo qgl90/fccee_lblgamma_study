@@ -52,7 +52,7 @@ It is trained on the reference detector only. Its inputs do contain the calorime
 
 For the recommended BDT at most 5 decays change side in any design. **So the signal side of the frozen BDT can be used for all designs.**
 
-**Not measured: the background per design.** It should differ, for two reasons. A narrower mass peak needs a narrower window, and B⁰→K*⁰γ, 87 MeV below the Bs, separates from it. The BDT may also be less than optimal for another design until it is retrained there.
+**Not measured: the background per design.** It should differ, for two reasons. A narrower mass peak needs a narrower window, and the smooth background shrinks with it. (Correction, 2026-12-25: B⁰→K*⁰γ does **not** separate from the Bs. With the pion taken as a kaon it sits at about 5.35 GeV. Measured in [BS2PHIGAMMA_DESIGN_BACKGROUND_2026-12-25.md](BS2PHIGAMMA_DESIGN_BACKGROUND_2026-12-25.md).) The BDT may also be less than optimal for another design until it is retrained there.
 
 ## Limits
 

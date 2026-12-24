@@ -51,7 +51,7 @@ DECK_V3 = REPO / "presentations/calo_designs_v3_20261206"
 TALK = REPO / "presentations/v5_sensitivity_talk_20261007"
 STRAT = REPO / "presentations/v5_analysis_strategy_20261007"
 FIT = REPO / "rootfit_mh/studies/fccee_v5_shapes/out_score0p99684_dscb_bkgangle0p9_alpha0p82"
-UPDATED = "2026-12-24"
+UPDATED = "2026-12-25"
 LR_CACHE, REF_CACHE = {}, {}
 PAGE_NOTES = {}      # {page: dated note at its top}, filled in main() from review_page.notes()
 
@@ -973,6 +973,7 @@ This replaces the 2026-11-30 partial estimate (1,198 chunks) quoted in the log; 
 
 def status_page(orig):
     new = f"""<ul class="upd">
+<li><b>2026-12-25</b>: B<sub>s</sub>&rarr;&phi;&gamma; <a href="{review_page.FILENAME}#rejection">background per calorimeter design</a>: &sigma;(S) from 0.0026 (best case) to 0.0043 (CLD).</li>
 <li><b>2026-12-24</b>: B<sub>s</sub>&rarr;&phi;&gamma; BDT <a href="{review_page.FILENAME}#rejection">trained on its own background</a>, 10 million Z&rarr;bb&#772; events. On the full sample, &sigma;(S) grows by 1.5, by 1.3 with a tighter &phi; window, and by 1.2 with perfect kaon identification.</li>
 <li><b>2026-12-24</b>: Code review of the whole chain: 16 problems found, 15 fixed and one waiting for a retrained BDT. B<sup>+</sup>&rarr;&ell;&nu;&gamma; rate errors are now <a href="bplus_lnugamma.html#combined-fit">3.2% and 2.3%</a> (were 2.7% and 2.2%), and the B<sup>0</sup>&rarr;&gamma;&gamma; significances were <a href="{review_page.FILENAME}#gg">redone</a>, with a change of about 1% that is within the background statistics. All other results are unchanged.</li>
 <li><b>2026-12-23</b>: <a href="{review_page.FILENAME}">Full review</a> published. All decay chains run on the whole-event emulation with design table v4; f(&Lambda;<sub>b</sub>) = 0.084 and new &alpha;<sub>&gamma;</sub> toys; &gamma;&gamma; background weight corrected; <a href="{review_page.FILENAME}#phigamma">B<sub>s</sub>&rarr;&phi;&gamma;</a> selection and projection added.</li>

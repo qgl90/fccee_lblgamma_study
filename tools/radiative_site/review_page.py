@@ -25,6 +25,7 @@ SOURCES = {
     "bdt2": "docs/data/bs2phigamma_bdt_20261224.json",
     "full": "docs/data/bs2phigamma_bdt_full_zbb_20261224.json",
     "des": "docs/data/bs2phigamma_bdt_designs_20261224.json",
+    "dbkg": "docs/data/bs2phigamma_design_background_20261225.json",
     "surv": "docs/data/bs2phigamma_bdt_survivors_20261224.json",
     "timing": "docs/data/bs2phigamma_preselection_timing_20261223.json",
     "tag": "docs/data/light_flavour_tagging_20261223.json",
@@ -37,7 +38,7 @@ NOTES = ["docs/PROJECT_REVIEW_2026-12-23.md", "docs/CALO_V4_REVIEW.md", "docs/WH
          "docs/NEW_PHYSICS_REVIEW_2026-12-23.md", "docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md",
          "docs/PHIGAMMA_DECAY_TIME_2026-12-23.md", "docs/BS2PHIGAMMA_CHAIN_2026-12-23.md",
          "docs/BS2PHIGAMMA_CP_PROJECTION_2026-12-23.md", "docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md", "docs/BS2PHIGAMMA_BDT_2026-12-24.md",
-         "docs/BS2PHIGAMMA_BDT_FULL_ZBB_2026-12-24.md",
+         "docs/BS2PHIGAMMA_BDT_FULL_ZBB_2026-12-24.md", "docs/BS2PHIGAMMA_DESIGN_BACKGROUND_2026-12-25.md",
          "docs/CODE_REVIEW_FIXES_2026-12-24.md"]
 # widest to narrowest mass peak; "delphes" is the reference detector itself
 DESIGNS = {"cld": "CLD", "delphes": "reference", "idea_delphes": "reference, emulated", "allegro": "ALLEGRO",
@@ -280,13 +281,19 @@ def _rejection_full(D):
     rows = [[n, c, f"{100 * q['signal_kept']:.0f}%", f"{q['zbb_events_in_peak']:,}", f"{q['kstar_gamma_in_peak']}", f"{q['error_growth']:.2f}&times;"]
             for n, k in names for c, t in cuts for q in [f["results"][k + " @ 0.9"][t]]]
     des = [[DESIGNS[k], f"{d[k]['selected']}", f"{d[k]['width_mev']:.0f} MeV", f"{100 * d[k]['noDLshape']['kept_fraction']:.0f}%", f"{100 * d[k]['DL']['kept_fraction']:.0f}%"] for k in DESIGNS]
+    db, s0 = D["dbkg"]["designs"], {k: v["direction"]["SM"]["0.236"]["S"] for k, v in D["cp"]["designs"].items()}
+    est = [[DESIGNS[k], f"&plusmn;{db[k]['half_window_mev']:.0f} MeV", f"{db[k]['noDLshape @ 0.9']['events']}", f"{db[k]['noDLshape @ 0.9']['in_window']}", f"{s0[k]:.4f}"]
+           + [f"{s0[k] * db[k]['estimate'][t]['error_growth']:.4f}" for t in ("BDT only", "phi +-10 MeV", "kaon ID")] for k in DESIGNS]
     return (f"<h3>Full sample: what remains under the peak, and what removes it</h3><p>The frozen BDTs, trained on 10 million events, were applied to all {f['zbb_processed'] / 1e6:.0f} million {ZBB} events. Cut at 90% signal.</p>"
             + _table(["BDT", "Extra cut", "Signal kept", "Events in the peak", "of which K<sup>*0</sup>&gamma;", "Error on S grows by"], rows)
             + _ul(["<b>Kaon identification is the strongest tool.</b> Here it is perfect, so this is the largest possible gain. Without it, a &plusmn;10 MeV &phi; window recovers about half.",
                    "<b>With kaon identification, almost half of the rest is a real &phi; with a photon from a &pi;<sup>0</sup> or &eta;.</b> A veto on these is the next step."])
             + "<h3>Does this BDT depend on the calorimeter?</h3><p>It is trained on the reference detector, and its inputs include the photon and the energy around it. The same 1,000 decays in each design, with the same BDT and cut:</p>"
             + _table(["Design", "Selected decays", "Mass width", "Kept, no decay length plus shape", "Kept, with decay length"], des)
-            + "<p>The signal kept is the same in every design. <b>The background per design is not measured yet</b>; it should fall with a narrower mass peak.</p>")
+            + "<p>The signal kept is the same in every design. The background was then measured on the same 10 million {ZBB} events in every design:</p>".replace("{ZBB}", ZBB)
+            + _table(["Design", "Mass window", "Left after the BDT, of 10 million", "in the window", "&sigma;(S), no background", "with background", "and &phi; &plusmn;10 MeV", "or perfect kaon ID"], est)
+            + "<p>The last three columns carry the full sample over to each design. <b>A finer calorimeter has less background because its mass window is narrower, not because the BDT works better.</b> It also measures the decay time better, which is already in the column without background. "
+              "B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma; stays under the B<sub>s</sub> peak in every design: with the pion taken for a kaon its mass is about 5.35 GeV. Every design is below the goal of 0.01.</p>")
 
 
 def _rejection_real(D):
@@ -393,7 +400,7 @@ def _trust(D, S):
 def _decide():
     rows = [(B0GG + " and B<sub>s</sub>&rarr;&gamma;&gamma;", "observe B<sup>0</sup> even at the low end of the prediction (6&times;10<sup>&minus;9</sup>)", "<b>yes</b>: the reference and CLD miss it, the four others reach it", "<b>main argument</b>"),
             ("B<sub>s</sub> against B<sup>0</sup> in K<sup>*0</sup>&gamma;", "separate two peaks 87 MeV apart", "<b>yes</b>: needs a width well below 87 MeV", "<b>main argument</b>, once the per-design fit exists"),
-            (f"S, C in {PHI}", "0.01, total error", "not known: within reach of all without background, and with the background for the reference; other designs not measured", "check per design"),
+            (f"S, C in {PHI}", "0.01, total error", "no: every design reaches it, also with the Z&rarr;bb&#772; background (0.0026 to 0.0043)", "cross-check only"),
             (AG, "0.004 statistical", "weakly, once the &Lambda; decay parameter is counted", "cross-check only"),
             ("&mu;&mu;&gamma;", "first observation in each q&sup2; range", "through the lowest photon energy that can be used, not studied with background yet", "open")]
     return ("<p>So far, decisions were proposed by ranking designs with whatever number was available. That can favour a design for a gain nobody needs. A better order:</p>"
