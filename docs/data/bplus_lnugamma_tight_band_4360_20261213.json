@@ -1,0 +1,24 @@
+{
+  "e": {
+    "signal": 60158.32739426194,
+    "signal_mc": 21,
+    "central": 10238532.110091744,
+    "central_by_component": {
+      "same_B_neutral": 4187,
+      "fragmentation": 604,
+      "other_central": 169
+    },
+    "signal_fraction": 0.005841356991884405
+  },
+  "mu": {
+    "signal": 85018.81942104774,
+    "signal_mc": 31,
+    "central": 10333486.238532111,
+    "central_by_component": {
+      "same_B_neutral": 4278,
+      "fragmentation": 625,
+      "other_central": 103
+    },
+    "signal_fraction": 0.0081603664775444
+  }
+}

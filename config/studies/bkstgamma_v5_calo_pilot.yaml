@@ -1,0 +1,38 @@
+# 1k-event pilot of B0 -> K*0 gamma and Bs -> anti-K*0 gamma (K* -> K pi forced)
+# with the calorimeter-design emulation (config/calo_designs_v1.json).
+study: bkstgamma_v5_calo_pilot
+output_root: ${PWD}/outputs/studies/bkstgamma_v5_calo_pilot
+task_root: ${PWD}/work/condor_tasks/bkstgamma_v5_calo_pilot
+
+generation:
+  signal_pdg: 511
+  signal_alias: B0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_bkstgamma.py
+  reco_config: config/bkstgamma_reco_v5_calo_designs.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  bd2kstgamma:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bd2KstGamma.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 83101
+  bs2kstgamma:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bs2KstGamma.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    reco_config: config/bs2kstgamma_reco_v5_calo_designs.json
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 83201

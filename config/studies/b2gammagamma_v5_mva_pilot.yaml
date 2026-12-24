@@ -1,0 +1,87 @@
+# 1k-event, MVA-enabled Stage-1 pilot for the gamma gamma feed-down programme.
+# This is a NEW scenario: it does not overwrite b2gammagamma_v5_calo_pilot.
+# Stage 0 is regenerated with new seeds (except the external Bs signal chunk) so
+# the Stage-1 trees carry the same MVA features as the frozen gg BDT.
+study: b2gammagamma_v5_mva_pilot
+output_root: ${PWD}/outputs/studies/b2gammagamma_v5_mva_pilot
+task_root: ${PWD}/work/condor_tasks/b2gammagamma_v5_mva_pilot
+
+generation:
+  signal_pdg: 511
+  signal_alias: B0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_b2gammagamma.py
+  reco_config: config/bd2gammagamma_reco_v5_mva_calo_v3.json
+  ncpus: 4
+  input_entry: true
+  flavour: workday
+
+samples:
+  bs2gammagamma:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks/bs2gammagamma_phsp_nev100000_chunk0_IDEA_edm4hep.root
+    reco_config: config/b2gammagamma_reco_v5_mva_calo_v3.json
+  bd2gammagamma:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bd2GammaGammaPHSP.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 91101
+  bd2pi0pi0:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2Pi0Pi0.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 91201
+  bs2pi0pi0:
+    type: forced
+    role: background
+    decay_file: evtgen/Bs2Pi0Pi0.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    reco_config: config/b2gammagamma_reco_v5_mva_calo_v3.json
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 91301
+  bd2pi0eta:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2Pi0Eta.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 91401
+  bs2pi0eta:
+    type: forced
+    role: background
+    decay_file: evtgen/Bs2Pi0Eta.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    reco_config: config/b2gammagamma_reco_v5_mva_calo_v3.json
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 91501
+  bd2etaeta:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2EtaEta.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 91601
+  bs2etaeta:
+    type: forced
+    role: background
+    decay_file: evtgen/Bs2EtaEta.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    reco_config: config/b2gammagamma_reco_v5_mva_calo_v3.json
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 91701

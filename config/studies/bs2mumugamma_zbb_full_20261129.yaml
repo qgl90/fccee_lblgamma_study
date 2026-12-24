@@ -1,0 +1,24 @@
+# Full central Z->bb background campaign for the Bs (->B0) mumu gamma study.
+# All winter2023 IDEA Zbb files, 2/chunk (4398 files -> 2199 chunks);
+# per-chunk runtime ~6 h at 8.5 events/s (measured on the 10k pilot).
+# Submitted from lxplus (condor_submit lives there); stage-out to EOS.
+study: bs2mumugamma_zbb_full_20261129
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2mumugamma_zbb_full_20261129
+task_root: ${PWD}/work/condor_tasks/bs2mumugamma_zbb_full_20261129
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_*.root
+    files_per_chunk: 2

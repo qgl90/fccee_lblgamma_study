@@ -1,0 +1,129 @@
+{
+  "generator_input": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks",
+  "denominator": "All direct Lambda_b/anti-Lambda_b -> Lambda0(p pi) gamma decays in the unselected Delphes PHSP events",
+  "stage1_definition": "Unique fully truth-matched candidates in the Stage-1 tuple, matched by event_entry and charge; more than one same-charge direct decay in an event is rejected",
+  "stage2_definition": "Unique Stage-1 truth-matched decays with v5_bdt_pass == 1 at BDT score > 0.4",
+  "generator_chunks": 100,
+  "generated_events": 1000000,
+  "generated_direct_decays": 1000044,
+  "stage1_unique_decays": 546771,
+  "stage2_unique_decays": 544912,
+  "score_cut": 0.4,
+  "overall_stage1_efficiency": 0.5467469431345021,
+  "overall_stage2_cumulative_efficiency": 0.5448880249269032,
+  "bin_edges": [
+    -1.0,
+    -0.8,
+    -0.6,
+    -0.3999999999999999,
+    -0.19999999999999996,
+    0.0,
+    0.20000000000000018,
+    0.40000000000000013,
+    0.6000000000000001,
+    0.8,
+    1.0
+  ],
+  "bins": [
+    {
+      "cos_theta_p_low": -1.0,
+      "cos_theta_p_high": -0.8,
+      "generated_decays": 99996,
+      "stage1_unique_decays": 59042,
+      "stage2_unique_decays": 58828,
+      "stage1_efficiency": 0.5904436177447098,
+      "stage2_cumulative_efficiency": 0.5883035321412856,
+      "stage2_conditional_efficiency": 0.9963754615358559
+    },
+    {
+      "cos_theta_p_low": -0.8,
+      "cos_theta_p_high": -0.6,
+      "generated_decays": 99320,
+      "stage1_unique_decays": 55966,
+      "stage2_unique_decays": 55775,
+      "stage1_efficiency": 0.563491743858236,
+      "stage2_cumulative_efficiency": 0.561568666935159,
+      "stage2_conditional_efficiency": 0.9965872136654398
+    },
+    {
+      "cos_theta_p_low": -0.6,
+      "cos_theta_p_high": -0.3999999999999999,
+      "generated_decays": 100182,
+      "stage1_unique_decays": 54596,
+      "stage2_unique_decays": 54400,
+      "stage1_efficiency": 0.5449681579525264,
+      "stage2_cumulative_efficiency": 0.5430117186720169,
+      "stage2_conditional_efficiency": 0.9964099934061104
+    },
+    {
+      "cos_theta_p_low": -0.3999999999999999,
+      "cos_theta_p_high": -0.19999999999999996,
+      "generated_decays": 100150,
+      "stage1_unique_decays": 53575,
+      "stage2_unique_decays": 53376,
+      "stage1_efficiency": 0.5349475786320519,
+      "stage2_cumulative_efficiency": 0.5329605591612581,
+      "stage2_conditional_efficiency": 0.9962855809612693
+    },
+    {
+      "cos_theta_p_low": -0.19999999999999996,
+      "cos_theta_p_high": 0.0,
+      "generated_decays": 99943,
+      "stage1_unique_decays": 53564,
+      "stage2_unique_decays": 53372,
+      "stage1_efficiency": 0.5359454889286893,
+      "stage2_cumulative_efficiency": 0.5340243939045256,
+      "stage2_conditional_efficiency": 0.9964155029497423
+    },
+    {
+      "cos_theta_p_low": 0.0,
+      "cos_theta_p_high": 0.20000000000000018,
+      "generated_decays": 100229,
+      "stage1_unique_decays": 53267,
+      "stage2_unique_decays": 53101,
+      "stage1_efficiency": 0.5314529726925341,
+      "stage2_cumulative_efficiency": 0.5297967654072174,
+      "stage2_conditional_efficiency": 0.9968836240073592
+    },
+    {
+      "cos_theta_p_low": 0.20000000000000018,
+      "cos_theta_p_high": 0.40000000000000013,
+      "generated_decays": 100109,
+      "stage1_unique_decays": 53191,
+      "stage2_unique_decays": 53010,
+      "stage1_efficiency": 0.5313308493741822,
+      "stage2_cumulative_efficiency": 0.5295228201260626,
+      "stage2_conditional_efficiency": 0.996597168693952
+    },
+    {
+      "cos_theta_p_low": 0.40000000000000013,
+      "cos_theta_p_high": 0.6000000000000001,
+      "generated_decays": 99857,
+      "stage1_unique_decays": 53102,
+      "stage2_unique_decays": 52938,
+      "stage1_efficiency": 0.5317804460378341,
+      "stage2_cumulative_efficiency": 0.5301380974793956,
+      "stage2_conditional_efficiency": 0.9969116040827087
+    },
+    {
+      "cos_theta_p_low": 0.6000000000000001,
+      "cos_theta_p_high": 0.8,
+      "generated_decays": 99904,
+      "stage1_unique_decays": 53771,
+      "stage2_unique_decays": 53589,
+      "stage1_efficiency": 0.5382266976297245,
+      "stage2_cumulative_efficiency": 0.5364049487508008,
+      "stage2_conditional_efficiency": 0.9966152758922096
+    },
+    {
+      "cos_theta_p_low": 0.8,
+      "cos_theta_p_high": 1.0,
+      "generated_decays": 100354,
+      "stage1_unique_decays": 56697,
+      "stage2_unique_decays": 56523,
+      "stage1_efficiency": 0.5649700061781294,
+      "stage2_cumulative_efficiency": 0.5632361440500627,
+      "stage2_conditional_efficiency": 0.996931054553151
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Bs -> phi gamma preselection v7 on the rest of the central Z->bb sample (PI request 2026-12-24): files 100-4397 of the sorted
+# list, 100,000 events each. Files 0-99 are already done in study bs2phigamma_v7_100k_20261224 (same code and config);
+# chunk numbers are the same global file numbers, so the two outputs together are the full sample.
+# Preselection only: no BDT cut. Reference detector as simulated.
+study: bs2phigamma_v7_zbb_full_20261224
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bs2phigamma_v7_zbb_full_20261224
+task_root: ${PWD}/work/condor_tasks/bs2phigamma_v7_zbb_full_20261224
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2phigamma.py
+  reco_config: config/bs2phigamma_reco_v7.json
+  input_entry: true
+  ncpus: 4
+  flavour: longlunch
+
+samples:
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_*.root
+    files_per_chunk: 1
+    first_chunk: 100

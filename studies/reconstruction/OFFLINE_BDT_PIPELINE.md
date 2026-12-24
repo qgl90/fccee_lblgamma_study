@@ -341,7 +341,7 @@ $PY studies/reconstruction/study_armenteros_veto.py \
 veto. The JSON, heatmaps, and candidate-level Parquets in that output
 folder report direct signal, wrong signal combinations, Zbb nonmatches,
 rare direct Zbb decays, and the 257 post-BDT residuals separately. See
-`docs/ARMENTEROS_ACTIVITY_REVIEW_2026-10-01.md` for the observed effect.
+`docs/archive/v2/ARMENTEROS_ACTIVITY_REVIEW_2026-10-01.md` for the observed effect.
 
 The new source code is shared by direct Physics and the Zbb Condor wrapper.
 The named config replaces the old Rxy distance/significance cuts with
@@ -422,7 +422,7 @@ PV/thrust event fingerprint for full cross-version matching.
 The full 100k Physics, PHSP, and Λb→Λη-as-γ direct runs now have distinct
 `_v2.root` and `_candidates_v2.parquet` files listed with checksums in
 `config/lb_stage1_v2_samples.json`. The old reference files remain intact.
-See `docs/STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md` and the session's
+See `docs/archive/v2/STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md` and the session's
 `stage1_v2_full_comparison/` folder for keyed candidate comparisons and
 mass/angular overlay plots. Shared candidate truth labels and kinematics
 agree, but the 3D scenario gains or loses a few candidates. Historical

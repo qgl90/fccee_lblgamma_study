@@ -1,0 +1,197 @@
+[
+ {
+  "file": "gal_sel_baseline_scan.png",
+  "title": "Score scan: baseline",
+  "caption": "FoM and expected yields in $5.4<m(p\\pi\\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\\Delta m(p\\pi)|\\leq12.5$ MeV); validation chooses, test quotes; $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_baseline_mass_feeddown.png",
+  "title": "Mass with feed-down: baseline",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. $\\Lambda\\eta$/$\\Lambda\\pi^0$ feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq12.5$ MeV); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_baseline_mass_feeddown_log.png",
+  "title": "Mass with feed-down (log): baseline",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq12.5$ MeV); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_baseline_mass_zqq.png",
+  "title": "Mass, $Z\\to q\\bar q$ only: baseline",
+  "caption": "$m(p\\pi\\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq12.5$ MeV); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_baseline_costhetap_feeddown.png",
+  "title": "$\\cos\\theta_p$ in the window: baseline",
+  "caption": "reconstructed $\\cos\\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq12.5$ MeV); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_scan.png",
+  "title": "Score scan: lambda3",
+  "caption": "FoM and expected yields in $5.4<m(p\\pi\\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV); validation chooses, test quotes; $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_mass_feeddown.png",
+  "title": "Mass with feed-down: lambda3",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. $\\Lambda\\eta$/$\\Lambda\\pi^0$ feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_mass_feeddown_log.png",
+  "title": "Mass with feed-down (log): lambda3",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_mass_zqq.png",
+  "title": "Mass, $Z\\to q\\bar q$ only: lambda3",
+  "caption": "$m(p\\pi\\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_costhetap_feeddown.png",
+  "title": "$\\cos\\theta_p$ in the window: lambda3",
+  "caption": "reconstructed $\\cos\\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_scan.png",
+  "title": "Score scan: lambda3\\_arm\\_narrow",
+  "caption": "FoM and expected yields in $5.4<m(p\\pi\\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$ veto); validation chooses, test quotes; $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_mass_feeddown.png",
+  "title": "Mass with feed-down: lambda3\\_arm\\_narrow",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. $\\Lambda\\eta$/$\\Lambda\\pi^0$ feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_mass_feeddown_log.png",
+  "title": "Mass with feed-down (log): lambda3\\_arm\\_narrow",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_mass_zqq.png",
+  "title": "Mass, $Z\\to q\\bar q$ only: lambda3\\_arm\\_narrow",
+  "caption": "$m(p\\pi\\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_costhetap_feeddown.png",
+  "title": "$\\cos\\theta_p$ in the window: lambda3\\_arm\\_narrow",
+  "caption": "reconstructed $\\cos\\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_broad_scan.png",
+  "title": "Score scan: lambda3\\_arm\\_broad",
+  "caption": "FoM and expected yields in $5.4<m(p\\pi\\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, broad $K^0_S$ veto); validation chooses, test quotes; $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_broad_mass_feeddown.png",
+  "title": "Mass with feed-down: lambda3\\_arm\\_broad",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. $\\Lambda\\eta$/$\\Lambda\\pi^0$ feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, broad $K^0_S$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_broad_mass_feeddown_log.png",
+  "title": "Mass with feed-down (log): lambda3\\_arm\\_broad",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, broad $K^0_S$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_broad_mass_zqq.png",
+  "title": "Mass, $Z\\to q\\bar q$ only: lambda3\\_arm\\_broad",
+  "caption": "$m(p\\pi\\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, broad $K^0_S$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_broad_costhetap_feeddown.png",
+  "title": "$\\cos\\theta_p$ in the window: lambda3\\_arm\\_broad",
+  "caption": "reconstructed $\\cos\\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, broad $K^0_S$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_pi0_scan.png",
+  "title": "Score scan: lambda3\\_arm\\_narrow\\_pi0",
+  "caption": "FoM and expected yields in $5.4<m(p\\pi\\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$ veto, $\\pi^0$ veto); validation chooses, test quotes; $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_pi0_mass_feeddown.png",
+  "title": "Mass with feed-down: lambda3\\_arm\\_narrow\\_pi0",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. $\\Lambda\\eta$/$\\Lambda\\pi^0$ feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$ veto, $\\pi^0$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_pi0_mass_feeddown_log.png",
+  "title": "Mass with feed-down (log): lambda3\\_arm\\_narrow\\_pi0",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$ veto, $\\pi^0$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_pi0_mass_zqq.png",
+  "title": "Mass, $Z\\to q\\bar q$ only: lambda3\\_arm\\_narrow\\_pi0",
+  "caption": "$m(p\\pi\\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$ veto, $\\pi^0$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_pi0_costhetap_feeddown.png",
+  "title": "$\\cos\\theta_p$ in the window: lambda3\\_arm\\_narrow\\_pi0",
+  "caption": "reconstructed $\\cos\\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$ veto, $\\pi^0$ veto); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_pi0eta_scan.png",
+  "title": "Score scan: lambda3\\_arm\\_narrow\\_pi0eta",
+  "caption": "FoM and expected yields in $5.4<m(p\\pi\\gamma)<5.9$ GeV vs BDT score cut (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$, $\\pi^0$ and $\\eta$ vetoes); validation chooses, test quotes; $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_pi0eta_mass_feeddown.png",
+  "title": "Mass with feed-down: lambda3\\_arm\\_narrow\\_pi0eta",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. $\\Lambda\\eta$/$\\Lambda\\pi^0$ feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$, $\\pi^0$ and $\\eta$ vetoes); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_pi0eta_mass_feeddown_log.png",
+  "title": "Mass with feed-down (log): lambda3\\_arm\\_narrow\\_pi0eta",
+  "caption": "$m(p\\pi\\gamma)$ stack incl. feed-down, log scale at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$, $\\pi^0$ and $\\eta$ vetoes); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_pi0eta_mass_zqq.png",
+  "title": "Mass, $Z\\to q\\bar q$ only: lambda3\\_arm\\_narrow\\_pi0eta",
+  "caption": "$m(p\\pi\\gamma)$ stack, signal and Zbb/Zcc/Zss only at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$, $\\pi^0$ and $\\eta$ vetoes); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda3_arm_narrow_pi0eta_costhetap_feeddown.png",
+  "title": "$\\cos\\theta_p$ in the window: lambda3\\_arm\\_narrow\\_pi0eta",
+  "caption": "reconstructed $\\cos\\theta_p$ in 5.4--5.9 GeV incl. feed-down at score > 0.99684 (BDT, $|\\Delta m(p\\pi)|\\leq3$ MeV, narrow $K^0_S$, $\\pi^0$ and $\\eta$ vetoes); trained samples from the test partition, $N_Z=6\\times10^{12}$."
+ },
+ {
+  "file": "gal_sel_lambda_mass.png",
+  "title": "$\\Lambda$ mass after the BDT",
+  "caption": "Vertex-fitted $m(p\\pi)-m_\\Lambda$ at score > 0.99684 within the Stage 1 $\\pm12.5$ MeV window: signal, $\\Lambda\\pi^0$, $\\Lambda\\eta$ and Zqq background (score > 0.9); unit-normalised."
+ },
+ {
+  "file": "gal_sel_arm_signal.png",
+  "title": "Armenteros plane: signal",
+  "caption": "Armenteros $\\alpha$--$q_T$ of $\\Lambda_b\\to\\Lambda\\gamma$ truth-matched at score > 0.99684, $|\\Delta m(p\\pi)|\\leq3$ MeV, before any $K^0_S$ veto; MC counts."
+ },
+ {
+  "file": "gal_sel_arm_zbb.png",
+  "title": "Armenteros plane: zbb",
+  "caption": "Armenteros $\\alpha$--$q_T$ of $Z\\to b\\bar b$ non-matched at score > 0.9, $|\\Delta m(p\\pi)|\\leq3$ MeV, before any $K^0_S$ veto; MC counts."
+ },
+ {
+  "file": "gal_sel_arm_lambda_eta.png",
+  "title": "Armenteros plane: lambda\\_eta",
+  "caption": "Armenteros $\\alpha$--$q_T$ of $\\Lambda_b\\to\\Lambda\\eta$ (all selected) at score > 0.99684, $|\\Delta m(p\\pi)|\\leq3$ MeV, before any $K^0_S$ veto; MC counts."
+ },
+ {
+  "file": "gal_sel_veto_pi0_log.png",
+  "title": "pi0 veto variable (log)",
+  "caption": "Closest same-hemisphere photon-pair mass to $m_{\\pi^0}$ for signal, $\\Lambda\\pi^0$, $\\Lambda\\eta$ (score > 0.99684) and Zqq background (score > 0.9), narrow $K^0_S$ veto applied; fraction of candidates, candidates without partner counted in the pass fraction."
+ },
+ {
+  "file": "gal_sel_veto_eta_log.png",
+  "title": "eta veto variable (log)",
+  "caption": "Closest same-hemisphere photon-pair mass to $m_\\eta$ for signal, $\\Lambda\\pi^0$, $\\Lambda\\eta$ (score > 0.99684) and Zqq background (score > 0.9), narrow $K^0_S$ veto applied; fraction of candidates, candidates without partner counted in the pass fraction."
+ },
+ {
+  "file": "gal_sel_n_partners.png",
+  "title": "Photon-partner multiplicity",
+  "caption": "Number of same-hemisphere photon partners of the signal photon, baseline selection (background at score > 0.9); unit-normalised."
+ },
+ {
+  "file": "gal_sel_residual_categories.png",
+  "title": "Residual background composition",
+  "caption": "Truth categories of the non-matched Zbb/Zcc/Zss candidates at the baseline (validation + test, 224 MC), expected yields for $N_Z=6\\times10^{12}$; numbers are MC counts."
+ },
+ {
+  "file": "gal_sel_residual_parents.png",
+  "title": "Residual background: photon and $\\Lambda$ parents",
+  "caption": "PDG parent of the chosen photon and of the $p\\pi^-$ pair for the 224 non-matched baseline background MC candidates (validation + test, 4.7--6.5 GeV); MC counts."
+ }
+]

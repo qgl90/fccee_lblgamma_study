@@ -1,0 +1,247 @@
+{
+  "source": {
+    "root": "outputs/analysis/studies/calo_container_bs_alfa_alltruth_1000.root",
+    "events": 1000,
+    "config": {
+      "eta_max": 3.0,
+      "gammagamma_mass_min_gev": 4.0,
+      "gammagamma_mass_max_gev": 6.5,
+      "require_same_hemisphere": true
+    },
+    "scope": "Central winter2023 IDEA Z->bb, 1,000 events. Nominal is the input Delphes card output; emulated is the truth-rebuilt complete ECAL container using the same design. Independent deterministic seeds make this a statistical closure, not event-by-event identity."
+  },
+  "nominal": {
+    "selected_photons": 13902,
+    "type22_photons": 19733,
+    "candidates_before_mass_window": 103802,
+    "candidates_before_hemisphere": 6944,
+    "diphoton_candidates_n_gg": 1538,
+    "events_with_diphoton_candidate": 945,
+    "photon_response": {
+      "selected_photons": 13902,
+      "with_truth": 13899,
+      "without_truth": 3,
+      "merged_mc_links_gt1": 5,
+      "reco_energy_gev": {
+        "n": 13902,
+        "mean": 3.272645661513328,
+        "std": 6.767351861890115,
+        "median": 0.7435146570205688,
+        "q01": 0.20643187761306764,
+        "q05": 0.23282066360116005,
+        "q10": 0.2657829254865646,
+        "q50": 0.7435146570205688,
+        "q90": 9.628344631195068,
+        "q95": 20.49068965911864,
+        "q99": 33.324903259277335,
+        "min": 0.20013733208179474,
+        "max": 44.6127815246582
+      },
+      "truth_energy_gev": {
+        "n": 13899,
+        "mean": 3.2716918326209403,
+        "std": 6.763971721178641,
+        "median": 0.7402245998382568,
+        "q01": 0.20597757041454315,
+        "q05": 0.2330731377005577,
+        "q10": 0.2653595268726349,
+        "q50": 0.7402245998382568,
+        "q90": 9.584531784057617,
+        "q95": 20.51003799438476,
+        "q99": 33.346284866333015,
+        "min": 0.18534746766090393,
+        "max": 44.01398849487305
+      },
+      "relative_energy_residual": {
+        "n": 13899,
+        "mean": 0.000514710558389596,
+        "std": 0.027733832592410593,
+        "median": 0.00018249290337404327,
+        "q01": -0.06609044046212911,
+        "q05": -0.04212943522599245,
+        "q10": -0.03159769227544133,
+        "q50": 0.00018249290337404327,
+        "q90": 0.03329004027472078,
+        "q95": 0.04420981388604957,
+        "q99": 0.06825322724433627,
+        "min": -0.1313779841451475,
+        "max": 0.987324833905532
+      },
+      "angular_residual_mrad": {
+        "n": 13899,
+        "mean": 2.238841694607128,
+        "std": 5.2690495546579275,
+        "median": 1.2011141606287306,
+        "q01": 0.07990172603476443,
+        "q05": 0.18753514755869607,
+        "q10": 0.2913053384390842,
+        "q50": 1.2011141606287306,
+        "q90": 3.9687936103674635,
+        "q95": 5.693209413354598,
+        "q99": 22.089874915654683,
+        "min": 0.011116675725437588,
+        "max": 222.69210537864495
+      }
+    },
+    "candidate_mass_gev": {
+      "n": 1538,
+      "mean": 5.183892877886292,
+      "std": 0.4840296948498519,
+      "median": 5.3402791023254395,
+      "q01": 4.0379658126831055,
+      "q05": 4.193362617492676,
+      "q10": 4.341699028015137,
+      "q50": 5.3402791023254395,
+      "q90": 5.49422516822815,
+      "q95": 5.868698549270628,
+      "q99": 6.337000102996826,
+      "min": 4.000726222991943,
+      "max": 6.494307518005371
+    }
+  },
+  "designs": {
+    "alfa_card": {
+      "design": {
+        "name": "alfa_card",
+        "stochastic": 0.017,
+        "constant": 0.015,
+        "electronics": 0.0,
+        "angular": -1.0,
+        "angular_model": 2,
+        "merge_mode": "tower",
+        "merge_size": 0.01,
+        "threshold_gev": 0.2,
+        "eta_max": 2.4,
+        "energy_max_gev": 1e+300,
+        "ecal_min_significance": 2.0,
+        "efficiency": 0.99,
+        "geometry_r_mm": 2200.0,
+        "geometry_z_mm": 2400.0,
+        "pointing_model": 2,
+        "note": "Exact ALFA/GRAiNITA PR226 card photon response: 0.2 GeV threshold, 99% efficiency, ECalMinSignificance=2, 0.01 eta-phi towers, EtaMax=2.4, separate theta/phi energy-dependent smearing around the impact-point ray; pointing is now rebuilt by the emulator and exposed downstream (old k4SimDelphes pilots left EDM4hep Cluster fields zero); it is not a photon 4-momentum input."
+      },
+      "is_reference_card": false,
+      "counts": {
+        "emulated_selected_photons": 13943,
+        "emulated_type22_photons": 19743,
+        "emulated_reco_photons": 19733,
+        "emulated_mc_photons": 20038,
+        "emulated_clusters": 19743,
+        "emulated_merged_clusters": 6,
+        "emulated_unmatched_reco_photons": 3,
+        "emulated_input_selected": 13902,
+        "selected_photons_difference": 41,
+        "selected_photons_ratio": 1.0029492159401525,
+        "events_with_selected_diff": 357,
+        "events_with_selected_diff_positive": 192,
+        "events_with_selected_diff_negative": 165,
+        "candidates_before_mass_window": 104416,
+        "candidates_before_hemisphere": 6980,
+        "diphoton_candidates_n_gg": 1551,
+        "events_with_diphoton_candidate": 948
+      },
+      "photon_response": {
+        "selected_photons": 13943,
+        "with_truth": 13943,
+        "without_truth": 0,
+        "merged_mc_links_gt1": 5,
+        "reco_energy_gev": {
+          "n": 13943,
+          "mean": 3.271376183624547,
+          "std": 6.7634415286370055,
+          "median": 0.7414447069168091,
+          "q01": 0.20639583379030227,
+          "q05": 0.23274951726198195,
+          "q10": 0.2651297330856323,
+          "q50": 0.7414447069168091,
+          "q90": 9.611254882812512,
+          "q95": 20.493030929565418,
+          "q99": 33.38817413330078,
+          "min": 0.2001044750213623,
+          "max": 43.503684997558594
+        },
+        "truth_energy_gev": {
+          "n": 13943,
+          "mean": 3.27132803589407,
+          "std": 6.761961689238887,
+          "median": 0.7409681081771851,
+          "q01": 0.2056456309556961,
+          "q05": 0.23228930681943893,
+          "q10": 0.2652719736099243,
+          "q50": 0.7409681081771851,
+          "q90": 9.581636428833022,
+          "q95": 20.513040924072264,
+          "q99": 33.33681579589844,
+          "min": 0.18288160860538483,
+          "max": 44.01398849487305
+        },
+        "relative_energy_residual": {
+          "n": 13943,
+          "mean": 0.0004792894301615698,
+          "std": 0.02640670247117524,
+          "median": 0.00015889561506406296,
+          "q01": -0.06448462772575389,
+          "q05": -0.04234850648416355,
+          "q10": -0.03177588585402184,
+          "q50": 0.00015889561506406296,
+          "q90": 0.03270216134269851,
+          "q95": 0.043678045977175985,
+          "q99": 0.06944495342516192,
+          "min": -0.1184267396113041,
+          "max": 0.15281989715901034
+        },
+        "angular_residual_mrad": {
+          "n": 13943,
+          "mean": 2.273117030712495,
+          "std": 5.45158552637242,
+          "median": 1.2140687931892369,
+          "q01": 0.08049196291941314,
+          "q05": 0.18778838014886748,
+          "q10": 0.28617283277347205,
+          "q50": 1.2140687931892369,
+          "q90": 4.049737442166372,
+          "q95": 5.778170900048732,
+          "q99": 20.976042581516737,
+          "min": 0.0030245319693645847,
+          "max": 229.8852471798684
+        }
+      },
+      "closure_comparison": {
+        "reco_energy_ks": {
+          "statistic": 0.0036617639855137385,
+          "pvalue": 0.9999824901126505
+        },
+        "relative_energy_residual_ks": {
+          "statistic": 0.00689066056962806,
+          "pvalue": 0.8933767427306021
+        },
+        "angular_residual_mrad_ks": {
+          "statistic": 0.008796867486293714,
+          "pvalue": 0.6509691797984352
+        },
+        "relative_energy_residual_mean_difference": -3.542112822802618e-05,
+        "relative_energy_residual_mean_difference_se": 0.000324578779577975,
+        "relative_energy_residual_mean_difference_pull": -0.10912952557798623
+      },
+      "candidate_mass_gev": {
+        "n": 1551,
+        "mean": 5.177376186363471,
+        "std": 0.4830613235841279,
+        "median": 5.333990097045898,
+        "q01": 4.030552625656128,
+        "q05": 4.1687023639678955,
+        "q10": 4.341193675994873,
+        "q50": 5.333990097045898,
+        "q90": 5.476939678192139,
+        "q95": 5.884396076202393,
+        "q99": 6.34359073638916,
+        "min": 4.00324010848999,
+        "max": 6.4854207038879395
+      },
+      "candidate_mass_ks": {
+        "statistic": 0.030783445220542306,
+        "pvalue": 0.4442983968100344
+      }
+    }
+  }
+}

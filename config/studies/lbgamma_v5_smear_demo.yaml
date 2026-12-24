@@ -1,0 +1,33 @@
+# Local check of the smearing scenarios on the v5 Lambda_b -> Lambda gamma
+# smoke chain (signal_physics only, 1,000 events). Compares nominal lb_mass
+# with lb_mass_smear_<name> branches under identical events.
+study: lbgamma_v5_smear_demo
+output_root: ${PWD}/outputs/studies/lbgamma_v5_smear_demo
+task_root: ${PWD}/work/condor_tasks/lbgamma_v5_smear_demo
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+generation:
+  signal_pdg: 5122
+  signal_alias: Lambdab0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_v5.py
+  reco_config: config/lb_reco_v5_smear_demo.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  signal_physics:
+    type: forced
+    role: signal
+    decay_file: evtgen/Lb2LambdaGamma_trpol.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 99601

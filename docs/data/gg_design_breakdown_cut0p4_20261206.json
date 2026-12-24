@@ -1,0 +1,157 @@
+{
+ "SUPERSEDED": "2026-12-06: truth read from the wrong input events (event_entry is not the input entry under MT); see docs/EVENT_ENTRY_MT_REVIEW_2026-12-06.md and docs/data/gg_pi0_followups_20261206.json",
+ "cut": 0.4,
+ "window_gev": [
+  4.9,
+  5.7
+ ],
+ "files": {
+  "zbb_v5_mva_gg": 440,
+  "zbb_v5_bdt_gg": 2035
+ },
+ "effective_zbb_events": 214015353.0,
+ "scale_to_N_Z_B_Zbb": 4205.30577542257,
+ "photon_parent_abs_pdg": {
+  "111": 6891,
+  "None": 5665,
+  "221": 406,
+  "513": 181,
+  "523": 173,
+  "5": 132,
+  "11": 92,
+  "433": 76,
+  "22": 62,
+  "423": 55,
+  "511": 47,
+  "223": 40
+ },
+ "designs": {
+  "idea_delphes": {
+   "candidates": 4209,
+   "classes": {
+    "lost partner": 2333,
+    "no MC photon": 1274,
+    "resolved (vetoable)": 572,
+    "direct photons": 23,
+    "merged": 7
+   },
+   "expected_zbb_candidates": {
+    "lost partner": 9810978.374060856,
+    "no MC photon": 5357559.557888354,
+    "resolved (vetoable)": 2405434.90354171,
+    "direct photons": 96722.03283471911,
+    "merged": 29437.14042795799
+   },
+   "closure_photon1_merged(offline,stored)": {
+    "(False, False)": 4079,
+    "(False, True)": 123,
+    "(True, True)": 7
+   }
+  },
+  "idea_crystal": {
+   "candidates": 4219,
+   "classes": {
+    "lost partner": 2328,
+    "no MC photon": 1306,
+    "resolved (vetoable)": 561,
+    "direct photons": 21,
+    "merged": 3
+   },
+   "expected_zbb_candidates": {
+    "lost partner": 9789951.845183743,
+    "no MC photon": 5492129.342701877,
+    "resolved (vetoable)": 2359176.540012062,
+    "direct photons": 88311.42128387398,
+    "merged": 12615.91732626771
+   },
+   "closure_photon1_merged(offline,stored)": {
+    "(False, False)": 4166,
+    "(False, True)": 50,
+    "(True, True)": 3
+   }
+  },
+  "cld": {
+   "candidates": 4084,
+   "classes": {
+    "lost partner": 2219,
+    "no MC photon": 1244,
+    "resolved (vetoable)": 596,
+    "direct photons": 23,
+    "merged": 2
+   },
+   "expected_zbb_candidates": {
+    "lost partner": 9331573.515662683,
+    "resolved (vetoable)": 2506362.2421518518,
+    "no MC photon": 5231400.384625677,
+    "direct photons": 96722.03283471911,
+    "merged": 8410.61155084514
+   },
+   "closure_photon1_merged(offline,stored)": {
+    "(False, False)": 4062,
+    "(False, True)": 20,
+    "(True, True)": 2
+   }
+  },
+  "allegro": {
+   "candidates": 4060,
+   "classes": {
+    "lost partner": 2223,
+    "no MC photon": 1251,
+    "resolved (vetoable)": 560,
+    "direct photons": 26
+   },
+   "expected_zbb_candidates": {
+    "lost partner": 9348394.738764374,
+    "resolved (vetoable)": 2354971.2342366395,
+    "no MC photon": 5260837.525053635,
+    "direct photons": 109337.95016098683
+   },
+   "closure_photon1_merged(offline,stored)": {
+    "(False, False)": 4038,
+    "(False, True)": 22
+   }
+  },
+  "grainita": {
+   "candidates": 4207,
+   "classes": {
+    "lost partner": 2319,
+    "no MC photon": 1280,
+    "resolved (vetoable)": 584,
+    "direct photons": 21,
+    "merged": 3
+   },
+   "expected_zbb_candidates": {
+    "lost partner": 9752104.09320494,
+    "resolved (vetoable)": 2455898.572846781,
+    "no MC photon": 5382791.39254089,
+    "direct photons": 88311.42128387398,
+    "merged": 12615.91732626771
+   },
+   "closure_photon1_merged(offline,stored)": {
+    "(False, False)": 4148,
+    "(False, True)": 56,
+    "(True, True)": 3
+   }
+  },
+  "best": {
+   "candidates": 4187,
+   "classes": {
+    "lost partner": 2311,
+    "no MC photon": 1290,
+    "resolved (vetoable)": 564,
+    "direct photons": 22
+   },
+   "expected_zbb_candidates": {
+    "lost partner": 9718461.647001559,
+    "resolved (vetoable)": 2371792.4573383294,
+    "no MC photon": 5424844.450295116,
+    "direct photons": 92516.72705929654
+   },
+   "closure_photon1_merged(offline,stored)": {
+    "(False, False)": 4167,
+    "(False, True)": 20
+   }
+  }
+ },
+ "notes": "score from Delphes photons (nominal); mass per design from the emulation; slice events: test split only (effective events = 0.25 x processed); classes from MC truth after selection, label only."
+}

@@ -1,0 +1,62 @@
+{
+  "job_coverage": [
+    4359,
+    4382
+  ],
+  "processed": 435900000,
+  "bins_with_central_mc": 62,
+  "excluded_unusable_count": 22,
+  "jobs_pending_or_unresolved": 1,
+  "jobs_pending_or_unresolved_ids": [
+    "events_120373566"
+  ],
+  "signal_bf_benchmark": {
+    "e": 1.2340236998312685e-06,
+    "mu": 1.2304712991243958e-06
+  },
+  "expected_sigma_mu": {
+    "fixed_mc": [
+      0.03259273948417074,
+      0.0266667576386457
+    ],
+    "finite_central_mc": [
+      1.4788066674183387,
+      1.2088187585161112
+    ]
+  },
+  "tight_band": {
+    "e": {
+      "signal": 60158.32739426194,
+      "signal_mc": 21,
+      "central": 10234686.854783207,
+      "central_by_component": {
+        "same_B_neutral": 4185,
+        "fragmentation": 604,
+        "other_central": 168
+      },
+      "signal_fraction": 0.005843538812842819
+    },
+    "mu": {
+      "signal": 85018.81942104774,
+      "signal_mc": 31,
+      "central": 10335856.847900895,
+      "central_by_component": {
+        "same_B_neutral": 4278,
+        "fragmentation": 625,
+        "other_central": 103
+      },
+      "signal_fraction": 0.008158510103680825
+    }
+  },
+  "injection_closure_max_abs_deviation": {
+    "fixed_mc": 6.325124868311605e-10,
+    "finite_central_mc": 4.999391345350546e-09
+  },
+  "coverage_fraction_of_usable": 0.9997706422018349,
+  "note": "Interim Asimov rate-only fit. 22 failed inputs have no EDM4hep metadata and are excluded; one large input is still running. No observed data. The finite-MC covariance is the expected Fisher result at the SM Asimov point.",
+  "fit_snapshot": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/interim_fit_4359_20261213/first_rate_fit.json",
+  "fit_snapshot_sha256": "c44c824ed7e0baeeb645b2bc4b05665c552acb96e14bdbe76a2fc157bb714a1c",
+  "central_snapshot": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/interim_fit_4359_20261213/central.json",
+  "central_snapshot_sha256": "59003137fe295524995e2608a38372e44f0c01b5b66cdf2d28735ad5ff54b501",
+  "unusable_snapshot": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/interim_fit_4359_20261213/unusable_4359.json"
+}

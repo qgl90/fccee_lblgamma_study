@@ -1,0 +1,239 @@
+{
+  "source": {
+    "root": "outputs/analysis/studies/calo_container_closure_bd_1000.root",
+    "events": 1000,
+    "config": {
+      "eta_max": 3.0,
+      "gammagamma_mass_min_gev": 4.0,
+      "gammagamma_mass_max_gev": 6.5,
+      "require_same_hemisphere": true
+    },
+    "scope": "Central winter2023 IDEA Z->bb, 1,000 events. Nominal is the input Delphes card output; emulated is the truth-rebuilt complete ECAL container using the same design. Independent deterministic seeds make this a statistical closure, not event-by-event identity."
+  },
+  "nominal": {
+    "selected_photons": 3491,
+    "type22_photons": 20128,
+    "candidates_before_mass_window": 5466,
+    "candidates_before_hemisphere": 1341,
+    "diphoton_candidates_n_gg": 941,
+    "events_with_diphoton_candidate": 868,
+    "photon_response": {
+      "selected_photons": 3491,
+      "with_truth": 3489,
+      "without_truth": 2,
+      "merged_mc_links_gt1": 10,
+      "reco_energy_gev": {
+        "n": 3491,
+        "mean": 11.088349365498267,
+        "std": 10.150662719550546,
+        "median": 6.073939800262451,
+        "q01": 2.029964828491211,
+        "q05": 2.1425448656082153,
+        "q10": 2.2963666915893555,
+        "q50": 6.073939800262451,
+        "q90": 27.749265670776367,
+        "q95": 31.90513324737549,
+        "q99": 38.05378761291502,
+        "min": 2.0003855228424072,
+        "max": 42.8721809387207
+      },
+      "truth_energy_gev": {
+        "n": 3489,
+        "mean": 11.088790285925565,
+        "std": 10.148258528601904,
+        "median": 6.123969078063965,
+        "q01": 2.013630313873291,
+        "q05": 2.1347829818725588,
+        "q10": 2.2935709953308105,
+        "q50": 6.123969078063965,
+        "q90": 27.634366989135746,
+        "q95": 31.936120223999023,
+        "q99": 38.312944641113276,
+        "min": 1.918495535850525,
+        "max": 42.88311767578125
+      },
+      "relative_energy_residual": {
+        "n": 3489,
+        "mean": 0.000518839677466057,
+        "std": 0.014360663172053438,
+        "median": 0.0002392096025270562,
+        "q01": -0.03609116314703167,
+        "q05": -0.022534701302245108,
+        "q10": -0.016332999410431006,
+        "q50": 0.0002392096025270562,
+        "q90": 0.01800310009311996,
+        "q95": 0.02514314856420871,
+        "q99": 0.03825757529897207,
+        "min": -0.06688682964803802,
+        "max": 0.056438199163661
+      },
+      "angular_residual_mrad": {
+        "n": 3489,
+        "mean": 7.877835860493249,
+        "std": 4.7771341172540875,
+        "median": 7.269298756557816,
+        "q01": 0.5878947512254051,
+        "q05": 1.5070291357188768,
+        "q10": 2.201441093359635,
+        "q50": 7.269298756557816,
+        "q90": 14.635952898639484,
+        "q95": 16.450767339716293,
+        "q99": 20.043031193601355,
+        "min": 0.04898934817105753,
+        "max": 57.317243190454604
+      }
+    },
+    "candidate_mass_gev": {
+      "n": 941,
+      "mean": 5.255342404469927,
+      "std": 0.26104040945341184,
+      "median": 5.275172233581543,
+      "q01": 4.154600048065186,
+      "q05": 4.863515853881836,
+      "q10": 5.049083709716797,
+      "q50": 5.275172233581543,
+      "q90": 5.462681293487549,
+      "q95": 5.576258659362793,
+      "q99": 5.9622734069824235,
+      "min": 4.010961055755615,
+      "max": 6.486299991607666
+    }
+  },
+  "designs": {
+    "idea_delphes": {
+      "design": {
+        "name": "idea_delphes",
+        "stochastic": 0.03,
+        "constant": 0.005,
+        "electronics": 0.002,
+        "angular": -1.0,
+        "merge_mode": "tower",
+        "merge_size": 0.02,
+        "threshold_gev": 2.0,
+        "note": "REFERENCE: our IDEA card (central winter2023 samples; PI 2026-12-06). 0.02 eta-phi towers, direction uniform in the tower as Delphes (closure). Unchanged from v1."
+      },
+      "is_reference_card": true,
+      "counts": {
+        "emulated_selected_photons": 3513,
+        "emulated_type22_photons": 20157,
+        "emulated_reco_photons": 20128,
+        "emulated_mc_photons": 20194,
+        "emulated_clusters": 20157,
+        "emulated_merged_clusters": 30,
+        "emulated_unmatched_reco_photons": 19,
+        "emulated_input_selected": 3491,
+        "selected_photons_difference": 22,
+        "selected_photons_ratio": 1.0063019192208535,
+        "events_with_selected_diff": 94,
+        "events_with_selected_diff_positive": 57,
+        "events_with_selected_diff_negative": 37,
+        "candidates_before_mass_window": 5503,
+        "candidates_before_hemisphere": 1356,
+        "diphoton_candidates_n_gg": 959,
+        "events_with_diphoton_candidate": 882
+      },
+      "photon_response": {
+        "selected_photons": 3513,
+        "with_truth": 3513,
+        "without_truth": 0,
+        "merged_mc_links_gt1": 14,
+        "reco_energy_gev": {
+          "n": 3513,
+          "mean": 11.108181105289844,
+          "std": 10.154721000947735,
+          "median": 6.099701881408691,
+          "q01": 2.0254507446289063,
+          "q05": 2.1462541580200196,
+          "q10": 2.3087436676025392,
+          "q50": 6.099701881408691,
+          "q90": 27.663074874877935,
+          "q95": 32.09304046630858,
+          "q99": 38.20210250854493,
+          "min": 2.0023930072784424,
+          "max": 43.00307083129883
+        },
+        "truth_energy_gev": {
+          "n": 3513,
+          "mean": 11.109926066879122,
+          "std": 10.152257703922066,
+          "median": 6.128381729125977,
+          "q01": 2.0144959831237794,
+          "q05": 2.146925926208496,
+          "q10": 2.2991050243377686,
+          "q50": 6.128381729125977,
+          "q90": 27.63982582092285,
+          "q95": 31.95648307800292,
+          "q99": 38.27238265991214,
+          "min": 1.941857933998108,
+          "max": 42.88311767578125
+        },
+        "relative_energy_residual": {
+          "n": 3513,
+          "mean": -0.00031535810199611437,
+          "std": 0.014524161049508443,
+          "median": -0.0004139439414598303,
+          "q01": -0.0372526290245244,
+          "q05": -0.024192391224373364,
+          "q10": -0.01809360642444237,
+          "q50": -0.0004139439414598303,
+          "q90": 0.016606288458015993,
+          "q95": 0.023099911652373486,
+          "q99": 0.03760337916730962,
+          "min": -0.05954553588323198,
+          "max": 0.07640442887884247
+        },
+        "angular_residual_mrad": {
+          "n": 3513,
+          "mean": 7.920256895913132,
+          "std": 4.670506134609485,
+          "median": 7.3234381791241505,
+          "q01": 0.6702513320754693,
+          "q05": 1.5115681818573816,
+          "q10": 2.2900087602958847,
+          "q50": 7.3234381791241505,
+          "q90": 14.756646058399749,
+          "q95": 16.50279614888068,
+          "q99": 19.313973756990485,
+          "min": 0.08001851970739642,
+          "max": 24.46524771734099
+        }
+      },
+      "closure_comparison": {
+        "reco_energy_ks": {
+          "statistic": 0.006015000419765035,
+          "pvalue": 0.999999921371287
+        },
+        "relative_energy_residual_ks": {
+          "statistic": 0.03164245124178246,
+          "pvalue": 0.05826020095380582
+        },
+        "angular_residual_mrad_ks": {
+          "statistic": 0.0202395279638165,
+          "pvalue": 0.46150200369769234
+        },
+        "relative_energy_residual_mean_difference": -0.0008341977794621713,
+        "relative_energy_residual_mean_difference_se": 0.0003451912338863118,
+        "relative_energy_residual_mean_difference_pull": -2.416625040185444
+      },
+      "candidate_mass_gev": {
+        "n": 959,
+        "mean": 5.261839762221288,
+        "std": 0.26789439818119953,
+        "median": 5.280576705932617,
+        "q01": 4.148105220794678,
+        "q05": 4.892260789871216,
+        "q10": 5.0435131072998045,
+        "q50": 5.280576705932617,
+        "q90": 5.476302146911621,
+        "q95": 5.541470479965209,
+        "q99": 6.117980260848999,
+        "min": 4.00171422958374,
+        "max": 6.4855499267578125
+      },
+      "candidate_mass_ks": {
+        "statistic": 0.03736180200106602,
+        "pvalue": 0.5041741151664947
+      }
+    }
+  }
+}

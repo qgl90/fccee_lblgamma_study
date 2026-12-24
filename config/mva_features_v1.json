@@ -1,0 +1,422 @@
+{
+  "comment": "MVA features per mode (analysis/studies/mva_features.py). 'existing' are Stage-1 branches already written by the chain; the rest are added by mva_features: true. Missing values are -999 (-1 for counts).",
+  "modes": {
+    "bs": {
+      "chain": "B(s) -> mu mu gamma, bs2mumu_gamma_reco.py",
+      "existing": [
+        "bs_photon_energy",
+        "bs_energy",
+        "bs_dimuon_mass",
+        "bs_thrust_cos",
+        "bs_photon_thrust_cos"
+      ],
+      "added": [
+        {
+          "name": "bs_mva_b_eta",
+          "definition": "pseudorapidity of the B candidate",
+          "unit": ""
+        },
+        {
+          "name": "bs_mva_b_p",
+          "definition": "|p| of the B candidate",
+          "unit": "GeV"
+        },
+        {
+          "name": "bs_mva_gamma1_eta",
+          "definition": "pseudorapidity of the (first) photon",
+          "unit": ""
+        },
+        {
+          "name": "bs_mva_iso_g1_all_e",
+          "definition": "sum of energies of all reco particles within Delta R(eta,phi) < 0.2 of the (first) photon, same thrust hemisphere, candidate daughters excluded",
+          "unit": "GeV"
+        },
+        {
+          "name": "bs_mva_iso_g1_all_n",
+          "definition": "multiplicity in the same cone",
+          "unit": ""
+        },
+        {
+          "name": "bs_mva_delta_e",
+          "definition": "Z closure: E(candidate) + E(rest of event, opposite thrust hemisphere) - sqrt(s), sqrt(s) = 91.188 GeV",
+          "unit": "GeV"
+        },
+        {
+          "name": "bs_mva_delta_p",
+          "definition": "Z closure: |p(candidate) + p(rest of event, opposite hemisphere)|",
+          "unit": "GeV"
+        },
+        {
+          "name": "bs_mva_n_same_hemi",
+          "definition": "reco particles (excluding daughters) in the candidate thrust hemisphere",
+          "unit": ""
+        },
+        {
+          "name": "bs_mva_n_opp_hemi",
+          "definition": "reco particles in the opposite thrust hemisphere",
+          "unit": ""
+        },
+        {
+          "name": "bs_mva_vertex_chi2",
+          "definition": "two-track vertex fit chi2",
+          "unit": ""
+        },
+        {
+          "name": "bs_mva_flight_xyz",
+          "definition": "3D PV-SV flight distance",
+          "unit": "mm"
+        },
+        {
+          "name": "bs_mva_flight_xyz_sig",
+          "definition": "3D flight-distance significance",
+          "unit": ""
+        },
+        {
+          "name": "bs_mva_track1_d0sig",
+          "definition": "d0 significance of track 1 (mu+ / K)",
+          "unit": ""
+        },
+        {
+          "name": "bs_mva_track2_d0sig",
+          "definition": "d0 significance of track 2 (mu- / pi)",
+          "unit": ""
+        },
+        {
+          "name": "bs_mva_pointing_cos",
+          "definition": "cos of the angle between the B momentum and PV->SV",
+          "unit": ""
+        },
+        {
+          "name": "bs_mva_iso_c_charged_e",
+          "definition": "sum of energies of charged reco particles within Delta R < 0.2 of the charged system (dimuon / K*), same hemisphere, daughters excluded",
+          "unit": "GeV"
+        },
+        {
+          "name": "bs_mva_iso_c_charged_n",
+          "definition": "multiplicity in the same cone",
+          "unit": ""
+        },
+        {
+          "name": "bs_ft_B_associated",
+          "definition": "Weaver B-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bs_ft_B_other",
+          "definition": "Weaver B-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bs_ft_C_associated",
+          "definition": "Weaver C-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bs_ft_C_other",
+          "definition": "Weaver C-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bs_ft_S_associated",
+          "definition": "Weaver S-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bs_ft_S_other",
+          "definition": "Weaver S-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bs_ft_Q_associated",
+          "definition": "Weaver Q-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bs_ft_Q_other",
+          "definition": "Weaver Q-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bs_ft_G_associated",
+          "definition": "Weaver G-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bs_ft_G_other",
+          "definition": "Weaver G-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        }
+      ]
+    },
+    "bk": {
+      "chain": "B -> K*0 gamma, bkstgamma_reco.py",
+      "existing": [
+        "bk_photon_energy",
+        "bk_energy",
+        "bk_kst_mass",
+        "bk_pid_ok (perfect-PID scenario flag, not a feature)"
+      ],
+      "added": [
+        {
+          "name": "bk_mva_b_eta",
+          "definition": "pseudorapidity of the B candidate",
+          "unit": ""
+        },
+        {
+          "name": "bk_mva_b_p",
+          "definition": "|p| of the B candidate",
+          "unit": "GeV"
+        },
+        {
+          "name": "bk_mva_gamma1_eta",
+          "definition": "pseudorapidity of the (first) photon",
+          "unit": ""
+        },
+        {
+          "name": "bk_mva_iso_g1_all_e",
+          "definition": "sum of energies of all reco particles within Delta R(eta,phi) < 0.2 of the (first) photon, same thrust hemisphere, candidate daughters excluded",
+          "unit": "GeV"
+        },
+        {
+          "name": "bk_mva_iso_g1_all_n",
+          "definition": "multiplicity in the same cone",
+          "unit": ""
+        },
+        {
+          "name": "bk_mva_delta_e",
+          "definition": "Z closure: E(candidate) + E(rest of event, opposite thrust hemisphere) - sqrt(s), sqrt(s) = 91.188 GeV",
+          "unit": "GeV"
+        },
+        {
+          "name": "bk_mva_delta_p",
+          "definition": "Z closure: |p(candidate) + p(rest of event, opposite hemisphere)|",
+          "unit": "GeV"
+        },
+        {
+          "name": "bk_mva_n_same_hemi",
+          "definition": "reco particles (excluding daughters) in the candidate thrust hemisphere",
+          "unit": ""
+        },
+        {
+          "name": "bk_mva_n_opp_hemi",
+          "definition": "reco particles in the opposite thrust hemisphere",
+          "unit": ""
+        },
+        {
+          "name": "bk_mva_vertex_chi2",
+          "definition": "two-track vertex fit chi2",
+          "unit": ""
+        },
+        {
+          "name": "bk_mva_flight_xyz",
+          "definition": "3D PV-SV flight distance",
+          "unit": "mm"
+        },
+        {
+          "name": "bk_mva_flight_xyz_sig",
+          "definition": "3D flight-distance significance",
+          "unit": ""
+        },
+        {
+          "name": "bk_mva_track1_d0sig",
+          "definition": "d0 significance of track 1 (mu+ / K)",
+          "unit": ""
+        },
+        {
+          "name": "bk_mva_track2_d0sig",
+          "definition": "d0 significance of track 2 (mu- / pi)",
+          "unit": ""
+        },
+        {
+          "name": "bk_mva_pointing_cos",
+          "definition": "cos of the angle between the B momentum and PV->SV",
+          "unit": ""
+        },
+        {
+          "name": "bk_mva_iso_c_charged_e",
+          "definition": "sum of energies of charged reco particles within Delta R < 0.2 of the charged system (dimuon / K*), same hemisphere, daughters excluded",
+          "unit": "GeV"
+        },
+        {
+          "name": "bk_mva_iso_c_charged_n",
+          "definition": "multiplicity in the same cone",
+          "unit": ""
+        },
+        {
+          "name": "bk_ft_B_associated",
+          "definition": "Weaver B-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bk_ft_B_other",
+          "definition": "Weaver B-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bk_ft_C_associated",
+          "definition": "Weaver C-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bk_ft_C_other",
+          "definition": "Weaver C-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bk_ft_S_associated",
+          "definition": "Weaver S-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bk_ft_S_other",
+          "definition": "Weaver S-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bk_ft_Q_associated",
+          "definition": "Weaver Q-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bk_ft_Q_other",
+          "definition": "Weaver Q-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bk_ft_G_associated",
+          "definition": "Weaver G-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "bk_ft_G_other",
+          "definition": "Weaver G-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        }
+      ]
+    },
+    "gg": {
+      "chain": "B(s) -> gamma gamma, b2gammagamma_reco.py (no vertex: no flight, d0 or pointing features)",
+      "existing": [
+        "gg_photon1_energy",
+        "gg_photon2_energy",
+        "gg_energy",
+        "gg_opening_angle",
+        "gg_energy_asymmetry",
+        "gg_photon1_thrust_cos",
+        "gg_photon2_thrust_cos"
+      ],
+      "added": [
+        {
+          "name": "gg_mva_b_eta",
+          "definition": "pseudorapidity of the B candidate",
+          "unit": ""
+        },
+        {
+          "name": "gg_mva_b_p",
+          "definition": "|p| of the B candidate",
+          "unit": "GeV"
+        },
+        {
+          "name": "gg_mva_gamma1_eta",
+          "definition": "pseudorapidity of the (first) photon",
+          "unit": ""
+        },
+        {
+          "name": "gg_mva_iso_g1_all_e",
+          "definition": "sum of energies of all reco particles within Delta R(eta,phi) < 0.2 of the (first) photon, same thrust hemisphere, candidate daughters excluded",
+          "unit": "GeV"
+        },
+        {
+          "name": "gg_mva_iso_g1_all_n",
+          "definition": "multiplicity in the same cone",
+          "unit": ""
+        },
+        {
+          "name": "gg_mva_delta_e",
+          "definition": "Z closure: E(candidate) + E(rest of event, opposite thrust hemisphere) - sqrt(s), sqrt(s) = 91.188 GeV",
+          "unit": "GeV"
+        },
+        {
+          "name": "gg_mva_delta_p",
+          "definition": "Z closure: |p(candidate) + p(rest of event, opposite hemisphere)|",
+          "unit": "GeV"
+        },
+        {
+          "name": "gg_mva_n_same_hemi",
+          "definition": "reco particles (excluding daughters) in the candidate thrust hemisphere",
+          "unit": ""
+        },
+        {
+          "name": "gg_mva_n_opp_hemi",
+          "definition": "reco particles in the opposite thrust hemisphere",
+          "unit": ""
+        },
+        {
+          "name": "gg_mva_gamma2_eta",
+          "definition": "pseudorapidity of the second photon",
+          "unit": ""
+        },
+        {
+          "name": "gg_mva_iso_g2_all_e",
+          "definition": "as mva_iso_g1_all_e around the second photon",
+          "unit": "GeV"
+        },
+        {
+          "name": "gg_mva_iso_g2_all_n",
+          "definition": "multiplicity in that cone",
+          "unit": ""
+        },
+        {
+          "name": "gg_ft_B_associated",
+          "definition": "Weaver B-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "gg_ft_B_other",
+          "definition": "Weaver B-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "gg_ft_C_associated",
+          "definition": "Weaver C-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "gg_ft_C_other",
+          "definition": "Weaver C-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "gg_ft_S_associated",
+          "definition": "Weaver S-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "gg_ft_S_other",
+          "definition": "Weaver S-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "gg_ft_Q_associated",
+          "definition": "Weaver Q-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "gg_ft_Q_other",
+          "definition": "Weaver Q-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "gg_ft_G_associated",
+          "definition": "Weaver G-score of the jet nearest to the candidate (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        },
+        {
+          "name": "gg_ft_G_other",
+          "definition": "Weaver G-score of the other jet (maximum) (2 exclusive ee-kt jets, reconstructed PV)",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

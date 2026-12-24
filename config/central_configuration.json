@@ -1,0 +1,815 @@
+{
+ "version": "1.1",
+ "date": "2026-12-16",
+ "scope": "Shared detector reference, card/scenario registry, software provenance, calorimeter-emulation scope and central EDM4hep sample contract for the FCC-ee Z-pole radiative B programme.",
+ "calorimeter_designs": {
+  "canonical": "config/calo_designs_v3.json",
+  "version": "v3",
+  "date": "2026-12-06",
+  "sha256": "df074458863ac90a687f77dfd3c76575405653de83b02e9abd2bac085eefc1a3",
+  "reference_name": "idea_delphes",
+  "whole_event": {
+   "status": "Standard for new work (PI decision 2026-12-23, docs/CALO_V4_REVIEW.md). `canonical` above stays the table of the frozen per-candidate v3 configs.",
+   "engine": "analysis/emulation",
+   "table": "config/calo_designs_v4.json",
+   "version": "v4",
+   "sha256": "e6d0fb6aa3972f47b6bad543f2bfcdd32965eea146998ceab515cf6ec74b39a1",
+   "reco_configs": [
+    "config/b2gammagamma_reco_v6_calo.json",
+    "config/b2gammagamma_reco_v7_calo.json",
+    "config/bkstgamma_reco_v6.json",
+    "config/bs2phigamma_reco_v6.json",
+    "config/bs2phigamma_reco_v7.json",
+    "config/bs2mumugamma_reco_v6.json",
+    "config/lb_reco_v6.json"
+   ],
+   "frozen_reco_configs": [
+    "config/b2gammagamma_reco_v6_container.json",
+    "config/bd2gammagamma_reco_v6_container.json"
+   ]
+  },
+  "reference_card": {
+   "path": "cards/card_IDEA.tcl",
+   "sha256": "11d81b4ee2bafa33e0715c4a390d235e38487521ce8e43bdb360890c9e8ec3d3",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "edm4hep_card_sha256": "e834548595517fa2ea9fbc25dd96b9c408507c6cabc61da8feb1cbada8624982",
+   "settings": "2 T; ECAL sigma(E)/E = 3%/sqrt(E) + 0.5% (noise 2 MeV); 0.02 eta-phi tower merging; selected Photon collection threshold 2 GeV; |eta| < 3.0."
+  },
+  "variant_cards": {
+   "idea_crystal_upstream": {
+    "path": "config/delphes/card_IDEA_pr226_0f85523.tcl",
+    "sha256": "0ac1d40c6af328ebebcf341607859dce13bdddab72daf636a9b25f56a751c883",
+    "use": "IDEA crystal photon angular response source; not a regenerated sample card for this campaign."
+   },
+   "grainita_alfa_proxy": {
+    "path": "config/delphes/card_ALFA_pr226_0f85523.tcl",
+    "sha256": "02c125fa675e6bd3c731dd0a7c3332339f4552c691328a79844d67a7ccf07855",
+    "use": "GRAiNITA photon energy/angle proxy in the v3 emulation table; not a regenerated detector sample."
+   }
+  },
+  "emulation_scope": [
+   "Nominal idea_delphes candidates use the central Delphes reconstruction; emulation of idea_delphes is a closure check, not a new detector simulation.",
+   "Candidate-level variant rows rebuild the candidate neutral from its MC links and same-parent pi0/eta photons, then apply the design energy resolution, direction noise, merge rule and threshold.",
+   "Whole-event container emulation (calo_container_emulation.h) rebuilds ReconstructedParticles photons, SelectedPhotons and Electron indices per design while preserving non-photon objects; it is validated for photons on Bs/B0->gamma gamma and wired for B->gamma gamma, not yet for every decay builder.",
+   "The emulation does not change tracking, magnetic field, material, photon conversion, unrelated-neutral overlaps, PID, photon efficiency/isolation, electron response or detector acceptance beyond the configured photon eta_max.",
+   "Stage 1 candidates from the 2 GeV IDEA Photon collection use the candidate-level path; thresholds below 2 GeV and whole-event rebuilding use the separate truth-based container path."
+  ],
+  "rules": [
+   "New detector scans use the whole_event table with idea_delphes as the reference; config/calo_designs_v3.json only reproduces earlier results.",
+   "Do not change the Monte Carlo, selection or emulation definition under the same study name; version the table and output name.",
+   "Do not present an emulated variant as a regenerated Delphes sample.",
+   "A changed threshold requires a new output name and a paired baseline."
+  ],
+  "historical_tables": {
+   "v1": "config/calo_designs_v1.json",
+   "v2": "config/calo_designs_v2.json",
+   "budget": "config/calo_designs_budget.json",
+   "status": "Frozen for reproducing historical outputs; do not use for new scans."
+  },
+  "current_v3_reco_configs": [
+   "config/b2gammagamma_reco_v5_mva_calo_v3.json",
+   "config/bd2gammagamma_reco_v5_mva_calo_v3.json",
+   "config/bd_reco_v5_mva_calo_v3.json",
+   "config/bkstgamma_reco_v5_mva_calo_v3.json",
+   "config/bs2kstgamma_reco_v5_mva_calo_v3.json",
+   "config/bs_reco_v5_mva_calo_v3.json",
+   "config/lb_reco_v5_calo_designs_v3.json"
+  ],
+  "reco_config_rule": "All v3 reco configs must reference the canonical table by path, not embed a copy."
+ },
+ "output_cards": {
+  "edm4hep_idea": {
+   "path": "cards/edm4hep_IDEA.tcl",
+   "sha256": "e834548595517fa2ea9fbc25dd96b9c408507c6cabc61da8feb1cbada8624982",
+   "use": "Shared TreeWriter branch map for all detector cards; produces the 321-branch EDM4hep schema. ALFA omits ClusterCounting-derived quantities."
+  }
+ },
+ "detector_cards": {
+  "reference_idea_2t": {
+   "path": "cards/card_IDEA.tcl",
+   "sha256": "11d81b4ee2bafa33e0715c4a390d235e38487521ce8e43bdb360890c9e8ec3d3",
+   "syntax": "legacy_tcl",
+   "required_stack": "reference_key4hep_2023_04_08",
+   "runnable": true,
+   "field_tesla": 2.0,
+   "photon_threshold_gev": 2.0,
+   "ecal": "3%/sqrt(E) + 0.5% + 2 MeV; 0.02 eta-phi towers; |eta| <= 3.0",
+   "status": "frozen_reference",
+   "notes": "Frozen reference for central Winter2023 samples and reference forced-decay studies. The legacy production logs that predate card hashing are reference-by-default."
+  },
+  "idea_2t_pr226_ourcard": {
+   "path": "config/delphes/card_IDEA_tclns.tcl",
+   "sha256": "4d427cbcfcaf49de54bd5414284f1aa67b540b7635f4bfb620fbf94bbbd4d4d7",
+   "syntax": "namespace_tcl",
+   "required_stack": "delphes_pr226_0f85523",
+   "runnable": true,
+   "field_tesla": 2.0,
+   "photon_threshold_gev": 2.0,
+   "ecal": "Same as reference IDEA card; Tcl globals rewritten to $::NAME and booleans lowercased by scripts/delphes_card_tclns.py.",
+   "status": "piloted_new_stack",
+   "derived_from": "cards/card_IDEA.tcl",
+   "notes": "Code-only Delphes PR #226 comparison card; used in delphes_setups_lb/mumu s1_new_ourcard."
+  },
+  "idea_3t_legacy": {
+   "path": "config/delphes/card_IDEA_B3T.tcl",
+   "sha256": "cc735c0ad20675e041a4a58dd6e0b326485ff95cf5a3076f1fa796b39f193169",
+   "syntax": "legacy_tcl",
+   "required_stack": "reference_key4hep_2023_04_08",
+   "runnable": true,
+   "field_tesla": 3.0,
+   "photon_threshold_gev": 2.0,
+   "ecal": "Reference IDEA card with set B 3.0 only.",
+   "status": "invalid_field_scenario",
+   "derived_from": "cards/card_IDEA.tcl",
+   "notes": "Delphes 3.5.1pre05 ignores the card field in tracking (fGeometry->SetBz is not set); do not use for 3 T physics. Source only for the PR #226 conversion."
+  },
+  "idea_3t_pr226_ourcard": {
+   "path": "config/delphes/card_IDEA_B3T_tclns.tcl",
+   "sha256": "d179e26736048b6cb4cd4ac1f4224e1389d7b1f37c73433d5e16e1a5a58ebf47",
+   "syntax": "namespace_tcl",
+   "required_stack": "delphes_pr226_0f85523",
+   "runnable": true,
+   "field_tesla": 3.0,
+   "photon_threshold_gev": 2.0,
+   "ecal": "Reference IDEA response with 3 T tracked by Delphes PR #226; Tcl namespace conversion of card_IDEA_B3T.tcl.",
+   "status": "piloted_new_stack",
+   "derived_from": "config/delphes/card_IDEA_B3T.tcl",
+   "notes": "Field-only scenario; used in delphes_setups_lb/mumu s2_new_ourb3t. Requires field-aware Stage 1 (FCCANA_BZ=3)."
+  },
+  "idea_2t_upstream_pr226": {
+   "path": "config/delphes/card_IDEA_pr226_0f85523.tcl",
+   "sha256": "0ac1d40c6af328ebebcf341607859dce13bdddab72daf636a9b25f56a751c883",
+   "syntax": "namespace_tcl",
+   "required_stack": "delphes_pr226_0f85523",
+   "runnable": true,
+   "field_tesla": 2.0,
+   "photon_threshold_gev": 2.0,
+   "ecal": "IDEA 3%/sqrt(E) + 0.5% + 2 MeV; 0.02 eta-phi towers; |eta| <= 3.0; upstream photon angular and pointing formulas added July 2026.",
+   "status": "piloted_new_stack",
+   "notes": "Upstream delphes_card_IDEA.tcl at PR #226 head 0f85523; photon angle ~0.4-0.5 mrad; changed tracker geometry/material and vertex resolution; used in delphes_setups_{lb,mumu,kst,gg} s3_new_idea. It is the source of the v3 idea_crystal angular model, not the historical idea_delphes reference."
+  },
+  "alfa_3t_upstream_source": {
+   "path": "config/delphes/card_ALFA_pr226_0f85523.tcl",
+   "sha256": "02c125fa675e6bd3c731dd0a7c3332339f4552c691328a79844d67a7ccf07855",
+   "syntax": "upstream_source_legacy_tcl",
+   "required_stack": "delphes_pr226_0f85523",
+   "runnable": false,
+   "run_with": "config/delphes/card_ALFA_pr226_0f85523_tclns.tcl",
+   "field_tesla": 3.0,
+   "photon_threshold_gev": 0.2,
+   "ecal": "GRAiNITA 1.7%/sqrt(E) + 1.5%; 0.01 eta-phi towers; |eta| <= 2.4; photon angular and pointing formulas; as stored upstream.",
+   "status": "upstream_source_only",
+   "notes": "Upstream PR #226 ALFA card; uses $NAME Tcl globals and must be converted with scripts/delphes_card_tclns.py before running on PR #226. Retained as the v3 grainita source card."
+  },
+  "alfa_3t_pr226": {
+   "path": "config/delphes/card_ALFA_pr226_0f85523_tclns.tcl",
+   "sha256": "640e79dbc48cc9b23eafa699e71f7f780d3148b2b66f2cfb71234d667005d23f",
+   "syntax": "namespace_tcl",
+   "required_stack": "delphes_pr226_0f85523",
+   "runnable": true,
+   "field_tesla": 3.0,
+   "photon_threshold_gev": 0.2,
+   "ecal": "GRAiNITA/ALFA 1.7%/sqrt(E) + 1.5%; 0.01 eta-phi towers; |eta| <= 2.4; energy-dependent photon angle and pointing; no ClusterCounting; all-silicon tracker.",
+   "status": "piloted_new_stack",
+   "derived_from": "config/delphes/card_ALFA_pr226_0f85523.tcl",
+   "notes": "Runnable Tcl-namespace conversion; used in delphes_setups_{lb,mumu,kst,gg} s4_new_alfa. Tracker acceptance/efficiency and vertex resolution differ materially from IDEA; 0.2 GeV threshold increases combinatorics."
+  },
+  "probe_idea_gran010": {
+   "path": "config/delphes/card_IDEA_gran010.tcl",
+   "sha256": "858ecba86225a77efb073988623d9143da574ded7441b295ea04724f565dbbc0",
+   "syntax": "legacy_tcl",
+   "required_stack": "reference_key4hep_2023_04_08",
+   "runnable": true,
+   "field_tesla": 2.0,
+   "photon_threshold_gev": 2.0,
+   "ecal": "Reference IDEA response; 0.01 eta-phi towers only.",
+   "status": "used_probe",
+   "derived_from": "cards/card_IDEA.tcl",
+   "notes": "Canonical copy (identical sha256) of outputs/studies/bplus_lnugamma/fine_ecal_fixed_seed_pilot/card_IDEA_gran010.tcl, used by the four *_ecal010 fine-granularity Stage-0 samples."
+  },
+  "probe_idea_gran040": {
+   "path": "config/delphes/card_IDEA_gran040.tcl",
+   "sha256": "03c2f1153cf34a81620f7c21f59af95a9a7561f76155464ef8471007840944c3",
+   "syntax": "legacy_tcl",
+   "required_stack": "reference_key4hep_2023_04_08",
+   "runnable": true,
+   "field_tesla": 2.0,
+   "photon_threshold_gev": 2.0,
+   "ecal": "Reference IDEA response; 0.04 eta-phi towers only.",
+   "status": "unused_probe",
+   "derived_from": "cards/card_IDEA.tcl"
+  },
+  "probe_idea_ecalstoch015": {
+   "path": "config/delphes/card_IDEA_ecalstoch015.tcl",
+   "sha256": "c8a365f90c0413c12252b06e6b684b609d05552712a8a3a2896c6f201634c028",
+   "syntax": "legacy_tcl",
+   "required_stack": "reference_key4hep_2023_04_08",
+   "runnable": true,
+   "field_tesla": 2.0,
+   "photon_threshold_gev": 2.0,
+   "ecal": "IDEA reference with 1.5%/sqrt(E) stochastic term (constant/noise unchanged).",
+   "status": "unused_probe",
+   "derived_from": "cards/card_IDEA.tcl"
+  },
+  "probe_idea_ecalstoch060": {
+   "path": "config/delphes/card_IDEA_ecalstoch060.tcl",
+   "sha256": "0afa4a57a3f3afd08ef840ffd5da65dafa21f746071446717c5cbb4a91dc5f42",
+   "syntax": "legacy_tcl",
+   "required_stack": "reference_key4hep_2023_04_08",
+   "runnable": true,
+   "field_tesla": 2.0,
+   "photon_threshold_gev": 2.0,
+   "ecal": "IDEA reference with 6.0%/sqrt(E) stochastic term (constant/noise unchanged).",
+   "status": "unused_probe",
+   "derived_from": "cards/card_IDEA.tcl"
+  },
+  "probe_idea_egamma0p5": {
+   "path": "config/delphes/card_IDEA_egamma0p5gev.tcl",
+   "sha256": "1e11ad80b1539959e64609e85d660c85111e42251c47f9df52dc0a75e4e2932c",
+   "syntax": "legacy_tcl",
+   "required_stack": "reference_key4hep_2023_04_08",
+   "runnable": true,
+   "field_tesla": 2.0,
+   "photon_threshold_gev": 0.5,
+   "ecal": "Reference IDEA response with PhotonEfficiency threshold 0.5 GeV.",
+   "status": "repaired_unused_probe",
+   "derived_from": "cards/card_IDEA.tcl",
+   "notes": "Repaired 2026-12-16: the original card had (energy < 0.5) but photon efficiency terms still required energy >= 2.0, so the threshold was not actually lowered. Electron and muon efficiency thresholds remain 2 GeV. Not used in any production; requires a paired baseline and validation."
+  },
+  "probe_idea_egamma1": {
+   "path": "config/delphes/card_IDEA_egamma1gev.tcl",
+   "sha256": "4f23b03f07f0f3e4df8cdf3a9e6e3dc88ab52f7610a114bb65df3f506a479736",
+   "syntax": "legacy_tcl",
+   "required_stack": "reference_key4hep_2023_04_08",
+   "runnable": true,
+   "field_tesla": 2.0,
+   "photon_threshold_gev": 1.0,
+   "ecal": "Reference IDEA response with PhotonEfficiency threshold 1.0 GeV.",
+   "status": "repaired_unused_probe",
+   "derived_from": "cards/card_IDEA.tcl",
+   "notes": "Repaired 2026-12-16: the original card had (energy < 1.0) but photon efficiency terms still required energy >= 2.0. Electron and muon efficiency thresholds remain 2 GeV. Not used in any production; requires a paired baseline and validation."
+  }
+ },
+ "software": {
+  "generation": {
+   "reference_scenario": "reference_idea_2t",
+   "stack_setup": "/cvmfs/sw.hsf.org/spackages7/key4hep-stack/2023-04-08/x86_64-centos7-gcc11.2.0-opt/urwcv/setup.sh",
+   "key4hep_release": "2023-04-08",
+   "card": "cards/card_IDEA.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "generator_card": "cards/p8_ee_Zbb_ecm91_EVTGEN.cmd",
+   "use": "Stage 0 forced decays and central-sample production; not an analysis environment.",
+   "stacks": {
+    "reference_key4hep_2023_04_08": {
+     "setup": "/cvmfs/sw.hsf.org/spackages7/key4hep-stack/2023-04-08/x86_64-centos7-gcc11.2.0-opt/urwcv/setup.sh",
+     "key4hep_release": "2023-04-08",
+     "delphes": "3.5.1pre05",
+     "k4simdelphes": "00-03-01",
+     "card_syntax": "legacy_tcl",
+     "field_in_tracking": false,
+     "local_only": false,
+     "notes": "Reference stack; compatible with central Winter2023 samples and all legacy cards. Delphes 3.5.1pre05 ignores the card B field in tracking and has no photon angular/pointing formulas."
+    },
+    "delphes_pr226_0f85523": {
+     "setup": "/localdisk2/rquaglia/fcc_stacks/setup_delphes_pr226.sh",
+     "key4hep_release": "2023-04-08",
+     "delphes_pr": 226,
+     "delphes_commit": "0f85523f22679164dbaca13791eed13c1ef02bd3",
+     "k4simdelphes_commit": "2861c3e070d479a560371279c58c456efbcf5d49",
+     "local_patches": "/localdisk2/rquaglia/fcc_stacks/delphes_pr226_local_patches.diff",
+     "card_syntax": "namespace_tcl",
+     "field_in_tracking": true,
+     "local_only": true,
+     "notes": "Key4hep 2023-04-08 plus Delphes PR #226 head 0f85523 and k4SimDelphes rebuilt against it. Required for 3 T tracking and upstream IDEA/ALFA photon angular and pointing response. Local disk only; not cvmfs-visible for lxplus Condor. Legacy cards must be converted with scripts/delphes_card_tclns.py."
+    }
+   }
+  },
+  "fccanalyses": {
+   "checkout": "external/FCCAnalyses",
+   "branch": "rquaglia/pre-edm4hep1",
+   "commit": "0315db1e2941e2886813cb645193e348f3863d5d",
+   "upstream_branch": "origin/pre-edm4hep1",
+   "upstream_base": "c30d1d57fdcb6f456a938a05a658f96375e5a295",
+   "commit_note": "0315db1e is one local setup commit above origin/pre-edm4hep1 (run_analysis/run_fccanalysis/setup.sh); it is the revision recorded by validated studies since 2026-10-05.",
+   "setup": "external/FCCAnalyses/setup.sh",
+   "key4hep_release": "2024-03-10",
+   "python": "3.10.13",
+   "executable": "external/FCCAnalyses/install/bin/fccanalysis",
+   "build_script": "scripts/build_fccanalyses.sh",
+   "use": "Stage 1 reconstruction, truth labels and detector-response branches.",
+   "field_aware": {
+    "checkout": "/localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz",
+    "commit": "0315db1e2941e2886813cb645193e348f3863d5d",
+    "revision_file": "UPSTREAM_REVISION",
+    "local_only": true,
+    "use": "Same revision with vertexing reading FCCANA_BZ (default 2 T); 2 T closure identical to production. Selected by fccstudy stage1 field_bz/fccanalyses_dir or detector_scenario."
+   }
+  },
+  "offline": {
+   "python": "myenv/bin/python",
+   "python_version": "3.11.14",
+   "use": "Flattening, BDT/MVA, fitting, plots and study drivers."
+  },
+  "isolation_rule": "Do not source external/FCCAnalyses/setup.sh or the generation setup in the same shell as myenv/bin/python. They export Python 3.10 stack paths and break Python 3.11 extension imports. Use separate shells or env -u PYTHONPATH -u PYTHONHOME myenv/bin/python."
+ },
+ "generation_scenarios": {
+  "reference_idea_2t": {
+   "stack": "reference_key4hep_2023_04_08",
+   "card_key": "reference_idea_2t",
+   "delphes_card": "cards/card_IDEA.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 2.0,
+   "fccanalyses_dir": "external/FCCAnalyses",
+   "output_tag": "IDEA",
+   "status": "frozen_reference",
+   "compatible_with_central_samples": true,
+   "description": "Frozen reference for central Winter2023 samples and all reference forced-decay studies. No regeneration needed for existing reference samples."
+  },
+  "pr226_idea_ourcard_2t": {
+   "stack": "delphes_pr226_0f85523",
+   "card_key": "idea_2t_pr226_ourcard",
+   "delphes_card": "config/delphes/card_IDEA_tclns.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 2.0,
+   "fccanalyses_dir": "/localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz",
+   "output_tag": "IDEA_pr226",
+   "status": "piloted_new_stack",
+   "compatible_with_central_samples": false,
+   "description": "Delphes PR #226 code-change isolation with our IDEA card; new-stack scenario for private production."
+  },
+  "pr226_idea_ourcard_3t": {
+   "stack": "delphes_pr226_0f85523",
+   "card_key": "idea_3t_pr226_ourcard",
+   "delphes_card": "config/delphes/card_IDEA_B3T_tclns.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 3.0,
+   "fccanalyses_dir": "/localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz",
+   "output_tag": "IDEA_B3T_pr226",
+   "status": "piloted_new_stack",
+   "compatible_with_central_samples": false,
+   "description": "3 T field-only scenario with our IDEA response; valid field tracking requires PR #226 and field-aware Stage 1."
+  },
+  "pr226_idea_upstream_2t": {
+   "stack": "delphes_pr226_0f85523",
+   "card_key": "idea_2t_upstream_pr226",
+   "delphes_card": "config/delphes/card_IDEA_pr226_0f85523.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 2.0,
+   "fccanalyses_dir": "/localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz",
+   "output_tag": "IDEA_upstream_pr226",
+   "status": "piloted_new_stack",
+   "compatible_with_central_samples": false,
+   "description": "Upstream IDEA card at PR #226: narrow photon angular/pointing response, changed tracker geometry/material and vertex resolution."
+  },
+  "pr226_alfa_grainita_3t": {
+   "stack": "delphes_pr226_0f85523",
+   "card_key": "alfa_3t_pr226",
+   "delphes_card": "config/delphes/card_ALFA_pr226_0f85523_tclns.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 3.0,
+   "fccanalyses_dir": "/localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz",
+   "output_tag": "ALFA_pr226",
+   "status": "piloted_new_stack",
+   "compatible_with_central_samples": false,
+   "description": "Runnable ALFA/GRAiNITA card at 3 T: 0.01 towers, 0.2 GeV photon threshold, all-silicon tracker, no ClusterCounting."
+  },
+  "idea_gran010_2t": {
+   "stack": "reference_key4hep_2023_04_08",
+   "card_key": "probe_idea_gran010",
+   "delphes_card": "config/delphes/card_IDEA_gran010.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 2.0,
+   "fccanalyses_dir": "external/FCCAnalyses",
+   "output_tag": "IDEA_gran010",
+   "status": "used_probe",
+   "compatible_with_central_samples": false,
+   "description": "0.01-tower IDEA probe on the reference stack; the four fine_ecal_fixed_seed_pilot samples were produced with this card under the legacy _IDEA suffix."
+  },
+  "idea_gran040_2t": {
+   "stack": "reference_key4hep_2023_04_08",
+   "card_key": "probe_idea_gran040",
+   "delphes_card": "config/delphes/card_IDEA_gran040.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 2.0,
+   "fccanalyses_dir": "external/FCCAnalyses",
+   "output_tag": "IDEA_gran040",
+   "status": "available_probe_not_produced",
+   "compatible_with_central_samples": false,
+   "description": "0.04-tower IDEA probe card; not used in any production."
+  },
+  "idea_ecalstoch015_2t": {
+   "stack": "reference_key4hep_2023_04_08",
+   "card_key": "probe_idea_ecalstoch015",
+   "delphes_card": "config/delphes/card_IDEA_ecalstoch015.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 2.0,
+   "fccanalyses_dir": "external/FCCAnalyses",
+   "output_tag": "IDEA_ecalstoch015",
+   "status": "available_probe_not_produced",
+   "compatible_with_central_samples": false,
+   "description": "1.5% stochastic IDEA probe card; not used in any production."
+  },
+  "idea_ecalstoch060_2t": {
+   "stack": "reference_key4hep_2023_04_08",
+   "card_key": "probe_idea_ecalstoch060",
+   "delphes_card": "config/delphes/card_IDEA_ecalstoch060.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 2.0,
+   "fccanalyses_dir": "external/FCCAnalyses",
+   "output_tag": "IDEA_ecalstoch060",
+   "status": "available_probe_not_produced",
+   "compatible_with_central_samples": false,
+   "description": "6.0% stochastic IDEA probe card; not used in any production."
+  },
+  "idea_egamma0p5_2t": {
+   "stack": "reference_key4hep_2023_04_08",
+   "card_key": "probe_idea_egamma0p5",
+   "delphes_card": "config/delphes/card_IDEA_egamma0p5gev.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 2.0,
+   "fccanalyses_dir": "external/FCCAnalyses",
+   "output_tag": "IDEA_egamma0p5",
+   "status": "repaired_probe_not_produced",
+   "compatible_with_central_samples": false,
+   "description": "0.5 GeV photon-efficiency threshold probe; repaired 2026-12-16, not used in any production, requires paired baseline."
+  },
+  "idea_egamma1_2t": {
+   "stack": "reference_key4hep_2023_04_08",
+   "card_key": "probe_idea_egamma1",
+   "delphes_card": "config/delphes/card_IDEA_egamma1gev.tcl",
+   "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+   "field_bz": 2.0,
+   "fccanalyses_dir": "external/FCCAnalyses",
+   "output_tag": "IDEA_egamma1",
+   "status": "repaired_probe_not_produced",
+   "compatible_with_central_samples": false,
+   "description": "1.0 GeV photon-efficiency threshold probe; repaired 2026-12-16, not used in any production, requires paired baseline."
+  }
+ },
+ "emulation_operations": {
+  "stage1_candidate_neutral": {
+   "code": [
+    "analysis/studies/calo_emulation.h",
+    "analysis/studies/calo_emulation_kpi.h",
+    "analysis/studies/photon_smearing.h",
+    "analysis/studies/calo_designs.py"
+   ],
+   "config_tables": [
+    "config/calo_designs_v3.json"
+   ],
+   "historical_tables": [
+    "config/calo_designs_v1.json",
+    "config/calo_designs_v2.json",
+    "config/calo_designs_budget.json"
+   ],
+   "inputs": "Existing Stage-0 EDM4hep files with MC truth links; candidate neutral rebuilt from linked MC photons and same-parent pi0/eta siblings.",
+   "modifies": [
+    "candidate photon energy resolution",
+    "photon direction smearing or tower-centre fluctuation",
+    "same-parent pi0/eta merge rule",
+    "partner cluster threshold"
+   ],
+   "does_not_modify": [
+    "tracking and vertexing",
+    "magnetic field",
+    "detector material and photon conversions",
+    "unrelated neutral overlaps",
+    "Photon collection threshold below 2 GeV",
+    "PID and acceptance"
+   ],
+   "threshold_limit_gev": 2.0,
+   "rule": "Use for calorimeter-design comparisons on central or reference samples; never describe it as a regenerated detector sample."
+  },
+  "whole_event_container_photons": {
+   "code": [
+    "analysis/studies/calo_container_emulation.h",
+    "analysis/studies/calo_container_emulation.py",
+    "analysis/studies/b2gammagamma_reco.py",
+    "analysis/studies/calo_container_closure_zbb.py"
+   ],
+   "config_tables": [
+    "config/calo_designs_v3.json"
+   ],
+   "inputs": "Existing Stage-0 EDM4hep sample with Particle, Particle#0/1.index, MCRecoAssociations, ReconstructedParticles, Photon#0.index and Electron#0.index.",
+   "modifies": [
+    "whole ReconstructedParticles photon collection and SelectedPhotons",
+    "photon energy and direction resolution",
+    "same-parent pi0/eta merging",
+    "cluster threshold",
+    "Electron#0.index remapping",
+    "MCRecoAssociations remapping"
+   ],
+   "does_not_modify": [
+    "non-photon four-momenta and truth",
+    "tracking and vertexing",
+    "magnetic field and material",
+    "photon conversion and shower overlaps",
+    "photon efficiency and isolation",
+    "electron response and brem recovery"
+   ],
+   "rule": "Use for whole-event photon collections and scenario-suffixed containers; current validated closure is old IDEA vs idea_delphes on Bs/B0->gamma gamma, and downstream builders must explicitly read the scenario columns."
+  },
+  "offline_whole_event_photons": {
+   "code": [
+    "studies/mva/gg_pi0_veto_designs.py",
+    "studies/mva/gg_cluster_builder.py",
+    "studies/mva/gg_design_breakdown.py"
+   ],
+   "config_tables": [
+    "config/calo_designs_v1.json (check the table recorded by each output)"
+   ],
+   "inputs": "Final-state MC photons with |eta| <= 3 and Stage-1 candidates/records.",
+   "modifies": [
+    "whole-event photon clustering",
+    "smeared cluster energy and direction",
+    "threshold scan from 0.05 to 2 GeV",
+    "electronics-noise and angular variants",
+    "pi0/eta partner veto"
+   ],
+   "does_not_modify": [
+    "charged-hadron or electron shower overlaps",
+    "photon conversions",
+    "cluster-splitting fluctuations",
+    "Stage-1 selection and BDT"
+   ],
+   "rule": "Use for sub-2 GeV threshold and veto systematics; candidate photons retain the Stage-1 selection."
+  },
+  "parametric_signal_scan": {
+   "code": [
+    "studies/bplus_lnugamma/calorimeter_resolution_scan.py",
+    "studies/bplus_lnugamma/detector_differential.py",
+    "studies/bplus_lnugamma/detector_reco_response.py",
+    "studies/calo_designs/gg_detector_response.py"
+   ],
+   "config_tables": [
+    "config/calo_designs_v3.json"
+   ],
+   "inputs": "Truth four-vectors and event/kinematic CSV records; the true B frame is held fixed in the l nu gamma scan.",
+   "modifies": [
+    "photon energy resolution",
+    "photon direction resolution",
+    "observable migration"
+   ],
+   "does_not_modify": [
+    "shower merging",
+    "photon efficiency",
+    "reconstruction, selection or BDT",
+    "tracking and lepton response"
+   ],
+   "rule": "Analytic signal-shape and observable-resolution scan only."
+  }
+ },
+ "central_samples_reuse": {
+  "reference_scenario": "reference_idea_2t",
+  "format_note": "Central Winter2023 IDEA samples share the 321-branch EDM4hep schema with local forced samples and contain no generator weights.",
+  "directly_usable_for": [
+   "Reference IDEA candidate building, selection, BDT and truth-level calorimeter emulation via config/calo_designs_v3.json",
+   "Background composition and flavour-tagging studies",
+   "Offline whole-event MC-photon threshold and veto studies"
+  ],
+  "requires_new_private_production": [
+   "Any detector card or stack change affecting tracking, magnetic field, material, conversions, acceptance or photon collection threshold",
+   "Upstream IDEA photon angular/pointing and tracker response",
+   "ALFA/GRAiNITA full-card response including 0.2 GeV threshold and unrelated overlaps",
+   "3 T tracking"
+  ],
+  "difficulties": [
+   "Stage 0 is frozen in central EDM4hep files: there is no way to change tracking, field, acceptance or the 2 GeV Photon collection threshold without regenerating.",
+   "Delphes 3.5.1pre05 ignores the card field in tracking; upstream IDEA and ALFA cards need PR #226 and namespace Tcl conversion.",
+   "FCCAnalyses vertexing hard-codes 2 T; 3 T Stage 1 needs the field-aware copy with FCCANA_BZ.",
+   "Zbb central inventory: 4398 files present versus 4360 usable in the bplus campaign (22 missing podio_metadata); the 16-file difference is not reconciled.",
+   "Central Z samples have no generator weights; normalize externally. Zud combines uubar+ddbar under the equal-down-type assumption.",
+   "The PR #226 stack is on localdisk2 only; lxplus Condor needs a cvmfs-visible or staged copy. No central ALFA samples exist.",
+   "428 legacy Lb2Lambda* production logs record no card or stack hash; they are reference-by-default, not hash-verified.",
+   "Output filenames historically hard-coded _IDEA_edm4hep.root; new scenario-tagged runs use the scenario output_tag to avoid mislabelling."
+  ]
+ },
+ "calo_production_recipes": {
+  "date": "2026-12-16",
+  "scope": "Machine-readable launch matrix for radiative modes. Two orthogonal axes: Stage-0 simulated detector scenarios and Stage-1 emulated calorimeter designs.",
+  "common": {
+   "simulated_production_scenarios": [
+    "reference_idea_2t",
+    "pr226_idea_ourcard_2t",
+    "pr226_idea_ourcard_3t",
+    "pr226_idea_upstream_2t",
+    "pr226_alfa_grainita_3t"
+   ],
+   "simulated_probe_scenarios": [
+    "idea_gran010_2t",
+    "idea_gran040_2t",
+    "idea_ecalstoch015_2t",
+    "idea_ecalstoch060_2t",
+    "idea_egamma0p5_2t",
+    "idea_egamma1_2t"
+   ],
+   "emulated_design_table": "config/calo_designs_v3.json",
+   "emulated_designs": [
+    "idea_delphes",
+    "idea_crystal",
+    "cld",
+    "cld_ang0p8",
+    "cld_ang4",
+    "allegro",
+    "allegro_ang0p8",
+    "allegro_ang4",
+    "grainita",
+    "best"
+   ],
+   "historical_emulation_tables": {
+    "v1": "config/calo_designs_v1.json",
+    "v2": "config/calo_designs_v2.json",
+    "budget": "config/calo_designs_budget.json"
+   },
+   "launch_rule": "Stage 0: set generation.detector_scenario (or sample.detector_scenario) named here; scripts/fccstudy.py resolves stack, card, setup and output_tag. Stage 1 emulation: point the reco config calo_designs field to config/calo_designs_v3.json. Never label an emulated design as a regenerated detector.",
+   "threshold_rule": "Candidate emulation works from the 2 GeV Idea Photon collection; thresholds below 2 GeV require the offline whole-event MC-photon path and a new output name with paired baseline."
+  },
+  "modes": {
+   "kstgamma": {
+    "status": "reference_100k_stage0_and_v3_stage1_complete",
+    "signals": [
+     {
+      "sample": "bd2kstgamma",
+      "parent_pdg": 511,
+      "decay_file": "evtgen/Bd2KstGamma.dec",
+      "role": "B0 -> K*0 gamma signal; K*0 -> K pi forced"
+     },
+     {
+      "sample": "bs2kstgamma",
+      "parent_pdg": 531,
+      "decay_file": "evtgen/Bs2KstGamma.dec",
+      "role": "Bs -> anti-K*0 gamma signal; K*0 -> K pi forced"
+     }
+    ],
+    "reference_outputs": {
+     "stage0": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_v5_calo_100k/stage0",
+     "stage0_counts": {
+      "bd2kstgamma_chunks": 100,
+      "bs2kstgamma_chunks": 84
+     },
+     "stage0_recovery": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_bs_recovery/stage0/bs2kstgamma/chunks",
+     "stage0_recovery_chunks": 16,
+     "stage1": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/sig_v5_calo_v3_kst/stage1",
+     "stage1_recovery": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_bs_recovery/stage1/bs2kstgamma",
+     "stage1_note": "Combine original and recovered Bs tuples by Stage-0 seed, not Stage-1 basename; keep the recovery study separate."
+    },
+    "simulated_scenarios": {
+     "reference_idea_2t": "done: 100 Bd + 100 Bs chunks across original and recovery campaigns",
+     "pr226_idea_ourcard_2t": "not run for this mode; requires private Stage 0 and scenario-tagged Stage 1",
+     "pr226_idea_ourcard_3t": "not run for this mode; requires private Stage 0 and field-aware Stage 1",
+     "pr226_idea_upstream_2t": "not run for this mode; requires private Stage 0 and scenario-tagged Stage 1",
+     "pr226_alfa_grainita_3t": "not run for this mode; requires private Stage 0 and scenario-tagged Stage 1"
+    },
+    "emulation": {
+     "design_table": "config/calo_designs_v3.json",
+     "status": "reference_100k_stage1_complete",
+     "module": "analysis/studies/analysis_preselection_bkstgamma.py",
+     "reco_configs": {
+      "bd2kstgamma": "config/bkstgamma_reco_v5_mva_calo_v3.json",
+      "bs2kstgamma": "config/bs2kstgamma_reco_v5_mva_calo_v3.json"
+     },
+     "stage1_configs": [
+      "config/studies/sig_v5_calo_v3_kst.yaml",
+      "config/studies/kstar_v3_bs_recovery.yaml"
+     ]
+    },
+    "caveats": [
+     "config/studies/bkstgamma_v5_calo_100k.yaml and bkstgamma_v5_calo_pilot.yaml are frozen historical v1-emulation configs; do not use them for new v3 design scans.",
+     "The Bs Stage-0 recovery files live in a separate study output; combine by Stage-0 seed.",
+     "The v3 reco configs store all rows of the canonical emulation table; the reference row is a closure check, not a new simulation."
+    ]
+   },
+   "phigamma": {
+    "status": "stage1_ready_1k_signal_pilot_done",
+    "signals": [
+     {
+      "sample": "bs2phigamma",
+      "parent_pdg": 531,
+      "decay_file": "evtgen/Bs2PhiGamma.dec",
+      "role": "Bs -> phi gamma signal; phi -> K+ K- forced",
+      "normalisation": "N = 2 N_Z BF(Z->bb) f_s BF(Bs->phi gamma) BF(phi->K+K-) epsilon; PDG2026 BF(Bs->phi gamma) = 3.4e-5 +- 4e-6; check PDG phi->K+K- before publishing yields."
+     }
+    ],
+    "simulated_scenarios": {
+     "reference_idea_2t": "1k background pilot only in bkstgamma_bkg_pilot; not a phi signal chain",
+     "pr226_idea_ourcard_2t": "not run for this mode; Stage-0 recipe ready once requested",
+     "pr226_idea_ourcard_3t": "not run for this mode; Stage-0 recipe ready once requested",
+     "pr226_idea_upstream_2t": "not run for this mode; Stage-0 recipe ready once requested",
+     "pr226_alfa_grainita_3t": "not run for this mode; Stage-0 recipe ready once requested"
+    },
+    "existing_pilot": {
+     "study_config": "config/studies/bkstgamma_bkg_pilot.yaml",
+     "sample": "bs2phigamma",
+     "output_root": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_bkg_pilot",
+     "role": "K*gamma misidentified background under the K pi hypothesis only; not a Bs -> phi gamma candidate chain"
+    },
+    "emulation": {
+     "design_table": "config/calo_designs_v4.json",
+     "status": "whole_event_emulation_1k_pilot_done",
+     "module": "analysis/studies/analysis_preselection_bs2phigamma.py",
+     "reco_configs": {
+      "bs2phigamma": "config/bs2phigamma_reco_v7.json"
+     },
+     "stage1_configs": []
+    },
+    "blockers": [
+     "No phi gamma signal sample above 1,000 events and no Z->bb pass with this selection yet; both wait for a PI decision."
+    ],
+    "existing_signal_pilot": {
+     "study_config": "config/studies/bs2phigamma_v6_pilot.yaml",
+     "events": 1000,
+     "notes": [
+      "docs/BS2PHIGAMMA_CHAIN_2026-12-23.md",
+      "docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md"
+     ]
+    },
+    "updated": "2026-12-24"
+   }
+  }
+ },
+ "production_inventory": {
+  "audit_date": "2026-12-16",
+  "details": "docs/data/stage0_provenance_inventory_20261216.json",
+  "scope": "Local *.production.log files under outputs/; EOS-symlinked pilot directories are not traversed.",
+  "total_logs": 507,
+  "reference_logged": {
+   "logs": 75,
+   "samples": 28,
+   "generated_events": 354500,
+   "card": "cards/card_IDEA.tcl",
+   "stack": "reference_key4hep_2023_04_08"
+  },
+  "legacy_unlogged": {
+   "logs": 428,
+   "samples": 6,
+   "generated_events": 4600800,
+   "provenance_note": "Old log format has no input-card or stack hash; production default was the reference IDEA card on the 2023-04-08 stack."
+  },
+  "probe_gran010": {
+   "logs": 4,
+   "samples": 4,
+   "generated_events": 1750,
+   "card": "config/delphes/card_IDEA_gran010.tcl",
+   "stack": "reference_key4hep_2023_04_08"
+  },
+  "new_stack_pilots": {
+   "note": "delphes_setups_* and field_b3t_* pilots have frozen comparison JSONs under docs/data and EOS-symlinked outputs; they are not part of the local 507-log count."
+  }
+ },
+ "regeneration_policy": {
+  "frozen_reference": "reference_idea_2t",
+  "reference_samples": "All locally logged reference samples (75 chunks, 28 samples) already use cards/card_IDEA.tcl on the reference stack; no regeneration is needed for the reference campaign.",
+  "legacy_samples": "The 428 legacy Lb2Lambda* chunks are reference-by-default but lack card/stack hashes. Regenerate only if strict hash provenance is required.",
+  "non_reference_samples": "The four *_ecal010 samples are a named gran010 probe, not reference. New-stack pilots are named detector scenarios. Regenerate any of them only under its named scenario and output tag.",
+  "new_production": "Set detector_scenario in the study YAML (generation or per sample). Stage 0 resolves stack, card, setup and output tag; Stage 1 resolves field_bz and fccanalyses_dir. Never relabel a central sample or an emulated variant as a regenerated detector."
+ },
+ "central_samples": {
+  "base": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA",
+  "format": "EDM4hep events tree; ReconstructedParticles, Electron, Muon, Photon, Particle, MCRecoAssociations; no generator weights in the file.",
+  "schema": {
+   "branches": 321,
+   "schema_hash_prefix": "d127e6f02a32cd94",
+   "podio_version": "0.16.2",
+   "events_per_file": 100000,
+   "matches_local_forced_samples": true,
+   "schema_check_note": "Sorted non-podio branch names and types hashed from the first events file of all five central samples and from local forced Stage-0 files."
+  },
+  "samples": {
+   "zbb": {
+    "path": "p8_ee_Zbb_ecm91",
+    "files_present": 4398,
+    "BF": 0.15,
+    "status": "First file schema verified. bplus_lnugamma campaign jobs_total=4382, jobs_used=4360 (436M events), excluded_unusable=22 missing podio_metadata, incomplete=0; the 16-file difference between 4398 present and 4382 listed is not yet reconciled in that campaign."
+   },
+   "zcc": {
+    "path": "p8_ee_Zcc_ecm91",
+    "files_present": 5018,
+    "BF": 0.1203,
+    "status": "Same schema; first file verified. Full metadata audit still required before production merging."
+   },
+   "zss": {
+    "path": "p8_ee_Zss_ecm91",
+    "files_present": 5015,
+    "BF": 0.156,
+    "status": "Same schema; first file verified. Full metadata audit still required before production merging."
+   },
+   "zud": {
+    "path": "p8_ee_Zud_ecm91",
+    "files_present": 4995,
+    "BF": 0.272,
+    "status": "Same schema; first file verified. Combines uubar+ddbar under the repository equal-down-type assumption; no separate Zdd/Zuu sample. Full metadata audit still required."
+   },
+   "ztautau": {
+    "path": "p8_ee_Ztautau_ecm91",
+    "files_present": 1000,
+    "BF": 0.03363,
+    "status": "Same schema; first file verified; 100M events. Full metadata audit still required."
+   }
+  },
+  "provenance": {
+   "detailed_flavour_inventory": "config/bplus_lnugamma_central_flavours_20261213.json",
+   "zbb_file_audit": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/final_fit_4360_20261213/central.json",
+   "note": "Counts are file/event availability, not physics yields. Apply N_Z, Z->qq branching fractions, generation filters and selection efficiencies separately."
+  }
+ }
+}

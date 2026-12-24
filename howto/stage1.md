@@ -16,7 +16,7 @@ are HELAMP. These variants share the candidate builder and differ only in
 the named generator decay scenario.
 For an inspectable single-event 3D view of the candidate vectors, thrust
 hemisphere, and photon/Λ⁰ isolation boundaries, see
-[the v3 candidate event display](v3_candidate_event_display.md).
+[the v3 candidate event display](archive/v3/v3_candidate_event_display.md).
 
 ## The reconstruction shared by both execution modes
 
@@ -227,15 +227,15 @@ It checks 1,028 valid chunks, including 108 new since the 920-chunk
 snapshot, and leaves 172 of 1,200 jobs pending. It covers 376,723,929
 processed input events and 4,710,435 candidate-bearing output events, with
 one schema and no invalid chunks. The earlier 629-chunk comparison is in
-[`docs/STAGE1_ZBB_CATALOG_REVIEW_2026-10-03.md`](../docs/STAGE1_ZBB_CATALOG_REVIEW_2026-10-03.md);
+[`docs/archive/v3/STAGE1_ZBB_CATALOG_REVIEW_2026-10-03.md`](../docs/archive/v3/STAGE1_ZBB_CATALOG_REVIEW_2026-10-03.md);
 the current processing status is in the [study index](../docs/agents/STUDY_INDEX.md).
 
 The direct v2 comparison is reviewed in
-[`docs/STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md`](../docs/STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md).
+[`docs/archive/v2/STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md`](../docs/archive/v2/STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md).
 The candidate columns and downstream steps are described in
 [`studies/reconstruction/README.md`](../studies/reconstruction/README.md).
 Continue with the copyable offline-selection and BDT commands in
 [stage2.md](stage2.md).
 
 For the new v4 photon-pointing tuple extension and reprocessing commands, see
-[stage1_v4_photon_pointing.md](stage1_v4_photon_pointing.md).
+[stage1_v4_photon_pointing.md](archive/v4/stage1_v4_photon_pointing.md).

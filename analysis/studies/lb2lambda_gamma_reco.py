@@ -33,6 +33,10 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from emulation import calo_container as calo, stage1 as calo_stage1  # noqa: E402
+import calo_designs  # noqa: E402
+import truth_pid  # noqa: E402
 from lb2lambda_gamma_baseline import (build_dataframe, RDFanalysis as Baseline,
                                      _INPUT)
 from observables_stage1 import attach as attach_observables, BRANCHES as OBS_BRANCHES
@@ -44,8 +48,10 @@ outputDir = "outputs/analysis/studies"
 nCPUS = 4
 includePaths = ["lb_event_selection.h", "lb_candidate_builder.h",
                 "lb_candidate_truth.h", "lb_candidate_observables.h",
-                "photon_pointing_v4.h", "flavour_tagging_v5.h"]
-CONFIG_PATH = Path(os.environ.get("LB_RECO_CONFIG",Path(__file__).resolve().parents[2] / "config" / "lb_reco.json"))
+                "photon_pointing_v4.h", "flavour_tagging_v5.h",
+                "photon_smearing.h", "calo_emulation.h", "truth_pid.h"]
+REPO_ROOT = Path(__file__).resolve().parents[2]
+CONFIG_PATH = Path(os.environ.get("LB_RECO_CONFIG", REPO_ROOT / "config" / "lb_reco.json"))
 CONFIG = json.loads(CONFIG_PATH.read_text())
 # Keep this positional mapping synchronized with LbCandidateBuilder::Config.
 # A changed threshold requires a new output name and a paired baseline run;
@@ -106,15 +112,56 @@ def cpp_config(neutral_pdg=22, neutral_min=-1., neutral_max=-1.):
 
 CPP_CONFIG = cpp_config()
 
+# Plug-and-play photon smearing scenarios (truth rebuild; empty by default,
+# so the production v5 chain is unchanged): one lb_mass_smear_<name> branch
+# per entry, computed in the same pass.
+SMEAR_SCENARIOS = CONFIG.get("smearing_scenarios", [])
+for _sc in SMEAR_SCENARIOS:
+    if not isinstance(_sc.get("name"), str) or not _sc["name"].isalnum():
+        raise ValueError(f"Invalid smearing scenario name: {_sc}")
+
+
+def attach_smearing(df):
+    for sc in SMEAR_SCENARIOS:
+        df = df.Define(
+            f"lb_mass_smear_{sc['name']}",
+            "FCCAnalyses::PhotonSmearing::smeared_lb_masses("
+            "candidates, candidate_truth, Particle, event_entry, "
+            f"{sc.get('stochastic', -1.)!r}, {sc.get('constant', -1.)!r}, "
+            f"{sc.get('electronics', -1.)!r}, {sc.get('angular', -1.)!r})")
+    return df
+
+
+# Calorimeter-design emulation (calo_emulation.h): per design, the candidate
+# neutral is rebuilt from all its MC links, with pi0/eta photon merging
+# decided by the design's cell size. Empty by default (nominal chain unchanged).
+# The table path and branch plumbing are shared with the other radiative chains.
+CALO_DESIGNS = calo_designs.load(CONFIG, repo_root=REPO_ROOT)
+truth_pid.check(CONFIG, "lb")
+SCENARIO = calo_stage1.scenario(CONFIG)  # whole-event emulation, off by default
+includePaths = includePaths + calo_stage1.includes(SCENARIO)
+
+
+def attach_calo(df):
+    return calo_designs.attach(df, CALO_DESIGNS, "emulate_lb", "lb")
+
+
+def calo_branches():
+    return calo_designs.branches(CALO_DESIGNS, "lb")
+
 
 class RDFanalysis:
     @staticmethod
     def analysers(df):
+        df, view = calo_stage1.attach(df, SCENARIO)
         df = build_dataframe(df, CPP_CONFIG, with_vertices=True,
                              filter_min_photons=1,
-                             filter_empty_candidates=True)
-        return attach_observables(df)
+                             filter_empty_candidates=True, view=view)
+        df = attach_observables(df, view.particles, view.photons)
+        return truth_pid.attach(attach_calo(attach_smearing(df)), CONFIG, "lb", view)
 
     @staticmethod
     def output():
-        return Baseline.output() + _INPUT + list(OBS_BRANCHES)
+        return (Baseline.output() + _INPUT + list(OBS_BRANCHES) +
+                [f"lb_mass_smear_{sc['name']}" for sc in SMEAR_SCENARIOS] +
+                calo_branches() + truth_pid.branches(CONFIG, "lb") + calo_stage1.branches(SCENARIO))

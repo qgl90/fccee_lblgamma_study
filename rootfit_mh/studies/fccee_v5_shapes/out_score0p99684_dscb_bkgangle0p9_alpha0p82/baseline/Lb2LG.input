@@ -1,0 +1,23 @@
+// FCC-ee v5 scenario baseline, BDT score > 0.99684; signal mass model dscb; derived by derive_fit_inputs.py
+// nData (S+B, 4700-6500 MeV) = 3318104; S = 393892; B = 2924211
+[Initial parameter values]
+
+alphaG = 0.1  L(-2. - 2.)
+fSig = 0.09497 L(0. - 1.)
+
+CombSlopenCombBkg = -0.000385341  L(-0.1 - 0)
+
+c1P = -0.02263 C L(-2 - 2)
+c2P = +0.07233 C L(-2 - 2)
+c3P = +0.00067 C L(-2 - 2)
+c4P = +0.02069 C L(-2 - 2)
+aP1 = +0.3494 C L(-100 - 100)
+aP2 = -0.7594 C L(-100 - 100)
+aP3 = -0.3629 C L(-100 - 100)
+aP4 = +0.5048 C L(-100 - 100)
+alphaLCB = 1.4224 C L(0.1 - 10)
+alphaRCB = 1.4410 C L(0.1 - 10)
+massBCB = 5618.46 C L(4500 - 6500) // [MeV/c^2]
+nL = 99.9988 C L(0.1 - 100)
+nR = 99.9991 C L(0.1 - 100)
+sigmaCB = 82.286 C L(2 - 300) // [MeV/c^2]

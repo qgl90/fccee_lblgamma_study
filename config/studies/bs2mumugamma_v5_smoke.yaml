@@ -1,0 +1,42 @@
+# Bs -> mu+ mu- gamma development study (branch rquaglia/bs2mumugamma-v5).
+# Bounded (1,000 events) Stage 0 + Stage 1 only. There is no Stage 2 here:
+# the frozen v5 BDT is a 27-feature Lambda_b model and does not apply to the
+# dimuon candidates. The observed-peak plots are made from the Stage 1
+# tuples (bs_mass vs bs_truth_matched); a Bs BDT and yields scenario are
+# follow-ups.
+#
+#   myenv/bin/python scripts/fccstudy.py config/studies/bs2mumugamma_v5_smoke.yaml plan
+#   ... stage0 local -j 4 ; stage1 local -j 4
+study: bs2mumugamma_v5_smoke
+output_root: ${PWD}/outputs/studies/bs2mumugamma_v5_smoke
+task_root: ${PWD}/work/condor_tasks/bs2mumugamma_v5_smoke
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+generation:          # Stage 0 defaults (per-sample keys override)
+  signal_pdg: 531
+  signal_alias: Bs0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  bs2mumugamma_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bs2MuMuGammaPHSP.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 74101
+    # Conditional forced sample; no physical normalisation yet. The chain
+    # would be N_Z * B_Zbb * 2 * f_s * B(Bs->mumu gamma) once the PI fixes
+    # the branching scenario.

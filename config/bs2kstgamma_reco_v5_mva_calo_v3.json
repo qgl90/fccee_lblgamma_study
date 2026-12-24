@@ -1,0 +1,21 @@
+{
+ "kaon_mass_gev": 0.493677,
+ "pion_mass_gev": 0.13957039,
+ "kst_mass_gev": 0.89555,
+ "kst_half_window_gev": 0.1,
+ "vertex_max_chi2": 25.0,
+ "min_track_d0sig": 0.0,
+ "min_flight_xyz_mm": 0.0,
+ "min_vertex_flight_xyz_sig": 3.0,
+ "b_mass_min_gev": 4.5,
+ "b_mass_max_gev": 6.5,
+ "require_same_hemisphere": true,
+ "truth_parent_pdg_abs": 531,
+ "comment": "B -> K*0(K pi) gamma v5-scale development defaults: all charged tracks, both K/pi mass assignments, |m(K pi) - 0.89555| < 0.1 GeV, vertex chi2 <= 25 and 3D flight significance >= 3 (as Bs -> mu mu gamma), 4.5-6.5 GeV storage window, sign-invariant same-hemisphere rule. No hadron PID (Delphes IDEA has none). Bs twin: truth parent Bs (PDG 531).",
+ "calo_designs": "config/calo_designs_v3.json",
+ "charged_pid_flag": true,
+ "charged_pid_note": "Perfect charged PID scenario: per-candidate <prefix>_pid_ok from the unique reco->MC |PDG| (truth_pid.h); no Stage-1 selection on it. Apply pid_ok == 1 offline; all candidates = no-PID scenario.",
+ "mva_features": true,
+ "mva_features_note": "MVA training features (analysis/studies/mva_features.py/.h); list and units in config/mva_features_v1.json.",
+ "calo_designs_note": "v3 design table; otherwise identical to config/bs2kstgamma_reco_v5_mva.json"
+}

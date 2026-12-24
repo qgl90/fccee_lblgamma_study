@@ -1,0 +1,24 @@
+# FCC-ee B0 -> eta eta forced decay file, PHSP, for the radiative-B gamma-gamma programme.
+#
+# Background with two eta -> gamma gamma; rarely merged.
+# Spin 0 -> two spin-0 (or two photons): PHSP is exact for the angular
+# distribution. pi0 and eta are forced to gamma gamma so every decay reaches the
+# calorimeter; the forced 1.0 fractions are not physical branching fractions
+# (normalise with B(B -> f) x B(pi0/eta -> gamma gamma)). Both charge conjugates.
+
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+Alias eta_GG eta
+ChargeConj eta_GG eta_GG
+
+Decay B0_SIGNAL
+  1.000 eta_GG eta_GG PHSP;
+Enddecay
+CDecay aB0_SIGNAL
+
+Decay eta_GG
+  1.000 gamma gamma PHSP;
+Enddecay
+
+End

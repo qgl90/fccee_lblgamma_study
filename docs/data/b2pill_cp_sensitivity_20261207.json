@@ -1,0 +1,225 @@
+{
+ "x_d": 0.7659,
+ "fisher": {
+  "sin2": 0.3505862058962006,
+  "cos2": 0.6494137941037994,
+  "sincos": 0.2288720498081999,
+  "kS": 1.9247677804618846,
+  "kC": 1.4142135623730951
+ },
+ "eps_eff": {
+  "baseline": 0.236,
+  "optimistic": 0.374,
+  "upper": 0.5
+ },
+ "bins": {
+  "[0.1,1.1]": {
+   "N_B0_pi0ll": 421.633728,
+   "N_Bu_pill": 675.6479999999999,
+   "Bu_ACP_sigma": 0.0384715560288784,
+   "B0": {
+    "baseline": {
+     "sigma_S": 0.1929543911867248,
+     "sigma_C": 0.14177228011902163
+    },
+    "optimistic": {
+     "sigma_S": 0.15327625012215523,
+     "sigma_C": 0.11261896313560785
+    },
+    "upper": {
+     "sigma_S": 0.13256402008436943,
+     "sigma_C": 0.0974007550360318
+    }
+   }
+  },
+  "[1.1,6]": {
+   "N_B0_pi0ll": 1686.5349119999998,
+   "N_Bu_pill": 4494.528,
+   "Bu_ACP_sigma": 0.014916191653190797,
+   "B0": {
+    "baseline": {
+     "sigma_S": 0.09647719559336242,
+     "sigma_C": 0.07088614005951083
+    },
+    "optimistic": {
+     "sigma_S": 0.07663812506107763,
+     "sigma_C": 0.05630948156780393
+    },
+    "upper": {
+     "sigma_S": 0.06628201004218472,
+     "sigma_C": 0.0487003775180159
+    }
+   }
+  },
+  "[6,8]": {
+   "N_B0_pi0ll": 938.475072,
+   "N_Bu_pill": 2041.632,
+   "Bu_ACP_sigma": 0.02213152129979631,
+   "B0": {
+    "baseline": {
+     "sigma_S": 0.12933348140355122,
+     "sigma_C": 0.09502713279309936
+    },
+    "optimistic": {
+     "sigma_S": 0.1027380145269464,
+     "sigma_C": 0.0754862456604639
+    },
+    "upper": {
+     "sigma_S": 0.08885501968063711,
+     "sigma_C": 0.06528578418282271
+    }
+   }
+  },
+  "[11,12.5]": {
+   "N_B0_pi0ll": 870.469632,
+   "N_Bu_pill": 1924.1280000000002,
+   "Bu_ACP_sigma": 0.022797279312532406,
+   "B0": {
+    "baseline": {
+     "sigma_S": 0.13429057286262622,
+     "sigma_C": 0.09866933111048048
+    },
+    "optimistic": {
+     "sigma_S": 0.1066757553872946,
+     "sigma_C": 0.07837948119066317
+    },
+    "upper": {
+     "sigma_S": 0.09226065335240442,
+     "sigma_C": 0.06778805660029433
+    }
+   }
+  },
+  "[15,22]": {
+   "N_B0_pi0ll": 1829.3463359999998,
+   "N_Bu_pill": 4421.088,
+   "Bu_ACP_sigma": 0.015039570029796155,
+   "B0": {
+    "baseline": {
+     "sigma_S": 0.09263484331757456,
+     "sigma_C": 0.06806299081782394
+    },
+    "optimistic": {
+     "sigma_S": 0.07358589419522932,
+     "sigma_C": 0.0540668701058952
+    },
+    "upper": {
+     "sigma_S": 0.06364222733951562,
+     "sigma_C": 0.04676081029451599
+    }
+   }
+  },
+  "[0.0447,30]": {
+   "N_B0_pi0ll": 8568.685440000001,
+   "N_Bu_pill": 21209.471999999998,
+   "Bu_ACP_sigma": 0.006866494419793307,
+   "B0": {
+    "baseline": {
+     "sigma_S": 0.04280211590648421,
+     "sigma_C": 0.03144864197523584
+    },
+    "optimistic": {
+     "sigma_S": 0.03400051060300055,
+     "sigma_C": 0.024981706214364692
+    },
+    "upper": {
+     "sigma_S": 0.029406019307380505,
+     "sigma_C": 0.021605926565293584
+    }
+   }
+  }
+ },
+ "sm": {
+  "source": "Hambrock, Khodjamirian, Rusov, PRD 92, 074020 (2015), arXiv:1506.07760, Table 4 (verified against the PDF 2026-12-07)",
+  "url": "https://arxiv.org/abs/1506.07760",
+  "bins_gev2": [
+   "[0.05,2]",
+   "[2,4]",
+   "[4,6]",
+   "[6,8]",
+   "[1,6]"
+  ],
+  "ACP_charged": [
+   [
+    -0.171,
+    0.027,
+    -0.045
+   ],
+   [
+    -0.156,
+    0.027,
+    -0.024
+   ],
+   [
+    -0.099,
+    0.047,
+    -0.025
+   ],
+   [
+    -0.091,
+    0.093,
+    -0.053
+   ],
+   [
+    -0.143,
+    0.035,
+    -0.029
+   ]
+  ],
+  "ACP_neutral": [
+   [
+    0.063,
+    0.014,
+    -0.015
+   ],
+   [
+    -0.028,
+    0.01,
+    -0.01
+   ],
+   [
+    -0.028,
+    0.015,
+    -0.015
+   ],
+   [
+    -0.047,
+    0.023,
+    -0.023
+   ],
+   [
+    -0.008,
+    0.013,
+    -0.013
+   ]
+  ],
+  "A_isospin": [
+   [
+    -0.195,
+    0.033,
+    -0.035
+   ],
+   [
+    -0.02,
+    0.031,
+    -0.032
+   ],
+   [
+    -0.021,
+    0.035,
+    -0.053
+   ],
+   [
+    -0.021,
+    0.06,
+    -0.1
+   ],
+   [
+    -0.063,
+    0.033,
+    -0.04
+   ]
+  ],
+  "definition": "A_CP = (dB(B- or B0bar) - dB(B+ or B0))/(sum); neutral mode with B- -> B0bar, B+ -> B0 (Eq. 46-47)"
+ },
+ "notes": "ROUGH CP sensitivity for B -> pi l l at Tera-Z from the reconstructable yields (truth_acceptance.py output).\n\nB0 -> pi0 l l: the final state is self-conjugate, so the production flavour must be tagged\n(eps_eff = eps_tag (1 - 2 w)^2, config/radiative_bf_reference.json flavour_tagging) and B0 mixing makes\nthe asymmetry time-dependent: A(t) = S sin(dm t) - C cos(dm t). The decay time comes from the dilepton\nvertex and the B momentum. Fisher information per tagged event (perfect time resolution, no background,\nsmall asymmetries), with x = x_d and the exponential decay-time distribution:\n  <sin^2> = 2x^2/(1+4x^2), <cos^2> = 1 - <sin^2>, <sin cos> = x/(1+4x^2)\n  -> sigma(S) = sqrt(<cos^2>/det) / sqrt(N eps_eff), sigma(C) = sqrt(<sin^2>/det) / sqrt(N eps_eff).\nB+ -> pi+ l l: self-tagged by the pion charge; direct A_CP with sigma = sqrt((1 - A^2)/N).\nYields: muon + electron reconstructable decays (cutoff 0.2 GeV, BTOSLLBALL q^2 shape); these are upper\nbounds (no selection, no backgrounds, Delphes electrons without bremsstrahlung).\nSM inputs: Hambrock, Khodjamirian, Rusov, PRD 92, 074020 (2015), arXiv:1506.07760, Table 4 (bins [0.05,2],\n[2,4], [4,6], [6,8], [1,6] GeV^2; compared here with the nearest of our bins, approximate).\n\n"
+}

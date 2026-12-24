@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-17",
+  "scope": "Existing fixed-card Stage-0 EDM4hep samples that can be read by the truth-based photon container emulator. Event counts are from the local files, EOS chunks or study configs; no new sample is implied.",
+  "reference_card": {
+    "scenario": "reference_idea_2t",
+    "card": "cards/card_IDEA.tcl",
+    "edm4hep_card": "cards/edm4hep_IDEA.tcl",
+    "stack": "reference_key4hep_2023_04_08",
+    "field_bz": 2.0,
+    "note": "Frozen reference for central Winter2023 samples and all high-stat forced samples below. The legacy output suffix is _IDEA_edm4hep.root."
+  },
+  "central": {
+    "base": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA",
+    "samples": [
+      {
+        "label": "Z -> bb",
+        "dataset": "p8_ee_Zbb_ecm91",
+        "files": 4398,
+        "events_per_file": 100000,
+        "events": 439800000,
+        "note": "4,360 files usable in the B+ campaign; 22 metadata-unusable; the 16-file list difference is not reconciled."
+      },
+      {
+        "label": "Z -> cc",
+        "dataset": "p8_ee_Zcc_ecm91",
+        "files": 5018,
+        "events_per_file": 100000,
+        "events": 501800000,
+        "note": "Same 321-branch EDM4hep schema as reference forced samples."
+      },
+      {
+        "label": "Z -> ss",
+        "dataset": "p8_ee_Zss_ecm91",
+        "files": 5015,
+        "events_per_file": 100000,
+        "events": 501500000,
+        "note": "Same schema; no generator weights in the file."
+      },
+      {
+        "label": "Z -> ud",
+        "dataset": "p8_ee_Zud_ecm91",
+        "files": 4995,
+        "events_per_file": 100000,
+        "events": 499500000,
+        "note": "Same schema; light-flavour background."
+      },
+      {
+        "label": "Z -> tautau",
+        "dataset": "p8_ee_Ztautau_ecm91",
+        "files": 1000,
+        "events_per_file": 100000,
+        "events": 100000000,
+        "note": "Same schema."
+      }
+    ]
+  },
+  "forced_reference": [
+    {
+      "mode": "B_s -> gamma gamma",
+      "sample": "bs2gammagamma_phsp",
+      "study": "bs2gammagamma_v5_designs_100k",
+      "chunks": "100 x 1k",
+      "events": 100000,
+      "path": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks",
+      "note": "Reference 100k design sample; 100 files present."
+    },
+    {
+      "mode": "B0 -> gamma gamma",
+      "sample": "bd2gammagamma",
+      "study": "b2gammagamma_v5_calo_100k",
+      "chunks": "100 x 1k",
+      "events": 100000,
+      "path": "outputs/studies/b2gammagamma_v5_calo_100k/stage0/bd2gammagamma/chunks",
+      "note": "Reference 100k sample; paired with B_s -> gamma gamma."
+    },
+    {
+      "mode": "B0 -> pi0 pi0",
+      "sample": "bd2pi0pi0",
+      "study": "b2gammagamma_v5_calo_100k",
+      "chunks": "100 x 1k",
+      "events": 100000,
+      "path": "outputs/studies/b2gammagamma_v5_calo_100k/stage0/bd2pi0pi0/chunks",
+      "note": "The only 100k neutral feed-down sample present."
+    },
+    {
+      "mode": "B0 -> K*0 gamma",
+      "sample": "bd2kstgamma",
+      "study": "bkstgamma_v5_calo_100k",
+      "chunks": "100 x 1k",
+      "events": 100000,
+      "path": "outputs/studies/bkstgamma_v5_calo_100k/stage0/bd2kstgamma/chunks",
+      "note": "Reference 100k sample."
+    },
+    {
+      "mode": "B_s -> anti-K*0 gamma",
+      "sample": "bs2kstgamma",
+      "study": "bkstgamma_v5_calo_100k",
+      "chunks": "100 x 1k",
+      "events": 100000,
+      "path": "outputs/studies/bkstgamma_v5_calo_100k/stage0/bs2kstgamma/chunks",
+      "note": "84 original + 16 recovered chunks; combine by Stage-0 seed."
+    },
+    {
+      "mode": "B_s -> mu+ mu- gamma",
+      "sample": "bs2mumugamma_phsp",
+      "study": "bs2mumugamma_v5_q2scan_100k",
+      "chunks": "100 x 1k",
+      "events": 100000,
+      "path": "outputs/studies/bs2mumugamma_v5_q2scan_100k/stage0/bs2mumugamma_phsp/chunks",
+      "note": "Repository symlink to EOS; 100k q2-scan sample."
+    },
+    {
+      "mode": "B0 -> mu+ mu- gamma",
+      "sample": "bd2mumugamma_phsp",
+      "study": "bd2mumugamma_v5_q2scan_100k",
+      "chunks": "100 x 1k",
+      "events": 100000,
+      "path": "outputs/studies/bd2mumugamma_v5_q2scan_100k/stage0/bd2mumugamma_phsp/chunks",
+      "note": "Repository symlink to EOS; a separate designs campaign has 62 chunks and must not be added to this 100k."
+    },
+    {
+      "mode": "Lambda_b -> Lambda gamma (physics)",
+      "sample": "Lb2LambdaGammaPhysics",
+      "study": "stage0_v5_forced_modes_1m_20261006",
+      "chunks": "100 x 10k",
+      "events": 1000000,
+      "path": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaGammaPhysics_nev1000000_chunk*_IDEA_edm4hep.root",
+      "note": "1M; the 100k v5 calo study uses chunks 0-9."
+    },
+    {
+      "mode": "Lambda_b -> Lambda gamma (PHSP)",
+      "sample": "Lb2LambdaGamma",
+      "study": "stage0_v5_forced_modes_1m_20261006",
+      "chunks": "100 x 10k",
+      "events": 1000000,
+      "path": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaGamma_nev1000000_chunk*_IDEA_edm4hep.root",
+      "note": "Acceptance/PHSP companion."
+    },
+    {
+      "mode": "Lambda_b -> Lambda pi0",
+      "sample": "Lb2LambdaPi0Physics",
+      "study": "stage0_v5_forced_modes_1m_20261006",
+      "chunks": "100 x 10k",
+      "events": 1000000,
+      "path": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaPi0Physics_nev1000000_chunk*_IDEA_edm4hep.root",
+      "note": "Feed-down sample."
+    },
+    {
+      "mode": "Lambda_b -> Lambda eta",
+      "sample": "Lb2LambdaEtaPhysics",
+      "study": "stage0_v5_forced_modes_1m_20261006",
+      "chunks": "100 x 10k",
+      "events": 1000000,
+      "path": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaEtaPhysics_nev1000000_chunk*_IDEA_edm4hep.root",
+      "note": "Feed-down sample."
+    }
+  ],
+  "other_cards": {
+    "note": "These are 1k private pilots only. They can be used for card-vs-emulation closure after a matching design row exists; they are not high-stat physics samples and have no central Z background.",
+    "samples": [
+      {
+        "scenario": "pr226_idea_ourcard_2t",
+        "card": "config/delphes/card_IDEA_tclns.tcl",
+        "field_bz": 2.0,
+        "modes": "Lambda_b -> Lambda gamma; B_s -> mu+ mu- gamma",
+        "events_per_mode": 1000,
+        "where": "outputs/studies/delphes_setups_{lb,mumu}/stage0/s1_new_ourcard/chunks"
+      },
+      {
+        "scenario": "pr226_idea_ourcard_3t",
+        "card": "config/delphes/card_IDEA_B3T_tclns.tcl",
+        "field_bz": 3.0,
+        "modes": "Lambda_b -> Lambda gamma; B_s -> mu+ mu- gamma",
+        "events_per_mode": 1000,
+        "where": "outputs/studies/delphes_setups_{lb,mumu}/stage0/s2_new_ourb3t/chunks"
+      },
+      {
+        "scenario": "pr226_idea_upstream_2t",
+        "card": "config/delphes/card_IDEA_pr226_0f85523.tcl",
+        "field_bz": 2.0,
+        "modes": "Lambda_b -> Lambda gamma; B_s -> mu+ mu- gamma; B0 -> K*0 gamma; B_s -> gamma gamma",
+        "events_per_mode": 1000,
+        "where": "outputs/studies/delphes_setups_{lb,mumu,kst,gg}/stage0/s3_new_idea/chunks"
+      },
+      {
+        "scenario": "pr226_alfa_grainita_3t",
+        "card": "config/delphes/card_ALFA_pr226_0f85523_tclns.tcl",
+        "field_bz": 3.0,
+        "modes": "Lambda_b -> Lambda gamma; B_s -> mu+ mu- gamma; B0 -> K*0 gamma; B_s -> gamma gamma",
+        "events_per_mode": 1000,
+        "where": "outputs/studies/delphes_setups_{lb,mumu,kst,gg}/stage0/s4_new_alfa/chunks"
+      }
+    ],
+    "probes": [
+      {
+        "scenario": "idea_gran010_2t",
+        "card": "config/delphes/card_IDEA_gran010.tcl",
+        "field_bz": 2.0,
+        "modes": "B+ -> mu+ nu gamma (500); B+ -> e+ nu gamma (500); B+ -> pi0 l+ nu (500); B+ -> D*0 l+ nu (250)",
+        "events": 1750,
+        "where": "outputs/studies/bplus_lnugamma/fine_ecal_fixed_seed_pilot/stage0",
+        "note": "Legacy _IDEA suffix; 1,750 events total; probe only."
+      }
+    ]
+  },
+  "missing": [
+    "No 100k neutral feed-down Stage-0 yet for B_s -> pi0 pi0, B0/B_s -> pi0 eta or B0/B_s -> eta eta (five configured modes beyond B0 -> pi0 pi0).",
+    "No central Z samples or 100k forced samples use upstream IDEA, ourcard PR226 or ALFA/GRAiNITA cards; only the 1k private pilots above exist.",
+    "No dedicated B_s -> phi gamma signal sample exists. The existing 1k Bs2PhiGamma pilot is reconstructed under the K pi hypothesis as a K*gamma background and is not a phi signal sample."
+  ],
+  "also_available": [
+    "Other reference-card forced samples exist for the B+ -> l nu gamma study: 10k per e/mu tagstat signal and 50-100k per exclusive background, plus 1k development pilots; they are listed in config/studies/bplus_lnugamma_*.yaml."
+  ]
+}

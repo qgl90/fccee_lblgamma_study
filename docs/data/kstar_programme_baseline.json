@@ -1,0 +1,343 @@
+{
+  "scope": "Published academic normalization and truth-matched candidate overlap diagnostic, not FCC-ee sensitivity. Equal Bd and Bs pre-window efficiencies for the ratio scan; no non-signal background, finite-MC errors, detector/PID systematics, or fragmentation error included.",
+  "sources": [
+    "config/radiative_flavour_reference.json",
+    "presentations/calo_designs_v3_20261206/signal_designs_summary.json"
+  ],
+  "windows": "Both centered at nominal masses with half-width (m_Bs-m_Bd)/2; rows Bd then Bs; columns true Bd then Bs.",
+  "published_benchmark": {
+    "bd_written_formula": 15168384.0,
+    "bd_counting_two_b_hadrons": 30336768.0,
+    "bs_at_published_ratio": 329747.47826086957,
+    "bd_over_bs": 92,
+    "perfect_separation_poisson_relative_bf_ratio": 0.0017508817627600942,
+    "perfect_separation_poisson_relative_ckm_ratio_fixed_theory": 0.0008754408813800471
+  },
+  "low_kpi_proxy": {
+    "bd_over_bs_equal_efficiency": 108.10810810810811,
+    "condition": "Uses the low-m(Kpi) LHCb ratio with benchmark f_d/f_s; template selection is not identical to the LHCb fiducial region. Proxy only; not a rate prediction for this selection."
+  },
+  "target_relative_ratio_component": 0.01,
+  "inclusive_leakage_scale_not_detector_estimate": {
+    "reference_xd_over_xs": 0.04,
+    "absolute_s_to_d_error_per_unit_d_efficiency_for_target": 0.0004,
+    "condition": "Leading derivative at fixed true Xs count: sigma(P_s\u2192d) <= target * R_d/s * P_d\u2192d. The BaBar ratio sets scale only; exposure, selection, and rest-frame threshold are not assumed."
+  },
+  "designs": {
+    "nominal": {
+      "peak_separation_iqr_sigma": 1.0223860954522572,
+      "matrix": [
+        [
+          0.3991200963703975,
+          0.22089631064054524
+        ],
+        [
+          0.21016079191326664,
+          0.3955561703090813
+        ]
+      ],
+      "published_ratio": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            542.8230963047079,
+            -387.2670573564119
+          ],
+          [
+            -387.2670573564119,
+            384.38391284287513
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 19.82087018976192,
+        "bd_over_bs_in_bs_window": 48.880018331941656,
+        "d_log_ratio_d_bd_leakage": -331.4465862183792,
+        "absolute_bd_leakage_error_for_target": 3.0170773861618027e-05
+      },
+      "low_kpi_proxy": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            637.1057232308527,
+            -454.32250096739887
+          ],
+          [
+            -454.32250096739887,
+            450.65925686391057
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 21.427056155483687,
+        "bd_over_bs_in_bs_window": 57.43832941473756,
+        "d_log_ratio_d_bd_leakage": -389.1319233601448,
+        "absolute_bd_leakage_error_for_target": 2.5698225716487717e-05
+      }
+    },
+    "idea_delphes": {
+      "peak_separation_iqr_sigma": 1.014529908222633,
+      "matrix": [
+        [
+          0.40048228140071296,
+          0.21399891754458836
+        ],
+        [
+          0.21535961417487942,
+          0.39690870873138745
+        ]
+      ],
+      "published_ratio": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            530.9250283172973,
+            -384.61768316721634
+          ],
+          [
+            -384.61768316721634,
+            389.3611289870145
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 19.944550895071405,
+        "bd_over_bs_in_bs_window": 49.91849276226801,
+        "d_log_ratio_d_bd_leakage": -328.33318055299225,
+        "absolute_bd_leakage_error_for_target": 3.0456866964092965e-05
+      },
+      "low_kpi_proxy": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            623.1705322716077,
+            -451.24074720317554
+          ],
+          [
+            -451.24074720317554,
+            456.52230406526496
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 21.562086585420975,
+        "bd_over_bs_in_bs_window": 58.65862839279437,
+        "d_log_ratio_d_bd_leakage": -385.48845527067107,
+        "absolute_bd_leakage_error_for_target": 2.5941114093750203e-05
+      }
+    },
+    "idea_crystal": {
+      "peak_separation_iqr_sigma": 3.030786330930792,
+      "matrix": [
+        [
+          0.8284851408317778,
+          0.0767923673346088
+        ],
+        [
+          0.07870011115538685,
+          0.8260371563790152
+        ]
+      ],
+      "published_ratio": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            113.25089412482419,
+            -11.89542504129153
+          ],
+          [
+            -11.89542504129153,
+            13.060443698248712
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 3.6513586784818615,
+        "bd_over_bs_in_bs_window": 8.765235522859982,
+        "d_log_ratio_d_bd_leakage": -112.48066070810705,
+        "absolute_bd_leakage_error_for_target": 8.890417194428206e-05
+      },
+      "low_kpi_proxy": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            133.05798862881227,
+            -13.956274694250009
+          ],
+          [
+            -13.956274694250009,
+            15.131235982529196
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 3.924386810512551,
+        "bd_over_bs_in_bs_window": 10.299924233678004,
+        "d_log_ratio_d_bd_leakage": -132.1548676496852,
+        "absolute_bd_leakage_error_for_target": 7.566879811425411e-05
+      }
+    },
+    "cld": {
+      "peak_separation_iqr_sigma": 0.8136672879531869,
+      "matrix": [
+        [
+          0.32305201631554603,
+          0.2160044414722471
+        ],
+        [
+          0.21940835120474328,
+          0.3190163148398168
+        ]
+      ],
+      "published_ratio": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            1291.9776677815655,
+            -1137.9870281848837
+          ],
+          [
+            -1137.9870281848837,
+            1155.6801381026196
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 34.359447469448085,
+        "bd_over_bs_in_bs_window": 63.2744075204175,
+        "d_log_ratio_d_bd_leakage": -537.7961257934389,
+        "absolute_bd_leakage_error_for_target": 1.8594406914416637e-05
+      },
+      "low_kpi_proxy": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            1516.1044389398792,
+            -1335.1228987118348
+          ],
+          [
+            -1335.122898711835,
+            1355.5572372914735
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 37.15355612325285,
+        "bd_over_bs_in_bs_window": 74.35300531188896,
+        "d_log_ratio_d_bd_leakage": -631.2784348115254,
+        "absolute_bd_leakage_error_for_target": 1.5840870602503003e-05
+      }
+    },
+    "allegro": {
+      "peak_separation_iqr_sigma": 1.5103049288064692,
+      "matrix": [
+        [
+          0.5496814551255812,
+          0.19342527866994144
+        ],
+        [
+          0.19686807938956935,
+          0.5417973424019145
+        ]
+      ],
+      "published_ratio": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            231.22871103785164,
+            -109.65887648329952
+          ],
+          [
+            -109.65887648329954,
+            112.7084243861464
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 10.729381719720177,
+        "bd_over_bs_in_bs_window": 33.429221382936745,
+        "d_log_ratio_d_bd_leakage": -195.44454599618896,
+        "absolute_bd_leakage_error_for_target": 5.116540832096176e-05
+      },
+      "low_kpi_proxy": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            271.5141466866605,
+            -128.65579622291287
+          ],
+          [
+            -128.65579622291287,
+            131.9980125766653
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 11.593160752614667,
+        "bd_over_bs_in_bs_window": 39.282281296047884,
+        "d_log_ratio_d_bd_leakage": -229.53417868323686,
+        "absolute_bd_leakage_error_for_target": 4.3566496533835426e-05
+      }
+    },
+    "grainita": {
+      "peak_separation_iqr_sigma": 1.9526002374724336,
+      "matrix": [
+        [
+          0.6668693710223639,
+          0.15674083769633507
+        ],
+        [
+          0.15525755685332943,
+          0.6641034031413613
+        ]
+      ],
+      "published_ratio": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            156.95829529762918,
+            -45.12383625892979
+          ],
+          [
+            -45.12383625892979,
+            46.41260665804281
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 6.885644765904474,
+        "bd_over_bs_in_bs_window": 21.508239775524647,
+        "d_log_ratio_d_bd_leakage": -146.96195096262858,
+        "absolute_bd_leakage_error_for_target": 6.804482340155468e-05
+      },
+      "low_kpi_proxy": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            184.354427236676,
+            -52.93894826126398
+          ],
+          [
+            -52.938948261263974,
+            54.23993089549685
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 7.432030359465082,
+        "bd_over_bs_in_bs_window": 25.274077292038367,
+        "d_log_ratio_d_bd_leakage": -172.62767408959337,
+        "absolute_bd_leakage_error_for_target": 5.79281395798105e-05
+      }
+    },
+    "best": {
+      "peak_separation_iqr_sigma": 4.204134643741142,
+      "matrix": [
+        [
+          0.9069925891762141,
+          0.035836521038856456
+        ],
+        [
+          0.039318246139977565,
+          0.9099179585262734
+        ]
+      ],
+      "published_ratio": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            101.83365240268071,
+            -4.616725337095087
+          ],
+          [
+            -4.616725337095087,
+            5.676798076220107
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 2.4060742001563917,
+        "bd_over_bs_in_bs_window": 3.9753898810136397,
+        "d_log_ratio_d_bd_leakage": -101.32443240556441,
+        "absolute_bd_leakage_error_for_target": 9.869287952163088e-05
+      },
+      "low_kpi_proxy": {
+        "yield_covariance_bd_bs_per_presel_bs_candidate": [
+          [
+            119.65556142326608,
+            -5.417099557304199
+          ],
+          [
+            -5.417099557304199,
+            6.477643129832639
+          ]
+        ],
+        "relative_ratio_stat_times_sqrt_presel_bs_count": 2.5667289495809733,
+        "bd_over_bs_in_bs_window": 4.671433467701104,
+        "d_log_ratio_d_bd_leakage": -119.05752210652592,
+        "absolute_bd_leakage_error_for_target": 8.399301298285518e-05
+      }
+    }
+  }
+}

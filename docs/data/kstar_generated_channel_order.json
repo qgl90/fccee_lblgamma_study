@@ -1,0 +1,59 @@
+{
+  "source": "docs/data/kstar_generated_census.json",
+  "scope": "Pythia-8.306 ordered two-body topologies from existing records; Kstar-first is consistent with its explicit channel, photon-first with mode 31. Archived winner joins require physical file, raw entry and exact Stage-1 parent index. No exclusive efficiency or physical branching fraction inferred.",
+  "generator_counts": [
+    {
+      "parent_pdg": -511,
+      "order": "Kstar_first",
+      "daughter_selection": "all",
+      "count": 765
+    },
+    {
+      "parent_pdg": -511,
+      "order": "Kstar_first",
+      "daughter_selection": "charged_Kpi",
+      "count": 490
+    },
+    {
+      "parent_pdg": -511,
+      "order": "photon_first",
+      "daughter_selection": "all",
+      "count": 1032
+    },
+    {
+      "parent_pdg": -511,
+      "order": "photon_first",
+      "daughter_selection": "charged_Kpi",
+      "count": 704
+    },
+    {
+      "parent_pdg": 511,
+      "order": "Kstar_first",
+      "daughter_selection": "all",
+      "count": 802
+    },
+    {
+      "parent_pdg": 511,
+      "order": "Kstar_first",
+      "daughter_selection": "charged_Kpi",
+      "count": 552
+    },
+    {
+      "parent_pdg": 511,
+      "order": "photon_first",
+      "daughter_selection": "all",
+      "count": 1086
+    },
+    {
+      "parent_pdg": 511,
+      "order": "photon_first",
+      "daughter_selection": "charged_Kpi",
+      "count": 712
+    }
+  ],
+  "archived_truth_winners_by_order": {
+    "photon_first": 242,
+    "Kstar_first": 184,
+    "not_joined": 0
+  }
+}

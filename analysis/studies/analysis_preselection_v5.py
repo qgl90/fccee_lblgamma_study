@@ -15,13 +15,14 @@ os.environ.setdefault(
     "LB_RECO_CONFIG", str(REPO_ROOT / "config/lb_reco_v5_training.json"))
 
 import analysis_preselection_zbb as batch
-from lb2lambda_gamma_reco_v5 import RDFanalysis as _v5_RDFanalysis
+from lb2lambda_gamma_reco_v5 import RDFanalysis as _v5_RDFanalysis, SCENARIO, calo_stage1
 
 batch._RDFanalysis = _v5_RDFanalysis
 batch.include_paths = batch.include_paths + [
     "lb_event_selection.h", "lb_candidate_builder.h",
     "lb_candidate_truth.h", "lb_candidate_observables.h",    
-    "photon_pointing_v4.h", "flavour_tagging_v5.h"]
+    "photon_pointing_v4.h", "flavour_tagging_v5.h", "photon_smearing.h",
+    "calo_emulation.h", "truth_pid.h"] + calo_stage1.includes(SCENARIO)
 # FCCAnalyses' initializer reads custom headers from the top-level analysis
 # module (analysis_preselection_v5), not from the delegated batch module.
 include_paths = batch.include_paths

@@ -1,0 +1,19 @@
+{
+  "input_file": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root",
+  "event_limit": 1000,
+  "design_table": "config/calo_designs_v3.json",
+  "designs": [
+    "idea_delphes",
+    "idea_crystal",
+    "cld",
+    "allegro",
+    "grainita",
+    "best"
+  ],
+  "eta_max": 3.0,
+  "gammagamma_mass_min_gev": 4.0,
+  "gammagamma_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 531,
+  "note": "Same-event candidate building for the kept v3 layout: reference IDEA towers, IDEA crystal, CLD, ALLEGRO, GRAiNITA and idealised best. All designs run in one RDF pass on the same 1,000 central winter2023 Z->bb events; no design is a card-injected sample except the input reference."
+}

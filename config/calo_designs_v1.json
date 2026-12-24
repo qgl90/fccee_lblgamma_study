@@ -1,0 +1,137 @@
+{
+  "designs": [
+    {
+      "name": "idea_delphes",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": -1.0,
+      "merge_mode": "tower",
+      "merge_size": 0.02,
+      "threshold_gev": 2.0,
+      "note": "Delphes IDEA card: 0.02 eta-phi towers, direction uniform inside the tower as in Delphes (closure reference)"
+    },
+    {
+      "name": "idea_crystal",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0075,
+      "merge_mode": "distance",
+      "merge_size": 10.0,
+      "threshold_gev": 2.0,
+      "note": "IDEA dual-readout crystal ECAL, 1x1 cm2 crystals (indicative)"
+    },
+    {
+      "name": "cld",
+      "stochastic": 0.17,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.002,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "CLD-style Si-W, 5x5 mm2 pads (indicative)"
+    },
+    {
+      "name": "allegro",
+      "stochastic": 0.1,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.002,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "ALLEGRO noble liquid, fine eta strips; 5 mm effective (indicative)"
+    },
+    {
+      "name": "grainita",
+      "stochastic": 0.11,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.003,
+      "merge_mode": "distance",
+      "merge_size": 10.0,
+      "threshold_gev": 2.0,
+      "note": "GRAiNITA grain calorimeter; 10 mm effective (indicative)"
+    },
+    {
+      "name": "best",
+      "stochastic": 0.015,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.002,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "best case: 1.5%/sqrt(E), 5 mm cells"
+    },
+    {
+      "name": "scan_d2",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0075,
+      "merge_mode": "distance",
+      "merge_size": 2.0,
+      "threshold_gev": 2.0,
+      "note": "merge-distance scan at IDEA resolution; 45 mm ~ one 0.02 tower at r = 2.25 m"
+    },
+    {
+      "name": "scan_d5",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0075,
+      "merge_mode": "distance",
+      "merge_size": 5.0,
+      "threshold_gev": 2.0,
+      "note": "merge-distance scan at IDEA resolution; 45 mm ~ one 0.02 tower at r = 2.25 m"
+    },
+    {
+      "name": "scan_d10",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0075,
+      "merge_mode": "distance",
+      "merge_size": 10.0,
+      "threshold_gev": 2.0,
+      "note": "merge-distance scan at IDEA resolution; 45 mm ~ one 0.02 tower at r = 2.25 m"
+    },
+    {
+      "name": "scan_d20",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0075,
+      "merge_mode": "distance",
+      "merge_size": 20.0,
+      "threshold_gev": 2.0,
+      "note": "merge-distance scan at IDEA resolution; 45 mm ~ one 0.02 tower at r = 2.25 m"
+    },
+    {
+      "name": "scan_d30",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0075,
+      "merge_mode": "distance",
+      "merge_size": 30.0,
+      "threshold_gev": 2.0,
+      "note": "merge-distance scan at IDEA resolution; 45 mm ~ one 0.02 tower at r = 2.25 m"
+    },
+    {
+      "name": "scan_d45",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0075,
+      "merge_mode": "distance",
+      "merge_size": 45.0,
+      "threshold_gev": 2.0,
+      "note": "merge-distance scan at IDEA resolution; 45 mm ~ one 0.02 tower at r = 2.25 m"
+    }
+  ],
+  "notes": "calo_emulation.h: candidate neutral rebuilt from all MC links; photons of the same pi0/eta merge if in the same eta-phi tower (tower) or within merge_size mm on the ECAL front face (distance). Cell sizes are indicative concept values, scanned by scan_d*. Threshold kept at the card's 2 GeV for all designs. Truth-level emulation, not a regenerated Delphes sample."
+}

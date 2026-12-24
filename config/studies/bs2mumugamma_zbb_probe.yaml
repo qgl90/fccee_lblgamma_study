@@ -1,0 +1,23 @@
+# Two-chunk submission-path probe for the Bs background Condor workflow.
+study: bs2mumugamma_zbb_probe
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2mumugamma_zbb_probe
+task_root: ${PWD}/work/condor_tasks/bs2mumugamma_zbb_probe
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_*.root
+    files_per_chunk: 1
+    max_chunks: 2
+    max_events: 2000

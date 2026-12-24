@@ -1,0 +1,94 @@
+{
+  "scope": "Research baseline, not a replacement for config/radiative_bf_reference.json or a combined likelihood. All branching fractions and asymmetries are unit fractions. Error pairs are [down, up], both positive.",
+  "sources": {
+    "fcc_note": "https://doi.org/10.17181/egrm7-pp737",
+    "fcc_report": "https://link.springer.com/article/10.1140/epjc/s10052-025-15077-x#Fig62",
+    "lhcb_kpig": "https://arxiv.org/html/2601.03083v2",
+    "belle2_kstar": "https://arxiv.org/abs/2411.10127",
+    "lhcb_rho": "https://arxiv.org/html/2507.14401",
+    "belle_rho": "https://arxiv.org/abs/2407.08984",
+    "lhcb_phi": "https://arxiv.org/abs/1209.0313",
+    "lhcb_phi_time": "https://arxiv.org/html/1905.06284",
+    "babar_inclusive": "https://arxiv.org/abs/1005.4087",
+    "belle2_inclusive": "https://arxiv.org/pdf/2210.10220",
+    "ms2026": "https://arxiv.org/abs/2608.29863",
+    "hflav_lifetime": "https://hflav-eos.web.cern.ch/hflav-eos/osc/PDG_2024/",
+    "bsz": "https://arxiv.org/html/1503.05534#S2.T4",
+    "bjz": "https://arxiv.org/html/hep-ph/0612081v3",
+    "delphi_frag": "https://arxiv.org/html/hep-ex/0311005v1",
+    "hpqcd_mixing": "https://arxiv.org/pdf/1907.01025",
+    "utfit_summer25": "https://inspirehep.net/files/06740ca78ec8050a077c8ddb9a84a0c9",
+    "cepc": "https://arxiv.org/html/2412.19743v3",
+    "cepc_phi_time": "https://arxiv.org/abs/2512.23992"
+  },
+  "published_fcc_benchmark": {
+    "source": "fcc_note",
+    "n_z": 6000000000000,
+    "z_hadronic_bf": 0.7,
+    "r_b": 0.216,
+    "f_d": 0.4,
+    "f_s": 0.1,
+    "bd_kstar_gamma_bf": 0.0000418,
+    "bd_to_bs_event_ratio": 92,
+    "quoted_bd_yield": 30000000,
+    "stochastic_terms": [0.02, 0.04, 0.06, 0.08, 0.1, 0.12],
+    "conditions": "Generated photon direction, Gaussian stochastic energy smear, truth-seeded reconstruction, unit efficiency, perfect PID, no additional backgrounds. Note Eq. 1.1 omits the factor of two needed to reproduce its quoted yield; no daughter BF in that equation."
+  },
+  "branching_fractions": {
+    "bd_kstar_gamma": {"value": 0.0000414, "stat": [0.0000010, 0.0000010], "syst": [0.0000011, 0.0000011], "source": "belle2_kstar"},
+    "bp_kstar_gamma": {"value": 0.0000404, "stat": [0.0000013, 0.0000013], "syst": [0.0000015, 0.0000013], "source": "belle2_kstar"},
+    "bd_rho0_gamma": {"value": 0.00000079, "stat": [0.00000003, 0.00000003], "syst": [0.00000002, 0.00000002], "normalisation": [0.00000002, 0.00000002], "source": "lhcb_rho"},
+    "bs_phi_gamma": {"value": 0.000035, "total": [0.000004, 0.000004], "source": "lhcb_phi", "note": "Derived by LHCb from the Bd normalization, not independent of the Bd/Bs rate ratio."},
+    "bp_rho_gamma": {"value": 0.00000131, "stat": [0.00000019, 0.00000020], "syst": [0.00000012, 0.00000013], "source": "belle_rho"},
+    "kstar0_charged_kpi": {"value": 0.66507, "external": [0.00014, 0.00014], "source": "lhcb_rho", "note": "Subsidiary BF as used by LHCb, charge conjugate implied."},
+    "babar_xs_mx_lt_2gev": {"value": 0.000230, "stat": [0.000008, 0.000008], "syst": [0.000030, 0.000030], "source": "babar_inclusive"},
+    "babar_xd_mx_lt_2gev": {"value": 0.0000092, "stat": [0.0000020, 0.0000020], "syst": [0.0000023, 0.0000023], "source": "babar_inclusive"},
+    "xs_sm_e1p6": {"value": 0.000354, "theory": [0.000014, 0.000014], "source": "ms2026", "note": "SM prediction at E_gamma* > 1.6 GeV; CP and isospin averaged. Not a species-averaged Z sample."}
+  },
+  "rate_ratios": {
+    "bs_to_bd_kpi_low": {"value": 0.037, "stat": [0.012, 0.012], "syst": [0.004, 0.004], "m_kpi_mev": [796, 996], "source": "lhcb_kpig"},
+    "bs_to_bd_kpi_high": {"value": 0.002, "stat": [0.027, 0.027], "syst": [0.013, 0.013], "m_kpi_mev": [996, 1800], "source": "lhcb_kpig"},
+    "bd_rho0_to_kstar": {"value": 0.0189, "stat": [0.0007, 0.0007], "syst": [0.0005, 0.0005], "source": "lhcb_rho"},
+    "bd_kstar_to_bs_phi": {"value": 1.23, "stat": [0.06, 0.06], "syst": [0.04, 0.04], "fragmentation": [0.10, 0.10], "source": "lhcb_phi", "note": "Fragmentation uncertainty is for LHCb pp, not a Z-pole constraint."},
+    "xd_to_xs_babar": {"value": 0.040, "stat": [0.009, 0.009], "syst": [0.010, 0.010], "source": "babar_inclusive", "note": "Seven channels per flavour and missing-mode corrections; paper quotes ratio at m_X < 2 GeV. Not a direct measurement at the FCC thresholds."}
+  },
+  "ckm": {
+    "babar_inclusive": {"value": 0.199, "stat": [0.022, 0.022], "syst": [0.024, 0.024], "theory": [0.002, 0.002], "source": "babar_inclusive", "note": "Uses the Kagan–Neubert extrapolation and external CKM angle beta; historical SM-radiative extraction. Its theory error is not a prospective theory floor."},
+    "babar_exclusive_bjz": {"value": 0.199, "experimental": [0.025, 0.022], "theory": [0.014, 0.014], "source": "bjz", "note": "Historical B→(rho,omega)gamma/K*gamma reinterpretation; not a fit to the LHCb neutral ratio."}
+  },
+  "lifetimes_ps": {
+    "bd": {"value": 1.517, "total": [0.004, 0.004], "source": "hflav_lifetime"},
+    "bp": {"value": 1.638, "total": [0.004, 0.004], "source": "hflav_lifetime"},
+    "bs_inverse_mean_width": {"value": 1.520, "total": [0.005, 0.005], "source": "hflav_lifetime"}
+  },
+  "z_pole_production_fractions": {
+    "bp_delphi": {"value": 0.4099, "stat": [0.0082, 0.0082], "syst": [0.0111, 0.0111], "source": "delphi_frag", "note": "Measured BU fraction after subtracting charged b baryons. Not a measured Bs/Bd ratio or a complete flavour covariance."}
+  },
+  "mixing_lattice_xi": {"value": 1.216, "theory": [0.016, 0.016], "source": "hpqcd_mixing", "note": "HPQCD with Nf=2+1+1; this is the mixing SU(3)-breaking ratio, not a tensor ratio."},
+  "mixing_ps_inverse": {
+    "delta_m_d": {"value": 0.5069, "total": [0.0019, 0.0019], "source": "hflav_lifetime"},
+    "delta_m_s": {"value": 17.765, "total": [0.006, 0.006], "source": "hflav_lifetime"},
+    "delta_gamma_s": {"value": 0.083, "total": [0.005, 0.005], "source": "hflav_lifetime"}
+  },
+  "asymmetries": {
+    "acp_bd_kstar": {"value": -0.033, "stat": [0.023, 0.023], "syst": [0.004, 0.004], "source": "belle2_kstar"},
+    "acp_bp_kstar": {"value": -0.007, "stat": [0.029, 0.029], "syst": [0.005, 0.005], "source": "belle2_kstar"},
+    "delta0plus_kstar": {"value": 0.048, "stat": [0.020, 0.020], "syst": [0.018, 0.018], "source": "belle2_kstar"},
+    "s_bs_phi": {"value": 0.43, "stat": [0.30, 0.30], "syst": [0.11, 0.11], "source": "lhcb_phi_time"},
+    "c_bs_phi": {"value": 0.11, "stat": [0.29, 0.29], "syst": [0.11, 0.11], "source": "lhcb_phi_time"},
+    "a_delta_gamma_bs_phi": {"value": -0.67, "stat": [0.41, 0.37], "syst": [0.17, 0.17], "source": "lhcb_phi_time"}
+  },
+  "tensor_T1_at_q2_zero": {
+    "source": "bsz",
+    "scheme": "LCSR, table 4; tensor renormalization scale 4.8 GeV (pole mass of the b quark in paper's convention)",
+    "columns": ["B_to_Kstar", "B_to_rho", "B_to_omega", "Bs_to_phi", "Bs_to_Kstar"],
+    "values": [0.282, 0.272, 0.251, 0.309, 0.239],
+    "errors": [0.031, 0.026, 0.031, 0.027, 0.024],
+    "covariance_source": "https://arxiv.org/html/1503.05534#A6",
+    "note": "Ancillaries are process-specific fit covariances; these marginal Table 4 errors do not specify cross-mode covariance. Do not assume that ratios inherit independent errors."
+  },
+  "correlations": {
+    "lhcb_kpi_windows": {"assumption": "Negligible correlation reported by LHCb", "source": "lhcb_kpig"},
+    "lhcb_phi_time_stat": {"order": ["S", "C", "A_DeltaGamma"], "off_diagonal": -0.04, "source": "lhcb_phi_time", "note": "Fit correlation only; not a full systematic covariance."}
+  }
+}

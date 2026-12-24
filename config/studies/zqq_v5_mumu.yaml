@@ -1,0 +1,36 @@
+# Central light-flavour Z samples, 10% (first 500 files of each, ~50M events per flavour; PI request 2026-12-05),
+# same Stage 1 as zbb_v5_mva_mumu and the same storage cut as the Zbb campaign (unfiltered).
+# Outputs only on EOS lbdt3; Condor bookkeeping on AFS (archived to EOS afterwards).
+study: zqq_v5_mumu
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zqq_v5_mumu
+task_root: ${PWD}/work/condor_tasks/zqq_v5_mumu
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5_mva.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  zcc:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zcc_ecm91/events_*.root
+    files_per_chunk: 1
+    max_chunks: 500
+  zss:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zss_ecm91/events_*.root
+    files_per_chunk: 1
+    max_chunks: 500
+  zud:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zud_ecm91/events_*.root
+    files_per_chunk: 1
+    max_chunks: 500

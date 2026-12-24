@@ -1,0 +1,43 @@
+# Detector-setup comparison for B0 -> K*0 gamma (PI request 2026-12-05): upstream IDEA and ALFA cards on the new Delphes
+# against the original setup. 1k events each, seed 84101 (= chunk 0 of the 100k production, which is setup 0).
+# Same stack, card conversion, field-aware Stage 1 and caveats as config/studies/delphes_setups_mumu.yaml
+# (local only; same seed != same events across cards, comparison is statistical).
+study: delphes_setups_kst
+output_root: ${PWD}/outputs/studies/delphes_setups_kst
+task_root: ${PWD}/work/condor_tasks/delphes_setups_kst
+
+generation:
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  setup: /localdisk2/rquaglia/fcc_stacks/setup_delphes_pr226.sh
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_bkstgamma.py
+  reco_config: config/bkstgamma_reco_v5_calo_designs.json
+  fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+  ncpus: 4
+
+samples:
+  s3_new_idea:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bd2KstGamma.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    delphes_card: config/delphes/card_IDEA_pr226_0f85523.tcl
+    field_bz: 2.0
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 84101
+  s4_new_alfa:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bd2KstGamma.dec
+    signal_pdg: 511
+    signal_alias: B0_SIGNAL
+    delphes_card: config/delphes/card_ALFA_pr226_0f85523_tclns.tcl
+    field_bz: 3.0
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 84101

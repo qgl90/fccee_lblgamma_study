@@ -1,0 +1,15 @@
+{
+  "input_glob": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_*.root",
+  "input_file": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root",
+  "event_limit": 1000,
+  "design_table": "config/calo_designs_v3.json",
+  "designs": [
+    "idea_delphes"
+  ],
+  "eta_max": 3.0,
+  "gammagamma_mass_min_gev": 4.0,
+  "gammagamma_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 531,
+  "note": "Bounded closure of truth-based full-container rebuilding on central winter2023 IDEA Z->bb. Reference design is the input IDEA Delphes card; closure compares nominal card output against the rebuilt container event-by-event/statistically. Additional named designs can be added to designs[]; output branches are per design."
+}

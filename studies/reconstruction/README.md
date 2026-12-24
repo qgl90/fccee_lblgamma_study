@@ -15,13 +15,13 @@ For offline cuts, veto studies, BDT training and preserved per-candidate
 outputs, see [howto/stage2.md](../../howto/stage2.md).
 For a frozen v3 Physics-versus-available-Zbb candidate reference and a simple
 normalized plotting command, see
-[howto/v3_reference_plots.md](../../howto/v3_reference_plots.md).
+[howto/archive/v3/v3_reference_plots.md](../../howto/archive/v3/v3_reference_plots.md).
 
 The completed direct-sample 3D/activity stage-1 v2 tuples (Physics, PHSP,
 and Λb→Λη reconstructed as one photon) are listed with hashes and exact
 commands in [lb_stage1_v2_samples.json](../../config/lb_stage1_v2_samples.json).
 Their full old/new keyed comparison and plots are documented in
-[STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md](../../docs/STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md).
+[STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md](../../docs/archive/v2/STAGE1_V2_FULL_REPROCESS_REVIEW_2026-10-01.md).
 The historical tuples remain available; the v2 Zbb Condor production is
 reserved for the PI.
 
@@ -29,7 +29,7 @@ The current post-stage-1 Physics MC versus catalogued Zbb study, including
 the historical Lambda ±5 MeV offline cut, optional photon vetoes, candidate
 tables, BDT training, score scan, and expected-yield plots, is documented in
 [OFFLINE_BDT_PIPELINE.md](OFFLINE_BDT_PIPELINE.md). Its PI review note is
-[docs/OFFLINE_BDT_REVIEW_2026-10-01.md](../../docs/OFFLINE_BDT_REVIEW_2026-10-01.md).
+[docs/archive/v2/OFFLINE_BDT_REVIEW_2026-10-01.md](../../docs/archive/v2/OFFLINE_BDT_REVIEW_2026-10-01.md).
 The current v3 offline default is Λ⁰ ±12.5 MeV with Λb energy ≥10.5 GeV,
 without a photon veto. See [howto/stage2.md](../../howto/stage2.md) for the
 reproducible v3 training and scored-candidate recipe.
@@ -40,7 +40,7 @@ The later dual-center isolation extension, with photon and fitted-Λ⁰ cones
 through R20, is defined in
 [howto/understand_isolation.md](../../howto/understand_isolation.md) and its
 bounded trial is recorded in
-[STAGE1_DUAL_ISOLATION_REVIEW_2026-10-02.md](../../docs/STAGE1_DUAL_ISOLATION_REVIEW_2026-10-02.md).
+[STAGE1_DUAL_ISOLATION_REVIEW_2026-10-02.md](../../docs/archive/v3/STAGE1_DUAL_ISOLATION_REVIEW_2026-10-02.md).
 The flattened Parquet schema and every candidate/alias column are described in
 [`readme_columns.md`](readme_columns.md).
 
@@ -81,7 +81,7 @@ unavailable is not fatal; a NumPy `_multiarray_umath` error means the wrong
 Python was selected for FCCAnalyses.
 
 The exact local Snakemake commands are shown in the root README and are
-reproduced in the [preselection review note](../../docs/PRESELECTION15_REVIEW_2026-09-30.md).
+reproduced in the [preselection review note](../../docs/archive/v2/PRESELECTION15_REVIEW_2026-09-30.md).
 Outputs include ROOT reconstruction files, one-row-per-candidate Parquet
 tables, rejected rows, cut summaries, and Snakemake logs under
 `outputs/analysis/studies/nominal_preselection_1000/`.
@@ -561,7 +561,7 @@ Rerun window summaries without decoding the original ROOT files using the
 same command with `--reuse-features`.
 
 The first complete 100k offline scan using the nominal ±15 MeV Lambda window
-is recorded in [`DIPHOTON_STUDY_100K.md`](DIPHOTON_STUDY_100K.md). It compares
+is recorded in `DIPHOTON_STUDY_100K.md` (not kept in the repository). It compares
 the PHSP signal sample, Eta feed-down reconstructed as one-photon Gamma, and
 one 100k-event Z→bb input file. The generated files retain every pair mass
 and partner index; the accompanying note reports pair and candidate counts
@@ -616,16 +616,16 @@ this compatible background baseline. The official dictionary
 **438,738,637 generated events** and `sumOfWeights` equal to that count.
 The EOS directory currently exposes **4,398 ROOT files**. A direct header
 check of the first 100 files found 100,000 `events` entries in each; the
-ten-file [manifest](../../outputs/analysis/studies/Zbb_winter2023_baseline_manifest.json)
+ten-file manifest (`outputs/analysis/studies/Zbb_winter2023_baseline_manifest.json`, local file, not in git)
 therefore selects exactly **1,000,000 entries** and stores their path list.
 The campaign total comes from the official dictionary; all 4,398 file
 headers have not been independently summed.
 
-The 100-event [smoke output](../../outputs/analysis/studies/Zbb_winter2023_IDEA_smoke_100events.root)
+The 100-event smoke output (`outputs/analysis/studies/Zbb_winter2023_IDEA_smoke_100events.root`, local file, not in git)
 used the unchanged one-photon Λγ reconstruction. It processed 100 events,
 retained 96 after event prerequisites, and built 13 candidates in four
 events in the 4.9–6.3 GeV fit interval; none was direct-signal truth matched.
-The [candidate Parquet](../../outputs/analysis/studies/Zbb_winter2023_IDEA_smoke_100events.parquet)
+The candidate Parquet (`outputs/analysis/studies/Zbb_winter2023_IDEA_smoke_100events.parquet`, local file, not in git)
 retains mass, cos θp, hypothesis sign, multiplicity, and truth ancestry.
 These counts establish schema compatibility and execution, not a reliable
 background rate.

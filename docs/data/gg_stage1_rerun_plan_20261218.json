@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "name": "gg_stage1_rerun_plan_20261218",
+  "status": "pending_PI_review_of_preselection",
+  "gate": "config/gg_preselection_v1.json",
+  "note": "Prepared only; no production jobs submitted. The frozen 2026-12-12 samples are not modified.",
+  "stage1_contract": {
+    "module": "analysis/studies/analysis_preselection_b2gammagamma.py",
+    "reco_config_B0": "config/bd2gammagamma_reco_v6_container.json",
+    "reco_config_Bs": "config/b2gammagamma_reco_v6_container.json",
+    "design_table": "config/gg_calo_designs_frozen_20261218.json",
+    "design_selection": "one job per design via GG_CONTAINER_DESIGN",
+    "preselection": "config/gg_preselection_v1.json",
+    "output_fields": ["gg_container_design_id", "gg_presel_pass", "event_entry", "gg_*", "truth labels", "pointing", "MVA features"],
+    "truth_rule": "truth labels are attached after candidate building and never used by the preselection"
+  },
+  "production_runs_after_approval": [
+    {
+      "role": "B0 signal efficiency and training",
+      "sample": "bd2gammagamma",
+      "reco_config": "config/bd2gammagamma_reco_v6_container.json",
+      "input_glob": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/b2gammagamma_v5_calo_100k/stage0/bd2gammagamma/chunks/*_IDEA_edm4hep.root",
+      "denominator": "100,000 generated B0 -> gamma gamma decays (plus unforced Z->bb companion)"
+    },
+    {
+      "role": "Bs signal efficiency and training",
+      "sample": "bs2gammagamma",
+      "reco_config": "config/b2gammagamma_reco_v6_container.json",
+      "input_glob": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks/*_IDEA_edm4hep.root",
+      "denominator": "100,000 generated Bs -> gamma gamma decays (plus unforced Z->bb companion)"
+    },
+    {
+      "role": "Zbb background training slice",
+      "sample": "zbb",
+      "reco_config": "config/b2gammagamma_reco_v6_container.json",
+      "input_glob": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_*.root",
+      "first_chunk": 0,
+      "max_chunks": 440,
+      "denominator": "all processed Stage1 events; report candidate and event retention with MC one-sided bounds on empty bins"
+    },
+    {
+      "role": "Zcc/Zss/Zud background training slices",
+      "samples": ["zcc", "zss", "zud"],
+      "reco_config": "config/b2gammagamma_reco_v6_container.json",
+      "input_glob": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Z{cc,ss,ud}_ecm91/events_*.root",
+      "max_chunks_per_flavour": 500,
+      "denominator": "all processed Stage1 events; report per-flavour yields and MC bounds"
+    }
+  ],
+  "required_metrics_before_retraining": [
+    "generated, input, Stage1-selected and preselection-pass event/candidate counts per design and sample",
+    "signal efficiency relative to generated decays and to Stage1 candidates",
+    "per-flavour background retention and effective MC sample size",
+    "truth-match/ancestry composition of surviving background",
+    "per-design mass distributions with gg_presel_pass applied and preserved unselected diagnostics"
+  ],
+  "bdt_retraining_plan": {
+    "status": "pending_after_stage1_rerun",
+    "training_rows": "candidate rows with gg_presel_pass == 1",
+    "split": "preserve the frozen all-flavour event-level train/test rule; do not split candidate rows across sets",
+    "existing_features": "frozen 25-feature all-flavour model in docs/data/gg_flavour_bdt_20261212.json",
+    "proposed_added_features": [
+      "gg_opening_angle",
+      "gg_energy_asymmetry",
+      "gg_mva_b_p",
+      "gg_pointing_valid",
+      "gg_pointing_opening_angle",
+      "gg_photon1_pointing_sigma_theta",
+      "gg_photon1_pointing_sigma_phi",
+      "gg_photon2_pointing_sigma_theta",
+      "gg_photon2_pointing_sigma_phi",
+      "gg_photon1_pointing_reco_angle_mrad",
+      "gg_photon2_pointing_reco_angle_mrad"
+    ],
+    "excluded_from_classifier": ["gg_mass", "gg_mass_pointing", "all truth labels"],
+    "validation": "held-out test AUC, signal efficiency at fixed background rejection, mass-shape sculpting check, closure of expected yields against the frozen reference"
+  }
+}

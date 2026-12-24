@@ -1,0 +1,28 @@
+# Independent PHSP validation, not used for training or threshold selection.
+study: bplus_lnugamma_phsp_veto500_validation
+output_root: ${PWD}/outputs/studies/bplus_lnugamma_phsp_veto500_validation
+task_root: ${PWD}/work/condor_tasks/bplus_lnugamma_phsp_veto500_validation
+batch:
+  accounting_group: group_u_FCC.local_gen
+generation:
+  signal_pdg: 521
+  signal_alias: Bu_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+samples:
+  bplus2enugamma_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bplus2eNuGammaPHSP.dec
+    events_per_chunk: 500
+    chunks: 1
+    seed_base: 95501
+  bplus2munugamma_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bplus2muNuGammaPHSP.dec
+    events_per_chunk: 500
+    chunks: 1
+    seed_base: 95502

@@ -1,0 +1,118 @@
+{
+ "photon_energy_quantiles": [
+  [
+   "\u039bb\u2192\u039b\u03b3",
+   [
+    5.525959205627442,
+    18.04906940460205,
+    31.892674446105957
+   ],
+   54728
+  ],
+  [
+   "B0\u2192K*0\u03b3",
+   [
+    4.739758110046387,
+    15.990649223327637,
+    31.03251953125001
+   ],
+   9629
+  ],
+  [
+   "Bs\u2192\u03bc\u03bc\u03b3",
+   [
+    3.2873268604278563,
+    9.913158416748047,
+    21.865573501586915
+   ],
+   5859
+  ],
+  [
+   "Bs\u2192\u03b3\u03b3",
+   [
+    4.740425252914429,
+    15.57950210571289,
+    30.44744834899902
+   ],
+   1678
+  ]
+ ],
+ "pi0_merging": {
+  "pi0": 34977,
+  "files": [
+   "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_calo_pilot/stage0/bd2pi0pi0/chunks/bd2pi0pi0_nev1000_chunk0_IDEA_edm4hep.root",
+   "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaPi0Physics_nev1000000_chunk0_IDEA_edm4hep.root"
+  ]
+ },
+ "mass_budget": {
+  "\u039bb\u2192\u039b\u03b3": {
+   "widths_mev": {
+    "idea_delphes": 78.89659316451461,
+    "idea_delphes_E": 27.069515652126736,
+    "idea_delphes_A": 71.98457364682798,
+    "idea_crystal": 94.08420986599391,
+    "idea_crystal_E": 27.069692258481624,
+    "idea_crystal_A": 87.36257199887875,
+    "cld": 118.1846194797092,
+    "cld_E": 113.8864623175727,
+    "cld_A": 26.361500775372537,
+    "allegro": 77.40020751953125,
+    "allegro_E": 70.67698019522207,
+    "allegro_A": 25.53339357729311,
+    "grainita": 87.38517761230469,
+    "grainita_E": 76.15601574933086,
+    "grainita_A": 38.21673216643156,
+    "best": 33.09850339536313,
+    "best_E": 19.983009055808736,
+    "best_A": 25.8299156471535
+   },
+   "candidates": 5441
+  },
+  "Bs\u2192\u03bc\u03bc\u03b3": {
+   "widths_mev": {
+    "idea_delphes": 58.834111249005346,
+    "idea_delphes_E": 21.55109688087746,
+    "idea_delphes_A": 56.3253296746148,
+    "idea_crystal": 69.73284262197988,
+    "idea_crystal_E": 20.08349807174117,
+    "idea_crystal_A": 66.48566987779405,
+    "cld": 96.38124042087131,
+    "cld_E": 91.53754622847946,
+    "cld_A": 19.778145684136284,
+    "allegro": 61.31534223203305,
+    "allegro_E": 58.17978470413773,
+    "allegro_A": 20.31847282692238,
+    "grainita": 70.85182048656321,
+    "grainita_E": 65.0359966136791,
+    "grainita_A": 28.833724834300853,
+    "best": 24.366378784179688,
+    "best_E": 14.600753784179686,
+    "best_A": 19.53213303177445
+   },
+   "candidates": 2962
+  },
+  "Bs\u2192\u03b3\u03b3": {
+   "widths_mev": {
+    "idea_delphes": 119.22094557020398,
+    "idea_delphes_E": 39.091640048556854,
+    "idea_delphes_A": 111.88939765647605,
+    "idea_crystal": 151.89064873589408,
+    "idea_crystal_E": 38.978258768717446,
+    "idea_crystal_A": 137.8106187891077,
+    "cld": 190.0676444724754,
+    "cld_E": 187.49042793556495,
+    "cld_A": 37.849655857792605,
+    "allegro": 123.05542274757667,
+    "allegro_E": 111.32372750176323,
+    "allegro_A": 38.10255615799515,
+    "grainita": 141.5816059818974,
+    "grainita_E": 125.50398155494972,
+    "grainita_A": 56.766757258662466,
+    "best": 47.36944481178566,
+    "best_E": 25.592026887116607,
+    "best_A": 38.15624448988172
+   },
+   "candidates": 4222
+  }
+ }
+}

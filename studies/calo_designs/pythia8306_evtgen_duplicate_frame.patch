@@ -1,0 +1,12 @@
+--- EvtGen.h
++++ EvtGen.h
+@@ -322,6 +322,9 @@
+         (EvtPDL::evtIdFromStdHep(pyPro->id()),
+          EvtVector4R(pyPro->e(), pyPro->px(), pyPro->py(), pyPro->pz()));
+       egDau->addDaug(egPro);
++      // The copy shares the wrapper's four-velocity, so it is at rest in
++      // the wrapper's frame. Keeping its original lab vector boosts twice.
++      egPro->setP4(EvtVector4R(pyPro->m(), 0., 0., 0.));
+       egDau->setDiagonalSpinDensity();
+ 
+     // If not signal, add to event record.

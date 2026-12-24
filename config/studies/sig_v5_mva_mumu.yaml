@@ -1,0 +1,27 @@
+# Signal Stage 1 with MVA features (training input for the per-mode BDT, PI request 2026-12-05).
+# Re-uses the existing 100k Stage 0 samples; reco configs are the *_v5_mva.json supersets
+# (calo designs + perfect-PID flag + mva_features), so these also replace the calo_100k Stage 1.
+study: sig_v5_mva_mumu
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/sig_v5_mva_mumu
+task_root: ${PWD}/work/condor_tasks/sig_v5_mva_mumu
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5_mva.json
+  ncpus: 4
+  flavour: workday
+
+samples:
+  bs2mumugamma:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/afs_outputs_moved_20261205/outputs/studies/bs2mumugamma_v5_q2scan_100k/stage0/bs2mumugamma_phsp/chunks/*_IDEA_edm4hep.root
+  bd2mumugamma:
+    type: edm4hep
+    role: signal
+    reco_config: config/bd_reco_v5_mva.json
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/afs_outputs_moved_20261205/outputs/studies/bd2mumugamma_v5_q2scan_100k/stage0/bd2mumugamma_phsp/chunks/*_IDEA_edm4hep.root

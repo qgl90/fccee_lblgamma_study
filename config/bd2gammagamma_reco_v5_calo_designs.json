@@ -1,0 +1,8 @@
+{
+  "gammagamma_mass_min_gev": 4.0,
+  "gammagamma_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 511,
+  "comment": "Bs -> gamma gamma v1 reco defaults: diphoton candidates from the Delphes Photon collection (perfect photon-ID, no misID yet), broad 4.0-6.5 GeV storage window, sign-invariant photon-pair same-hemisphere rule. No tracking/vertex handles exist for this channel; flight/vertex info deferred to photon-pointing extensions. Tighten in named scenarios, never in place. B0 twin: truth parent B0 (PDG 511).",
+  "calo_designs": "config/calo_designs_v1.json"
+}

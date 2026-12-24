@@ -1,0 +1,40 @@
+{
+  "dataset": "/tmp/rquaglia/v5_bdt_all_20261007/prepared/v5_stage1_bdt_all_27features.parquet",
+  "features": [
+    "gamma_energy",
+    "gamma_eta",
+    "lb_energy",
+    "lb_eta",
+    "pion_d0sig",
+    "proton_d0sig",
+    "lambda_d0sig_signed",
+    "lambda_flight_xyz",
+    "lambda_p",
+    "deltaE",
+    "deltaP",
+    "lambda_thrust_cos",
+    "gamma_thrust_cos",
+    "iso_R02_all_energy_over_gamma_E",
+    "iso_R02_all_n",
+    "lambda0_iso_R02_charged_energy_over_lambda_E",
+    "lambda0_iso_R02_charged_n",
+    "ft_B_associated",
+    "ft_B_other",
+    "ft_C_associated",
+    "ft_C_other",
+    "ft_S_associated",
+    "ft_S_other",
+    "ft_Q_associated",
+    "ft_Q_other",
+    "ft_G_associated",
+    "ft_G_other"
+  ],
+  "weighted_signal_yield": 449132.68394999986,
+  "weighted_background_yield": 11434951633.092674,
+  "histogram_bins": 50,
+  "range_quantiles": [
+    0.005,
+    0.995
+  ],
+  "shapes_unit_normalized": true
+}

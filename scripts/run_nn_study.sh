@@ -12,7 +12,7 @@ Usage:
   bash scripts/run_nn_study.sh STAGE
 
 Stages: provenance, train, statistics, angular, projection, slides, all
-See docs/NN_REVIEW_2026-09-29.md for the comparison and current limits.
+See docs/archive/v2/NN_REVIEW_2026-09-29.md for the comparison and current limits.
 EOF
 }
 if [[ ${1:-} == "--help" || ${1:-} == "-h" ]]; then usage; exit 0; fi

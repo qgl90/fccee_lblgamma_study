@@ -10,7 +10,7 @@ accept, reject, or revise a choice without rerunning unrelated stages.
 
 | PI question or correction | Why it mattered | Current answer and evidence |
 |---|---|---|
-| Which FCCAnalyses branch, environment, and generator cards are used? | An EDM4hep or vertexing API mismatch invalidates a run; an unrecorded card changes detector response. | `pre-edm4hep1` at `91c7d6c5a5c8ad5c3848d6d7cf8383e93c9b74e3`; generator and analysis use distinct Key4hep stacks. See the root README, `README_GEN.md`, and `outputs/build/fccanalyses_revision.txt` when present. |
+| Which FCCAnalyses branch, environment, and generator cards are used? | An EDM4hep or vertexing API mismatch invalidates a run; an unrecorded card changes detector response. | `rquaglia/pre-edm4hep1` at `0315db1e2941e2886813cb645193e348f3863d5d` (one setup commit above `origin/pre-edm4hep1` at `c30d1d57f`); generator and analysis use distinct Key4hep stacks. The shared software, detector, card/scenario and central-sample contract is `config/central_configuration.json` (v1.1). See the root README, `README_GEN.md`, and `outputs/build/fccanalyses_revision.txt` when present. |
 | Can generation be run through Snakemake and plain Bash? | Production must be inspectable and reproducible without a workflow engine. | `Snakefile` and `scripts/produce_*.sh` make separate Λb→Λ⁰γ and Λb→Λ⁰η samples with forced EvtGen decays. Sample normalization is not a branching-ratio prediction. |
 | What response does the IDEA card give charged tracks, displaced daughters, and photons? | Acceptance and momentum/energy response set the ceiling for reconstruction. | `analysis/studies/resolutions.py` and `displaced_daughters.py` write generated and matched objects; `studies/resolutions/` uses uproot/awkward. Residuals are `(reco−true)/true`; percent plots multiply by 100. Use signed η and production Rxy, and show the underlying distributions. |
 | Where does the ECAL curve come from; why is there a photon threshold? | A reference curve and an efficiency gate describe different parts of the response. | The active `cards/card_IDEA.tcl` ECAL term is `sqrt((0.005 E)^2+(0.03 sqrt(E))^2+0.002^2)` for `|η|≤3`. `PhotonEfficiency` sets its own selected-container threshold. See `analysis/studies/README.md`; inspect the exact card version before comparing variants. |
@@ -49,7 +49,7 @@ older `native_batch` Zbb outputs. The latest frozen 2026-10-03 catalog of
 pass ROOT counter and branch/type checks and share one schema. They cover
 376,723,929 processed input events and contain 4,710,435 candidate-bearing
 output events. The earlier 629-chunk snapshot is documented in
-[the Stage 1 Zbb review](STAGE1_ZBB_CATALOG_REVIEW_2026-10-03.md); 172 jobs
+[the Stage 1 Zbb review](archive/v3/STAGE1_ZBB_CATALOG_REVIEW_2026-10-03.md); 172 jobs
 still have no ROOT output in the current snapshot. Its frozen path is in
 [the study index](agents/STUDY_INDEX.md). These are input-event and
 candidate-bearing-event counts, not candidate counts or a final inclusive
@@ -57,8 +57,8 @@ background yield. Refresh and freeze a new catalog before each downstream
 comparison; the reproducible check is in [howto/stage1.md](../howto/stage1.md).
 
 The fixed 1,028-chunk v3 BDT scan is reviewed in
-[the Stage 2 note](STAGE2_V3_BDT_REVIEW_2026-10-03.md). A separate
-[post-BDT Armenteros review](STAGE2_V3_ARMENTEROS_REVIEW_2026-10-03.md)
+[the Stage 2 note](archive/v3/STAGE2_V3_BDT_REVIEW_2026-10-03.md). A separate
+[post-BDT Armenteros review](archive/v3/STAGE2_V3_ARMENTEROS_REVIEW_2026-10-03.md)
 uses truth ancestry to diagnose K⁰S pair contamination and evaluates a
 reconstructed-only veto after the same fixed score. Both cuts remain
 proposals for PI review.
@@ -182,8 +182,8 @@ events. Keep MC ancestry as an evaluation label, never a veto input.
 The PI requested a new Stage 1 campaign carrying the inputs for offline
 pointing hypotheses. This preserves the v3 candidate selection and attaches
 truth/geometry diagnostics afterward. Follow
-[the v4 handoff](../howto/stage1_v4_photon_pointing.md) and
-[paired validation](STAGE1_V4_POINTING_REVIEW_2026-10-05.md).
+[the v4 handoff](../howto/archive/v4/stage1_v4_photon_pointing.md) and
+[paired validation](archive/v4/STAGE1_V4_POINTING_REVIEW_2026-10-05.md).
 Detector-hypothesis scans remain a separate offline stage; adopting a cut
 requires signal acceptance and separately normalized Zbb/Zcc/Zss studies.
 

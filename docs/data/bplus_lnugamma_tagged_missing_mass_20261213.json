@@ -1,0 +1,689 @@
+{
+  "generated_utc": "2026-12-13",
+  "question": "Can a tag-side reconstructed B and missing mass replace the corrected-mass fit?",
+  "samples": {
+    "signal_e": "10,000 forced B+ -> e+ nu gamma PHSP decays, IDEA Delphes",
+    "signal_mu": "10,000 forced B+ -> mu+ nu gamma PHSP decays, IDEA Delphes",
+    "background": "10,000 Winter2023 IDEA Z->bb events"
+  },
+  "hemisphere_tag": {
+    "signal_e": {
+      "tag_mode": "hemisphere",
+      "direct_truth_filter": true,
+      "require_mcorr": false,
+      "base_candidates": 2156,
+      "tagged_candidates": 2156,
+      "tag_fraction": 1.0,
+      "tag_truth_matched_candidates": 0,
+      "tag_purity": null,
+      "tag_mass": {
+        "n": 2156,
+        "q16": 8.249634933833988,
+        "median": 11.512438229069144,
+        "q84": 17.62546380091903,
+        "central68_half_width": 4.68791443354252
+      },
+      "m_corr_base": {
+        "n": 2156,
+        "q16": 3.559002,
+        "median": 4.3963,
+        "q84": 4.994095799999999,
+        "central68_half_width": 0.7175468999999997
+      },
+      "m_corr_tagged": {
+        "n": 2156,
+        "q16": 3.559002,
+        "median": 4.3963,
+        "q84": 4.994095799999999,
+        "central68_half_width": 0.7175468999999997
+      },
+      "tag_miss2_tagged": {
+        "n": 2156,
+        "q16": 20.145074902014212,
+        "median": 124.1168690012606,
+        "q84": 639.4993559479386,
+        "central68_half_width": 309.6771405229622
+      },
+      "tag_miss2_mB_tagged": {
+        "n": 0
+      },
+      "tag_miss_tagged": {
+        "n": 2156,
+        "q16": 4.48832624175278,
+        "median": 11.140773962336286,
+        "q84": 25.288303731509224,
+        "central68_half_width": 10.399988744878222
+      },
+      "tag_miss_mB_tagged": {
+        "n": 0
+      },
+      "label": "signal_e"
+    },
+    "signal_mu": {
+      "tag_mode": "hemisphere",
+      "direct_truth_filter": true,
+      "require_mcorr": false,
+      "base_candidates": 2134,
+      "tagged_candidates": 2134,
+      "tag_fraction": 1.0,
+      "tag_truth_matched_candidates": 0,
+      "tag_purity": null,
+      "tag_mass": {
+        "n": 2134,
+        "q16": 8.09367861861808,
+        "median": 11.44735002427937,
+        "q84": 17.669197033947913,
+        "central68_half_width": 4.787759207664917
+      },
+      "m_corr_base": {
+        "n": 2134,
+        "q16": 3.60295172,
+        "median": 4.3946445,
+        "q84": 4.97922296,
+        "central68_half_width": 0.6881356200000002
+      },
+      "m_corr_tagged": {
+        "n": 2134,
+        "q16": 3.60295172,
+        "median": 4.3946445,
+        "q84": 4.97922296,
+        "central68_half_width": 0.6881356200000002
+      },
+      "tag_miss2_tagged": {
+        "n": 2134,
+        "q16": 22.644136819468642,
+        "median": 127.29513769205472,
+        "q84": 663.1856562810799,
+        "central68_half_width": 320.27075973080565
+      },
+      "tag_miss2_mB_tagged": {
+        "n": 0
+      },
+      "tag_miss_tagged": {
+        "n": 2134,
+        "q16": 4.7585854587600425,
+        "median": 11.282514681152298,
+        "q84": 25.752388844947298,
+        "central68_half_width": 10.496901693093628
+      },
+      "tag_miss_mB_tagged": {
+        "n": 0
+      },
+      "label": "signal_mu"
+    },
+    "zbb": {
+      "tag_mode": "hemisphere",
+      "direct_truth_filter": false,
+      "require_mcorr": false,
+      "base_candidates": 427,
+      "tagged_candidates": 427,
+      "tag_fraction": 1.0,
+      "tag_truth_matched_candidates": 0,
+      "tag_purity": null,
+      "tag_mass": {
+        "n": 427,
+        "q16": 9.270665934118774,
+        "median": 13.904251780056967,
+        "q84": 22.07292159126455,
+        "central68_half_width": 6.401127828572887
+      },
+      "m_corr_base": {
+        "n": 427,
+        "q16": 2.07804156,
+        "median": 3.766121,
+        "q84": 4.76804648,
+        "central68_half_width": 1.34500246
+      },
+      "m_corr_tagged": {
+        "n": 427,
+        "q16": 2.07804156,
+        "median": 3.766121,
+        "q84": 4.76804648,
+        "central68_half_width": 1.34500246
+      },
+      "tag_miss2_tagged": {
+        "n": 427,
+        "q16": 131.5139507220049,
+        "median": 481.0236869906878,
+        "q84": 1486.8124517157523,
+        "central68_half_width": 677.6492504968737
+      },
+      "tag_miss2_mB_tagged": {
+        "n": 0
+      },
+      "tag_miss_tagged": {
+        "n": 427,
+        "q16": 11.467871185370251,
+        "median": 21.932252209718175,
+        "q84": 38.55907657533569,
+        "central68_half_width": 13.545602694982719
+      },
+      "tag_miss_mB_tagged": {
+        "n": 0
+      },
+      "label": "zbb"
+    }
+  },
+  "fei_tag": {
+    "signal_e_best": {
+      "tag_mode": "best",
+      "direct_truth_filter": true,
+      "require_mcorr": false,
+      "base_candidates": 2156,
+      "tagged_candidates": 1591,
+      "tag_fraction": 0.7379406307977736,
+      "tag_truth_matched_candidates": 0,
+      "tag_purity": 0.0,
+      "tag_mass": {
+        "n": 1591,
+        "q16": 5.241948154158436,
+        "median": 5.279266426354613,
+        "q84": 5.314036933399768,
+        "central68_half_width": 0.03604438962066592
+      },
+      "m_corr_base": {
+        "n": 2156,
+        "q16": 3.559002,
+        "median": 4.3963,
+        "q84": 4.994095799999999,
+        "central68_half_width": 0.7175468999999997
+      },
+      "m_corr_tagged": {
+        "n": 1591,
+        "q16": 3.565152,
+        "median": 4.402198,
+        "q84": 5.0064378,
+        "central68_half_width": 0.7206428999999999
+      },
+      "tag_miss2_tagged": {
+        "n": 1591,
+        "q16": 1666.3873078892059,
+        "median": 3168.1727106394137,
+        "q84": 4557.480003917862,
+        "central68_half_width": 1445.546348014328
+      },
+      "tag_miss2_mB_tagged": {
+        "n": 1591,
+        "q16": 1665.406688456043,
+        "median": 3167.2327231708196,
+        "q84": 4559.802366400235,
+        "central68_half_width": 1447.197838972096
+      },
+      "tag_miss_tagged": {
+        "n": 1591,
+        "q16": 40.82140448922251,
+        "median": 56.286523348306154,
+        "q84": 67.5091105092534,
+        "central68_half_width": 13.343853010015447
+      },
+      "tag_miss_mB_tagged": {
+        "n": 1591,
+        "q16": 40.809384285939544,
+        "median": 56.27817270639497,
+        "q84": 67.52630759245021,
+        "central68_half_width": 13.358461653255333
+      },
+      "label": "signal_e"
+    },
+    "signal_mu_best": {
+      "tag_mode": "best",
+      "direct_truth_filter": true,
+      "require_mcorr": false,
+      "base_candidates": 2134,
+      "tagged_candidates": 1541,
+      "tag_fraction": 0.7221180880974696,
+      "tag_truth_matched_candidates": 0,
+      "tag_purity": 0.0,
+      "tag_mass": {
+        "n": 1541,
+        "q16": 5.242812524957237,
+        "median": 5.279112784314992,
+        "q84": 5.3079541603182605,
+        "central68_half_width": 0.032570817680511954
+      },
+      "m_corr_base": {
+        "n": 2134,
+        "q16": 3.60295172,
+        "median": 4.3946445,
+        "q84": 4.97922296,
+        "central68_half_width": 0.6881356200000002
+      },
+      "m_corr_tagged": {
+        "n": 1541,
+        "q16": 3.5925406,
+        "median": 4.403513,
+        "q84": 4.9816769999999995,
+        "central68_half_width": 0.6945681999999997
+      },
+      "tag_miss2_tagged": {
+        "n": 1541,
+        "q16": 1656.4036554182942,
+        "median": 3113.5629082908695,
+        "q84": 4595.992179823363,
+        "central68_half_width": 1469.7942622025344
+      },
+      "tag_miss2_mB_tagged": {
+        "n": 1541,
+        "q16": 1654.5576228724276,
+        "median": 3111.741381602621,
+        "q84": 4592.894971904869,
+        "central68_half_width": 1469.1686745162206
+      },
+      "tag_miss_tagged": {
+        "n": 1541,
+        "q16": 40.698939169552034,
+        "median": 55.799309209799986,
+        "q84": 67.79374712184112,
+        "central68_half_width": 13.547403976144544
+      },
+      "tag_miss_mB_tagged": {
+        "n": 1541,
+        "q16": 40.67624951316832,
+        "median": 55.782984696075744,
+        "q84": 67.77089723312214,
+        "central68_half_width": 13.54732385997691
+      },
+      "label": "signal_mu"
+    },
+    "signal_e_truth": {
+      "tag_mode": "truth",
+      "direct_truth_filter": true,
+      "require_mcorr": false,
+      "base_candidates": 2156,
+      "tagged_candidates": 3,
+      "tag_fraction": 0.0013914656771799629,
+      "tag_truth_matched_candidates": 3,
+      "tag_purity": 1.0,
+      "tag_mass": {
+        "n": 3,
+        "q16": 5.112958959565196,
+        "median": 5.1631243382633105,
+        "q84": 5.382512850189385,
+        "central68_half_width": 0.1347769453120944
+      },
+      "m_corr_base": {
+        "n": 2156,
+        "q16": 3.559002,
+        "median": 4.3963,
+        "q84": 4.994095799999999,
+        "central68_half_width": 0.7175468999999997
+      },
+      "m_corr_tagged": {
+        "n": 3,
+        "q16": 2.9324200400000002,
+        "median": 3.792176,
+        "q84": 3.8386281600000003,
+        "central68_half_width": 0.45310406000000003
+      },
+      "tag_miss2_tagged": {
+        "n": 3,
+        "q16": 2003.2572241223706,
+        "median": 3297.0100631515074,
+        "q84": 3874.122882569318,
+        "central68_half_width": 935.4328292234736
+      },
+      "tag_miss2_mB_tagged": {
+        "n": 3,
+        "q16": 1999.7403558528777,
+        "median": 3291.7051680056684,
+        "q84": 3879.6514898635505,
+        "central68_half_width": 939.9555670053364
+      },
+      "tag_miss_tagged": {
+        "n": 3,
+        "q16": 43.76689821142963,
+        "median": 57.41959650808692,
+        "q84": 62.157534470463126,
+        "central68_half_width": 9.19531812951675
+      },
+      "tag_miss_mB_tagged": {
+        "n": 3,
+        "q16": 43.727738517349344,
+        "median": 57.37338379427928,
+        "q84": 62.198825516235296,
+        "central68_half_width": 9.235543499442976
+      },
+      "label": "signal_e"
+    },
+    "signal_mu_truth": {
+      "tag_mode": "truth",
+      "direct_truth_filter": true,
+      "require_mcorr": false,
+      "base_candidates": 2134,
+      "tagged_candidates": 5,
+      "tag_fraction": 0.0023430178069353325,
+      "tag_truth_matched_candidates": 5,
+      "tag_purity": 1.0,
+      "tag_mass": {
+        "n": 5,
+        "q16": 5.150059274399803,
+        "median": 5.237015798173585,
+        "q84": 5.266590511184004,
+        "central68_half_width": 0.05826561839210065
+      },
+      "m_corr_base": {
+        "n": 2134,
+        "q16": 3.60295172,
+        "median": 4.3946445,
+        "q84": 4.97922296,
+        "central68_half_width": 0.6881356200000002
+      },
+      "m_corr_tagged": {
+        "n": 5,
+        "q16": 4.20454332,
+        "median": 4.500645,
+        "q84": 5.0423032800000005,
+        "central68_half_width": 0.41887998000000026
+      },
+      "tag_miss2_tagged": {
+        "n": 5,
+        "q16": 692.0047031826588,
+        "median": 867.0509109297045,
+        "q84": 2451.185591435409,
+        "central68_half_width": 879.5904441263751
+      },
+      "tag_miss2_mB_tagged": {
+        "n": 5,
+        "q16": 690.8606618320676,
+        "median": 866.9253518331491,
+        "q84": 2450.650489110966,
+        "central68_half_width": 879.8949136394492
+      },
+      "tag_miss_tagged": {
+        "n": 5,
+        "q16": 26.115838004392234,
+        "median": 29.445728228890935,
+        "q84": 48.306754725362055,
+        "central68_half_width": 11.09545836048491
+      },
+      "tag_miss_mB_tagged": {
+        "n": 5,
+        "q16": 26.092068854224323,
+        "median": 29.443596109054837,
+        "q84": 48.30076183016784,
+        "central68_half_width": 11.10434648797176
+      },
+      "label": "signal_mu"
+    },
+    "zbb_best": {
+      "tag_mode": "best",
+      "direct_truth_filter": false,
+      "require_mcorr": false,
+      "base_candidates": 427,
+      "tagged_candidates": 390,
+      "tag_fraction": 0.9133489461358314,
+      "tag_truth_matched_candidates": 0,
+      "tag_purity": 0.0,
+      "tag_mass": {
+        "n": 390,
+        "q16": 5.266518114327745,
+        "median": 5.279236118668967,
+        "q84": 5.2915562359705755,
+        "central68_half_width": 0.012519060821415184
+      },
+      "m_corr_base": {
+        "n": 427,
+        "q16": 2.07804156,
+        "median": 3.766121,
+        "q84": 4.76804648,
+        "central68_half_width": 1.34500246
+      },
+      "m_corr_tagged": {
+        "n": 390,
+        "q16": 2.04529372,
+        "median": 3.7218215,
+        "q84": 4.7542177599999995,
+        "central68_half_width": 1.3544620199999997
+      },
+      "tag_miss2_tagged": {
+        "n": 390,
+        "q16": 4497.389912383,
+        "median": 5680.998660628267,
+        "q84": 6427.609988738788,
+        "central68_half_width": 965.1100381778942
+      },
+      "tag_miss2_mB_tagged": {
+        "n": 390,
+        "q16": 4495.788331365417,
+        "median": 5681.402706007755,
+        "q84": 6428.60232031078,
+        "central68_half_width": 966.4069944726812
+      },
+      "tag_miss_tagged": {
+        "n": 390,
+        "q16": 67.06257606843243,
+        "median": 75.3723991929337,
+        "q84": 80.17237646749253,
+        "central68_half_width": 6.554900199530046
+      },
+      "tag_miss_mB_tagged": {
+        "n": 390,
+        "q16": 67.05063092484974,
+        "median": 75.37507968003194,
+        "q84": 80.17856448326371,
+        "central68_half_width": 6.563966779206986
+      },
+      "label": "zbb"
+    }
+  },
+  "fit_same_events": {
+    "bdt_0p9_float_background": {
+      "signal_e": {
+        "model_dir": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/model",
+        "threshold": 0.9,
+        "same_event_selection": "max BDT candidate per event; signal direct truth only",
+        "note": "Shape/observable comparison on the tag-statistics 10k samples; the background normalisation is the selected Z->bb count and is fixed unless --float-background is set. Not a replacement for the frozen full-statistics corrected-mass fit.",
+        "corrected_mass": {
+          "n_signal": 1565,
+          "n_background": 11,
+          "signal_yield": 1565.0000000000002,
+          "signal_error": 47.59183435660111,
+          "relative_error": 0.030410117799745114,
+          "background_yield": 11.000000000000002,
+          "background_fixed": false,
+          "valid": true,
+          "fval": -6418.172797306276,
+          "signal_quantiles": {
+            "q16": 3.64103576,
+            "median": 4.447589,
+            "q84": 5.0070783599999995,
+            "central68_half_width": 0.6830212999999998
+          },
+          "background_quantiles": {
+            "q16": 3.252726,
+            "median": 4.123569,
+            "q84": 4.634396000000001,
+            "central68_half_width": 0.6908350000000003
+          }
+        },
+        "tagged_missing_mass": {
+          "n_signal": 1565,
+          "n_background": 11,
+          "signal_yield": 1565.0000000000002,
+          "signal_error": 45.445509646402684,
+          "relative_error": 0.029038664310800433,
+          "background_yield": 11.000000000000002,
+          "background_fixed": false,
+          "valid": true,
+          "fval": -5107.678460949576,
+          "signal_quantiles": {
+            "q16": 4.412628146604712,
+            "median": 10.608617972514883,
+            "q84": 24.16204026684159,
+            "central68_half_width": 9.874706060118438
+          },
+          "background_quantiles": {
+            "q16": 8.173730620321601,
+            "median": 15.74324311281519,
+            "q84": 24.306749520418762,
+            "central68_half_width": 8.066509450048581
+          }
+        }
+      },
+      "signal_mu": {
+        "model_dir": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/model",
+        "threshold": 0.9,
+        "same_event_selection": "max BDT candidate per event; signal direct truth only",
+        "note": "Shape/observable comparison on the tag-statistics 10k samples; the background normalisation is the selected Z->bb count and is fixed unless --float-background is set. Not a replacement for the frozen full-statistics corrected-mass fit.",
+        "corrected_mass": {
+          "n_signal": 1595,
+          "n_background": 11,
+          "signal_yield": 1595.0000000000002,
+          "signal_error": 47.64850379742609,
+          "relative_error": 0.029873670092430145,
+          "background_yield": 11.000000000000002,
+          "background_fixed": false,
+          "valid": true,
+          "fval": -6660.565912078375,
+          "signal_quantiles": {
+            "q16": 3.71166596,
+            "median": 4.453283,
+            "q84": 4.9981186,
+            "central68_half_width": 0.6432263199999999
+          },
+          "background_quantiles": {
+            "q16": 3.252726,
+            "median": 4.123569,
+            "q84": 4.634396000000001,
+            "central68_half_width": 0.6908350000000003
+          }
+        },
+        "tagged_missing_mass": {
+          "n_signal": 1595,
+          "n_background": 11,
+          "signal_yield": 1595.0000000000002,
+          "signal_error": 44.93976262684703,
+          "relative_error": 0.028175399766048288,
+          "background_yield": 11.000000000000002,
+          "background_fixed": false,
+          "valid": true,
+          "fval": -5194.9263854356495,
+          "signal_quantiles": {
+            "q16": 4.466213896301559,
+            "median": 10.827328529080154,
+            "q84": 25.18504425916497,
+            "central68_half_width": 10.359415181431707
+          },
+          "background_quantiles": {
+            "q16": 8.173730620321601,
+            "median": 15.74324311281519,
+            "q84": 24.306749520418762,
+            "central68_half_width": 8.066509450048581
+          }
+        }
+      }
+    },
+    "no_bdt_float_background": {
+      "signal_e": {
+        "model_dir": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/model",
+        "threshold": 0.0,
+        "same_event_selection": "max BDT candidate per event; signal direct truth only",
+        "note": "Shape/observable comparison on the tag-statistics 10k samples; the background normalisation is the selected Z->bb count and is fixed unless --float-background is set. Not a replacement for the frozen full-statistics corrected-mass fit.",
+        "corrected_mass": {
+          "n_signal": 1835,
+          "n_background": 303,
+          "signal_yield": 1835.0000000000002,
+          "signal_error": 58.959727558300756,
+          "relative_error": 0.03213064172114482,
+          "background_yield": 303.00000000000006,
+          "background_fixed": false,
+          "valid": true,
+          "fval": -9011.110535021893,
+          "signal_quantiles": {
+            "q16": 3.56610688,
+            "median": 4.421002,
+            "q84": 5.00638788,
+            "central68_half_width": 0.7201405000000001
+          },
+          "background_quantiles": {
+            "q16": 2.25567824,
+            "median": 3.854113,
+            "q84": 4.83620384,
+            "central68_half_width": 1.2902627999999998
+          }
+        },
+        "tagged_missing_mass": {
+          "n_signal": 1835,
+          "n_background": 303,
+          "signal_yield": 1835.0000000000002,
+          "signal_error": 63.80648147475483,
+          "relative_error": 0.034771924509403175,
+          "background_yield": 303.00000000000006,
+          "background_fixed": false,
+          "valid": true,
+          "fval": -7309.167144160776,
+          "signal_quantiles": {
+            "q16": 4.646553080725923,
+            "median": 11.145725870094832,
+            "q84": 25.36571991213751,
+            "central68_half_width": 10.359583415705794
+          },
+          "background_quantiles": {
+            "q16": 11.007195945355075,
+            "median": 21.755599719024495,
+            "q84": 38.77140001367874,
+            "central68_half_width": 13.882102034161834
+          }
+        }
+      },
+      "signal_mu": {
+        "model_dir": "outputs/studies/bplus_lnugamma/corrected_mass500_v4/model",
+        "threshold": 0.0,
+        "same_event_selection": "max BDT candidate per event; signal direct truth only",
+        "note": "Shape/observable comparison on the tag-statistics 10k samples; the background normalisation is the selected Z->bb count and is fixed unless --float-background is set. Not a replacement for the frozen full-statistics corrected-mass fit.",
+        "corrected_mass": {
+          "n_signal": 1863,
+          "n_background": 303,
+          "signal_yield": 1863.0000000000002,
+          "signal_error": 57.083044133119984,
+          "relative_error": 0.030640388691959192,
+          "background_yield": 303.00000000000006,
+          "background_fixed": false,
+          "valid": true,
+          "fval": -9231.69054327073,
+          "signal_quantiles": {
+            "q16": 3.63565456,
+            "median": 4.422443,
+            "q84": 4.99455404,
+            "central68_half_width": 0.6794497399999999
+          },
+          "background_quantiles": {
+            "q16": 2.25567824,
+            "median": 3.854113,
+            "q84": 4.83620384,
+            "central68_half_width": 1.2902627999999998
+          }
+        },
+        "tagged_missing_mass": {
+          "n_signal": 1863,
+          "n_background": 303,
+          "signal_yield": 1863.0000000000002,
+          "signal_error": 64.05572080529237,
+          "relative_error": 0.03438310295506836,
+          "background_yield": 303.00000000000006,
+          "background_fixed": false,
+          "valid": true,
+          "fval": -7412.706328656991,
+          "signal_quantiles": {
+            "q16": 4.743596549678853,
+            "median": 11.193405744034983,
+            "q84": 25.987220337406974,
+            "central68_half_width": 10.621811893864061
+          },
+          "background_quantiles": {
+            "q16": 11.007195945355075,
+            "median": 21.755599719024495,
+            "q84": 38.77140001367874,
+            "central68_half_width": 13.882102034161834
+          }
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "fei_partial_tag": "The FEI truth-matched tag candidate is only a partial B reconstruction. For signal it leaves m_miss around 55-60 GeV, so the FEI tag cannot close the event without a full exclusive tag.",
+    "hemisphere_tag": "The opposite hemisphere is complete by construction but carries the recoil/fragmentation activity; the tagged m_miss peak is broad (11 GeV signal median) and the corrected mass has the sharper signal.",
+    "fit_status": "The 10k Zbb sample has 11 events after BDT > 0.9 and none at the frozen tight threshold. The quoted fit is a shape comparison at the same selected events, not a replacement for the frozen corrected-mass fit.",
+    "current_corrected_fit": "Full 436M-event corrected-mass fit: 3.26% (e), 2.67% (mu) local fixed-MC errors; finite Zbb MC 148%/121%."
+  }
+}

@@ -1,0 +1,408 @@
+{
+ "note": "Detector-setup comparison on signal modes (config/studies/delphes_setups_{lb,mumu}.yaml).",
+ "generated_events": 1000,
+ "lb": {
+  "s0_original": {
+   "input": "outputs/studies/lbgamma_v5_calo_100k/stage1/signal_physics/chunk_0.root",
+   "events_with_candidate": {
+    "k": 530,
+    "eff": 0.53,
+    "err": 0.015782902141241326
+   },
+   "events_with_truth_matched": {
+    "k": 520,
+    "eff": 0.52,
+    "err": 0.0157987341265052
+   },
+   "candidates_per_event_with_candidate": 1.060377358490566,
+   "lb_mass_truth_matched": {
+    "n": 520,
+    "median": 5.619317293167114,
+    "half68": 0.08194229125976582
+   },
+   "lb_lambda_mass_truth_matched": {
+    "n": 520,
+    "median": 1.1157031655311584,
+    "half68": 0.00028949975967407227
+   },
+   "photon_dE_over_E": {
+    "n": 520,
+    "median": 0.0005740389751736075,
+    "half68": 0.00925184831023216
+   },
+   "photon_deta_mrad": {
+    "n": 520,
+    "median": 0.15152990818023682,
+    "half68": 8.251645126342773
+   },
+   "photon_E_median_GeV": 17.981395721435547,
+   "charged_dp_over_p": {
+    "n": 8676,
+    "median": 6.0029508404113585e-06,
+    "half68": 0.0005870975437574089
+   }
+  },
+  "s1_new_ourcard": {
+   "input": "outputs/studies/delphes_setups_lb/stage1/s1_new_ourcard/chunk_0.root",
+   "events_with_candidate": {
+    "k": 553,
+    "eff": 0.553,
+    "err": 0.015722308990730335
+   },
+   "events_with_truth_matched": {
+    "k": 546,
+    "eff": 0.546,
+    "err": 0.015744332313566044
+   },
+   "candidates_per_event_with_candidate": 1.0379746835443038,
+   "lb_mass_truth_matched": {
+    "n": 546,
+    "median": 5.622681140899658,
+    "half68": 0.08942060470581081
+   },
+   "lb_lambda_mass_truth_matched": {
+    "n": 546,
+    "median": 1.115670084953308,
+    "half68": 0.0003777265548706721
+   },
+   "photon_dE_over_E": {
+    "n": 546,
+    "median": -0.00011658158473437652,
+    "half68": 0.009663582500070333
+   },
+   "photon_deta_mrad": {
+    "n": 546,
+    "median": -0.40346384048461914,
+    "half68": 8.495707988739014
+   },
+   "photon_E_median_GeV": 17.064653396606445,
+   "charged_dp_over_p": {
+    "n": 8806,
+    "median": -1.2766482086590258e-05,
+    "half68": 0.0005634708155412226
+   }
+  },
+  "s2_new_ourb3t": {
+   "input": "outputs/studies/delphes_setups_lb/stage1/s2_new_ourb3t/chunk_0.root",
+   "events_with_candidate": {
+    "k": 558,
+    "eff": 0.558,
+    "err": 0.01570464899321217
+   },
+   "events_with_truth_matched": {
+    "k": 553,
+    "eff": 0.553,
+    "err": 0.015722308990730335
+   },
+   "candidates_per_event_with_candidate": 1.03584229390681,
+   "lb_mass_truth_matched": {
+    "n": 553,
+    "median": 5.613509654998779,
+    "half68": 0.0791675376892087
+   },
+   "lb_lambda_mass_truth_matched": {
+    "n": 553,
+    "median": 1.115656852722168,
+    "half68": 0.00045118808746336114
+   },
+   "photon_dE_over_E": {
+    "n": 553,
+    "median": -0.00031380000291392207,
+    "half68": 0.00935665600001812
+   },
+   "photon_deta_mrad": {
+    "n": 553,
+    "median": -0.01607835292816162,
+    "half68": 9.18019012451172
+   },
+   "photon_E_median_GeV": 17.032699584960938,
+   "charged_dp_over_p": {
+    "n": 8887,
+    "median": -6.687445420539007e-06,
+    "half68": 0.00046586937736719847
+   }
+  },
+  "s3_new_idea": {
+   "input": "outputs/studies/delphes_setups_lb/stage1/s3_new_idea/chunk_0.root",
+   "events_with_candidate": {
+    "k": 547,
+    "eff": 0.547,
+    "err": 0.015741378592740853
+   },
+   "events_with_truth_matched": {
+    "k": 539,
+    "eff": 0.539,
+    "err": 0.015763216676808068
+   },
+   "candidates_per_event_with_candidate": 1.040219378427788,
+   "lb_mass_truth_matched": {
+    "n": 539,
+    "median": 5.618383407592773,
+    "half68": 0.027634134292602308
+   },
+   "lb_lambda_mass_truth_matched": {
+    "n": 539,
+    "median": 1.1156779527664185,
+    "half68": 0.00042706966400141155
+   },
+   "photon_dE_over_E": {
+    "n": 539,
+    "median": 0.00017097826639655977,
+    "half68": 0.008943193983286617
+   },
+   "photon_deta_mrad": {
+    "n": 539,
+    "median": 0.018417835235595703,
+    "half68": 0.39230808615684504
+   },
+   "photon_E_median_GeV": 17.11940574645996,
+   "charged_dp_over_p": {
+    "n": 8672,
+    "median": -3.901085847246577e-06,
+    "half68": 0.00081576669937931
+   }
+  },
+  "s4_new_alfa": {
+   "input": "outputs/studies/delphes_setups_lb/stage1/s4_new_alfa/chunk_0.root",
+   "events_with_candidate": {
+    "k": 413,
+    "eff": 0.413,
+    "err": 0.015570195888298902
+   },
+   "events_with_truth_matched": {
+    "k": 409,
+    "eff": 0.409,
+    "err": 0.015547314880711717
+   },
+   "candidates_per_event_with_candidate": 1.2179176755447942,
+   "lb_mass_truth_matched": {
+    "n": 409,
+    "median": 5.616191864013672,
+    "half68": 0.04397768974304217
+   },
+   "lb_lambda_mass_truth_matched": {
+    "n": 409,
+    "median": 1.1156573295593262,
+    "half68": 0.0006593751907348899
+   },
+   "photon_dE_over_E": {
+    "n": 409,
+    "median": 0.0009491945384070277,
+    "half68": 0.015679566022008658
+   },
+   "photon_deta_mrad": {
+    "n": 409,
+    "median": -0.0073909759521484375,
+    "half68": 0.4585625624656676
+   },
+   "photon_E_median_GeV": 15.398720741271973,
+   "charged_dp_over_p": {
+    "n": 5852,
+    "median": -5.8653016822063364e-05,
+    "half68": 0.0015711525245569648
+   }
+  }
+ },
+ "mumu": {
+  "s0_original": {
+   "input": "outputs/studies/bmumugamma_v5_calo_100k/stage1/bs2mumugamma/chunk_0.root",
+   "events_with_candidate": {
+    "k": 589,
+    "eff": 0.589,
+    "err": 0.015558888135082148
+   },
+   "events_with_truth_matched": {
+    "k": 580,
+    "eff": 0.58,
+    "err": 0.015607690412101336
+   },
+   "candidates_per_event_with_candidate": 1.0594227504244482,
+   "bs_mass_truth_matched": {
+    "n": 575,
+    "median": 5.360162258148193,
+    "half68": 0.06257559776306154
+   },
+   "bs_dimuon_mass_truth_matched": {
+    "n": 581,
+    "median": 2.854086399078369,
+    "half68": 1.1859673857688902
+   },
+   "photon_dE_over_E": {
+    "n": 581,
+    "median": -0.00018311550957150757,
+    "half68": 0.010440719965845346
+   },
+   "photon_deta_mrad": {
+    "n": 581,
+    "median": 0.2397298812866211,
+    "half68": 8.605039310455322
+   },
+   "photon_E_median_GeV": 10.302292823791504,
+   "charged_dp_over_p": {
+    "n": 9080,
+    "median": -7.623539431733661e-06,
+    "half68": 0.000614995842333883
+   }
+  },
+  "s1_new_ourcard": {
+   "input": "outputs/studies/delphes_setups_mumu/stage1/s1_new_ourcard/chunk_0.root",
+   "events_with_candidate": {
+    "k": 583,
+    "eff": 0.583,
+    "err": 0.01559201718829222
+   },
+   "events_with_truth_matched": {
+    "k": 575,
+    "eff": 0.575,
+    "err": 0.015632498200863484
+   },
+   "candidates_per_event_with_candidate": 1.0497427101200687,
+   "bs_mass_truth_matched": {
+    "n": 574,
+    "median": 5.36437201499939,
+    "half68": 0.06871644020080536
+   },
+   "bs_dimuon_mass_truth_matched": {
+    "n": 577,
+    "median": 2.9617724418640137,
+    "half68": 1.1620602631568908
+   },
+   "photon_dE_over_E": {
+    "n": 577,
+    "median": 0.0005373390158638358,
+    "half68": 0.010559015348553658
+   },
+   "photon_deta_mrad": {
+    "n": 577,
+    "median": 0.583350658416748,
+    "half68": 9.037592697143555
+   },
+   "photon_E_median_GeV": 9.974608421325684,
+   "charged_dp_over_p": {
+    "n": 8898,
+    "median": -2.3237097593664657e-05,
+    "half68": 0.0005531218578107654
+   }
+  },
+  "s2_new_ourb3t": {
+   "input": "outputs/studies/delphes_setups_mumu/stage1/s2_new_ourb3t/chunk_0.root",
+   "events_with_candidate": {
+    "k": 608,
+    "eff": 0.608,
+    "err": 0.015438134602341048
+   },
+   "events_with_truth_matched": {
+    "k": 595,
+    "eff": 0.595,
+    "err": 0.015523369479594306
+   },
+   "candidates_per_event_with_candidate": 1.0641447368421053,
+   "bs_mass_truth_matched": {
+    "n": 590,
+    "median": 5.355983734130859,
+    "half68": 0.06313632011413617
+   },
+   "bs_dimuon_mass_truth_matched": {
+    "n": 597,
+    "median": 2.9102039337158203,
+    "half68": 1.1639512372016907
+   },
+   "photon_dE_over_E": {
+    "n": 597,
+    "median": 6.638934428337961e-05,
+    "half68": 0.011330216787755488
+   },
+   "photon_deta_mrad": {
+    "n": 597,
+    "median": 0.0959634780883789,
+    "half68": 8.490900287628174
+   },
+   "photon_E_median_GeV": 9.494627952575684,
+   "charged_dp_over_p": {
+    "n": 9315,
+    "median": -3.6339604321256047e-06,
+    "half68": 0.00044558737310580905
+   }
+  },
+  "s3_new_idea": {
+   "input": "outputs/studies/delphes_setups_mumu/stage1/s3_new_idea/chunk_0.root",
+   "events_with_candidate": {
+    "k": 577,
+    "eff": 0.577,
+    "err": 0.015622771841129857
+   },
+   "events_with_truth_matched": {
+    "k": 573,
+    "eff": 0.573,
+    "err": 0.015641962792437528
+   },
+   "candidates_per_event_with_candidate": 1.050259965337955,
+   "bs_mass_truth_matched": {
+    "n": 574,
+    "median": 5.3644959926605225,
+    "half68": 0.0232100868225098
+   },
+   "bs_dimuon_mass_truth_matched": {
+    "n": 575,
+    "median": 2.9697628021240234,
+    "half68": 1.167063946723938
+   },
+   "photon_dE_over_E": {
+    "n": 575,
+    "median": 0.00037607320700772107,
+    "half68": 0.011395984441041947
+   },
+   "photon_deta_mrad": {
+    "n": 575,
+    "median": 0.008106231689453125,
+    "half68": 0.4723070561885834
+   },
+   "photon_E_median_GeV": 9.711525917053223,
+   "charged_dp_over_p": {
+    "n": 8870,
+    "median": -3.709920929395594e-05,
+    "half68": 0.0008056164486333727
+   }
+  },
+  "s4_new_alfa": {
+   "input": "outputs/studies/delphes_setups_mumu/stage1/s4_new_alfa/chunk_0.root",
+   "events_with_candidate": {
+    "k": 656,
+    "eff": 0.656,
+    "err": 0.015022117027902558
+   },
+   "events_with_truth_matched": {
+    "k": 641,
+    "eff": 0.641,
+    "err": 0.01516967369457893
+   },
+   "candidates_per_event_with_candidate": 2.0564024390243905,
+   "bs_mass_truth_matched": {
+    "n": 640,
+    "median": 5.360260486602783,
+    "half68": 0.029720964431762642
+   },
+   "bs_dimuon_mass_truth_matched": {
+    "n": 650,
+    "median": 3.0759148597717285,
+    "half68": 1.184539203643799
+   },
+   "photon_dE_over_E": {
+    "n": 650,
+    "median": -0.0010334943071939051,
+    "half68": 0.01700348496437073
+   },
+   "photon_deta_mrad": {
+    "n": 650,
+    "median": -0.013083219528198242,
+    "half68": 0.6135016679763792
+   },
+   "photon_E_median_GeV": 8.539241790771484,
+   "charged_dp_over_p": {
+    "n": 8984,
+    "median": -2.6711039936344605e-05,
+    "half68": 0.001473580915480852
+   }
+  }
+ }
+}

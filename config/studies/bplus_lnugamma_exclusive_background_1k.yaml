@@ -1,0 +1,60 @@
+# Dedicated 1k-event exclusive B+ semileptonic background pilots for the
+# charged l nu gamma analysis. Forced fractions are proposal fractions, not
+# branching fractions; normalise e and mu separately. D0 and D*0 are kept as
+# separate components: D*0 -> D0 pi0/gamma feed-down must not be summed with
+# the exclusive D0 sample without overlap removal.
+study: bplus_lnugamma_exclusive_background_1k
+output_root: ${PWD}/outputs/studies/bplus_lnugamma_exclusive_background_1k
+task_root: ${PWD}/work/condor_tasks/bplus_lnugamma_exclusive_background_1k
+batch:
+  accounting_group: group_u_FCC.local_gen
+generation:
+  signal_pdg: 521
+  signal_alias: Bu_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+samples:
+  bplus2pi0lnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2Pi0LNuForLNuGamma.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 95601
+  bplus2etalnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2EtaLNuForLNuGamma.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 95602
+  bplus2rho0lnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2Rho0LNuForLNuGamma.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 95603
+  bplus2omegalnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2OmegaLNuForLNuGamma.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 95604
+  bplus2d0lnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2D0LNuForLNuGamma.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 95605
+  bplus2dst0lnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2Dst0LNuForLNuGamma.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 95606

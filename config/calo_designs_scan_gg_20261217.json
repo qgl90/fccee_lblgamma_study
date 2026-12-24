@@ -1,0 +1,97 @@
+{
+  "version": "scan_20261217",
+  "notes": "Bounded independent granularity/energy scan; fixed 0.5 mrad angular response; 1k signal; not a frozen design table.",
+  "designs": [
+    {
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "threshold_gev": 2.0,
+      "angular_model": 0,
+      "pointing_model": 0,
+      "note": "bounded scan: tower 0.02, energy scale 1.0; angular fixed 0.5 mrad",
+      "name": "scan_g020_e1",
+      "merge_size": 0.02
+    },
+    {
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "threshold_gev": 2.0,
+      "angular_model": 0,
+      "pointing_model": 0,
+      "note": "bounded scan: tower 0.005, energy scale 1.0; angular fixed 0.5 mrad",
+      "name": "scan_g005_e1",
+      "merge_size": 0.005
+    },
+    {
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "threshold_gev": 2.0,
+      "angular_model": 0,
+      "pointing_model": 0,
+      "note": "bounded scan: tower 0.04, energy scale 1.0; angular fixed 0.5 mrad",
+      "name": "scan_g040_e1",
+      "merge_size": 0.04
+    },
+    {
+      "stochastic": 0.015,
+      "constant": 0.0025,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "threshold_gev": 2.0,
+      "angular_model": 0,
+      "pointing_model": 0,
+      "note": "bounded scan: tower 0.02, energy scale 0.5; angular fixed 0.5 mrad",
+      "name": "scan_g020_e05",
+      "merge_size": 0.02
+    },
+    {
+      "stochastic": 0.06,
+      "constant": 0.01,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "threshold_gev": 2.0,
+      "angular_model": 0,
+      "pointing_model": 0,
+      "note": "bounded scan: tower 0.02, energy scale 2.0; angular fixed 0.5 mrad",
+      "name": "scan_g020_e2",
+      "merge_size": 0.02
+    },
+    {
+      "stochastic": 0.015,
+      "constant": 0.0025,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "threshold_gev": 2.0,
+      "angular_model": 0,
+      "pointing_model": 0,
+      "note": "bounded scan: tower 0.005, energy scale 0.5; angular fixed 0.5 mrad",
+      "name": "scan_g005_e05",
+      "merge_size": 0.005
+    },
+    {
+      "stochastic": 0.06,
+      "constant": 0.01,
+      "electronics": 0.002,
+      "angular": 0.0005,
+      "merge_mode": "tower",
+      "threshold_gev": 2.0,
+      "angular_model": 0,
+      "pointing_model": 0,
+      "note": "bounded scan: tower 0.04, energy scale 2.0; angular fixed 0.5 mrad",
+      "name": "scan_g040_e2",
+      "merge_size": 0.04
+    }
+  ]
+}

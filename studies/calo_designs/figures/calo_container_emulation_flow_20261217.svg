@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="470" fill="#ffffff"/>
+  <text x="20" y="30" font-size="20" font-weight="700" fill="#16324f">Truth-based ECAL container emulation: one fixed card → many design containers</text>
+  <text x="20" y="51" font-size="13" fill="#555">Photon response only; truth labels are used to rebuild detector objects, never as selection inputs.</text>
+
+  <!-- Step 1 input -->
+  <rect x="20" y="75" width="235" height="225" rx="8" fill="#eef4fb" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="34" y="101" font-size="15" font-weight="700" fill="#1f4e79">1. Stage-0 EDM4hep</text>
+  <text x="34" y="120" font-size="12" fill="#555">fixed input card; same events for all designs</text>
+  <text x="34" y="151" font-size="13" fill="#222">Particle + parent/daughter</text>
+  <text x="34" y="174" font-size="13" fill="#222">MCRecoAssociations</text>
+  <text x="34" y="197" font-size="13" fill="#222">ReconstructedParticles</text>
+  <text x="34" y="220" font-size="13" fill="#222">Photon#0.index</text>
+  <text x="34" y="243" font-size="13" fill="#222">Electron#0.index</text>
+  <text x="34" y="278" font-size="12" fill="#666">read-only; not rewritten on disk</text>
+
+  <line x1="255" y1="187" x2="292" y2="187" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 rebuild -->
+  <rect x="297" y="75" width="300" height="225" rx="8" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="311" y="101" font-size="15" font-weight="700" fill="#2e7d32">2. Rebuild photon pool</text>
+  <text x="311" y="120" font-size="12" fill="#555">repeated per design name</text>
+  <text x="311" y="148" font-size="13" fill="#222">linked truth photons</text>
+  <text x="311" y="170" font-size="13" fill="#222">+ same-parent π0 / η siblings</text>
+  <text x="311" y="192" font-size="13" fill="#222">order by true photon energy</text>
+  <text x="311" y="214" font-size="13" fill="#222">cluster: η-φ tower or ECAL distance</text>
+  <text x="311" y="236" font-size="13" fill="#222">smear E and θ; apply η_max, threshold</text>
+  <text x="311" y="264" font-size="12" fill="#555">seed = (event_entry, seed MC photon, design tag)</text>
+  <text x="311" y="283" font-size="12" fill="#555">energy: σ/E = √(s²/E + c² + n²/E²)</text>
+
+  <line x1="597" y1="187" x2="634" y2="187" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 scenario containers -->
+  <rect x="640" y="75" width="340" height="225" rx="8" fill="#fff4e5" stroke="#b26a00" stroke-width="1.5"/>
+  <text x="654" y="101" font-size="15" font-weight="700" fill="#b26a00">3. Scenario containers &lt;name&gt;</text>
+  <text x="654" y="120" font-size="12" fill="#555">what downstream code reads</text>
+  <text x="654" y="148" font-size="13" fill="#222">ReconstructedParticles_&lt;name&gt;</text>
+  <text x="654" y="165" font-size="11" fill="#555">non-photons copied + rebuilt photon clusters</text>
+  <text x="654" y="189" font-size="13" fill="#222">SelectedPhotons_&lt;name&gt;</text>
+  <text x="654" y="206" font-size="11" fill="#555">indices passing the design threshold</text>
+  <text x="654" y="230" font-size="13" fill="#222">Electrons_&lt;name&gt;</text>
+  <text x="654" y="247" font-size="11" fill="#555">index remap; 4-momentum unchanged</text>
+  <text x="654" y="271" font-size="13" fill="#222">AssocReco_&lt;name&gt;, AssocMC_&lt;name&gt;</text>
+  <text x="654" y="288" font-size="11" fill="#555">truth links remapped after rebuild</text>
+
+  <line x1="810" y1="300" x2="810" y2="327" stroke="#444" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+  <!-- bottom left unchanged -->
+  <rect x="20" y="330" width="430" height="120" rx="8" fill="#f4f4f4" stroke="#777" stroke-width="1.5"/>
+  <text x="34" y="354" font-size="14" font-weight="700" fill="#333">Not rebuilt — stays the card sample</text>
+  <text x="34" y="377" font-size="12" fill="#333">non-photon four-momenta and truth</text>
+  <text x="34" y="397" font-size="12" fill="#333">tracking, vertexing, magnetic field, material/conversions</text>
+  <text x="34" y="417" font-size="12" fill="#333">PID, electron response/brem, photon efficiency/isolation</text>
+  <text x="34" y="437" font-size="12" fill="#333">raw EFlowPhoton, Photon#0, Electron#0</text>
+
+  <!-- bottom right downstream -->
+  <rect x="475" y="330" width="505" height="120" rx="8" fill="#fff8e1" stroke="#b26a00" stroke-width="1.5"/>
+  <text x="489" y="354" font-size="14" font-weight="700" fill="#8a4f00">4. Downstream use</text>
+  <text x="489" y="377" font-size="12" fill="#333">B → γγ: b2gammagamma_reco(..., container_design=name) — wired</text>
+  <text x="489" y="397" font-size="12" fill="#333">Other modes: switch builder to SelectedPhotons_&lt;name&gt;, Electrons_&lt;name&gt;, ...</text>
+  <text x="489" y="417" font-size="12" fill="#333">Validated: 1k Bs/B0 → γγ, old IDEA vs idea_delphes (KS p = 0.90 / 0.50)</text>
+  <text x="489" y="437" font-size="12" fill="#333">Compare to a card only when the design row matches its exact parameters</text>
+</svg>

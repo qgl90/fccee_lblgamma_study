@@ -1,0 +1,222 @@
+{
+  "feature_set_name": "v5_stage1_user_proposed_27_features",
+  "features": [
+    "gamma_energy",
+    "gamma_eta",
+    "lb_energy",
+    "lb_eta",
+    "pion_d0sig",
+    "proton_d0sig",
+    "lambda_d0sig_signed",
+    "lambda_flight_xyz",
+    "lambda_p",
+    "deltaE",
+    "deltaP",
+    "lambda_thrust_cos",
+    "gamma_thrust_cos",
+    "iso_R02_all_energy_over_gamma_E",
+    "iso_R02_all_n",
+    "lambda0_iso_R02_charged_energy_over_lambda_E",
+    "lambda0_iso_R02_charged_n",
+    "ft_B_associated",
+    "ft_B_other",
+    "ft_C_associated",
+    "ft_C_other",
+    "ft_S_associated",
+    "ft_S_other",
+    "ft_Q_associated",
+    "ft_Q_other",
+    "ft_G_associated",
+    "ft_G_other"
+  ],
+  "feature_definitions": {
+    "gamma_energy": {
+      "branches": [
+        "lb_photon_energy"
+      ],
+      "label": "$E(\\gamma)$ [GeV]"
+    },
+    "gamma_eta": {
+      "branches": [
+        "lb_photon_px",
+        "lb_photon_py",
+        "lb_photon_pz"
+      ],
+      "transform": "eta_gamma",
+      "label": "$\\eta(\\gamma)$"
+    },
+    "lb_energy": {
+      "branches": [
+        "lb_energy"
+      ],
+      "label": "$E(\\Lambda_b)$ [GeV]"
+    },
+    "lb_eta": {
+      "branches": [
+        "lb_px",
+        "lb_py",
+        "lb_pz"
+      ],
+      "transform": "eta_lb",
+      "label": "$\\eta(\\Lambda_b)$"
+    },
+    "pion_d0sig": {
+      "branches": [
+        "lambda_pion_d0sig",
+        "lb_lambda_slot"
+      ],
+      "transform": "lambda_slot",
+      "label": "$d_0(\\pi)/\\sigma$"
+    },
+    "proton_d0sig": {
+      "branches": [
+        "lambda_proton_d0sig",
+        "lb_lambda_slot"
+      ],
+      "transform": "lambda_slot",
+      "label": "$d_0(p)/\\sigma$"
+    },
+    "lambda_d0sig_signed": {
+      "branches": [
+        "lambda_d0_sig",
+        "lb_lambda_slot"
+      ],
+      "transform": "lambda_slot",
+      "label": "signed $d_0(\\Lambda^0)/\\sigma$"
+    },
+    "lambda_flight_xyz": {
+      "branches": [
+        "lambda_flight_xyz",
+        "lb_lambda_slot"
+      ],
+      "transform": "lambda_slot",
+      "label": "PV--SV flight distance [mm]"
+    },
+    "lambda_p": {
+      "branches": [
+        "lb_lambda_px",
+        "lb_lambda_py",
+        "lb_lambda_pz"
+      ],
+      "transform": "lambda_p",
+      "label": "$|\\vec p(\\Lambda^0)|$ [GeV]"
+    },
+    "deltaE": {
+      "branches": [
+        "deltaE"
+      ],
+      "label": "Candidate-side $\\Delta E$ [GeV]"
+    },
+    "deltaP": {
+      "branches": [
+        "deltaP"
+      ],
+      "label": "Candidate-side $|\\Delta\\vec p|$ [GeV]"
+    },
+    "lambda_thrust_cos": {
+      "branches": [
+        "lb_lambda_thrust_cos"
+      ],
+      "label": "$\\cos(\\Lambda^0,\\mathrm{thrust})$"
+    },
+    "gamma_thrust_cos": {
+      "branches": [
+        "lb_neutral_thrust_cos"
+      ],
+      "label": "$\\cos(\\gamma,\\mathrm{thrust})$"
+    },
+    "iso_R02_all_energy_over_gamma_E": {
+      "branches": [
+        "iso_R02_all_energy",
+        "lb_photon_energy"
+      ],
+      "transform": "ratio",
+      "label": "photon $\\Delta R(\\eta,\\phi)=0.20$ all activity $\\sum E/E_\\gamma$"
+    },
+    "iso_R02_all_n": {
+      "branches": [
+        "iso_R02_all_n"
+      ],
+      "label": "photon $\\Delta R(\\eta,\\phi)=0.20$ all multiplicity"
+    },
+    "lambda0_iso_R02_charged_energy_over_lambda_E": {
+      "branches": [
+        "lambda0_iso_R02_charged_energy",
+        "lb_lambda_px",
+        "lb_lambda_py",
+        "lb_lambda_pz",
+        "lb_lambda_mass"
+      ],
+      "transform": "lambda_ratio",
+      "label": "$\\Lambda^0$ $\\Delta R(\\eta,\\phi)=0.20$ charged activity $\\sum E/E_{\\Lambda^0}$"
+    },
+    "lambda0_iso_R02_charged_n": {
+      "branches": [
+        "lambda0_iso_R02_charged_n"
+      ],
+      "label": "$\\Lambda^0$ $\\Delta R(\\eta,\\phi)=0.20$ charged multiplicity"
+    },
+    "ft_B_associated": {
+      "branches": [
+        "lb_flavtag_v5_recojet_isB_flavtag_v5_associated"
+      ],
+      "label": "FT B-score, candidate-associated jet"
+    },
+    "ft_B_other": {
+      "branches": [
+        "lb_flavtag_v5_recojet_isB_flavtag_v5_otherjet_max"
+      ],
+      "label": "FT B-score, other-jet maximum"
+    },
+    "ft_C_associated": {
+      "branches": [
+        "lb_flavtag_v5_recojet_isC_flavtag_v5_associated"
+      ],
+      "label": "FT C-score, candidate-associated jet"
+    },
+    "ft_C_other": {
+      "branches": [
+        "lb_flavtag_v5_recojet_isC_flavtag_v5_otherjet_max"
+      ],
+      "label": "FT C-score, other-jet maximum"
+    },
+    "ft_S_associated": {
+      "branches": [
+        "lb_flavtag_v5_recojet_isS_flavtag_v5_associated"
+      ],
+      "label": "FT S-score, candidate-associated jet"
+    },
+    "ft_S_other": {
+      "branches": [
+        "lb_flavtag_v5_recojet_isS_flavtag_v5_otherjet_max"
+      ],
+      "label": "FT S-score, other-jet maximum"
+    },
+    "ft_Q_associated": {
+      "branches": [
+        "lb_flavtag_v5_recojet_isQ_flavtag_v5_associated"
+      ],
+      "label": "FT Q-score, candidate-associated jet"
+    },
+    "ft_Q_other": {
+      "branches": [
+        "lb_flavtag_v5_recojet_isQ_flavtag_v5_otherjet_max"
+      ],
+      "label": "FT Q-score, other-jet maximum"
+    },
+    "ft_G_associated": {
+      "branches": [
+        "lb_flavtag_v5_recojet_isG_flavtag_v5_associated"
+      ],
+      "label": "FT G-score, candidate-associated jet"
+    },
+    "ft_G_other": {
+      "branches": [
+        "lb_flavtag_v5_recojet_isG_flavtag_v5_otherjet_max"
+      ],
+      "label": "FT G-score, other-jet maximum"
+    }
+  },
+  "training_scope": "all available v5 training Parquet shards",
+  "pi0_eta_veto_applied": false
+}

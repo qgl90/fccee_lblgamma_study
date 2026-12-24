@@ -1,0 +1,37 @@
+normalPhotos
+# FCC-ee B+ -> mu+ nu_mu gamma forced decay file, three-body PHSP scenario.
+#
+# Line 1 is an EvtGen global directive. This generation stack enables QED
+# final-state radiation for every decay by default; the directive restores the
+# standard behaviour (radiation only in decays that request it). The signal
+# decay below therefore has exactly the three daughters listed, and this file
+# stays a pure three-body PHSP sample. A QED-inclusive variant is a different
+# scenario and must not be mixed with this one.
+#
+# Twin of evtgen/Bplus2eNuGammaPHSP.dec (charge conjugate included below).
+# Plain phase space for reconstruction development: the generated density is
+# flat in the three-body Dalitz plane, so the generated E_gamma* spectrum
+# (~ E_gamma (1 - m_mu^2/q^2)) is a phase-space artefact. It is NOT the physical
+# B+ -> mu+ nu_mu gamma rate or photon spectrum; those need the structure
+# dependent F_V/F_A form-factor model and must not be inferred from this file.
+# The sample is reweightable in the same way as any PHSP sample: every event
+# carries the full set of decay variables.
+#
+# Only aliased particles are forced (a global "Decay B+" would change every B+
+# in the event). Both charge conjugates are forced with a unit generated
+# fraction; that 1.0 is not a physical branching fraction.
+#
+# Production card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd (Z -> b bbar), signal
+# particle 521 / alias Bu_SIGNAL (scripts/produce_chunk.sh, LB_SIGNAL_PDG,
+# LB_SIGNAL_ALIAS). Pilot: config/studies/bplus_lnugamma_phsp_pilot.yaml.
+
+Alias Bu_SIGNAL B+
+Alias aBu_SIGNAL B-
+ChargeConj Bu_SIGNAL aBu_SIGNAL
+
+Decay Bu_SIGNAL
+  1.000 mu+ nu_mu gamma PHSP;
+Enddecay
+CDecay aBu_SIGNAL
+
+End

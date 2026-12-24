@@ -1,0 +1,28 @@
+# Field scenario 2 T -> 3 T (config/delphes/card_IDEA_B3T.tcl), 1k-event paired pilot for Bs -> mu mu gamma:
+# seed 75101 = chunk 0 of bs2mumugamma_v5_q2scan_100k (2 T); Stage 1 with the same config as
+# bmumugamma_v5_calo_100k (config/bs_reco_v5_calo_designs.json).
+study: field_b3t_pilot_mumu
+output_root: ${PWD}/outputs/studies/field_b3t_pilot_mumu
+task_root: ${PWD}/work/condor_tasks/field_b3t_pilot_mumu
+
+generation:
+  signal_pdg: 531
+  signal_alias: Bs0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: config/delphes/card_IDEA_B3T.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5_calo_designs.json
+  ncpus: 4
+
+samples:
+  bs2mumugamma_b3t:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bs2MuMuGammaPHSP.dec
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 75101

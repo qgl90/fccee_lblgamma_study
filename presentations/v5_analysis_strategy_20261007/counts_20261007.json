@@ -1,0 +1,86 @@
+{
+ "zbb": {
+  "glob": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/zbb_full_condor/stage1_v5_flavtag_20261006/p8_ee_Zbb_ecm91/chunk_*.root",
+  "files": 1163,
+  "bad": [],
+  "proc": 423938637,
+  "sel": 1276067,
+  "entries": 1276067,
+  "cands": 0,
+  "matched": 0,
+  "cands_region": 0,
+  "matched_region": 0
+ },
+ "zcc": {
+  "glob": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/zcc_full_condor/stage1_v5_flavtag_20261006/p8_ee_Zcc_ecm91/chunk_*.root",
+  "files": 1200,
+  "bad": [],
+  "proc": 499786495,
+  "sel": 1977210,
+  "entries": 1977210,
+  "cands": 0,
+  "matched": 0,
+  "cands_region": 0,
+  "matched_region": 0
+ },
+ "zss": {
+  "glob": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/zss_full_condor/stage1_v5_flavtag_20261006/p8_ee_Zss_ecm91/chunk_*.root",
+  "files": 1200,
+  "bad": [],
+  "proc": 499842440,
+  "sel": 2289985,
+  "entries": 2289985,
+  "cands": 0,
+  "matched": 0,
+  "cands_region": 0,
+  "matched_region": 0
+ },
+ "Lb2LambdaGammaPhysics": {
+  "glob": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage1_v5_forced_modes_1m_20261006/Lb2LambdaGammaPhysics_nev1000000_chunk*_IDEA_edm4hep/chunk_0.root",
+  "files": 100,
+  "bad": [],
+  "proc": 1000000,
+  "sel": 560132,
+  "entries": 560132,
+  "cands": 594048,
+  "matched": 549975,
+  "cands_region": 582945,
+  "matched_region": 549732
+ },
+ "Lb2LambdaGamma": {
+  "glob": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage1_v5_forced_modes_1m_20261006/Lb2LambdaGamma_nev1000000_chunk*_IDEA_edm4hep/chunk_0.root",
+  "files": 100,
+  "bad": [],
+  "proc": 1000000,
+  "sel": 556881,
+  "entries": 556881,
+  "cands": 590859,
+  "matched": 546771,
+  "cands_region": 579848,
+  "matched_region": 546556
+ },
+ "Lb2LambdaEtaPhysics": {
+  "glob": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage1_v5_forced_modes_1m_20261006/Lb2LambdaEtaPhysics_nev1000000_chunk*_IDEA_edm4hep/chunk_0.root",
+  "files": 100,
+  "bad": [],
+  "proc": 1000000,
+  "sel": 406381,
+  "entries": 406381,
+  "cands": 432401,
+  "matched": 0,
+  "cands_region": 423180,
+  "matched_region": 0
+ },
+ "Lb2LambdaPi0Physics": {
+  "glob": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage1_v5_forced_modes_1m_20261006/Lb2LambdaPi0Physics_nev1000000_chunk*_IDEA_edm4hep/chunk_0.root",
+  "files": 100,
+  "bad": [],
+  "proc": 1000000,
+  "sel": 433280,
+  "entries": 433280,
+  "cands": 460331,
+  "matched": 0,
+  "cands_region": 450691,
+  "matched_region": 0
+ }
+}

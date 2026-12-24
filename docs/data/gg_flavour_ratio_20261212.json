@@ -1,0 +1,196 @@
+{
+ "schema_version": 1,
+ "name": "gg_flavour_ratio_20261212",
+ "status": "frozen_all_flavour_precision_reference_20261212",
+ "reference": {
+  "selection": "per-design minimum sigma(ln(Bs/B0)) at Z(B0)>=5; otherwise maximum Z(B0)",
+  "source_reach": "docs/data/gg_sm_reach_20261212.json"
+ },
+ "inputs": {
+  "reach": "docs/data/gg_sm_reach_20261212.json",
+  "old_tag_projection": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/docs/data/gg_btag_reach_20261212.json"
+ },
+ "relation": {
+  "R": "B(Bs->gg)/B(B0->gg)",
+  "leading_power_R_over_rlambda2": 33.8,
+  "sigma_rlambda_relative": "0.5*sigma_log_R",
+  "external_fd_fs_on_R": 0.0918
+ },
+ "points": {
+  "nominal": {
+   "design": "nominal",
+   "cut": 0.9995,
+   "regime": "precision",
+   "scenario": "pi0_0p2_eta_1p0",
+   "Z_B0": 6.198677724138334,
+   "Z_Bs": 39.5135496763269,
+   "B0_rel_precision": 0.16162324790307336,
+   "Bs_rel_precision": 0.02586418051020498,
+   "ul_bf_B0": 4.224036335302512e-09,
+   "measurement_regime": "precision",
+   "yields": {
+    "B0": 6122.808647534282,
+    "Bs": 34577.70938115396,
+    "zbb": 504153.38533947803,
+    "pi0pi0": 109610.12233604895
+   },
+   "sigma_log_ratio_stat": 0.18426234683290682,
+   "sigma_R_over_R_stat": 0.18426234683290682,
+   "sigma_R_over_R_total": 0.20586367445562231,
+   "sigma_r_lambda_over_r_lambda_stat": 0.09213117341645341,
+   "sigma_r_lambda_over_r_lambda_total": 0.10293183722781116,
+   "sigma_r_lambda_over_r_lambda_fragmentation": 0.0459
+  },
+  "idea_delphes": {
+   "design": "idea_delphes",
+   "cut": 0.9995,
+   "regime": "precision",
+   "scenario": "pi0_0p2_eta_1p0",
+   "Z_B0": 6.243473528933179,
+   "Z_Bs": 40.028708567045484,
+   "B0_rel_precision": 0.1604862031403744,
+   "Bs_rel_precision": 0.025522203756697354,
+   "ul_bf_B0": 4.194129383263227e-09,
+   "measurement_regime": "precision",
+   "yields": {
+    "B0": 6116.548282369987,
+    "Bs": 34550.21430652363,
+    "zbb": 504153.38533947803,
+    "pi0pi0": 106940.9613538093
+   },
+   "sigma_log_ratio_stat": 0.18277441962496055,
+   "sigma_R_over_R_stat": 0.18277441962496055,
+   "sigma_R_over_R_total": 0.20453295203766353,
+   "sigma_r_lambda_over_r_lambda_stat": 0.09138720981248027,
+   "sigma_r_lambda_over_r_lambda_total": 0.10226647601883176,
+   "sigma_r_lambda_over_r_lambda_fragmentation": 0.0459
+  },
+  "idea_crystal": {
+   "design": "idea_crystal",
+   "cut": 0.9998,
+   "regime": "precision",
+   "scenario": "pi0_0p2_eta_1p0",
+   "Z_B0": 29.21330983172043,
+   "Z_Bs": 165.04162509047174,
+   "B0_rel_precision": 0.03612042672265262,
+   "Bs_rel_precision": 0.007742464613762953,
+   "ul_bf_B0": 8.746995304460244e-10,
+   "measurement_regime": "precision",
+   "yields": {
+    "B0": 5998.826778028441,
+    "Bs": 33489.323714011625,
+    "zbb": 388710.0643828228,
+    "pi0pi0": 47408.405446087294
+   },
+   "sigma_log_ratio_stat": 0.038619919320973556,
+   "sigma_R_over_R_stat": 0.038619919320973556,
+   "sigma_R_over_R_total": 0.09959286203518056,
+   "sigma_r_lambda_over_r_lambda_stat": 0.019309959660486778,
+   "sigma_r_lambda_over_r_lambda_total": 0.04979643101759028,
+   "sigma_r_lambda_over_r_lambda_fragmentation": 0.0459
+  },
+  "cld": {
+   "design": "cld",
+   "cut": 0.9999,
+   "regime": "precision",
+   "scenario": "pi0_0p2_eta_1p0",
+   "Z_B0": 5.562997051229757,
+   "Z_Bs": 36.55840431566903,
+   "B0_rel_precision": 0.179955245935671,
+   "Bs_rel_precision": 0.02810094999042773,
+   "ul_bf_B0": 4.6803755695594095e-09,
+   "measurement_regime": "precision",
+   "yields": {
+    "B0": 4636.530353410982,
+    "Bs": 27095.524159561945,
+    "zbb": 203337.37866055762,
+    "pi0pi0": 28590.82052129777
+   },
+   "sigma_log_ratio_stat": 0.20547186307323784,
+   "sigma_R_over_R_stat": 0.20547186307323784,
+   "sigma_R_over_R_total": 0.2250464985614915,
+   "sigma_r_lambda_over_r_lambda_stat": 0.10273593153661892,
+   "sigma_r_lambda_over_r_lambda_total": 0.11252324928074575,
+   "sigma_r_lambda_over_r_lambda_fragmentation": 0.0459
+  },
+  "allegro": {
+   "design": "allegro",
+   "cut": 0.9998,
+   "regime": "precision",
+   "scenario": "pi0_0p2_eta_1p0",
+   "Z_B0": 12.9192825585945,
+   "Z_Bs": 80.73043672882224,
+   "B0_rel_precision": 0.07821180423239545,
+   "Bs_rel_precision": 0.013405565227237926,
+   "ul_bf_B0": 2.0071423779439334e-09,
+   "measurement_regime": "precision",
+   "yields": {
+    "B0": 5649.537375397956,
+    "Bs": 32113.597106637826,
+    "zbb": 332227.0714523909,
+    "pi0pi0": 46915.63726475074
+   },
+   "sigma_log_ratio_stat": 0.08812350588641286,
+   "sigma_R_over_R_stat": 0.08812350588641286,
+   "sigma_R_over_R_total": 0.12725168874994408,
+   "sigma_r_lambda_over_r_lambda_stat": 0.04406175294320643,
+   "sigma_r_lambda_over_r_lambda_total": 0.06362584437497204,
+   "sigma_r_lambda_over_r_lambda_fragmentation": 0.0459
+  },
+  "grainita": {
+   "design": "grainita",
+   "cut": 0.9998,
+   "regime": "precision",
+   "scenario": "pi0_0p2_eta_1p0",
+   "Z_B0": 18.81781244025068,
+   "Z_Bs": 115.77508314838911,
+   "B0_rel_precision": 0.0544212230268471,
+   "Bs_rel_precision": 0.009956418445835327,
+   "ul_bf_B0": 1.3717031045179917e-09,
+   "measurement_regime": "precision",
+   "yields": {
+    "B0": 5650.96204844231,
+    "Bs": 32130.843819574715,
+    "zbb": 329684.124837102,
+    "pi0pi0": 48681.38991454004
+   },
+   "sigma_log_ratio_stat": 0.060220483316127435,
+   "sigma_R_over_R_stat": 0.060220483316127435,
+   "sigma_R_over_R_total": 0.10978955601890365,
+   "sigma_r_lambda_over_r_lambda_stat": 0.030110241658063717,
+   "sigma_r_lambda_over_r_lambda_total": 0.054894778009451826,
+   "sigma_r_lambda_over_r_lambda_fragmentation": 0.0459
+  },
+  "best": {
+   "design": "best",
+   "cut": 0.9998,
+   "regime": "precision",
+   "scenario": "pi0_0p2_eta_1p0",
+   "Z_B0": 38.99228420553213,
+   "Z_Bs": 199.7156815444799,
+   "B0_rel_precision": 0.02800818178867108,
+   "Bs_rel_precision": 0.006912717663983087,
+   "ul_bf_B0": 6.433775992774878e-10,
+   "measurement_regime": "precision",
+   "yields": {
+    "B0": 6060.742849447854,
+    "Bs": 33724.81121805347,
+    "zbb": 395802.41846600774,
+    "pi0pi0": 47285.21340075316
+   },
+   "sigma_log_ratio_stat": 0.029141038152032565,
+   "sigma_R_over_R_stat": 0.029141038152032565,
+   "sigma_R_over_R_total": 0.09631427778153256,
+   "sigma_r_lambda_over_r_lambda_stat": 0.014570519076016282,
+   "sigma_r_lambda_over_r_lambda_total": 0.04815713889076628,
+   "sigma_r_lambda_over_r_lambda_fragmentation": 0.0459
+  }
+ },
+ "limitations": [
+  "All values are expected Asimov projections, not measurements.",
+  "The statistical term is the Fisher covariance of the 70-bin fit; no detector, background-shape, tag calibration or theory nuisance is included.",
+  "The 9.18% f_d/f_s term is external and is added in quadrature; it is not a fit uncertainty.",
+  "The leading-power R=33.80 r_lambda^2 relation has subleading corrections (5-10% scale on r_lambda), not an independent Gaussian.",
+  "The all-flavour model is applied to the nominal Delphes features for every design; detector-response and design-specific tag calibration are not regenerated."
+ ]
+}

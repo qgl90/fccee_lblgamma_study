@@ -1,0 +1,28 @@
+# Direct neutral-B charm controls motivated by the central parent-decay audit.
+study: bplus_lnugamma_neutral_charm_pilot
+output_root: ${PWD}/outputs/studies/bplus_lnugamma_neutral_charm_pilot
+task_root: ${PWD}/work/condor_tasks/bplus_lnugamma_neutral_charm_pilot
+batch:
+  accounting_group: group_u_FCC.local_gen
+generation:
+  signal_pdg: 511
+  signal_alias: B0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+samples:
+  bd2dstlnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2DstLNuForLNuGamma.dec
+    events_per_chunk: 250
+    chunks: 1
+    seed_base: 95451
+  bd2d0starlnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bd2D0starLNuForLNuGamma.dec
+    events_per_chunk: 250
+    chunks: 1
+    seed_base: 95452

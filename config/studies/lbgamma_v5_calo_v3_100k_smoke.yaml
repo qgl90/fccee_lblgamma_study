@@ -1,0 +1,58 @@
+# Design table v3 (config/calo_designs_v3.json; PI 2026-12-06): copy of lbgamma_v5_calo_100k.yaml with only the calo design table changed
+# (reco configs *_calo_v3.json), new output names, input_entry on. 1k-event validation run.
+# Calorimeter-design emulation on the v5 Lambda_b chain, 100k events per
+# sample: chunks 0-9 of the existing forced Stage 0 samples, Stage 1 v5 with
+# config/lb_reco_v5_calo_designs_v3.json, Stage 2 with the frozen v5 model.
+# The BDT score and selection use the nominal reconstruction; each design
+# changes only the candidate neutral (mass, energy, merging, veto mass).
+# split_source_root keys the BDT split on the production Stage-1 paths, so the
+# signal events used in training stay out of the validation/test partitions.
+study: lbgamma_v5_calo_v3_100k_smoke
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/lbgamma_v5_calo_v3_100k_smoke
+task_root: ${PWD}/work/condor_tasks/lbgamma_v5_calo_v3_100k_smoke
+
+stage1:
+  input_entry: true
+  module: analysis/studies/analysis_preselection_v5.py
+  reco_config: config/lb_reco_v5_calo_designs_v3.json
+  ncpus: 4
+  flavour: workday
+
+stage2:
+  model_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/model
+  score_cut: 0.4
+  flavour: microcentury
+
+samples:
+  signal_physics:
+    type: edm4hep
+    stage2_label: signal
+    split_source_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage1_v5_forced_modes_1m_20261006
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaGammaPhysics_nev1000000_chunk[0-9]_IDEA_edm4hep.root
+    max_chunks: 1
+    max_events: 1000
+  signal_phsp:
+    type: edm4hep
+    stage2_label: phsp
+    split_source_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage1_v5_forced_modes_1m_20261006
+    role: acceptance
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaGamma_nev1000000_chunk[0-9]_IDEA_edm4hep.root
+    max_chunks: 1
+    max_events: 1000
+  lambda_pi0:
+    type: edm4hep
+    stage2_label: lambda_pi0
+    split_source_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage1_v5_forced_modes_1m_20261006
+    role: feeddown
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaPi0Physics_nev1000000_chunk[0-9]_IDEA_edm4hep.root
+    max_chunks: 1
+    max_events: 1000
+  lambda_eta:
+    type: edm4hep
+    stage2_label: lambda_eta
+    split_source_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage1_v5_forced_modes_1m_20261006
+    role: feeddown
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaEtaPhysics_nev1000000_chunk[0-9]_IDEA_edm4hep.root
+    max_chunks: 1
+    max_events: 1000

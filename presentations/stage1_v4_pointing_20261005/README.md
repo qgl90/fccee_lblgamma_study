@@ -8,7 +8,7 @@ The slide figure is copied from
 `docs/figures/stage1_v4_pointing_validation.png` (SHA-256 recorded below).
 The frozen data and the paired Stage 1 commands are documented in
 `docs/data/stage1_v4_pointing_validation/manifest.json` and
-`docs/STAGE1_V4_POINTING_REVIEW_2026-10-05.md`. Condor check-only and forced
+`docs/archive/v4/STAGE1_V4_POINTING_REVIEW_2026-10-05.md`. Condor check-only and forced
 sample inventory logs are frozen under
 `docs/data/stage1_v4_pointing_jobs_20261005/`.
 

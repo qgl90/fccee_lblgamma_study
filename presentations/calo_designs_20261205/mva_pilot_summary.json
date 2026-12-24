@@ -1,0 +1,616 @@
+{
+ "mumu": {
+  "signal_events": 589,
+  "zbb_events_with_candidate": 0,
+  "features": {
+   "bs_mva_vertex_chi2": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.42111843824386597
+   },
+   "bs_mva_flight_xyz": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 2.1625208854675293
+   },
+   "bs_mva_flight_xyz_sig": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 131.02622985839844
+   },
+   "bs_mva_track1_d0sig": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 32.04326629638672
+   },
+   "bs_mva_track2_d0sig": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 32.15536117553711
+   },
+   "bs_mva_b_eta": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -0.01272517815232277
+   },
+   "bs_mva_b_p": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 35.17863464355469
+   },
+   "bs_mva_gamma1_eta": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -0.022765787318348885
+   },
+   "bs_mva_gamma2_eta": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 1.0,
+    "signal_median": null
+   },
+   "bs_mva_pointing_cos": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.9999925494194031
+   },
+   "bs_mva_iso_g1_all_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0
+   },
+   "bs_mva_iso_g2_all_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 1.0,
+    "signal_median": null
+   },
+   "bs_mva_iso_c_charged_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0
+   },
+   "bs_mva_delta_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -12.180222511291504
+   },
+   "bs_mva_delta_p": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 7.461065769195557
+   },
+   "bs_mva_iso_g1_all_n": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0
+   },
+   "bs_mva_iso_g2_all_n": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -1.0
+   },
+   "bs_mva_iso_c_charged_n": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0
+   },
+   "bs_mva_n_same_hemi": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 11.0
+   },
+   "bs_mva_n_opp_hemi": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 22.0
+   },
+   "bs_ft_G_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0072992234490811825
+   },
+   "bs_ft_G_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.011071238666772842
+   },
+   "bs_ft_Q_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 3.080072929151356e-05
+   },
+   "bs_ft_Q_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 5.0191429181722924e-05
+   },
+   "bs_ft_S_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 3.51915332430508e-05
+   },
+   "bs_ft_S_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 5.3517585911322385e-05
+   },
+   "bs_ft_C_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 3.366155215189792e-05
+   },
+   "bs_ft_C_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 7.675427332287654e-05
+   },
+   "bs_ft_B_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.9925320744514465
+   },
+   "bs_ft_B_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.9876309037208557
+   }
+  },
+  "signal_truth_matched_candidates": 581,
+  "zbb_candidates": 0
+ },
+ "kst": {
+  "signal_events": 740,
+  "zbb_events_with_candidate": 70,
+  "features": {
+   "bk_mva_vertex_chi2": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.4959966838359833,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.7559767663478851
+   },
+   "bk_mva_flight_xyz": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 2.0903875827789307,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 1.3838317394256592
+   },
+   "bk_mva_flight_xyz_sig": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 41.88786697387695,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 43.640647888183594
+   },
+   "bk_mva_track1_d0sig": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 35.06690979003906,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 8.897007465362549
+   },
+   "bk_mva_track2_d0sig": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 27.911121368408203,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 5.734266042709351
+   },
+   "bk_mva_b_eta": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.02113129384815693,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": -0.15212012827396393
+   },
+   "bk_mva_b_p": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 34.03498840332031,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 6.747005939483643
+   },
+   "bk_mva_gamma1_eta": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.03809516131877899,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.026699848473072052
+   },
+   "bk_mva_gamma2_eta": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 1.0,
+    "signal_median": null,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 1.0,
+    "zbb_median": null
+   },
+   "bk_mva_pointing_cos": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.9999831318855286,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.7594603300094604
+   },
+   "bk_mva_iso_g1_all_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 2.6991242170333862
+   },
+   "bk_mva_iso_g2_all_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 1.0,
+    "signal_median": null,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 1.0,
+    "zbb_median": null
+   },
+   "bk_mva_iso_c_charged_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 1.4649463891983032
+   },
+   "bk_mva_delta_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -13.197789192199707,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": -43.44893455505371
+   },
+   "bk_mva_delta_p": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 7.382845401763916,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 28.59874153137207
+   },
+   "bk_mva_iso_g1_all_n": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 2.0
+   },
+   "bk_mva_iso_g2_all_n": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -1.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": -1.0
+   },
+   "bk_mva_iso_c_charged_n": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 1.0
+   },
+   "bk_mva_n_same_hemi": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 12.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 33.0
+   },
+   "bk_mva_n_opp_hemi": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 22.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 24.0
+   },
+   "bk_ft_G_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.01112425047904253,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.03575962781906128
+   },
+   "bk_ft_G_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.011230681091547012,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.03733777441084385
+   },
+   "bk_ft_Q_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 5.710773984901607e-05,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.00021026766626164317
+   },
+   "bk_ft_Q_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 5.5719185183988884e-05,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.00033702855580486357
+   },
+   "bk_ft_S_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 4.613175769918598e-05,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.00014371317229233682
+   },
+   "bk_ft_S_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 5.832532042404637e-05,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.0003146431554341689
+   },
+   "bk_ft_C_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0010529444552958012,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.00036124259349890053
+   },
+   "bk_ft_C_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 8.676115976413712e-05,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.00036549661308526993
+   },
+   "bk_ft_B_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.9828163981437683,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.9594928622245789
+   },
+   "bk_ft_B_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.9870525002479553,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.9514983296394348
+   }
+  },
+  "signal_truth_matched_candidates": 911,
+  "zbb_candidates": 222
+ },
+ "gg": {
+  "signal_events": 860,
+  "zbb_events_with_candidate": 27,
+  "features": {
+   "gg_mva_b_eta": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -0.0721551701426506,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": -0.44060710072517395
+   },
+   "gg_mva_b_p": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 34.8679313659668,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 5.239300489425659
+   },
+   "gg_mva_gamma1_eta": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -0.09121831506490707,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": -0.02494952827692032
+   },
+   "gg_mva_gamma2_eta": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -0.04302489012479782,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": -0.4672698676586151
+   },
+   "gg_mva_pointing_cos": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 1.0,
+    "signal_median": null,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 1.0,
+    "zbb_median": null
+   },
+   "gg_mva_iso_g1_all_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.35539329051971436,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 4.447694540023804
+   },
+   "gg_mva_iso_g2_all_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 3.5289933681488037
+   },
+   "gg_mva_iso_c_charged_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 1.0,
+    "signal_median": null,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 1.0,
+    "zbb_median": null
+   },
+   "gg_mva_delta_e": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -12.86102294921875,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": -44.725006103515625
+   },
+   "gg_mva_delta_p": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 7.304396152496338,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 29.92912006378174
+   },
+   "gg_mva_iso_g1_all_n": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 1.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 3.0
+   },
+   "gg_mva_iso_g2_all_n": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 2.0
+   },
+   "gg_mva_iso_c_charged_n": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": -1.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": -1.0
+   },
+   "gg_mva_n_same_hemi": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 11.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 31.0
+   },
+   "gg_mva_n_opp_hemi": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 23.0,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 23.0
+   },
+   "gg_ft_G_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.06016632169485092,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.025388198904693127
+   },
+   "gg_ft_G_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.011188146658241749,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.02775149792432785
+   },
+   "gg_ft_Q_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.40733736753463745,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.0004143289988860488
+   },
+   "gg_ft_Q_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 5.872479232493788e-05,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.0001829883040045388
+   },
+   "gg_ft_S_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.2145460695028305,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.00032188875775318593
+   },
+   "gg_ft_S_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 6.469058280345052e-05,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.0002157236958737485
+   },
+   "gg_ft_C_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.10170910507440567,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.0004597342776833102
+   },
+   "gg_ft_C_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 8.667549263918772e-05,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.00039732329605612904
+   },
+   "gg_ft_B_associated": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.022367402911186218,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.9460991024971008
+   },
+   "gg_ft_B_other": {
+    "signal_nonfinite": 0.0,
+    "signal_missing": 0.0,
+    "signal_median": 0.9872354865074158,
+    "zbb_nonfinite": 0.0,
+    "zbb_missing": 0.0,
+    "zbb_median": 0.9633345007896423
+   }
+  },
+  "signal_truth_matched_candidates": 839,
+  "zbb_candidates": 34
+ }
+}

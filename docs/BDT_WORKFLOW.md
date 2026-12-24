@@ -145,4 +145,4 @@ features deceptively powerful. The independent-file test checks
 overfitting to Zbb files, while a future central or otherwise matched
 signal production is needed to test that sample-domain question.
 The completed one-million-Zbb review and numerical limits are recorded in
-[BDT_REVIEW_2026-09-29.md](BDT_REVIEW_2026-09-29.md).
+[BDT_REVIEW_2026-09-29.md](archive/v2/BDT_REVIEW_2026-09-29.md).

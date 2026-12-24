@@ -1,0 +1,15 @@
+# Resolution budget: designs in full, energy-only (_E) and direction-only (_A); see config/calo_designs_budget.json.
+study: calo_budget_mumu
+output_root: ${PWD}/outputs/studies/calo_budget_mumu
+task_root: ${PWD}/work/condor_tasks/calo_budget_mumu
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5_calo_budget.json
+  ncpus: 4
+
+samples:
+  bs2mumugamma:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/bs2mumugamma_v5_q2scan_100k/stage0/bs2mumugamma_phsp/chunks/bs2mumugamma_phsp_nev100000_chunk[0-4]_IDEA_edm4hep.root

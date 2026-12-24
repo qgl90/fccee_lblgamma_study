@@ -1,0 +1,21 @@
+# FCC-ee B0 -> J/psi(-> e+ e-) pi0 control channel, SVS + VLL
+# Forced 1.0 fraction, both charge conjugates; not a physical branching fraction (R(pi0) LFU study, 2026-12-06).
+# Production: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd (Z -> b bbar). References: config/b2pill_reference.json.
+
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+Alias Jpsi_SIGNAL J/psi
+ChargeConj Jpsi_SIGNAL Jpsi_SIGNAL
+
+Decay B0_SIGNAL
+  1.000 Jpsi_SIGNAL pi0 SVS;
+Enddecay
+CDecay aB0_SIGNAL
+
+Decay Jpsi_SIGNAL
+  1.000 e+ e- PHOTOS VLL;
+Enddecay
+
+
+End

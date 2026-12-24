@@ -1,0 +1,43 @@
+# B+ -> l nu gamma: 10k-per-channel forced signal for the tagged missing-mass branch.
+#
+# This is a named statistics extension of the 500-event v2 PHSP pilot.  It keeps
+# the same forced three-body decay, IDEA card and generator stack.  The forced
+# 1.0 fraction is not a branching fraction; the photon spectrum is PHSP, not
+# the finite-mass form-factor prediction.  Use this sample only to measure the
+# tagged-missing-mass resolution and tag efficiency, not to quote a signal yield.
+#
+# The tag-side FEI pilot has O(1%) truth-matched efficiency, so 500 signal
+# events give 1-3 tags.  10k per channel is the minimum practical
+# tag-statistics extension.
+
+study: bplus_lnugamma_phsp_tagstat
+output_root: ${PWD}/outputs/studies/bplus_lnugamma_phsp_tagstat
+task_root: ${PWD}/work/condor_tasks/bplus_lnugamma_phsp_tagstat
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+generation:
+  signal_pdg: 521
+  signal_alias: Bu_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+samples:
+  bplus2enugamma_tagstat:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bplus2eNuGammaPHSP.dec
+    events_per_chunk: 10000
+    chunks: 1
+    seed_base: 95601
+  bplus2munugamma_tagstat:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bplus2muNuGammaPHSP.dec
+    events_per_chunk: 10000
+    chunks: 1
+    seed_base: 95602

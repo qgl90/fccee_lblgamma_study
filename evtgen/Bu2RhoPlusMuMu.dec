@@ -1,0 +1,23 @@
+# FCC-ee B+ -> rho+(-> pi+ pi0) mu+ mu- (partially reconstructed background; PHSP)
+# Forced 1.0 fraction, both charge conjugates; not a physical branching fraction (R(pi0) LFU study, 2026-12-06).
+# Production: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd (Z -> b bbar). References: config/b2pill_reference.json.
+
+Alias Bu_SIGNAL B+
+Alias aBu_SIGNAL B-
+ChargeConj Bu_SIGNAL aBu_SIGNAL
+Alias rho+_SIGNAL rho+
+Alias rho-_SIGNAL rho-
+ChargeConj rho+_SIGNAL rho-_SIGNAL
+
+Decay Bu_SIGNAL
+  1.000 rho+_SIGNAL mu+ mu- PHOTOS PHSP;
+Enddecay
+CDecay aBu_SIGNAL
+
+Decay rho+_SIGNAL
+  1.000 pi+ pi0 VSS;
+Enddecay
+CDecay rho-_SIGNAL
+
+
+End

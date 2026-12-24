@@ -1,0 +1,104 @@
+From 0315db1e2941e2886813cb645193e348f3863d5d Mon Sep 17 00:00:00 2001
+From: (author in the bundle)
+Date: Wed, 30 Sep 2026 23:12:01 +0200
+Subject: [PATCH] update setup
+
+---
+ python/run_analysis.py    | 8 ++++----
+ python/run_fccanalysis.py | 8 ++++----
+ setup.sh                  | 2 ++
+ 3 files changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/python/run_analysis.py b/python/run_analysis.py
+index 11fab4b32..650041f7f 100644
+--- a/python/run_analysis.py
++++ b/python/run_analysis.py
+@@ -56,7 +56,7 @@ def create_condor_config(log_dir: str,
+     cfg = 'executable       = $(filename)\n'
+ 
+     cfg += f'Log              = {log_dir}/condor_job.{process_name}.'
+-    cfg += '$(ClusterId).$(ProcId).log\n'
++    cfg += '$(ClusterId).log\n'
+ 
+     cfg += f'Output           = {log_dir}/condor_job.{process_name}.'
+     cfg += '$(ClusterId).$(ProcId).out\n'
+@@ -64,7 +64,7 @@ def create_condor_config(log_dir: str,
+     cfg += f'Error            = {log_dir}/condor_job.{process_name}.'
+     cfg += '$(ClusterId).$(ProcId).error\n'
+ 
+-    cfg += 'getenv           = False\n'
++    cfg += 'getenv           = True\n'
+ 
+     cfg += 'environment      = "LS_SUBCWD={log_dir}"\n'  # not sure
+ 
+@@ -80,7 +80,7 @@ def create_condor_config(log_dir: str,
+ 
+     cfg += 'on_exit_remove   = (ExitBySignal == False) && (ExitCode == 0)\n'
+ 
+-    cfg += 'max_retries      = 3\n'
++    cfg += 'max_retries      = 1\n'
+ 
+     cfg += '+JobFlavour      = "%s"\n' % get_element(rdf_module, 'batchQueue')
+ 
+@@ -434,7 +434,7 @@ def send_to_batch(rdf_module, chunk_list, process, anapath: str):
+ 
+     batch_cmd = f'condor_submit {condor_config_path}'
+     LOGGER.info('Batch command:\n  %s', batch_cmd)
+-    success = submit_job(batch_cmd, 10)
++    success = submit_job(batch_cmd, 1)
+     if not success:
+         sys.exit(3)
+ 
+diff --git a/python/run_fccanalysis.py b/python/run_fccanalysis.py
+index d335ce042..f44b6e3d7 100644
+--- a/python/run_fccanalysis.py
++++ b/python/run_fccanalysis.py
+@@ -55,7 +55,7 @@ def create_condor_config(log_dir: str,
+     cfg = 'executable       = $(filename)\n'
+ 
+     cfg += f'Log              = {log_dir}/condor_job.{process_name}.'
+-    cfg += '$(ClusterId).$(ProcId).log\n'
++    cfg += '$(ClusterId).log\n'
+ 
+     cfg += f'Output           = {log_dir}/condor_job.{process_name}.'
+     cfg += '$(ClusterId).$(ProcId).out\n'
+@@ -63,7 +63,7 @@ def create_condor_config(log_dir: str,
+     cfg += f'Error            = {log_dir}/condor_job.{process_name}.'
+     cfg += '$(ClusterId).$(ProcId).error\n'
+ 
+-    cfg += 'getenv           = False\n'
++    cfg += 'getenv           = True\n'
+ 
+     cfg += 'environment      = "LS_SUBCWD={log_dir}"\n'  # not sure
+ 
+@@ -79,7 +79,7 @@ def create_condor_config(log_dir: str,
+ 
+     cfg += 'on_exit_remove   = (ExitBySignal == False) && (ExitCode == 0)\n'
+ 
+-    cfg += 'max_retries      = 3\n'
++    cfg += 'max_retries      = 1\n'
+ 
+     cfg += '+JobFlavour      = "%s"\n' % get_element(rdf_module, 'batchQueue')
+ 
+@@ -421,7 +421,7 @@ def send_to_batch(args, analysis, chunk_list, sample_name, anapath: str):
+ 
+     batch_cmd = f'condor_submit {condor_config_path}'
+     LOGGER.info('Batch command:\n  %s', batch_cmd)
+-    success = submit_job(batch_cmd, 10)
++    success = submit_job(batch_cmd, 1)
+     if not success:
+         sys.exit(3)
+ 
+diff --git a/setup.sh b/setup.sh
+index 17761f5b3..11bbed74e 100644
+--- a/setup.sh
++++ b/setup.sh
+@@ -12,6 +12,8 @@ if [ "${0}" != "${BASH_SOURCE}" ]; then
+     echo "      ${STACK_PATH}"
+     source ${STACK_PATH}
+   else
++    echo "----> Info: Sourcing stack fresh!"
++    echo "source /cvmfs/sw.hsf.org/key4hep/setup.sh -r 2024-03-10"
+     source /cvmfs/sw.hsf.org/key4hep/setup.sh -r 2024-03-10
+   fi
+ 

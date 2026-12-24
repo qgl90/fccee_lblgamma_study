@@ -1,0 +1,16 @@
+{
+  "muon_mass_gev": 0.1056584,
+  "vertex_max_chi2": 25.0,
+  "require_nonprimary_tracks": false,
+  "min_track_d0sig": 0.0,
+  "min_flight_xyz_mm": 0.0,
+  "min_vertex_flight_xyz_sig": 3.0,
+  "dimuon_mass_min_gev": -1.0,
+  "dimuon_mass_max_gev": -1.0,
+  "bs_mass_min_gev": 4.5,
+  "bs_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 511,
+  "comment": "B0 -> mu+ mu- gamma twin of config/bs_reco_v5.json: identical selection, truth parent B0 (PDG 511).",
+  "calo_designs": "config/calo_designs_v1.json"
+}

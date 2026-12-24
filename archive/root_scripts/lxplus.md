@@ -1,0 +1,1 @@
+export snakemake="/cvmfs/lhcb.cern.ch/conda/envs/default/2026-02-05_13-08/linux-64/bin/snakemake"

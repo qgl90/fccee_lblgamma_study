@@ -2,7 +2,7 @@
 
 Build: `bash presentations/stage2_v3_pseudoscalar_100k_bdt1091peak/build.sh`.
 
-Source: [PI review](../../docs/STAGE2_V3_PSEUDOSCALAR_BACKGROUNDS_2026-10-04.md), [reproduction guide](../../howto/v3_pseudoscalar_backgrounds_100k.md), [frozen study manifest](../../docs/data/stage2_v3_pseudoscalar_100k_bdt1091peak/study_manifest.json).
+Source: [PI review](../../docs/archive/v3/STAGE2_V3_PSEUDOSCALAR_BACKGROUNDS_2026-10-04.md), [reproduction guide](../../howto/archive/v3/v3_pseudoscalar_backgrounds_100k.md), [frozen study manifest](../../docs/data/stage2_v3_pseudoscalar_100k_bdt1091peak/study_manifest.json).
 
 BDT model SHA256: `e2890376c7738ca1010758bee765aa62f2425d9c18e2522f08f3b77004de5b66`. Projection SHA256: `48736dce351ddb0c3c66e0d8b566e6f1de0bacb4013d85f75f4a55784c8c3a5c`.
 

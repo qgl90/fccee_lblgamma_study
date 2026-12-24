@@ -1,0 +1,870 @@
+{
+ "schema_version": 1,
+ "name": "gg_preselection_20261218",
+ "status": "proposed_for_PI_review",
+ "config": "config/gg_preselection_v1.json",
+ "design_table": "config/gg_calo_designs_frozen_20261218.json",
+ "inputs": {
+  "base": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies",
+  "signal_chunks": 5,
+  "zbb_chunks": 50,
+  "zqq_chunks": 10,
+  "caveat": "Existing Stage1 all-flavour samples; nominal MVA features and gg_mass_calo_<design> columns. Bounded slices, not the full campaign; container-emulated per-design features must be rechecked on the 1k validation sample."
+ },
+ "samples": {
+  "bd2gammagamma": {
+   "events": 4285,
+   "candidates": 4723
+  },
+  "bs2gammagamma": {
+   "events": 4257,
+   "candidates": 4690
+  },
+  "zbb": {
+   "events": 116642,
+   "candidates": 173604
+  },
+  "zcc": {
+   "events": 4354,
+   "candidates": 6383
+  },
+  "zss": {
+   "events": 5984,
+   "candidates": 8506
+  },
+  "zud": {
+   "events": 9843,
+   "candidates": 14105
+  }
+ },
+ "designs": {
+  "idea_delphes": {
+   "baseline": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3792,
+     "truth_matched_pass": 3726,
+     "event_pass": 3755,
+     "candidate_efficiency": 0.8028795257251746,
+     "event_efficiency": 0.8763127187864644,
+     "truth_matched_efficiency": 0.8875655073844688
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3738,
+     "truth_matched_pass": 3693,
+     "event_pass": 3710,
+     "candidate_efficiency": 0.7970149253731343,
+     "event_efficiency": 0.8715057552266855,
+     "truth_matched_efficiency": 0.8853991848477584
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 523,
+     "truth_matched_pass": 2,
+     "event_pass": 508,
+     "candidate_efficiency": 0.00301260339623511,
+     "event_efficiency": 0.004355206529380497,
+     "truth_matched_efficiency": 1.0
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 264,
+     "truth_matched_pass": 0,
+     "event_pass": 249,
+     "candidate_efficiency": 0.04135986213379289,
+     "event_efficiency": 0.05718879191548002,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 161,
+     "truth_matched_pass": 0,
+     "event_pass": 157,
+     "candidate_efficiency": 0.018927815659534445,
+     "event_efficiency": 0.02623663101604278,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 595,
+     "truth_matched_pass": 0,
+     "event_pass": 567,
+     "candidate_efficiency": 0.04218362282878412,
+     "event_efficiency": 0.057604388905821396,
+     "truth_matched_efficiency": null
+    }
+   },
+   "tagged_ftB_0p1": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3690,
+     "truth_matched_pass": 3625,
+     "event_pass": 3653,
+     "candidate_efficiency": 0.7812830827863646,
+     "event_efficiency": 0.8525087514585764,
+     "truth_matched_efficiency": 0.8635064316341114
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3623,
+     "truth_matched_pass": 3580,
+     "event_pass": 3596,
+     "candidate_efficiency": 0.7724946695095949,
+     "event_efficiency": 0.8447263330984262,
+     "truth_matched_efficiency": 0.8583073603452409
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 510,
+     "truth_matched_pass": 1,
+     "event_pass": 495,
+     "candidate_efficiency": 0.002937720329024677,
+     "event_efficiency": 0.004243754393786115,
+     "truth_matched_efficiency": 0.5
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 20,
+     "truth_matched_pass": 0,
+     "event_pass": 17,
+     "candidate_efficiency": 0.0031333228889237038,
+     "event_efficiency": 0.0039044556729444188,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 0,
+     "truth_matched_pass": 0,
+     "event_pass": 0,
+     "candidate_efficiency": 0.0,
+     "event_efficiency": 0.0,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 7,
+     "truth_matched_pass": 0,
+     "event_pass": 7,
+     "candidate_efficiency": 0.0004962779156327543,
+     "event_efficiency": 0.0007111652951335975,
+     "truth_matched_efficiency": null
+    }
+   }
+  },
+  "idea_crystal": {
+   "baseline": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3793,
+     "truth_matched_pass": 3726,
+     "event_pass": 3755,
+     "candidate_efficiency": 0.8030912555579081,
+     "event_efficiency": 0.8763127187864644,
+     "truth_matched_efficiency": 0.8875655073844688
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3738,
+     "truth_matched_pass": 3693,
+     "event_pass": 3710,
+     "candidate_efficiency": 0.7970149253731343,
+     "event_efficiency": 0.8715057552266855,
+     "truth_matched_efficiency": 0.8853991848477584
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 504,
+     "truth_matched_pass": 2,
+     "event_pass": 490,
+     "candidate_efficiency": 0.0029031589133890925,
+     "event_efficiency": 0.004200888187788275,
+     "truth_matched_efficiency": 1.0
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 262,
+     "truth_matched_pass": 0,
+     "event_pass": 248,
+     "candidate_efficiency": 0.041046529844900516,
+     "event_efficiency": 0.05695911805236564,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 152,
+     "truth_matched_pass": 0,
+     "event_pass": 148,
+     "candidate_efficiency": 0.01786973900775923,
+     "event_efficiency": 0.024732620320855617,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 573,
+     "truth_matched_pass": 0,
+     "event_pass": 545,
+     "candidate_efficiency": 0.04062389223679546,
+     "event_efficiency": 0.05536929797825866,
+     "truth_matched_efficiency": null
+    }
+   },
+   "tagged_ftB_0p1": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3691,
+     "truth_matched_pass": 3625,
+     "event_pass": 3653,
+     "candidate_efficiency": 0.781494812619098,
+     "event_efficiency": 0.8525087514585764,
+     "truth_matched_efficiency": 0.8635064316341114
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3623,
+     "truth_matched_pass": 3580,
+     "event_pass": 3596,
+     "candidate_efficiency": 0.7724946695095949,
+     "event_efficiency": 0.8447263330984262,
+     "truth_matched_efficiency": 0.8583073603452409
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 490,
+     "truth_matched_pass": 1,
+     "event_pass": 476,
+     "candidate_efficiency": 0.0028225156102393953,
+     "event_efficiency": 0.004080862810994325,
+     "truth_matched_efficiency": 0.5
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 20,
+     "truth_matched_pass": 0,
+     "event_pass": 18,
+     "candidate_efficiency": 0.0031333228889237038,
+     "event_efficiency": 0.004134129536058797,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 0,
+     "truth_matched_pass": 0,
+     "event_pass": 0,
+     "candidate_efficiency": 0.0,
+     "event_efficiency": 0.0,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 7,
+     "truth_matched_pass": 0,
+     "event_pass": 7,
+     "candidate_efficiency": 0.0004962779156327543,
+     "event_efficiency": 0.0007111652951335975,
+     "truth_matched_efficiency": null
+    }
+   }
+  },
+  "cld": {
+   "baseline": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3779,
+     "truth_matched_pass": 3720,
+     "event_pass": 3748,
+     "candidate_efficiency": 0.80012703789964,
+     "event_efficiency": 0.8746791131855309,
+     "truth_matched_efficiency": 0.8861362553596951
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3731,
+     "truth_matched_pass": 3683,
+     "event_pass": 3702,
+     "candidate_efficiency": 0.7955223880597015,
+     "event_efficiency": 0.8696264975334743,
+     "truth_matched_efficiency": 0.8830016782546152
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 501,
+     "truth_matched_pass": 2,
+     "event_pass": 487,
+     "candidate_efficiency": 0.0028858782055713,
+     "event_efficiency": 0.004175168464189571,
+     "truth_matched_efficiency": 1.0
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 261,
+     "truth_matched_pass": 0,
+     "event_pass": 246,
+     "candidate_efficiency": 0.04088986370045433,
+     "event_efficiency": 0.056499770326136886,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 148,
+     "truth_matched_pass": 0,
+     "event_pass": 146,
+     "candidate_efficiency": 0.017399482718081356,
+     "event_efficiency": 0.024398395721925134,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 547,
+     "truth_matched_pass": 0,
+     "event_pass": 523,
+     "candidate_efficiency": 0.038780574264445235,
+     "event_efficiency": 0.05313420705069593,
+     "truth_matched_efficiency": null
+    }
+   },
+   "tagged_ftB_0p1": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3677,
+     "truth_matched_pass": 3619,
+     "event_pass": 3646,
+     "candidate_efficiency": 0.77853059496083,
+     "event_efficiency": 0.8508751458576429,
+     "truth_matched_efficiency": 0.8620771796093378
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3616,
+     "truth_matched_pass": 3570,
+     "event_pass": 3588,
+     "candidate_efficiency": 0.7710021321961621,
+     "event_efficiency": 0.842847075405215,
+     "truth_matched_efficiency": 0.8559098537520978
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 488,
+     "truth_matched_pass": 1,
+     "event_pass": 474,
+     "candidate_efficiency": 0.002810995138360867,
+     "event_efficiency": 0.004063716328595189,
+     "truth_matched_efficiency": 0.5
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 19,
+     "truth_matched_pass": 0,
+     "event_pass": 18,
+     "candidate_efficiency": 0.0029766567444775185,
+     "event_efficiency": 0.004134129536058797,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 0,
+     "truth_matched_pass": 0,
+     "event_pass": 0,
+     "candidate_efficiency": 0.0,
+     "event_efficiency": 0.0,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 6,
+     "truth_matched_pass": 0,
+     "event_pass": 6,
+     "candidate_efficiency": 0.00042538107054236086,
+     "event_efficiency": 0.0006095702529716549,
+     "truth_matched_efficiency": null
+    }
+   }
+  },
+  "allegro": {
+   "baseline": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3789,
+     "truth_matched_pass": 3726,
+     "event_pass": 3755,
+     "candidate_efficiency": 0.8022443362269743,
+     "event_efficiency": 0.8763127187864644,
+     "truth_matched_efficiency": 0.8875655073844688
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3739,
+     "truth_matched_pass": 3693,
+     "event_pass": 3710,
+     "candidate_efficiency": 0.797228144989339,
+     "event_efficiency": 0.8715057552266855,
+     "truth_matched_efficiency": 0.8853991848477584
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 495,
+     "truth_matched_pass": 2,
+     "event_pass": 478,
+     "candidate_efficiency": 0.002851316789935716,
+     "event_efficiency": 0.00409800929339346,
+     "truth_matched_efficiency": 1.0
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 263,
+     "truth_matched_pass": 0,
+     "event_pass": 254,
+     "candidate_efficiency": 0.0412031959893467,
+     "event_efficiency": 0.058337161231051905,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 145,
+     "truth_matched_pass": 0,
+     "event_pass": 143,
+     "candidate_efficiency": 0.017046790500822948,
+     "event_efficiency": 0.02389705882352941,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 574,
+     "truth_matched_pass": 0,
+     "event_pass": 546,
+     "candidate_efficiency": 0.040694789081885854,
+     "event_efficiency": 0.0554708930204206,
+     "truth_matched_efficiency": null
+    }
+   },
+   "tagged_ftB_0p1": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3687,
+     "truth_matched_pass": 3625,
+     "event_pass": 3653,
+     "candidate_efficiency": 0.7806478932881643,
+     "event_efficiency": 0.8525087514585764,
+     "truth_matched_efficiency": 0.8635064316341114
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3624,
+     "truth_matched_pass": 3580,
+     "event_pass": 3596,
+     "candidate_efficiency": 0.7727078891257996,
+     "event_efficiency": 0.8447263330984262,
+     "truth_matched_efficiency": 0.8583073603452409
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 481,
+     "truth_matched_pass": 1,
+     "event_pass": 464,
+     "candidate_efficiency": 0.0027706734867860186,
+     "event_efficiency": 0.00397798391659951,
+     "truth_matched_efficiency": 0.5
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 19,
+     "truth_matched_pass": 0,
+     "event_pass": 18,
+     "candidate_efficiency": 0.0029766567444775185,
+     "event_efficiency": 0.004134129536058797,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 0,
+     "truth_matched_pass": 0,
+     "event_pass": 0,
+     "candidate_efficiency": 0.0,
+     "event_efficiency": 0.0,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 6,
+     "truth_matched_pass": 0,
+     "event_pass": 6,
+     "candidate_efficiency": 0.00042538107054236086,
+     "event_efficiency": 0.0006095702529716549,
+     "truth_matched_efficiency": null
+    }
+   }
+  },
+  "grainita": {
+   "baseline": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3791,
+     "truth_matched_pass": 3726,
+     "event_pass": 3755,
+     "candidate_efficiency": 0.8026677958924412,
+     "event_efficiency": 0.8763127187864644,
+     "truth_matched_efficiency": 0.8875655073844688
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3737,
+     "truth_matched_pass": 3693,
+     "event_pass": 3710,
+     "candidate_efficiency": 0.7968017057569297,
+     "event_efficiency": 0.8715057552266855,
+     "truth_matched_efficiency": 0.8853991848477584
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 510,
+     "truth_matched_pass": 2,
+     "event_pass": 495,
+     "candidate_efficiency": 0.002937720329024677,
+     "event_efficiency": 0.004243754393786115,
+     "truth_matched_efficiency": 1.0
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 253,
+     "truth_matched_pass": 0,
+     "event_pass": 239,
+     "candidate_efficiency": 0.039636534544884854,
+     "event_efficiency": 0.054892053284336245,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 150,
+     "truth_matched_pass": 0,
+     "event_pass": 146,
+     "candidate_efficiency": 0.017634610862920293,
+     "event_efficiency": 0.024398395721925134,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 560,
+     "truth_matched_pass": 0,
+     "event_pass": 538,
+     "candidate_efficiency": 0.03970223325062035,
+     "event_efficiency": 0.05465813268312506,
+     "truth_matched_efficiency": null
+    }
+   },
+   "tagged_ftB_0p1": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3689,
+     "truth_matched_pass": 3625,
+     "event_pass": 3653,
+     "candidate_efficiency": 0.7810713529536312,
+     "event_efficiency": 0.8525087514585764,
+     "truth_matched_efficiency": 0.8635064316341114
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3622,
+     "truth_matched_pass": 3580,
+     "event_pass": 3596,
+     "candidate_efficiency": 0.7722814498933902,
+     "event_efficiency": 0.8447263330984262,
+     "truth_matched_efficiency": 0.8583073603452409
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 495,
+     "truth_matched_pass": 1,
+     "event_pass": 480,
+     "candidate_efficiency": 0.002851316789935716,
+     "event_efficiency": 0.0041151557757925965,
+     "truth_matched_efficiency": 0.5
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 20,
+     "truth_matched_pass": 0,
+     "event_pass": 18,
+     "candidate_efficiency": 0.0031333228889237038,
+     "event_efficiency": 0.004134129536058797,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 0,
+     "truth_matched_pass": 0,
+     "event_pass": 0,
+     "candidate_efficiency": 0.0,
+     "event_efficiency": 0.0,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 8,
+     "truth_matched_pass": 0,
+     "event_pass": 8,
+     "candidate_efficiency": 0.0005671747607231478,
+     "event_efficiency": 0.00081276033729554,
+     "truth_matched_efficiency": null
+    }
+   }
+  },
+  "best": {
+   "baseline": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3790,
+     "truth_matched_pass": 3726,
+     "event_pass": 3755,
+     "candidate_efficiency": 0.8024560660597078,
+     "event_efficiency": 0.8763127187864644,
+     "truth_matched_efficiency": 0.8875655073844688
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3735,
+     "truth_matched_pass": 3693,
+     "event_pass": 3710,
+     "candidate_efficiency": 0.7963752665245203,
+     "event_efficiency": 0.8715057552266855,
+     "truth_matched_efficiency": 0.8853991848477584
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 504,
+     "truth_matched_pass": 2,
+     "event_pass": 488,
+     "candidate_efficiency": 0.0029031589133890925,
+     "event_efficiency": 0.00418374170538914,
+     "truth_matched_efficiency": 1.0
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 263,
+     "truth_matched_pass": 0,
+     "event_pass": 252,
+     "candidate_efficiency": 0.0412031959893467,
+     "event_efficiency": 0.05787781350482315,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 151,
+     "truth_matched_pass": 0,
+     "event_pass": 147,
+     "candidate_efficiency": 0.01775217493533976,
+     "event_efficiency": 0.024565508021390375,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 571,
+     "truth_matched_pass": 0,
+     "event_pass": 545,
+     "candidate_efficiency": 0.04048209854661468,
+     "event_efficiency": 0.05536929797825866,
+     "truth_matched_efficiency": null
+    }
+   },
+   "tagged_ftB_0p1": {
+    "bd2gammagamma": {
+     "events": 4285,
+     "candidates": 4723,
+     "truth_matched": 4198,
+     "candidate_pass": 3688,
+     "truth_matched_pass": 3625,
+     "event_pass": 3653,
+     "candidate_efficiency": 0.7808596231208977,
+     "event_efficiency": 0.8525087514585764,
+     "truth_matched_efficiency": 0.8635064316341114
+    },
+    "bs2gammagamma": {
+     "events": 4257,
+     "candidates": 4690,
+     "truth_matched": 4171,
+     "candidate_pass": 3620,
+     "truth_matched_pass": 3580,
+     "event_pass": 3596,
+     "candidate_efficiency": 0.7718550106609808,
+     "event_efficiency": 0.8447263330984262,
+     "truth_matched_efficiency": 0.8583073603452409
+    },
+    "zbb": {
+     "events": 116642,
+     "candidates": 173604,
+     "truth_matched": 2,
+     "candidate_pass": 490,
+     "truth_matched_pass": 1,
+     "event_pass": 474,
+     "candidate_efficiency": 0.0028225156102393953,
+     "event_efficiency": 0.004063716328595189,
+     "truth_matched_efficiency": 0.5
+    },
+    "zcc": {
+     "events": 4354,
+     "candidates": 6383,
+     "truth_matched": 0,
+     "candidate_pass": 20,
+     "truth_matched_pass": 0,
+     "event_pass": 18,
+     "candidate_efficiency": 0.0031333228889237038,
+     "event_efficiency": 0.004134129536058797,
+     "truth_matched_efficiency": null
+    },
+    "zss": {
+     "events": 5984,
+     "candidates": 8506,
+     "truth_matched": 0,
+     "candidate_pass": 0,
+     "truth_matched_pass": 0,
+     "event_pass": 0,
+     "candidate_efficiency": 0.0,
+     "event_efficiency": 0.0,
+     "truth_matched_efficiency": null
+    },
+    "zud": {
+     "events": 9843,
+     "candidates": 14105,
+     "truth_matched": 0,
+     "candidate_pass": 6,
+     "truth_matched_pass": 0,
+     "event_pass": 6,
+     "candidate_efficiency": 0.00042538107054236086,
+     "event_efficiency": 0.0006095702529716549,
+     "truth_matched_efficiency": null
+    }
+   }
+  }
+ }
+}

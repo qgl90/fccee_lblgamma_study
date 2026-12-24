@@ -1,0 +1,45 @@
+# High-statistics exclusive B+ semileptonic backgrounds for the charged
+# l nu gamma analysis. 100k each for D0/D*0 (high-score tail limits) and
+# 50k each for pi0/eta (coarse template shapes). D0 and D*0 remain separate:
+# D*0 -> D0 pi0/gamma feed-down overlaps the exclusive D0 sample.
+study: bplus_lnugamma_exclusive_background_highstat
+output_root: ${PWD}/outputs/studies/bplus_lnugamma_exclusive_background_highstat
+task_root: ${PWD}/work/condor_tasks/bplus_lnugamma_exclusive_background_highstat
+batch:
+  accounting_group: group_u_FCC.local_gen
+generation:
+  signal_pdg: 521
+  signal_alias: Bu_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+samples:
+  bplus2d0lnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2D0LNuForLNuGamma.dec
+    events_per_chunk: 10000
+    chunks: 10
+    seed_base: 95701
+  bplus2dst0lnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2Dst0LNuForLNuGamma.dec
+    events_per_chunk: 10000
+    chunks: 10
+    seed_base: 95711
+  bplus2pi0lnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2Pi0LNuForLNuGamma.dec
+    events_per_chunk: 10000
+    chunks: 5
+    seed_base: 95721
+  bplus2etalnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2EtaLNuForLNuGamma.dec
+    events_per_chunk: 10000
+    chunks: 5
+    seed_base: 95726

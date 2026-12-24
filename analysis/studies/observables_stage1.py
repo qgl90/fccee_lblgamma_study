@@ -61,11 +61,11 @@ for cone_index, cone_name in enumerate(("R02", "R03", "R05", "R07", "R10", "R20"
 BRANCHES = BASE_BRANCHES + tuple(ACTIVITY_BRANCHES)
 
 
-def attach(df):
+def attach(df, particles="ReconstructedParticles", photons="SelectedPhotonIndices"):
     """Define observable vectors aligned slot-for-slot with candidates.lb_mass."""
     values = ", ".join(repr(float(CONFIG[key])) for key in KEYS)
     call = ("FCCAnalyses::LbCandidateObservables::compute("
-            "candidates, ReconstructedParticles, EFlowTrack_1, SelectedPhotonIndices, "
+            f"candidates, {particles}, EFlowTrack_1, {photons}, "
             f"FCCAnalyses::LbCandidateObservables::Config{{{values}}})")
     df = df.Define("candidate_observables", call)
     for name in BRANCHES:

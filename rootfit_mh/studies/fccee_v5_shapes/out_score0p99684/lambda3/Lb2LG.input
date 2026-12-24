@@ -1,0 +1,23 @@
+// FCC-ee v5 scenario lambda3, BDT score > 0.99684; derived by derive_fit_inputs.py
+// nData (S+B, 4700-6500 MeV) = 1581644; S = 380357; B = 1201287
+[Initial parameter values]
+
+alphaG = 0.1  L(-2. - 2.)
+fSig = 0.19239 L(0. - 1.)
+
+CombSlopenCombBkg = -0.000568578  L(-0.1 - 0)
+
+c1P = -0.02130 C L(-2 - 2)
+c2P = +0.05928 C L(-2 - 2)
+c3P = -0.00202 C L(-2 - 2)
+c4P = +0.02328 C L(-2 - 2)
+aP1 = +0.2061 C L(-100 - 100)
+aP2 = +0.0203 C L(-100 - 100)
+aP3 = -0.2381 C L(-100 - 100)
+aP4 = -0.7461 C L(-100 - 100)
+alphaLCB = 1.4354 C L(0.1 - 10)
+alphaRCB = 1.4493 C L(0.1 - 10)
+massBCB = 5618.60 C L(4500 - 6500) // [MeV/c^2]
+nL = 99.9674 C L(0.1 - 100)
+nR = 99.9778 C L(0.1 - 100)
+sigmaCB = 81.474 C L(2 - 300) // [MeV/c^2]

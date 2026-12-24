@@ -1,0 +1,82 @@
+# Same frozen v5 outputs and selection as lbgamma_v5_production.yaml, with f(b -> Lambda_b) = 0.084 (PI 2026-12-23)
+# instead of 0.10. 0.084 +- 0.011 is the HFLAV fraction of all b baryons at the Z (config/gg_b0_bs_theory_20261211.json),
+# so it is an upper value for Lambda_b alone. The 2026-10-07 file stays as published.
+# Only `yields` is meant to be run from this file.
+study: the frozen 2026-10-06/07 v5 production on EOS.
+# `fccstudy.py config/studies/lbgamma_v5_production.yaml yields` must reproduce
+# presentations/v5_analysis_strategy_20261007/fom_scan_20261007.json
+# (scenarios.lambda3_arm_narrow.chosen_on_validation, test partition).
+# Do NOT run stage0/1/2 from this file: it only points at existing outputs.
+study: lbgamma_v5_flb0084_20261223
+output_root: ${PWD}/outputs/studies/lbgamma_v5_flb0084_20261223
+
+stage2:
+  model_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/model
+  score_cut: 0.4
+
+normalisation:
+  # config/stage1_v5_weighted_comparison.json, config/v3_pseudoscalar_branching_scenarios.json
+  constants:
+    N_Z: 6.0e12
+    B_Zbb: 0.15
+    B_Zcc: 0.1203
+    B_Zss: 0.156
+    two_b_hadrons: 2
+    f_Lb: 0.084   # HFLAV all b baryons at the Z, +-0.011
+    B_Lb_Lgamma: 7.1e-6
+    B_L_ppi: 0.639
+    B_Lb_Leta: 9.3e-6
+    B_eta_gg: 0.3936
+    B_Lb_Lpi0: 1.58e-8
+    B_pi0_gg: 0.98823
+
+selection:
+  name: lambda3_arm_narrow
+  scenario: lambda3_arm_narrow     # studies/reconstruction/scan_v5_stage2_fom.py SCENARIOS
+  bdt_cut: 0.9968377223398316      # PI choice 2026-10-07 (validation-optimised)
+  mass_window: [5.4, 5.9]
+  floor_events: 3
+
+samples:
+  signal_physics:
+    type: edm4hep
+    role: signal
+    stage2_label: signal           # trained label -> test partition, scaled
+    stage2_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/signal_physics
+    normalisation: [N_Z, B_Zbb, two_b_hadrons, f_Lb, B_Lb_Lgamma, B_L_ppi]
+  signal_phsp:
+    type: edm4hep
+    role: acceptance
+    stage2_label: phsp
+    stage2_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/signal_phsp
+    normalisation: [N_Z, B_Zbb, two_b_hadrons, f_Lb, B_Lb_Lgamma, B_L_ppi]
+  lambda_eta:
+    type: edm4hep
+    role: feeddown
+    stage2_label: lambda_eta
+    stage2_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/lambda_eta
+    normalisation: [N_Z, B_Zbb, two_b_hadrons, f_Lb, B_Lb_Leta, B_eta_gg, B_L_ppi]
+  lambda_pi0:
+    type: edm4hep
+    role: feeddown
+    stage2_label: lambda_pi0
+    stage2_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/lambda_pi0
+    normalisation: [N_Z, B_Zbb, two_b_hadrons, f_Lb, B_Lb_Lpi0, B_pi0_gg, B_L_ppi]
+  zbb:
+    type: edm4hep
+    role: background
+    stage2_label: zbb
+    stage2_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/zbb
+    normalisation: [N_Z, B_Zbb]
+  zcc:
+    type: edm4hep
+    role: background
+    stage2_label: zcc
+    stage2_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/zcc
+    normalisation: [N_Z, B_Zcc]
+  zss:
+    type: edm4hep
+    role: background
+    stage2_label: zss
+    stage2_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/zss
+    normalisation: [N_Z, B_Zss]

@@ -1,0 +1,117 @@
+study: kst_cutflow_diag
+output_root: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/out
+task_root: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/tasks
+stage1:
+  module: analysis/studies/analysis_preselection_bkstgamma.py
+  ncpus: 2
+samples:
+  s0_original__v0_nominal:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_v5_calo_100k/stage0/bd2kstgamma/chunks/bd2kstgamma_nev100000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v0_nominal.json
+  s0_original__v1_no_flightsig:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_v5_calo_100k/stage0/bd2kstgamma/chunks/bd2kstgamma_nev100000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v1_no_flightsig.json
+  s0_original__v2_no_chi2:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_v5_calo_100k/stage0/bd2kstgamma/chunks/bd2kstgamma_nev100000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v2_no_chi2.json
+  s0_original__v3_no_hemi:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_v5_calo_100k/stage0/bd2kstgamma/chunks/bd2kstgamma_nev100000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v3_no_hemi.json
+  s0_original__v4_wide_windows:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_v5_calo_100k/stage0/bd2kstgamma/chunks/bd2kstgamma_nev100000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v4_wide_windows.json
+  s3_new_idea__v0_nominal:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/delphes_setups_kst/stage0/s3_new_idea/chunks/s3_new_idea_nev1000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v0_nominal.json
+    fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+    field_bz: 2.0
+  s3_new_idea__v1_no_flightsig:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/delphes_setups_kst/stage0/s3_new_idea/chunks/s3_new_idea_nev1000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v1_no_flightsig.json
+    fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+    field_bz: 2.0
+  s3_new_idea__v2_no_chi2:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/delphes_setups_kst/stage0/s3_new_idea/chunks/s3_new_idea_nev1000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v2_no_chi2.json
+    fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+    field_bz: 2.0
+  s3_new_idea__v3_no_hemi:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/delphes_setups_kst/stage0/s3_new_idea/chunks/s3_new_idea_nev1000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v3_no_hemi.json
+    fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+    field_bz: 2.0
+  s3_new_idea__v4_wide_windows:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/delphes_setups_kst/stage0/s3_new_idea/chunks/s3_new_idea_nev1000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v4_wide_windows.json
+    fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+    field_bz: 2.0
+  s4_new_alfa__v0_nominal:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/delphes_setups_kst/stage0/s4_new_alfa/chunks/s4_new_alfa_nev1000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v0_nominal.json
+    fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+    field_bz: 3.0
+  s4_new_alfa__v1_no_flightsig:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/delphes_setups_kst/stage0/s4_new_alfa/chunks/s4_new_alfa_nev1000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v1_no_flightsig.json
+    fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+    field_bz: 3.0
+  s4_new_alfa__v2_no_chi2:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/delphes_setups_kst/stage0/s4_new_alfa/chunks/s4_new_alfa_nev1000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v2_no_chi2.json
+    fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+    field_bz: 3.0
+  s4_new_alfa__v3_no_hemi:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/delphes_setups_kst/stage0/s4_new_alfa/chunks/s4_new_alfa_nev1000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v3_no_hemi.json
+    fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+    field_bz: 3.0
+  s4_new_alfa__v4_wide_windows:
+    type: edm4hep
+    role: signal
+    input_glob: /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/delphes_setups_kst/stage0/s4_new_alfa/chunks/s4_new_alfa_nev1000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+    reco_config: /tmp/rquaglia@cern.ch/fcc_bdt_20261205/kst_cutflow/v4_wide_windows.json
+    fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+    field_bz: 3.0

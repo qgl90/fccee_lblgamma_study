@@ -1,0 +1,192 @@
+{
+ "schema_version": 1,
+ "name": "gg_postbdt_diagnostics_20261218",
+ "status": "diagnostic_plots_from_frozen_outputs_not_a_new_selection",
+ "expected": {
+  "processed_zbb_events": 438738637,
+  "effective_zbb_events": 405769249.0,
+  "raw_zbb_fit_window_0p9995": 807,
+  "raw_zbb_tight_window_0p9995": 153,
+  "planned_10x_attempts": 4387386370,
+  "measured_filter_efficiency": 7e-05,
+  "planned_filtered_events": 307117.04589999997,
+  "expected_10x_tight_survivors_range": [
+   1320.0,
+   1530
+  ],
+  "raw_survivor_poisson_error_pct": {
+   "central": 8.084520834544433,
+   "10x": 2.7524094128159016
+  },
+  "reference_yields_6e12": {
+   "nominal": {
+    "B0": 6122.808647534282,
+    "Bs": 34577.70938115396,
+    "zbb": 504153.38533947803,
+    "pi0pi0": 109610.12233604895
+   },
+   "idea_crystal": {
+    "B0": 5998.826778028441,
+    "Bs": 33489.323714011625,
+    "zbb": 388710.0643828228,
+    "pi0pi0": 47408.405446087294
+   },
+   "allegro": {
+    "B0": 5649.537375397956,
+    "Bs": 32113.597106637826,
+    "zbb": 332227.0714523909,
+    "pi0pi0": 46915.63726475074
+   },
+   "grainita": {
+    "B0": 5650.96204844231,
+    "Bs": 32130.843819574715,
+    "zbb": 329684.124837102,
+    "pi0pi0": 48681.38991454004
+   },
+   "best": {
+    "B0": 6060.742849447854,
+    "Bs": 33724.81121805347,
+    "zbb": 395802.41846600774,
+    "pi0pi0": 47285.21340075316
+   }
+  },
+  "reference_yields_1e13": {
+   "nominal": {
+    "B0": 10204.681079223803,
+    "Bs": 57629.515635256605,
+    "zbb": 840255.6422324635,
+    "pi0pi0": 182683.53722674827
+   },
+   "idea_crystal": {
+    "B0": 9998.044630047403,
+    "Bs": 55815.53952335271,
+    "zbb": 647850.1073047046,
+    "pi0pi0": 79014.00907681216
+   },
+   "allegro": {
+    "B0": 9415.89562566326,
+    "Bs": 53522.66184439638,
+    "zbb": 553711.7857539849,
+    "pi0pi0": 78192.72877458457
+   },
+   "grainita": {
+    "B0": 9418.270080737184,
+    "Bs": 53551.40636595786,
+    "zbb": 549473.54139517,
+    "pi0pi0": 81135.64985756674
+   },
+   "best": {
+    "B0": 10101.23808241309,
+    "Bs": 56208.01869675579,
+    "zbb": 659670.6974433463,
+    "pi0pi0": 78808.68900125526
+   }
+  },
+  "reference_Z_B0": {
+   "nominal": 6.198677724138334,
+   "idea_crystal": 29.21330983172043,
+   "allegro": 12.9192825585945,
+   "grainita": 18.81781244025068,
+   "best": 38.99228420553213
+  },
+  "reference_rel_prec": {
+   "nominal": {
+    "B0": 0.16162324790307336,
+    "Bs": 0.02586418051020498
+   },
+   "idea_crystal": {
+    "B0": 0.03612042672265262,
+    "Bs": 0.007742464613762953
+   },
+   "allegro": {
+    "B0": 0.07821180423239545,
+    "Bs": 0.013405565227237926
+   },
+   "grainita": {
+    "B0": 0.0544212230268471,
+    "Bs": 0.009956418445835327
+   },
+   "best": {
+    "B0": 0.02800818178867108,
+    "Bs": 0.006912717663983087
+   }
+  },
+  "campaign": "completed lxhtc cluster 10006805: 220/220 chunks; 4.4B attempts, 313165 retained (7.117e-5), 268596 candidates; fit/tight >0.9995 = 2758/519; zero checksum mismatches"
+ },
+ "efficiency_plot": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/studies/calo_designs/figures/gg_bdt_efficiency_curves_20261218.png",
+ "truth": {
+  "truth_class_counts": {
+   "misid_or_unmatched": 104,
+   "direct_bb": 24,
+   "charm_combinatorial": 2,
+   "radiative_b_neutral": 8,
+   "charm_neutral": 1,
+   "radiative_b_other": 6,
+   "light_combinatorial": 5,
+   "pi0pi0": 3
+  },
+  "truth_links_total_mc_links": 549,
+  "merged_clusters": 104,
+  "merged_cluster_categories": {
+   "4gamma/2parent": 51,
+   "3gamma/2parent": 37,
+   "2gamma/1parent": 11,
+   "2gamma/2parent": 5
+  }
+ },
+ "mass_spectrum": {
+  "0.4": {
+   "raw": 26586,
+   "weighted_events_6e12_pre_veto": 63971826.50970181
+  },
+  "0.999": {
+   "raw": 984,
+   "weighted_events_6e12_pre_veto": 2342217.904245375
+  },
+  "0.9995": {
+   "raw": 807,
+   "weighted_events_6e12_pre_veto": 1929668.1597476106
+  },
+  "0.9998": {
+   "raw": 584,
+   "weighted_events_6e12_pre_veto": 1415089.9838149142
+  },
+  "0.9999": {
+   "raw": 408,
+   "weighted_events_6e12_pre_veto": 991450.1924220481
+  }
+ },
+ "isolation": {
+  "signal_n": 15076,
+  "zbb_subset_n": 281012,
+  "fraction_below_gev": {
+   "0.1": {
+    "signal": 0.5404616609180154,
+    "zbb": 0.1580217214923206
+   },
+   "0.2": {
+    "signal": 0.5563810029185461,
+    "zbb": 0.16365493288542837
+   },
+   "0.5": {
+    "signal": 0.6317325550543911,
+    "zbb": 0.1981659146228631
+   },
+   "1.0": {
+    "signal": 0.7078800742902627,
+    "zbb": 0.257593981751669
+   },
+   "2.0": {
+    "signal": 0.792783231626426,
+    "zbb": 0.35224474399669764
+   }
+  },
+  "note": "Bounded Stage-1 subset from gg_discriminant_review_20261217; isolation is Delta R<0.2 around each photon, all particles in the same hemisphere excluding the two photons."
+ },
+ "figures": [
+  "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/studies/calo_designs/figures/gg_expected_datasets_20261218.png",
+  "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/studies/calo_designs/figures/gg_zbb_postbdt_truth_20261218.png",
+  "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/studies/calo_designs/figures/gg_zbb_postbdt_mass_20261218.png",
+  "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/studies/calo_designs/figures/gg_isolation_cone_20261218.png"
+ ]
+}

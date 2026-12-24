@@ -1,0 +1,232 @@
+{
+  "generated_events": 10000,
+  "generated_direct_signal_decays": 10000,
+  "reconstructible_definition": "unique bidirectional MC-reco links to both charged tracks and one type-22 photon; includes detector acceptance and reconstruction, not generator-only geometric acceptance",
+  "charge_counts": {
+    "Lambda_b": {
+      "generated": 5045,
+      "photon_any_association": 5003,
+      "photon_any_usable_reco": 4998,
+      "proton_any_association": 4370,
+      "pion_any_association": 4304,
+      "proton_any_usable_track": 4105,
+      "pion_any_usable_track": 4036,
+      "proton_track": 4094,
+      "pion_track_marginal": 4029,
+      "photon_marginal": 4994,
+      "both_tracks": 4007,
+      "three_objects": 3966,
+      "selected_photon": 3729,
+      "valid_pv": 3669,
+      "nonprimary_tracks": 3624,
+      "daughter_d0": 3509,
+      "vertex_fit_valid": 3508,
+      "vertex_chi2": 2858,
+      "flight_distance": 2858,
+      "flight_significance": 2857,
+      "lambda_mass_window": 2854,
+      "closest_mass_hypothesis": 2854,
+      "candidate_lambda_window": 2798,
+      "lb_mass_window": 2798,
+      "same_hemisphere": 2766,
+      "lb_energy": 2748
+    },
+    "anti_Lambda_b": {
+      "generated": 4955,
+      "photon_any_association": 4925,
+      "photon_any_usable_reco": 4920,
+      "proton_any_association": 4250,
+      "pion_any_association": 4176,
+      "proton_any_usable_track": 3988,
+      "pion_any_usable_track": 3921,
+      "proton_track": 3977,
+      "pion_track_marginal": 3917,
+      "photon_marginal": 4918,
+      "both_tracks": 3893,
+      "three_objects": 3866,
+      "selected_photon": 3639,
+      "valid_pv": 3574,
+      "nonprimary_tracks": 3532,
+      "daughter_d0": 3402,
+      "vertex_fit_valid": 3402,
+      "vertex_chi2": 2757,
+      "flight_distance": 2757,
+      "flight_significance": 2757,
+      "lambda_mass_window": 2757,
+      "closest_mass_hypothesis": 2757,
+      "candidate_lambda_window": 2725,
+      "lb_mass_window": 2725,
+      "same_hemisphere": 2699,
+      "lb_energy": 2689
+    }
+  },
+  "total_counts": {
+    "generated": 10000,
+    "photon_any_association": 9928,
+    "photon_any_usable_reco": 9918,
+    "proton_any_association": 8620,
+    "pion_any_association": 8480,
+    "proton_any_usable_track": 8093,
+    "pion_any_usable_track": 7957,
+    "proton_track": 8071,
+    "pion_track_marginal": 7946,
+    "photon_marginal": 9912,
+    "both_tracks": 7900,
+    "three_objects": 7832,
+    "selected_photon": 7368,
+    "valid_pv": 7243,
+    "nonprimary_tracks": 7156,
+    "daughter_d0": 6911,
+    "vertex_fit_valid": 6910,
+    "vertex_chi2": 5615,
+    "flight_distance": 5615,
+    "flight_significance": 5614,
+    "lambda_mass_window": 5611,
+    "closest_mass_hypothesis": 5611,
+    "candidate_lambda_window": 5523,
+    "lb_mass_window": 5523,
+    "same_hemisphere": 5465,
+    "lb_energy": 5437
+  },
+  "vertex_chi2_scan": {
+    "valid_true_vertices": 6910,
+    "passing_by_max_chi2": {
+      "4": 5231,
+      "9": 5615,
+      "16": 5769,
+      "25": 5884,
+      "50": 6035,
+      "100": 6221
+    },
+    "median": 0.8179520964622498,
+    "q90": 99.15221405029297
+  },
+  "stages": [
+    {
+      "name": "generated",
+      "label": "Generated p\u03c0\u03b3 chain",
+      "decays": 10000,
+      "cumulative_efficiency": 1.0,
+      "conditional_efficiency": 1.0
+    },
+    {
+      "name": "proton_track",
+      "label": "Proton or antiproton track",
+      "decays": 8071,
+      "cumulative_efficiency": 0.8071,
+      "conditional_efficiency": 0.8071
+    },
+    {
+      "name": "both_tracks",
+      "label": "Both charged tracks",
+      "decays": 7900,
+      "cumulative_efficiency": 0.79,
+      "conditional_efficiency": 0.9788130343204063
+    },
+    {
+      "name": "three_objects",
+      "label": "Both tracks and photon",
+      "decays": 7832,
+      "cumulative_efficiency": 0.7832,
+      "conditional_efficiency": 0.9913924050632912
+    },
+    {
+      "name": "selected_photon",
+      "label": "IDEA selected photon",
+      "decays": 7368,
+      "cumulative_efficiency": 0.7368,
+      "conditional_efficiency": 0.940755873340143
+    },
+    {
+      "name": "valid_pv",
+      "label": "Valid reconstructed PV",
+      "decays": 7243,
+      "cumulative_efficiency": 0.7243,
+      "conditional_efficiency": 0.9830347448425625
+    },
+    {
+      "name": "nonprimary_tracks",
+      "label": "Both tracks outside PV set",
+      "decays": 7156,
+      "cumulative_efficiency": 0.7156,
+      "conditional_efficiency": 0.9879884025956096
+    },
+    {
+      "name": "daughter_d0",
+      "label": "Both daughter d0 \u2265 3\u03c3",
+      "decays": 6911,
+      "cumulative_efficiency": 0.6911,
+      "conditional_efficiency": 0.9657629960871995
+    },
+    {
+      "name": "vertex_fit_valid",
+      "label": "Valid \u039b0 vertex fit",
+      "decays": 6910,
+      "cumulative_efficiency": 0.691,
+      "conditional_efficiency": 0.9998553031399219
+    },
+    {
+      "name": "vertex_chi2",
+      "label": "SV \u03c7\u00b2 \u2264 9",
+      "decays": 5615,
+      "cumulative_efficiency": 0.5615,
+      "conditional_efficiency": 0.8125904486251809
+    },
+    {
+      "name": "flight_distance",
+      "label": "PV\u2192SV L_xyz \u2265 0.3 mm",
+      "decays": 5615,
+      "cumulative_efficiency": 0.5615,
+      "conditional_efficiency": 1.0
+    },
+    {
+      "name": "flight_significance",
+      "label": "PV\u2192SV L_xyz/\u03c3 \u2265 2",
+      "decays": 5614,
+      "cumulative_efficiency": 0.5614,
+      "conditional_efficiency": 0.9998219056099733
+    },
+    {
+      "name": "lambda_mass_window",
+      "label": "Fitted \u039b0 mass 0.7\u20131.3 GeV",
+      "decays": 5611,
+      "cumulative_efficiency": 0.5611,
+      "conditional_efficiency": 0.9994656216601354
+    },
+    {
+      "name": "closest_mass_hypothesis",
+      "label": "Closest fitted mass hypothesis",
+      "decays": 5611,
+      "cumulative_efficiency": 0.5611,
+      "conditional_efficiency": 1.0
+    },
+    {
+      "name": "candidate_lambda_window",
+      "label": "Fitted |m(p\u03c0)\u2212m\u039b| \u2264 12.5 MeV",
+      "decays": 5523,
+      "cumulative_efficiency": 0.5523,
+      "conditional_efficiency": 0.9843165211192301
+    },
+    {
+      "name": "lb_mass_window",
+      "label": "4.5 \u2264 m(p\u03c0\u03b3) \u2264 6.5 GeV",
+      "decays": 5523,
+      "cumulative_efficiency": 0.5523,
+      "conditional_efficiency": 1.0
+    },
+    {
+      "name": "same_hemisphere",
+      "label": "Photon in \u039b0 thrust hemisphere",
+      "decays": 5465,
+      "cumulative_efficiency": 0.5465,
+      "conditional_efficiency": 0.9894984609813507
+    },
+    {
+      "name": "lb_energy",
+      "label": "E(\u039bb) \u2265 10.5 GeV",
+      "decays": 5437,
+      "cumulative_efficiency": 0.5437,
+      "conditional_efficiency": 0.9948764867337603
+    }
+  ]
+}

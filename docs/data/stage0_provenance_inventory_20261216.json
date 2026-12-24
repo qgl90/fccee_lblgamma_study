@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-16",
+  "scope": "Local *.production.log files found under outputs/; EOS-symlinked pilot output directories are not traversed.",
+  "source": "outputs/**/*.production.log; first provenance lines sampled with grep -H",
+  "total_logs": 507,
+  "groups": {
+    "reference_logged": {
+      "logs": 75,
+      "samples": 28,
+      "generated_events_sum_chunk_events": 354500,
+      "card": "cards/card_IDEA.tcl",
+      "card_sha256": "11d81b4ee2bafa33e0715c4a390d235e38487521ce8e43bdb360890c9e8ec3d3",
+      "stack": "/cvmfs/sw.hsf.org/spackages7/key4hep-stack/2023-04-08/x86_64-centos7-gcc11.2.0-opt/urwcv/setup.sh",
+      "sample_names": [
+        "bd2d0starlnu",
+        "bd2dstlnu",
+        "bd2etaeta",
+        "bd2gammagamma",
+        "bd2kstgamma",
+        "bd2mumugamma_phsp",
+        "bd2pi0eta",
+        "bd2pi0pi0",
+        "bplus2d0lnu",
+        "bplus2dst0lnu",
+        "bplus2enugamma_phsp",
+        "bplus2enugamma_tagstat",
+        "bplus2etalnu",
+        "bplus2munugamma_phsp",
+        "bplus2munugamma_tagstat",
+        "bplus2omegalnu",
+        "bplus2pi0lnu",
+        "bplus2rho0lnu",
+        "bs2etaeta",
+        "bs2gammagamma_phsp",
+        "bs2kstgamma",
+        "bs2mumugamma_phsp",
+        "bs2pi0eta",
+        "bs2pi0pi0",
+        "lambda_eta",
+        "lambda_pi0",
+        "signal_phsp",
+        "signal_physics"
+      ]
+    },
+    "legacy_unlogged": {
+      "logs": 428,
+      "samples": 6,
+      "generated_events_sum_chunk_events": 4600800,
+      "card": "cards/card_IDEA.tcl (reference-by-default; no card or stack hash in these logs)",
+      "stack": "2023-04-08 Key4hep stack (reference-by-default; not hash-verified in legacy logs)",
+      "sample_names": [
+        "Lb2LambdaEta",
+        "Lb2LambdaEtaPhysics",
+        "Lb2LambdaGamma",
+        "Lb2LambdaGammaPhysics",
+        "Lb2LambdaPi0",
+        "Lb2LambdaPi0Physics"
+      ],
+      "provenance_limitation": "The old log format records sample, chunk, seeds and Delphes executable only. Strict card/stack provenance requires regeneration."
+    },
+    "probe_gran010": {
+      "logs": 4,
+      "samples": 4,
+      "generated_events_sum_chunk_events": 1750,
+      "card": "config/delphes/card_IDEA_gran010.tcl",
+      "card_sha256": "858ecba86225a77efb073988623d9143da574ded7441b295ea04724f565dbbc0",
+      "legacy_card_path": "outputs/studies/bplus_lnugamma/fine_ecal_fixed_seed_pilot/card_IDEA_gran010.tcl",
+      "stack": "/cvmfs/sw.hsf.org/spackages7/key4hep-stack/2023-04-08/x86_64-centos7-gcc11.2.0-opt/urwcv/setup.sh",
+      "sample_names": [
+        "bplus2dst0lnu_ecal010",
+        "bplus2enugamma_phsp_ecal010",
+        "bplus2munugamma_phsp_ecal010",
+        "bplus2pi0lnu_ecal010"
+      ]
+    }
+  },
+  "new_stack_pilots": {
+    "note": "delphes_setups_* and field_b3t_* pilots have frozen comparison JSONs under docs/data and EOS-symlinked outputs. Their local .production.log files are not part of the 507-log count above.",
+    "frozen_comparison_outputs": [
+      "docs/data/delphes_setups_compare_20261205.json",
+      "docs/data/delphes_setups_compare_kst_gg_20261205.json"
+    ]
+  },
+  "missing_stage0_card_hash": 428,
+  "output_tag_limit": "The historical Stage-0 filename suffix is _IDEA_edm4hep.root even for the four gran010 probe samples and new-stack pilot outputs. New runs use the detector scenario output_tag."
+}

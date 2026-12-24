@@ -1,0 +1,23 @@
+// FCC-ee v5 scenario lambda3_arm_narrow (alpha_gamma generated 0.5), BDT score > 0.99684; signal mass model dscb; derived by derive_fit_inputs.py
+// nData (S+B, 4700-6500 MeV) = 995780; S = 334330; B = 661450
+[Initial parameter values]
+
+alphaG = 0.5000 C L(-2. - 2.)
+fSig = 0.33575 C L(0. - 1.)
+
+CombSlopenCombBkg = -0.00147722 C L(-0.1 - 0)
+
+c1P = -0.24757 C L(-2 - 2)
+c2P = +0.25582 C L(-2 - 2)
+c3P = +0.09928 C L(-2 - 2)
+c4P = -0.04596 C L(-2 - 2)
+aP1 = -0.2716 C L(-100 - 100)
+aP2 = +0.5035 C L(-100 - 100)
+aP3 = +0.2820 C L(-100 - 100)
+aP4 = -0.1826 C L(-100 - 100)
+alphaLCB = 1.4365 C L(0.1 - 10)
+alphaRCB = 1.4490 C L(0.1 - 10)
+massBCB = 5618.52 C L(4500 - 6500) // [MeV/c^2]
+nL = 99.9860 C L(0.1 - 100)
+nR = 99.9919 C L(0.1 - 100)
+sigmaCB = 81.563 C L(2 - 300) // [MeV/c^2]

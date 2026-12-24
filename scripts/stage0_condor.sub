@@ -1,0 +1,23 @@
+# Stage 0 forced-decay Delphes production for all rows in the campaign queue.
+# The driver writes one row per absent sample/chunk with sample-specific seed.
+# Execute nodes must see this shared checkout, the Key4hep stack and EOS.
+REPO_DIR = /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study
+STAGE0_OUTPUT_DIR = /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006
+PRODUCTION_LOG_DIR = $(REPO_DIR)/outputs/logs/lbgamma_v5_forced_modes_1m_20261006
+
+universe = vanilla
+initialdir = $(REPO_DIR)
+executable = /usr/bin/bash
+arguments = $(REPO_DIR)/scripts/condor_stage0_worker.sh $(sample) $(chunk) $(seed) $(chunk_events) $(total_events)
+request_cpus = 1
+request_memory = 4 GB
+request_disk = 2 GB
+should_transfer_files = NO
+getenv = True
+environment = "LB_DELPHES_OUTPUT_DIR=$(STAGE0_OUTPUT_DIR);LB_PRODUCTION_LOG_DIR=$(PRODUCTION_LOG_DIR)"
++JobFlavour = "longlunch"
++AccountingGroup = "group_u_FCC.local_gen"
+output = $(REPO_DIR)/outputs/logs/condor/stage0_$(sample)_chunk$(chunk).out
+error = $(REPO_DIR)/outputs/logs/condor/stage0_$(sample)_chunk$(chunk).err
+log = $(REPO_DIR)/outputs/logs/condor/stage0.log
+queue sample, chunk, seed, chunk_events, total_events from work/condor/lbgamma_v5_forced_modes_1m.queue

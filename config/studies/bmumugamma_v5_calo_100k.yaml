@@ -1,0 +1,21 @@
+# Calorimeter-design signal lineshapes for Bs/B0 -> mu mu gamma: Stage 1 with
+# config/calo_designs_v1.json on the existing 100k PHSP Stage 0 samples.
+study: bmumugamma_v5_calo_100k
+output_root: ${PWD}/outputs/studies/bmumugamma_v5_calo_100k
+task_root: ${PWD}/work/condor_tasks/bmumugamma_v5_calo_100k
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5_calo_designs.json
+  ncpus: 4
+
+samples:
+  bs2mumugamma:
+    type: edm4hep
+    role: signal
+    input_glob: ${PWD}/outputs/studies/bs2mumugamma_v5_q2scan_100k/stage0/bs2mumugamma_phsp/chunks/*_IDEA_edm4hep.root
+  bd2mumugamma:
+    type: edm4hep
+    role: signal
+    reco_config: config/bd_reco_v5_calo_designs.json
+    input_glob: ${PWD}/outputs/studies/bd2mumugamma_v5_q2scan_100k/stage0/bd2mumugamma_phsp/chunks/*_IDEA_edm4hep.root

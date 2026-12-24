@@ -1,0 +1,15 @@
+# Resolution budget: designs in full, energy-only (_E) and direction-only (_A); see config/calo_designs_budget.json.
+study: calo_budget_gg
+output_root: ${PWD}/outputs/studies/calo_budget_gg
+task_root: ${PWD}/work/condor_tasks/calo_budget_gg
+
+stage1:
+  module: analysis/studies/analysis_preselection_b2gammagamma.py
+  reco_config: config/b2gammagamma_reco_v5_calo_budget.json
+  ncpus: 4
+
+samples:
+  bs2gammagamma:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks/bs2gammagamma_phsp_nev100000_chunk[0-4]_IDEA_edm4hep.root

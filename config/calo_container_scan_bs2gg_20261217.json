@@ -1,0 +1,20 @@
+{
+  "input_file": "outputs/studies/bs2gammagamma_v5_smoke/stage0/bs2gammagamma_phsp/chunks/bs2gammagamma_phsp_nev1000_chunk0_IDEA_edm4hep.root",
+  "event_limit": 1000,
+  "design_table": "config/calo_designs_scan_gg_20261217.json",
+  "designs": [
+    "scan_g020_e1",
+    "scan_g005_e1",
+    "scan_g040_e1",
+    "scan_g020_e05",
+    "scan_g020_e2",
+    "scan_g005_e05",
+    "scan_g040_e2"
+  ],
+  "eta_max": 3.0,
+  "gammagamma_mass_min_gev": 4.0,
+  "gammagamma_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 531,
+  "note": "Bounded 1k signal scan; angular fixed 0.5 mrad; varies tower merging and energy resolution."
+}

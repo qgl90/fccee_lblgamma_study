@@ -40,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 # lb2lambda_gamma_reco reads this at import time, so set it before importing.
 os.environ["LB_RECO_CONFIG"] = str(CONFIG_PATH)
 from lb2lambda_gamma_reco import RDFanalysis as _RDFanalysis  # noqa: E402
+import input_entry  # noqa: E402
 
 
 def parse_sample_args(cmdline_args):
@@ -161,7 +162,11 @@ class Analysis:
     def analyzers(self, dframe):
     # Reuse the exact reconstruction chain and branches from the tested
     # single-file workflow. This wrapper changes dispatch only.
+        # exact input-file entry (STAGE1_INPUT_ENTRY=1; off = unchanged): event_entry = rdfentry_ is not
+        # the input entry under implicit MT, see analysis/studies/input_entry.py
+        if input_entry.enabled():
+            dframe = input_entry.attach(dframe)
         return _RDFanalysis.analysers(dframe)
 
     def output(self):
-        return _RDFanalysis.output()
+        return _RDFanalysis.output() + input_entry.columns()

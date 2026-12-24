@@ -1,0 +1,12 @@
+# Stock DECAY.DEC ISGW2 model for the broad scalar D_0*.
+# The resonance and all subsidiary decays retain their inclusive model.
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+
+Decay B0_SIGNAL
+  0.500 D_0*- e+ nu_e PHOTOS ISGW2;
+  0.500 D_0*- mu+ nu_mu PHOTOS ISGW2;
+Enddecay
+CDecay aB0_SIGNAL
+End

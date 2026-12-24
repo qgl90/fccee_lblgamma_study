@@ -1,0 +1,3895 @@
+{
+  "source": "docs/data/kstar_generated_census.json",
+  "scope": "Pythia-8.306 ordered two-body topologies from existing records; Kstar-first is consistent with its explicit channel, photon-first with mode 31. Archived winner joins require physical file, raw entry and exact Stage-1 parent index. No exclusive efficiency or physical branching fraction inferred.",
+  "generator_counts": [
+    {
+      "parent_pdg": -511,
+      "order": "Kstar_first",
+      "daughter_selection": "all",
+      "count": 82
+    },
+    {
+      "parent_pdg": -511,
+      "order": "Kstar_first",
+      "daughter_selection": "charged_Kpi",
+      "count": 82
+    },
+    {
+      "parent_pdg": -511,
+      "order": "photon_first",
+      "daughter_selection": "all",
+      "count": 124
+    },
+    {
+      "parent_pdg": -511,
+      "order": "photon_first",
+      "daughter_selection": "charged_Kpi",
+      "count": 124
+    },
+    {
+      "parent_pdg": 511,
+      "order": "Kstar_first",
+      "daughter_selection": "all",
+      "count": 102
+    },
+    {
+      "parent_pdg": 511,
+      "order": "Kstar_first",
+      "daughter_selection": "charged_Kpi",
+      "count": 102
+    },
+    {
+      "parent_pdg": 511,
+      "order": "photon_first",
+      "daughter_selection": "all",
+      "count": 118
+    },
+    {
+      "parent_pdg": 511,
+      "order": "photon_first",
+      "daughter_selection": "charged_Kpi",
+      "count": 118
+    }
+  ],
+  "archived_truth_winners_by_order": {
+    "photon_first": 242,
+    "Kstar_first": 184,
+    "not_joined": 0
+  },
+  "archived_winner_routes": [
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_0.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root",
+      "entry": 8404,
+      "parent": 49,
+      "route": "photon_first",
+      "event_entry": 34465,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_0.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root",
+      "entry": 10952,
+      "parent": 62,
+      "route": "Kstar_first",
+      "event_entry": 37013,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_0.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root",
+      "entry": 16958,
+      "parent": 54,
+      "route": "photon_first",
+      "event_entry": 65357,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_0.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root",
+      "entry": 83159,
+      "parent": 59,
+      "route": "Kstar_first",
+      "event_entry": 42206,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_1.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000101935.root",
+      "entry": 23994,
+      "parent": 33,
+      "route": "photon_first",
+      "event_entry": 12846,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_1.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000101935.root",
+      "entry": 55719,
+      "parent": 76,
+      "route": "Kstar_first",
+      "event_entry": 29707,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_2.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000116655.root",
+      "entry": 11784,
+      "parent": 57,
+      "route": "photon_first",
+      "event_entry": 45183,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_3.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000248631.root",
+      "entry": 48950,
+      "parent": 104,
+      "route": "Kstar_first",
+      "event_entry": 78454,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_3.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000248631.root",
+      "entry": 71455,
+      "parent": 13,
+      "route": "photon_first",
+      "event_entry": 86207,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_4.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000273908.root",
+      "entry": 17314,
+      "parent": 89,
+      "route": "photon_first",
+      "event_entry": 69086,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_8.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000515278.root",
+      "entry": 4140,
+      "parent": 35,
+      "route": "photon_first",
+      "event_entry": 18920,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_8.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000515278.root",
+      "entry": 11566,
+      "parent": 201,
+      "route": "photon_first",
+      "event_entry": 48516,
+      "slot": 3
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_8.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000515278.root",
+      "entry": 28307,
+      "parent": 80,
+      "route": "photon_first",
+      "event_entry": 6137,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_8.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000515278.root",
+      "entry": 73125,
+      "parent": 49,
+      "route": "photon_first",
+      "event_entry": 65735,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_11.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000566711.root",
+      "entry": 28241,
+      "parent": 35,
+      "route": "photon_first",
+      "event_entry": 50327,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_11.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000566711.root",
+      "entry": 47671,
+      "parent": 76,
+      "route": "photon_first",
+      "event_entry": 88775,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_12.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000574190.root",
+      "entry": 12799,
+      "parent": 105,
+      "route": "Kstar_first",
+      "event_entry": 49759,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_12.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000574190.root",
+      "entry": 48335,
+      "parent": 43,
+      "route": "photon_first",
+      "event_entry": 44639,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_12.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000574190.root",
+      "entry": 91747,
+      "parent": 23,
+      "route": "Kstar_first",
+      "event_entry": 76963,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_14.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000625361.root",
+      "entry": 194,
+      "parent": 27,
+      "route": "photon_first",
+      "event_entry": 194,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_15.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000625485.root",
+      "entry": 44018,
+      "parent": 68,
+      "route": "Kstar_first",
+      "event_entry": 99714,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_15.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000625485.root",
+      "entry": 53231,
+      "parent": 86,
+      "route": "Kstar_first",
+      "event_entry": 12619,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_15.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000625485.root",
+      "entry": 58955,
+      "parent": 53,
+      "route": "Kstar_first",
+      "event_entry": 22035,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_18.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000763907.root",
+      "entry": 897,
+      "parent": 49,
+      "route": "photon_first",
+      "event_entry": 897,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_20.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000981821.root",
+      "entry": 55623,
+      "parent": 125,
+      "route": "Kstar_first",
+      "event_entry": 15187,
+      "slot": 3
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_22.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001005289.root",
+      "entry": 93353,
+      "parent": 124,
+      "route": "photon_first",
+      "event_entry": 97052,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_25.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001065447.root",
+      "entry": 28585,
+      "parent": 81,
+      "route": "Kstar_first",
+      "event_entry": 10095,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_27.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001098620.root",
+      "entry": 7920,
+      "parent": 39,
+      "route": "Kstar_first",
+      "event_entry": 29988,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_27.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001098620.root",
+      "entry": 78481,
+      "parent": 90,
+      "route": "photon_first",
+      "event_entry": 4921,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_27.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001098620.root",
+      "entry": 81398,
+      "parent": 57,
+      "route": "photon_first",
+      "event_entry": 15194,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_28.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001226426.root",
+      "entry": 76805,
+      "parent": 84,
+      "route": "Kstar_first",
+      "event_entry": 91601,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_29.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001295608.root",
+      "entry": 33161,
+      "parent": 35,
+      "route": "Kstar_first",
+      "event_entry": 73773,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_31.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001378749.root",
+      "entry": 33562,
+      "parent": 32,
+      "route": "photon_first",
+      "event_entry": 33562,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_32.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001428256.root",
+      "entry": 74644,
+      "parent": 61,
+      "route": "photon_first",
+      "event_entry": 97280,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_37.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001738080.root",
+      "entry": 21663,
+      "parent": 87,
+      "route": "Kstar_first",
+      "event_entry": 32760,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_37.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001738080.root",
+      "entry": 81448,
+      "parent": 73,
+      "route": "photon_first",
+      "event_entry": 77749,
+      "slot": 7
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_38.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001751688.root",
+      "entry": 77180,
+      "parent": 92,
+      "route": "Kstar_first",
+      "event_entry": 95670,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_39.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001751709.root",
+      "entry": 10636,
+      "parent": 111,
+      "route": "photon_first",
+      "event_entry": 40292,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_40.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001774157.root",
+      "entry": 75923,
+      "parent": 70,
+      "route": "photon_first",
+      "event_entry": 87023,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_41.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001776084.root",
+      "entry": 55180,
+      "parent": 68,
+      "route": "photon_first",
+      "event_entry": 7210,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_42.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001780009.root",
+      "entry": 98108,
+      "parent": 39,
+      "route": "photon_first",
+      "event_entry": 76076,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_43.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001793890.root",
+      "entry": 5648,
+      "parent": 116,
+      "route": "Kstar_first",
+      "event_entry": 20360,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_46.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001967103.root",
+      "entry": 46812,
+      "parent": 55,
+      "route": "Kstar_first",
+      "event_entry": 95159,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_48.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001989789.root",
+      "entry": 87630,
+      "parent": 71,
+      "route": "photon_first",
+      "event_entry": 32190,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_49.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002074710.root",
+      "entry": 12252,
+      "parent": 28,
+      "route": "photon_first",
+      "event_entry": 49552,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_50.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002080747.root",
+      "entry": 24715,
+      "parent": 46,
+      "route": "photon_first",
+      "event_entry": 61535,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_51.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002113938.root",
+      "entry": 15378,
+      "parent": 20,
+      "route": "photon_first",
+      "event_entry": 63774,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_51.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002113938.root",
+      "entry": 72316,
+      "parent": 42,
+      "route": "photon_first",
+      "event_entry": 76480,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_55.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002150683.root",
+      "entry": 24337,
+      "parent": 45,
+      "route": "Kstar_first",
+      "event_entry": 91046,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_55.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002150683.root",
+      "entry": 48890,
+      "parent": 80,
+      "route": "Kstar_first",
+      "event_entry": 93405,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_55.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002150683.root",
+      "entry": 83119,
+      "parent": 18,
+      "route": "photon_first",
+      "event_entry": 16537,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_57.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002238253.root",
+      "entry": 5884,
+      "parent": 56,
+      "route": "Kstar_first",
+      "event_entry": 20576,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_58.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002278295.root",
+      "entry": 10426,
+      "parent": 23,
+      "route": "photon_first",
+      "event_entry": 43537,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_59.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002284932.root",
+      "entry": 56679,
+      "parent": 51,
+      "route": "Kstar_first",
+      "event_entry": 23559,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_60.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002447960.root",
+      "entry": 37371,
+      "parent": 133,
+      "route": "Kstar_first",
+      "event_entry": 18811,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_62.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002517680.root",
+      "entry": 36167,
+      "parent": 74,
+      "route": "Kstar_first",
+      "event_entry": 39859,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_62.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002517680.root",
+      "entry": 88361,
+      "parent": 72,
+      "route": "Kstar_first",
+      "event_entry": 32981,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_63.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002582876.root",
+      "entry": 14309,
+      "parent": 15,
+      "route": "photon_first",
+      "event_entry": 47924,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_63.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002582876.root",
+      "entry": 52987,
+      "parent": 69,
+      "route": "photon_first",
+      "event_entry": 23107,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_63.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002582876.root",
+      "entry": 56903,
+      "parent": 25,
+      "route": "photon_first",
+      "event_entry": 41963,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_63.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002582876.root",
+      "entry": 62187,
+      "parent": 49,
+      "route": "photon_first",
+      "event_entry": 58452,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_65.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002638051.root",
+      "entry": 42945,
+      "parent": 53,
+      "route": "photon_first",
+      "event_entry": 61455,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_66.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002662642.root",
+      "entry": 83381,
+      "parent": 59,
+      "route": "Kstar_first",
+      "event_entry": 24645,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_67.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002711100.root",
+      "entry": 61593,
+      "parent": 101,
+      "route": "Kstar_first",
+      "event_entry": 50415,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_68.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002767055.root",
+      "entry": 71498,
+      "parent": 70,
+      "route": "Kstar_first",
+      "event_entry": 78858,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_68.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002767055.root",
+      "entry": 76659,
+      "parent": 59,
+      "route": "photon_first",
+      "event_entry": 91379,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_69.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002807123.root",
+      "entry": 44647,
+      "parent": 58,
+      "route": "photon_first",
+      "event_entry": 96482,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_71.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002862562.root",
+      "entry": 31635,
+      "parent": 44,
+      "route": "photon_first",
+      "event_entry": 27956,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_71.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002862562.root",
+      "entry": 86215,
+      "parent": 94,
+      "route": "photon_first",
+      "event_entry": 38388,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_72.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002883463.root",
+      "entry": 57174,
+      "parent": 66,
+      "route": "photon_first",
+      "event_entry": 20454,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_72.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002883463.root",
+      "entry": 78525,
+      "parent": 98,
+      "route": "Kstar_first",
+      "event_entry": 12429,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_75.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003144791.root",
+      "entry": 2648,
+      "parent": 39,
+      "route": "photon_first",
+      "event_entry": 2648,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_75.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003144791.root",
+      "entry": 72398,
+      "parent": 103,
+      "route": "photon_first",
+      "event_entry": 76076,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_76.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003172029.root",
+      "entry": 60188,
+      "parent": 38,
+      "route": "Kstar_first",
+      "event_entry": 41738,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_78.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003201597.root",
+      "entry": 89380,
+      "parent": 68,
+      "route": "photon_first",
+      "event_entry": 44968,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_80.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003206605.root",
+      "entry": 24002,
+      "parent": 27,
+      "route": "photon_first",
+      "event_entry": 5467,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_82.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003409176.root",
+      "entry": 46699,
+      "parent": 67,
+      "route": "Kstar_first",
+      "event_entry": 57730,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_83.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003444752.root",
+      "entry": 12190,
+      "parent": 60,
+      "route": "photon_first",
+      "event_entry": 53297,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_83.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003444752.root",
+      "entry": 17247,
+      "parent": 131,
+      "route": "photon_first",
+      "event_entry": 69565,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_85.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003561064.root",
+      "entry": 40558,
+      "parent": 41,
+      "route": "photon_first",
+      "event_entry": 14966,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_86.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003566262.root",
+      "entry": 10848,
+      "parent": 91,
+      "route": "photon_first",
+      "event_entry": 36524,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_86.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003566262.root",
+      "entry": 32542,
+      "parent": 68,
+      "route": "Kstar_first",
+      "event_entry": 84858,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_89.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003819565.root",
+      "entry": 99091,
+      "parent": 46,
+      "route": "photon_first",
+      "event_entry": 99091,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_91.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003857158.root",
+      "entry": 8495,
+      "parent": 22,
+      "route": "Kstar_first",
+      "event_entry": 34381,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_91.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003857158.root",
+      "entry": 11882,
+      "parent": 59,
+      "route": "Kstar_first",
+      "event_entry": 45164,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_91.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003857158.root",
+      "entry": 86749,
+      "parent": 64,
+      "route": "Kstar_first",
+      "event_entry": 38675,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_91.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003857158.root",
+      "entry": 98166,
+      "parent": 98,
+      "route": "Kstar_first",
+      "event_entry": 42696,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_92.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003953051.root",
+      "entry": 88180,
+      "parent": 67,
+      "route": "photon_first",
+      "event_entry": 32845,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_95.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004172677.root",
+      "entry": 58013,
+      "parent": 77,
+      "route": "photon_first",
+      "event_entry": 28405,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_96.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004181930.root",
+      "entry": 92765,
+      "parent": 64,
+      "route": "photon_first",
+      "event_entry": 63189,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_97.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004209166.root",
+      "entry": 83399,
+      "parent": 62,
+      "route": "photon_first",
+      "event_entry": 83399,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_100.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004305882.root",
+      "entry": 79367,
+      "parent": 107,
+      "route": "photon_first",
+      "event_entry": 12965,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_101.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004306217.root",
+      "entry": 58400,
+      "parent": 50,
+      "route": "Kstar_first",
+      "event_entry": 29080,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_101.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004306217.root",
+      "entry": 84260,
+      "parent": 39,
+      "route": "photon_first",
+      "event_entry": 21955,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_101.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004306217.root",
+      "entry": 89645,
+      "parent": 90,
+      "route": "photon_first",
+      "event_entry": 56660,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_101.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004306217.root",
+      "entry": 96613,
+      "parent": 70,
+      "route": "photon_first",
+      "event_entry": 81953,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_105.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004389637.root",
+      "entry": 52675,
+      "parent": 70,
+      "route": "photon_first",
+      "event_entry": 12151,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_105.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004389637.root",
+      "entry": 82933,
+      "parent": 64,
+      "route": "photon_first",
+      "event_entry": 86617,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_106.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004529740.root",
+      "entry": 85419,
+      "parent": 111,
+      "route": "Kstar_first",
+      "event_entry": 41031,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_106.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004529740.root",
+      "entry": 86686,
+      "parent": 99,
+      "route": "photon_first",
+      "event_entry": 42298,
+      "slot": 2
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_107.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004570499.root",
+      "entry": 30143,
+      "parent": 101,
+      "route": "Kstar_first",
+      "event_entry": 33864,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_107.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004570499.root",
+      "entry": 75964,
+      "parent": 75,
+      "route": "photon_first",
+      "event_entry": 53638,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_108.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004571149.root",
+      "entry": 37117,
+      "parent": 55,
+      "route": "photon_first",
+      "event_entry": 82097,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_108.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004571149.root",
+      "entry": 76553,
+      "parent": 114,
+      "route": "Kstar_first",
+      "event_entry": 70181,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_109.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004612996.root",
+      "entry": 90737,
+      "parent": 100,
+      "route": "Kstar_first",
+      "event_entry": 61041,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_111.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004706737.root",
+      "entry": 50410,
+      "parent": 40,
+      "route": "photon_first",
+      "event_entry": 5818,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_111.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004706737.root",
+      "entry": 84350,
+      "parent": 131,
+      "route": "photon_first",
+      "event_entry": 39758,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_112.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004742194.root",
+      "entry": 51432,
+      "parent": 33,
+      "route": "Kstar_first",
+      "event_entry": 99730,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_113.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004832151.root",
+      "entry": 57184,
+      "parent": 46,
+      "route": "photon_first",
+      "event_entry": 16638,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_115.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005018399.root",
+      "entry": 17217,
+      "parent": 57,
+      "route": "Kstar_first",
+      "event_entry": 20910,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_116.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005127489.root",
+      "entry": 82130,
+      "parent": 75,
+      "route": "photon_first",
+      "event_entry": 15530,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_117.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005130767.root",
+      "entry": 50609,
+      "parent": 104,
+      "route": "photon_first",
+      "event_entry": 94829,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_120.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005219221.root",
+      "entry": 8296,
+      "parent": 82,
+      "route": "photon_first",
+      "event_entry": 34049,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_120.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005219221.root",
+      "entry": 85620,
+      "parent": 127,
+      "route": "photon_first",
+      "event_entry": 85620,
+      "slot": 3
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_122.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005263492.root",
+      "entry": 14180,
+      "parent": 33,
+      "route": "photon_first",
+      "event_entry": 58124,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_122.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005263492.root",
+      "entry": 55004,
+      "parent": 24,
+      "route": "photon_first",
+      "event_entry": 18384,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_124.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005315746.root",
+      "entry": 11964,
+      "parent": 68,
+      "route": "Kstar_first",
+      "event_entry": 45372,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_124.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005315746.root",
+      "entry": 13291,
+      "parent": 50,
+      "route": "photon_first",
+      "event_entry": 46699,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_124.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005315746.root",
+      "entry": 24560,
+      "parent": 39,
+      "route": "photon_first",
+      "event_entry": 6000,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_126.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005377397.root",
+      "entry": 64500,
+      "parent": 81,
+      "route": "Kstar_first",
+      "event_entry": 64500,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_126.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005377397.root",
+      "entry": 76900,
+      "parent": 83,
+      "route": "photon_first",
+      "event_entry": 47244,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_127.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005383929.root",
+      "entry": 99230,
+      "parent": 51,
+      "route": "Kstar_first",
+      "event_entry": 58728,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_129.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005493586.root",
+      "entry": 16752,
+      "parent": 54,
+      "route": "photon_first",
+      "event_entry": 72192,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_129.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005493586.root",
+      "entry": 52597,
+      "parent": 61,
+      "route": "photon_first",
+      "event_entry": 4549,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_131.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005526406.root",
+      "entry": 41066,
+      "parent": 39,
+      "route": "Kstar_first",
+      "event_entry": 92768,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_131.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005526406.root",
+      "entry": 84063,
+      "parent": 63,
+      "route": "photon_first",
+      "event_entry": 28668,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_132.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005530410.root",
+      "entry": 35104,
+      "parent": 97,
+      "route": "photon_first",
+      "event_entry": 31402,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_133.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005538665.root",
+      "entry": 31640,
+      "parent": 72,
+      "route": "Kstar_first",
+      "event_entry": 16868,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_133.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005538665.root",
+      "entry": 71528,
+      "parent": 42,
+      "route": "Kstar_first",
+      "event_entry": 86300,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_135.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005542998.root",
+      "entry": 32050,
+      "parent": 49,
+      "route": "photon_first",
+      "event_entry": 65323,
+      "slot": 2
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_135.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005542998.root",
+      "entry": 63520,
+      "parent": 61,
+      "route": "Kstar_first",
+      "event_entry": 4368,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_136.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005547407.root",
+      "entry": 37878,
+      "parent": 56,
+      "route": "Kstar_first",
+      "event_entry": 45210,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_139.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005611285.root",
+      "entry": 45248,
+      "parent": 82,
+      "route": "Kstar_first",
+      "event_entry": 89718,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_140.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005706269.root",
+      "entry": 5853,
+      "parent": 81,
+      "route": "photon_first",
+      "event_entry": 20569,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_140.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005706269.root",
+      "entry": 57308,
+      "parent": 47,
+      "route": "photon_first",
+      "event_entry": 16839,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_141.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005730947.root",
+      "entry": 41852,
+      "parent": 123,
+      "route": "photon_first",
+      "event_entry": 19808,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_142.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005824828.root",
+      "entry": 22152,
+      "parent": 25,
+      "route": "photon_first",
+      "event_entry": 44112,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_142.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005824828.root",
+      "entry": 93864,
+      "parent": 75,
+      "route": "photon_first",
+      "event_entry": 93864,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_143.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005880621.root",
+      "entry": 30655,
+      "parent": 72,
+      "route": "Kstar_first",
+      "event_entry": 75350,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_144.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005932180.root",
+      "entry": 22046,
+      "parent": 52,
+      "route": "photon_first",
+      "event_entry": 81230,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_144.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005932180.root",
+      "entry": 71847,
+      "parent": 56,
+      "route": "Kstar_first",
+      "event_entry": 82944,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_144.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005932180.root",
+      "entry": 94782,
+      "parent": 45,
+      "route": "Kstar_first",
+      "event_entry": 72588,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_145.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005979227.root",
+      "entry": 18373,
+      "parent": 82,
+      "route": "Kstar_first",
+      "event_entry": 66174,
+      "slot": 2
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_145.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005979227.root",
+      "entry": 58147,
+      "parent": 102,
+      "route": "photon_first",
+      "event_entry": 21377,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_146.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005979292.root",
+      "entry": 89647,
+      "parent": 30,
+      "route": "Kstar_first",
+      "event_entry": 49112,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_146.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005979292.root",
+      "entry": 93391,
+      "parent": 46,
+      "route": "Kstar_first",
+      "event_entry": 67596,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_149.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006059317.root",
+      "entry": 7985,
+      "parent": 43,
+      "route": "Kstar_first",
+      "event_entry": 41231,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_150.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006060732.root",
+      "entry": 10360,
+      "parent": 35,
+      "route": "Kstar_first",
+      "event_entry": 32644,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_151.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006199565.root",
+      "entry": 5191,
+      "parent": 42,
+      "route": "photon_first",
+      "event_entry": 16288,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_152.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006223711.root",
+      "entry": 27330,
+      "parent": 65,
+      "route": "Kstar_first",
+      "event_entry": 12534,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_153.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006245291.root",
+      "entry": 7196,
+      "parent": 18,
+      "route": "Kstar_first",
+      "event_entry": 18224,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_153.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006245291.root",
+      "entry": 63596,
+      "parent": 71,
+      "route": "photon_first",
+      "event_entry": 56244,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_153.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006245291.root",
+      "entry": 65052,
+      "parent": 77,
+      "route": "photon_first",
+      "event_entry": 57700,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_155.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006421445.root",
+      "entry": 7165,
+      "parent": 94,
+      "route": "Kstar_first",
+      "event_entry": 25545,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_156.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006478527.root",
+      "entry": 85191,
+      "parent": 42,
+      "route": "Kstar_first",
+      "event_entry": 29916,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_157.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006551167.root",
+      "entry": 56893,
+      "parent": 92,
+      "route": "photon_first",
+      "event_entry": 30923,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_157.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006551167.root",
+      "entry": 90501,
+      "parent": 49,
+      "route": "Kstar_first",
+      "event_entry": 94211,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_160.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006703801.root",
+      "entry": 55250,
+      "parent": 67,
+      "route": "Kstar_first",
+      "event_entry": 10838,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_162.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006748435.root",
+      "entry": 64400,
+      "parent": 33,
+      "route": "photon_first",
+      "event_entry": 49672,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_163.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006836159.root",
+      "entry": 13402,
+      "parent": 73,
+      "route": "Kstar_first",
+      "event_entry": 50212,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_163.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006836159.root",
+      "entry": 14773,
+      "parent": 20,
+      "route": "photon_first",
+      "event_entry": 62626,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_163.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006836159.root",
+      "entry": 75678,
+      "parent": 65,
+      "route": "Kstar_first",
+      "event_entry": 90402,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_164.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006857305.root",
+      "entry": 1860,
+      "parent": 65,
+      "route": "photon_first",
+      "event_entry": 1860,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_164.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006857305.root",
+      "entry": 18100,
+      "parent": 36,
+      "route": "photon_first",
+      "event_entry": 66200,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_166.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006864178.root",
+      "entry": 41365,
+      "parent": 28,
+      "route": "photon_first",
+      "event_entry": 59765,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_169.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006932842.root",
+      "entry": 46997,
+      "parent": 31,
+      "route": "Kstar_first",
+      "event_entry": 95084,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_169.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006932842.root",
+      "entry": 57797,
+      "parent": 104,
+      "route": "Kstar_first",
+      "event_entry": 24506,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_170.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007010411.root",
+      "entry": 25645,
+      "parent": 58,
+      "route": "photon_first",
+      "event_entry": 95964,
+      "slot": 2
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_173.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007164937.root",
+      "entry": 74028,
+      "parent": 51,
+      "route": "photon_first",
+      "event_entry": 99688,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_176.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007228905.root",
+      "entry": 28139,
+      "parent": 60,
+      "route": "Kstar_first",
+      "event_entry": 13387,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_179.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007256327.root",
+      "entry": 7246,
+      "parent": 84,
+      "route": "photon_first",
+      "event_entry": 25776,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_179.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007256327.root",
+      "entry": 45971,
+      "parent": 23,
+      "route": "Kstar_first",
+      "event_entry": 53383,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_179.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007256327.root",
+      "entry": 69102,
+      "parent": 93,
+      "route": "Kstar_first",
+      "event_entry": 76514,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_182.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007434357.root",
+      "entry": 59132,
+      "parent": 30,
+      "route": "Kstar_first",
+      "event_entry": 44316,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_182.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007434357.root",
+      "entry": 76605,
+      "parent": 55,
+      "route": "photon_first",
+      "event_entry": 50677,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_183.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007453393.root",
+      "entry": 73002,
+      "parent": 90,
+      "route": "Kstar_first",
+      "event_entry": 87746,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_185.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007833118.root",
+      "entry": 25163,
+      "parent": 52,
+      "route": "Kstar_first",
+      "event_entry": 91277,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_186.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007840464.root",
+      "entry": 8347,
+      "parent": 42,
+      "route": "photon_first",
+      "event_entry": 37859,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_186.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007840464.root",
+      "entry": 16304,
+      "parent": 70,
+      "route": "Kstar_first",
+      "event_entry": 60572,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_186.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007840464.root",
+      "entry": 56381,
+      "parent": 46,
+      "route": "Kstar_first",
+      "event_entry": 26869,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_188.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007962871.root",
+      "entry": 12592,
+      "parent": 88,
+      "route": "Kstar_first",
+      "event_entry": 49792,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_189.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008021981.root",
+      "entry": 74466,
+      "parent": 76,
+      "route": "photon_first",
+      "event_entry": 94122,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_191.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008080520.root",
+      "entry": 41674,
+      "parent": 41,
+      "route": "photon_first",
+      "event_entry": 86278,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_191.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008080520.root",
+      "entry": 66196,
+      "parent": 40,
+      "route": "photon_first",
+      "event_entry": 73630,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_193.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008144377.root",
+      "entry": 41504,
+      "parent": 85,
+      "route": "photon_first",
+      "event_entry": 66991,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_193.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008144377.root",
+      "entry": 70607,
+      "parent": 78,
+      "route": "photon_first",
+      "event_entry": 74248,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_196.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008297957.root",
+      "entry": 17020,
+      "parent": 25,
+      "route": "photon_first",
+      "event_entry": 17020,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_198.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008451086.root",
+      "entry": 23797,
+      "parent": 59,
+      "route": "photon_first",
+      "event_entry": 94173,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_198.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008451086.root",
+      "entry": 32474,
+      "parent": 104,
+      "route": "Kstar_first",
+      "event_entry": 25068,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_199.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008457825.root",
+      "entry": 44994,
+      "parent": 119,
+      "route": "Kstar_first",
+      "event_entry": 89586,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_201.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008541540.root",
+      "entry": 4509,
+      "parent": 80,
+      "route": "photon_first",
+      "event_entry": 26661,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_201.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008541540.root",
+      "entry": 55248,
+      "parent": 49,
+      "route": "Kstar_first",
+      "event_entry": 10944,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_202.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008578797.root",
+      "entry": 36468,
+      "parent": 58,
+      "route": "photon_first",
+      "event_entry": 32794,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_202.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008578797.root",
+      "entry": 67021,
+      "parent": 129,
+      "route": "photon_first",
+      "event_entry": 67021,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_203.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008605351.root",
+      "entry": 30703,
+      "parent": 55,
+      "route": "photon_first",
+      "event_entry": 86459,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_205.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008672500.root",
+      "entry": 21087,
+      "parent": 41,
+      "route": "Kstar_first",
+      "event_entry": 87741,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_206.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008678381.root",
+      "entry": 3707,
+      "parent": 104,
+      "route": "Kstar_first",
+      "event_entry": 3707,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_206.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008678381.root",
+      "entry": 84544,
+      "parent": 71,
+      "route": "Kstar_first",
+      "event_entry": 32576,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_208.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008783165.root",
+      "entry": 88073,
+      "parent": 51,
+      "route": "Kstar_first",
+      "event_entry": 96048,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_208.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008783165.root",
+      "entry": 89555,
+      "parent": 91,
+      "route": "Kstar_first",
+      "event_entry": 82193,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_209.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008801626.root",
+      "entry": 8578,
+      "parent": 77,
+      "route": "Kstar_first",
+      "event_entry": 30874,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_209.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008801626.root",
+      "entry": 36416,
+      "parent": 41,
+      "route": "photon_first",
+      "event_entry": 10404,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_210.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008878296.root",
+      "entry": 23241,
+      "parent": 30,
+      "route": "Kstar_first",
+      "event_entry": 93673,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_210.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008878296.root",
+      "entry": 27780,
+      "parent": 106,
+      "route": "Kstar_first",
+      "event_entry": 12996,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_210.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008878296.root",
+      "entry": 56768,
+      "parent": 59,
+      "route": "Kstar_first",
+      "event_entry": 16112,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_211.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008889046.root",
+      "entry": 2307,
+      "parent": 75,
+      "route": "photon_first",
+      "event_entry": 2307,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_211.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008889046.root",
+      "entry": 19995,
+      "parent": 48,
+      "route": "photon_first",
+      "event_entry": 82521,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_211.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008889046.root",
+      "entry": 41756,
+      "parent": 46,
+      "route": "photon_first",
+      "event_entry": 71180,
+      "slot": 3
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_212.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008997964.root",
+      "entry": 85517,
+      "parent": 64,
+      "route": "photon_first",
+      "event_entry": 81826,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_213.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009020989.root",
+      "entry": 89385,
+      "parent": 39,
+      "route": "photon_first",
+      "event_entry": 45309,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_216.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009171485.root",
+      "entry": 67351,
+      "parent": 52,
+      "route": "photon_first",
+      "event_entry": 71030,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_218.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009273451.root",
+      "entry": 98062,
+      "parent": 39,
+      "route": "Kstar_first",
+      "event_entry": 75988,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_220.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009401819.root",
+      "entry": 87348,
+      "parent": 46,
+      "route": "photon_first",
+      "event_entry": 32223,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_221.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009455498.root",
+      "entry": 48072,
+      "parent": 32,
+      "route": "photon_first",
+      "event_entry": 85102,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_223.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009569073.root",
+      "entry": 8920,
+      "parent": 54,
+      "route": "Kstar_first",
+      "event_entry": 34939,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_223.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009569073.root",
+      "entry": 65767,
+      "parent": 47,
+      "route": "Kstar_first",
+      "event_entry": 62050,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_224.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009584005.root",
+      "entry": 52206,
+      "parent": 89,
+      "route": "photon_first",
+      "event_entry": 15146,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_224.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009584005.root",
+      "entry": 80306,
+      "parent": 50,
+      "route": "photon_first",
+      "event_entry": 28422,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_225.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009594725.root",
+      "entry": 84945,
+      "parent": 47,
+      "route": "Kstar_first",
+      "event_entry": 22130,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_229.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009797152.root",
+      "entry": 91016,
+      "parent": 47,
+      "route": "Kstar_first",
+      "event_entry": 54246,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_233.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009890232.root",
+      "entry": 58460,
+      "parent": 56,
+      "route": "photon_first",
+      "event_entry": 28876,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_233.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009890232.root",
+      "entry": 97763,
+      "parent": 39,
+      "route": "photon_first",
+      "event_entry": 79273,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_235.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009895902.root",
+      "entry": 26507,
+      "parent": 111,
+      "route": "Kstar_first",
+      "event_entry": 11719,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_235.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009895902.root",
+      "entry": 93905,
+      "parent": 43,
+      "route": "photon_first",
+      "event_entry": 68026,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_236.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009898195.root",
+      "entry": 70945,
+      "parent": 123,
+      "route": "photon_first",
+      "event_entry": 74636,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_237.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009906126.root",
+      "entry": 96554,
+      "parent": 150,
+      "route": "photon_first",
+      "event_entry": 85457,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_238.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009919380.root",
+      "entry": 41700,
+      "parent": 50,
+      "route": "photon_first",
+      "event_entry": 78840,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_239.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009966822.root",
+      "entry": 28180,
+      "parent": 58,
+      "route": "Kstar_first",
+      "event_entry": 50386,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_240.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009986605.root",
+      "entry": 80116,
+      "parent": 85,
+      "route": "photon_first",
+      "event_entry": 20788,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_241.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009988067.root",
+      "entry": 6381,
+      "parent": 49,
+      "route": "Kstar_first",
+      "event_entry": 24866,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_241.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009988067.root",
+      "entry": 48301,
+      "parent": 49,
+      "route": "photon_first",
+      "event_entry": 92846,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_243.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010056682.root",
+      "entry": 21235,
+      "parent": 150,
+      "route": "Kstar_first",
+      "event_entry": 76919,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_244.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010065532.root",
+      "entry": 57436,
+      "parent": 40,
+      "route": "Kstar_first",
+      "event_entry": 16868,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_244.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010065532.root",
+      "entry": 60020,
+      "parent": 83,
+      "route": "Kstar_first",
+      "event_entry": 30516,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_245.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010066507.root",
+      "entry": 69355,
+      "parent": 45,
+      "route": "Kstar_first",
+      "event_entry": 73039,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_247.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010075237.root",
+      "entry": 8300,
+      "parent": 90,
+      "route": "Kstar_first",
+      "event_entry": 30680,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_247.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010075237.root",
+      "entry": 58854,
+      "parent": 22,
+      "route": "Kstar_first",
+      "event_entry": 40204,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_249.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010184123.root",
+      "entry": 78716,
+      "parent": 13,
+      "route": "Kstar_first",
+      "event_entry": 12422,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_251.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010193627.root",
+      "entry": 93767,
+      "parent": 87,
+      "route": "photon_first",
+      "event_entry": 23562,
+      "slot": 2
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_252.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010233832.root",
+      "entry": 47299,
+      "parent": 56,
+      "route": "photon_first",
+      "event_entry": 58345,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_252.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010233832.root",
+      "entry": 52893,
+      "parent": 97,
+      "route": "photon_first",
+      "event_entry": 12391,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_253.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010299532.root",
+      "entry": 13649,
+      "parent": 57,
+      "route": "photon_first",
+      "event_entry": 50443,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_253.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010299532.root",
+      "entry": 82799,
+      "parent": 35,
+      "route": "photon_first",
+      "event_entry": 41901,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_254.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010353084.root",
+      "entry": 7064,
+      "parent": 79,
+      "route": "photon_first",
+      "event_entry": 21796,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_254.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010353084.root",
+      "entry": 96076,
+      "parent": 58,
+      "route": "photon_first",
+      "event_entry": 40831,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_255.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010384131.root",
+      "entry": 3043,
+      "parent": 50,
+      "route": "Kstar_first",
+      "event_entry": 3043,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_255.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010384131.root",
+      "entry": 54474,
+      "parent": 118,
+      "route": "photon_first",
+      "event_entry": 14027,
+      "slot": 3
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_255.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010384131.root",
+      "entry": 56081,
+      "parent": 74,
+      "route": "Kstar_first",
+      "event_entry": 26665,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_256.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010439878.root",
+      "entry": 63118,
+      "parent": 47,
+      "route": "Kstar_first",
+      "event_entry": 48394,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_256.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010439878.root",
+      "entry": 79296,
+      "parent": 73,
+      "route": "photon_first",
+      "event_entry": 46167,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_258.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010555072.root",
+      "entry": 67169,
+      "parent": 88,
+      "route": "Kstar_first",
+      "event_entry": 70869,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_259.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010570371.root",
+      "entry": 58381,
+      "parent": 47,
+      "route": "Kstar_first",
+      "event_entry": 43565,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_261.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010595177.root",
+      "entry": 52948,
+      "parent": 74,
+      "route": "Kstar_first",
+      "event_entry": 4965,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_261.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010595177.root",
+      "entry": 88167,
+      "parent": 69,
+      "route": "photon_first",
+      "event_entry": 43875,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_263.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010676252.root",
+      "entry": 97633,
+      "parent": 63,
+      "route": "Kstar_first",
+      "event_entry": 79183,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_264.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010681012.root",
+      "entry": 34083,
+      "parent": 31,
+      "route": "photon_first",
+      "event_entry": 48919,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_265.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010719004.root",
+      "entry": 46728,
+      "parent": 32,
+      "route": "photon_first",
+      "event_entry": 87274,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_265.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010719004.root",
+      "entry": 69199,
+      "parent": 41,
+      "route": "photon_first",
+      "event_entry": 61827,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_266.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010719446.root",
+      "entry": 62900,
+      "parent": 44,
+      "route": "Kstar_first",
+      "event_entry": 52500,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_267.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010728590.root",
+      "entry": 27666,
+      "parent": 60,
+      "route": "photon_first",
+      "event_entry": 5634,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_268.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010737261.root",
+      "entry": 40220,
+      "parent": 14,
+      "route": "Kstar_first",
+      "event_entry": 66071,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_272.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010895966.root",
+      "entry": 35223,
+      "parent": 49,
+      "route": "Kstar_first",
+      "event_entry": 38893,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_272.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010895966.root",
+      "entry": 54731,
+      "parent": 76,
+      "route": "Kstar_first",
+      "event_entry": 7021,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_272.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010895966.root",
+      "entry": 96053,
+      "parent": 35,
+      "route": "photon_first",
+      "event_entry": 96053,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_274.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010927886.root",
+      "entry": 13931,
+      "parent": 57,
+      "route": "photon_first",
+      "event_entry": 47159,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_276.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011010522.root",
+      "entry": 99397,
+      "parent": 43,
+      "route": "photon_first",
+      "event_entry": 95681,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_277.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011112781.root",
+      "entry": 18113,
+      "parent": 126,
+      "route": "photon_first",
+      "event_entry": 70247,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_277.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011112781.root",
+      "entry": 31166,
+      "parent": 38,
+      "route": "Kstar_first",
+      "event_entry": 83300,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_280.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011340768.root",
+      "entry": 12452,
+      "parent": 42,
+      "route": "photon_first",
+      "event_entry": 52996,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_280.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011340768.root",
+      "entry": 21077,
+      "parent": 49,
+      "route": "Kstar_first",
+      "event_entry": 76485,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_280.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011340768.root",
+      "entry": 62764,
+      "parent": 69,
+      "route": "photon_first",
+      "event_entry": 58716,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_281.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011365726.root",
+      "entry": 25900,
+      "parent": 69,
+      "route": "Kstar_first",
+      "event_entry": 73834,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_281.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011365726.root",
+      "entry": 93997,
+      "parent": 39,
+      "route": "Kstar_first",
+      "event_entry": 34493,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_284.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011378185.root",
+      "entry": 33500,
+      "parent": 83,
+      "route": "photon_first",
+      "event_entry": 29805,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_285.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011386618.root",
+      "entry": 20414,
+      "parent": 27,
+      "route": "photon_first",
+      "event_entry": 76290,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_285.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011386618.root",
+      "entry": 46766,
+      "parent": 106,
+      "route": "photon_first",
+      "event_entry": 91611,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_285.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011386618.root",
+      "entry": 49251,
+      "parent": 77,
+      "route": "Kstar_first",
+      "event_entry": 94096,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_285.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011386618.root",
+      "entry": 58748,
+      "parent": 59,
+      "route": "Kstar_first",
+      "event_entry": 29332,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_286.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011425173.root",
+      "entry": 1599,
+      "parent": 28,
+      "route": "photon_first",
+      "event_entry": 1599,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_288.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011488386.root",
+      "entry": 9252,
+      "parent": 59,
+      "route": "Kstar_first",
+      "event_entry": 42354,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_288.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011488386.root",
+      "entry": 78198,
+      "parent": 49,
+      "route": "photon_first",
+      "event_entry": 56130,
+      "slot": 2
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_289.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011511909.root",
+      "entry": 42793,
+      "parent": 28,
+      "route": "photon_first",
+      "event_entry": 64975,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_290.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011585478.root",
+      "entry": 44487,
+      "parent": 77,
+      "route": "Kstar_first",
+      "event_entry": 77643,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_291.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011607278.root",
+      "entry": 36772,
+      "parent": 37,
+      "route": "photon_first",
+      "event_entry": 81872,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_291.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011607278.root",
+      "entry": 88550,
+      "parent": 37,
+      "route": "photon_first",
+      "event_entry": 11690,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_292.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011718478.root",
+      "entry": 12558,
+      "parent": 39,
+      "route": "photon_first",
+      "event_entry": 56946,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_293.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011779265.root",
+      "entry": 16402,
+      "parent": 128,
+      "route": "Kstar_first",
+      "event_entry": 68272,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_293.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011779265.root",
+      "entry": 41956,
+      "parent": 46,
+      "route": "photon_first",
+      "event_entry": 90086,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_295.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011823714.root",
+      "entry": 23152,
+      "parent": 40,
+      "route": "photon_first",
+      "event_entry": 4622,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_295.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011823714.root",
+      "entry": 76419,
+      "parent": 43,
+      "route": "Kstar_first",
+      "event_entry": 65301,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_295.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011823714.root",
+      "entry": 82072,
+      "parent": 31,
+      "route": "photon_first",
+      "event_entry": 85778,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_295.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011823714.root",
+      "entry": 95990,
+      "parent": 53,
+      "route": "photon_first",
+      "event_entry": 92284,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_298.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012214043.root",
+      "entry": 59374,
+      "parent": 105,
+      "route": "Kstar_first",
+      "event_entry": 11170,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_299.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012221964.root",
+      "entry": 54068,
+      "parent": 69,
+      "route": "photon_first",
+      "event_entry": 9656,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_301.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012335252.root",
+      "entry": 86325,
+      "parent": 79,
+      "route": "Kstar_first",
+      "event_entry": 97669,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_302.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012377585.root",
+      "entry": 55110,
+      "parent": 55,
+      "route": "photon_first",
+      "event_entry": 21612,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_303.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012386149.root",
+      "entry": 94571,
+      "parent": 57,
+      "route": "photon_first",
+      "event_entry": 98761,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_304.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012448884.root",
+      "entry": 42852,
+      "parent": 27,
+      "route": "photon_first",
+      "event_entry": 87772,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_304.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012448884.root",
+      "entry": 81469,
+      "parent": 40,
+      "route": "photon_first",
+      "event_entry": 22717,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_306.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012487024.root",
+      "entry": 30364,
+      "parent": 46,
+      "route": "Kstar_first",
+      "event_entry": 19279,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_306.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012487024.root",
+      "entry": 59830,
+      "parent": 100,
+      "route": "photon_first",
+      "event_entry": 33965,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_306.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012487024.root",
+      "entry": 94784,
+      "parent": 29,
+      "route": "photon_first",
+      "event_entry": 68919,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_309.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012530878.root",
+      "entry": 87719,
+      "parent": 82,
+      "route": "Kstar_first",
+      "event_entry": 72895,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_309.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012530878.root",
+      "entry": 95794,
+      "parent": 61,
+      "route": "photon_first",
+      "event_entry": 88382,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_316.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012681263.root",
+      "entry": 41058,
+      "parent": 43,
+      "route": "photon_first",
+      "event_entry": 37348,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_316.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012681263.root",
+      "entry": 44232,
+      "parent": 97,
+      "route": "photon_first",
+      "event_entry": 40522,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_318.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012869886.root",
+      "entry": 12111,
+      "parent": 61,
+      "route": "photon_first",
+      "event_entry": 52833,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_320.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012896921.root",
+      "entry": 10035,
+      "parent": 35,
+      "route": "Kstar_first",
+      "event_entry": 43245,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_324.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012988405.root",
+      "entry": 34309,
+      "parent": 39,
+      "route": "photon_first",
+      "event_entry": 37994,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_325.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012994703.root",
+      "entry": 30976,
+      "parent": 27,
+      "route": "Kstar_first",
+      "event_entry": 64862,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_326.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013015202.root",
+      "entry": 14696,
+      "parent": 65,
+      "route": "Kstar_first",
+      "event_entry": 7336,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_326.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013015202.root",
+      "entry": 14909,
+      "parent": 91,
+      "route": "Kstar_first",
+      "event_entry": 18589,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_329.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013090904.root",
+      "entry": 31782,
+      "parent": 66,
+      "route": "Kstar_first",
+      "event_entry": 28085,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_329.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013090904.root",
+      "entry": 74187,
+      "parent": 72,
+      "route": "Kstar_first",
+      "event_entry": 77884,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_330.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013135644.root",
+      "entry": 12972,
+      "parent": 55,
+      "route": "photon_first",
+      "event_entry": 46290,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_330.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013135644.root",
+      "entry": 58189,
+      "parent": 57,
+      "route": "photon_first",
+      "event_entry": 24871,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_330.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013135644.root",
+      "entry": 74833,
+      "parent": 30,
+      "route": "Kstar_first",
+      "event_entry": 85939,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_331.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013184202.root",
+      "entry": 72471,
+      "parent": 64,
+      "route": "photon_first",
+      "event_entry": 61404,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_332.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013188630.root",
+      "entry": 8309,
+      "parent": 59,
+      "route": "photon_first",
+      "event_entry": 37861,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_333.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013192628.root",
+      "entry": 15608,
+      "parent": 62,
+      "route": "Kstar_first",
+      "event_entry": 67394,
+      "slot": 2
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_336.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013284214.root",
+      "entry": 39078,
+      "parent": 40,
+      "route": "Kstar_first",
+      "event_entry": 76025,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_338.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013403010.root",
+      "entry": 7729,
+      "parent": 59,
+      "route": "Kstar_first",
+      "event_entry": 40912,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_339.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013473892.root",
+      "entry": 2051,
+      "parent": 71,
+      "route": "photon_first",
+      "event_entry": 2051,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_341.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013554490.root",
+      "entry": 3822,
+      "parent": 50,
+      "route": "photon_first",
+      "event_entry": 18582,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_342.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013580485.root",
+      "entry": 52812,
+      "parent": 47,
+      "route": "Kstar_first",
+      "event_entry": 8712,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_342.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013580485.root",
+      "entry": 57469,
+      "parent": 22,
+      "route": "Kstar_first",
+      "event_entry": 17044,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_342.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013580485.root",
+      "entry": 87989,
+      "parent": 36,
+      "route": "photon_first",
+      "event_entry": 40214,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_343.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013682321.root",
+      "entry": 4025,
+      "parent": 72,
+      "route": "photon_first",
+      "event_entry": 15098,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_343.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013682321.root",
+      "entry": 68155,
+      "parent": 25,
+      "route": "Kstar_first",
+      "event_entry": 27554,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_343.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013682321.root",
+      "entry": 98172,
+      "parent": 35,
+      "route": "Kstar_first",
+      "event_entry": 57571,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_344.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013723985.root",
+      "entry": 89861,
+      "parent": 46,
+      "route": "Kstar_first",
+      "event_entry": 52951,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_345.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013725427.root",
+      "entry": 38729,
+      "parent": 110,
+      "route": "Kstar_first",
+      "event_entry": 75591,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_345.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013725427.root",
+      "entry": 94231,
+      "parent": 20,
+      "route": "Kstar_first",
+      "event_entry": 34807,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_346.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013739611.root",
+      "entry": 2387,
+      "parent": 44,
+      "route": "Kstar_first",
+      "event_entry": 2387,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_347.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013741873.root",
+      "entry": 9002,
+      "parent": 30,
+      "route": "Kstar_first",
+      "event_entry": 38594,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_347.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013741873.root",
+      "entry": 9730,
+      "parent": 109,
+      "route": "Kstar_first",
+      "event_entry": 39322,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_348.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013893740.root",
+      "entry": 34899,
+      "parent": 97,
+      "route": "photon_first",
+      "event_entry": 79534,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_348.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013893740.root",
+      "entry": 87378,
+      "parent": 67,
+      "route": "photon_first",
+      "event_entry": 43086,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_348.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013893740.root",
+      "entry": 97586,
+      "parent": 90,
+      "route": "Kstar_first",
+      "event_entry": 60676,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_350.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013922210.root",
+      "entry": 38106,
+      "parent": 73,
+      "route": "photon_first",
+      "event_entry": 60396,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_350.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013922210.root",
+      "entry": 94608,
+      "parent": 87,
+      "route": "photon_first",
+      "event_entry": 83463,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_353.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014047520.root",
+      "entry": 18148,
+      "parent": 19,
+      "route": "Kstar_first",
+      "event_entry": 65962,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_353.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014047520.root",
+      "entry": 50073,
+      "parent": 54,
+      "route": "photon_first",
+      "event_entry": 98581,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_353.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014047520.root",
+      "entry": 58414,
+      "parent": 22,
+      "route": "photon_first",
+      "event_entry": 21634,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_353.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014047520.root",
+      "entry": 93075,
+      "parent": 32,
+      "route": "photon_first",
+      "event_entry": 67329,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_355.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014188089.root",
+      "entry": 90311,
+      "parent": 56,
+      "route": "Kstar_first",
+      "event_entry": 64341,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_356.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014218888.root",
+      "entry": 47591,
+      "parent": 52,
+      "route": "Kstar_first",
+      "event_entry": 88225,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_357.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014261686.root",
+      "entry": 32194,
+      "parent": 45,
+      "route": "photon_first",
+      "event_entry": 24804,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_359.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014293637.root",
+      "entry": 18372,
+      "parent": 67,
+      "route": "photon_first",
+      "event_entry": 73632,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_361.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014309653.root",
+      "entry": 58085,
+      "parent": 89,
+      "route": "photon_first",
+      "event_entry": 39520,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_363.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014393214.root",
+      "entry": 46379,
+      "parent": 56,
+      "route": "photon_first",
+      "event_entry": 53795,
+      "slot": 2
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_364.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014432654.root",
+      "entry": 23237,
+      "parent": 17,
+      "route": "Kstar_first",
+      "event_entry": 89837,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_364.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014432654.root",
+      "entry": 98681,
+      "parent": 64,
+      "route": "photon_first",
+      "event_entry": 83881,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_366.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014483634.root",
+      "entry": 70508,
+      "parent": 58,
+      "route": "Kstar_first",
+      "event_entry": 77883,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_366.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014483634.root",
+      "entry": 71815,
+      "parent": 54,
+      "route": "photon_first",
+      "event_entry": 79190,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_367.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014561919.root",
+      "entry": 26700,
+      "parent": 66,
+      "route": "photon_first",
+      "event_entry": 4518,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_368.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014594004.root",
+      "entry": 39903,
+      "parent": 39,
+      "route": "photon_first",
+      "event_entry": 62151,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_368.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014594004.root",
+      "entry": 42231,
+      "parent": 27,
+      "route": "Kstar_first",
+      "event_entry": 79311,
+      "slot": 2
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_369.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014665188.root",
+      "entry": 2774,
+      "parent": 40,
+      "route": "Kstar_first",
+      "event_entry": 2774,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_369.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014665188.root",
+      "entry": 56637,
+      "parent": 82,
+      "route": "Kstar_first",
+      "event_entry": 19657,
+      "slot": 2
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_370.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014669920.root",
+      "entry": 26426,
+      "parent": 21,
+      "route": "photon_first",
+      "event_entry": 4262,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_371.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014682832.root",
+      "entry": 96930,
+      "parent": 32,
+      "route": "photon_first",
+      "event_entry": 74832,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_376.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014881425.root",
+      "entry": 91529,
+      "parent": 84,
+      "route": "photon_first",
+      "event_entry": 50818,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_377.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014889726.root",
+      "entry": 10072,
+      "parent": 43,
+      "route": "Kstar_first",
+      "event_entry": 43372,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_377.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014889726.root",
+      "entry": 19216,
+      "parent": 58,
+      "route": "Kstar_first",
+      "event_entry": 85816,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_377.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014889726.root",
+      "entry": 69988,
+      "parent": 101,
+      "route": "photon_first",
+      "event_entry": 62588,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_378.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014934100.root",
+      "entry": 69392,
+      "parent": 72,
+      "route": "photon_first",
+      "event_entry": 28835,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_378.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014934100.root",
+      "entry": 81631,
+      "parent": 66,
+      "route": "photon_first",
+      "event_entry": 22639,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_378.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014934100.root",
+      "entry": 86152,
+      "parent": 39,
+      "route": "photon_first",
+      "event_entry": 38221,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_379.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014945929.root",
+      "entry": 75995,
+      "parent": 55,
+      "route": "Kstar_first",
+      "event_entry": 98967,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_382.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015047178.root",
+      "entry": 31833,
+      "parent": 52,
+      "route": "photon_first",
+      "event_entry": 31833,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_383.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015076675.root",
+      "entry": 63843,
+      "parent": 101,
+      "route": "photon_first",
+      "event_entry": 71259,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_384.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015108441.root",
+      "entry": 27776,
+      "parent": 52,
+      "route": "photon_first",
+      "event_entry": 49898,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_384.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015108441.root",
+      "entry": 37408,
+      "parent": 40,
+      "route": "photon_first",
+      "event_entry": 81652,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_385.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015147002.root",
+      "entry": 89820,
+      "parent": 55,
+      "route": "Kstar_first",
+      "event_entry": 63857,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_386.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015259820.root",
+      "entry": 92812,
+      "parent": 53,
+      "route": "Kstar_first",
+      "event_entry": 22664,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_391.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015362794.root",
+      "entry": 44857,
+      "parent": 49,
+      "route": "photon_first",
+      "event_entry": 85913,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_391.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015362794.root",
+      "entry": 59500,
+      "parent": 55,
+      "route": "photon_first",
+      "event_entry": 37396,
+      "slot": 3
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_394.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015500927.root",
+      "entry": 61958,
+      "parent": 62,
+      "route": "Kstar_first",
+      "event_entry": 6368,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_395.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015508412.root",
+      "entry": 70994,
+      "parent": 51,
+      "route": "photon_first",
+      "event_entry": 78370,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_395.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015508412.root",
+      "entry": 79219,
+      "parent": 61,
+      "route": "Kstar_first",
+      "event_entry": 60779,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_395.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015508412.root",
+      "entry": 90732,
+      "parent": 43,
+      "route": "photon_first",
+      "event_entry": 75980,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_396.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015520753.root",
+      "entry": 47464,
+      "parent": 33,
+      "route": "photon_first",
+      "event_entry": 95566,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_396.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015520753.root",
+      "entry": 87375,
+      "parent": 47,
+      "route": "Kstar_first",
+      "event_entry": 57719,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_396.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015520753.root",
+      "entry": 95769,
+      "parent": 33,
+      "route": "Kstar_first",
+      "event_entry": 62406,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_397.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015528052.root",
+      "entry": 53974,
+      "parent": 78,
+      "route": "photon_first",
+      "event_entry": 13252,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_397.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015528052.root",
+      "entry": 71105,
+      "parent": 53,
+      "route": "photon_first",
+      "event_entry": 74807,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_398.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015548227.root",
+      "entry": 70926,
+      "parent": 139,
+      "route": "photon_first",
+      "event_entry": 81975,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_399.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015615976.root",
+      "entry": 32234,
+      "parent": 72,
+      "route": "photon_first",
+      "event_entry": 21158,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_401.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015759315.root",
+      "entry": 52101,
+      "parent": 65,
+      "route": "Kstar_first",
+      "event_entry": 4261,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_401.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015759315.root",
+      "entry": 57094,
+      "parent": 52,
+      "route": "photon_first",
+      "event_entry": 27654,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_403.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015822887.root",
+      "entry": 39512,
+      "parent": 55,
+      "route": "Kstar_first",
+      "event_entry": 54481,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_404.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015838209.root",
+      "entry": 9454,
+      "parent": 56,
+      "route": "Kstar_first",
+      "event_entry": 31708,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_405.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015842912.root",
+      "entry": 39736,
+      "parent": 37,
+      "route": "photon_first",
+      "event_entry": 47112,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_406.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015862948.root",
+      "entry": 94710,
+      "parent": 59,
+      "route": "photon_first",
+      "event_entry": 72570,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_408.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015960706.root",
+      "entry": 53176,
+      "parent": 33,
+      "route": "photon_first",
+      "event_entry": 9100,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_409.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015966213.root",
+      "entry": 64303,
+      "parent": 19,
+      "route": "photon_first",
+      "event_entry": 56925,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_409.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015966213.root",
+      "entry": 96715,
+      "parent": 111,
+      "route": "photon_first",
+      "event_entry": 89337,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_412.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016082055.root",
+      "entry": 29953,
+      "parent": 35,
+      "route": "photon_first",
+      "event_entry": 26279,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_412.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016082055.root",
+      "entry": 57055,
+      "parent": 84,
+      "route": "photon_first",
+      "event_entry": 20315,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_412.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016082055.root",
+      "entry": 77742,
+      "parent": 51,
+      "route": "Kstar_first",
+      "event_entry": 70394,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_414.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016156901.root",
+      "entry": 74041,
+      "parent": 13,
+      "route": "photon_first",
+      "event_entry": 88909,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_415.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016182716.root",
+      "entry": 26084,
+      "parent": 65,
+      "route": "photon_first",
+      "event_entry": 85307,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_416.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016184710.root",
+      "entry": 15350,
+      "parent": 53,
+      "route": "Kstar_first",
+      "event_entry": 15350,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_416.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016184710.root",
+      "entry": 32468,
+      "parent": 49,
+      "route": "Kstar_first",
+      "event_entry": 21455,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_417.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016220815.root",
+      "entry": 40314,
+      "parent": 110,
+      "route": "photon_first",
+      "event_entry": 21754,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_418.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016243465.root",
+      "entry": 77044,
+      "parent": 19,
+      "route": "photon_first",
+      "event_entry": 80740,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_419.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016260235.root",
+      "entry": 53401,
+      "parent": 75,
+      "route": "photon_first",
+      "event_entry": 5392,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_420.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016287408.root",
+      "entry": 32824,
+      "parent": 81,
+      "route": "Kstar_first",
+      "event_entry": 32824,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_422.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016433138.root",
+      "entry": 84819,
+      "parent": 61,
+      "route": "photon_first",
+      "event_entry": 40983,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_423.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016435412.root",
+      "entry": 76238,
+      "parent": 27,
+      "route": "Kstar_first",
+      "event_entry": 13202,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_424.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016465454.root",
+      "entry": 14443,
+      "parent": 80,
+      "route": "Kstar_first",
+      "event_entry": 55231,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_425.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016491310.root",
+      "entry": 81912,
+      "parent": 50,
+      "route": "Kstar_first",
+      "event_entry": 22984,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_426.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016510230.root",
+      "entry": 88436,
+      "parent": 58,
+      "route": "photon_first",
+      "event_entry": 88436,
+      "slot": 1
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_427.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016569092.root",
+      "entry": 97370,
+      "parent": 69,
+      "route": "Kstar_first",
+      "event_entry": 82642,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_431.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016764636.root",
+      "entry": 26954,
+      "parent": 45,
+      "route": "photon_first",
+      "event_entry": 19520,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_431.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016764636.root",
+      "entry": 38844,
+      "parent": 91,
+      "route": "photon_first",
+      "event_entry": 68580,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_433.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016794048.root",
+      "entry": 37511,
+      "parent": 42,
+      "route": "Kstar_first",
+      "event_entry": 44871,
+      "slot": 4
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_433.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016794048.root",
+      "entry": 87612,
+      "parent": 47,
+      "route": "photon_first",
+      "event_entry": 39772,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_434.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016841545.root",
+      "entry": 9196,
+      "parent": 58,
+      "route": "Kstar_first",
+      "event_entry": 42712,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_434.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016841545.root",
+      "entry": 91578,
+      "parent": 49,
+      "route": "Kstar_first",
+      "event_entry": 76682,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_435.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016861904.root",
+      "entry": 13207,
+      "parent": 48,
+      "route": "photon_first",
+      "event_entry": 50001,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_436.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016880732.root",
+      "entry": 37175,
+      "parent": 95,
+      "route": "photon_first",
+      "event_entry": 48380,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_437.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016987181.root",
+      "entry": 69136,
+      "parent": 94,
+      "route": "photon_first",
+      "event_entry": 69136,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_438.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_017077248.root",
+      "entry": 56882,
+      "parent": 47,
+      "route": "photon_first",
+      "event_entry": 23807,
+      "slot": 0
+    },
+    {
+      "file": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/zbb_v5_mva_kst/stage1/zbb/chunk_439.root",
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_017090521.root",
+      "entry": 88876,
+      "parent": 46,
+      "route": "Kstar_first",
+      "event_entry": 74080,
+      "slot": 0
+    }
+  ]
+}

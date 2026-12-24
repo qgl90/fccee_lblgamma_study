@@ -1,0 +1,27 @@
+# FCC-ee B0 -> K*0 gamma, K*0 -> K+ pi- forced, for the radiative-B calorimeter programme.
+#
+# b -> s gamma reference mode. B(B0 -> K*0 gamma) = 4.33e-5 in DECAY.DEC (PDG2011); PDG 2024 value to confirm.
+# Model as in the generic EvtGen DECAY.DEC (B0 -> K*0 gamma: HELAMP 1.0 0.0 1.0 0.0,
+# equal |H+| = |H-|; for an untagged sample the K* helicity distribution is sin^2
+# either way) and VSS for K* -> K pi. The forced 1.0 fractions are not physical
+# branching fractions; normalise with B(B -> K* gamma) x B(K*0 -> K+ pi-) = 2/3.
+# Both charge conjugates.
+
+Alias B0_SIGNAL B0
+Alias aB0_SIGNAL anti-B0
+ChargeConj B0_SIGNAL aB0_SIGNAL
+Alias MyKst K*0
+Alias MyantiKst anti-K*0
+ChargeConj MyKst MyantiKst
+
+Decay B0_SIGNAL
+  1.000 MyKst gamma HELAMP 1.0 0.0 1.0 0.0;
+Enddecay
+CDecay aB0_SIGNAL
+
+Decay MyKst
+  1.000 K+ pi- VSS;
+Enddecay
+CDecay MyantiKst
+
+End

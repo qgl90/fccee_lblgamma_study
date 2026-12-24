@@ -1,41 +1,58 @@
 ---
 name: fcc-stage1-reconstruction
-description: Run and validate the Lambda-b to Lambda gamma Stage 1 v3 candidate builder on a new forced decay or inclusive Z-flavour sample in this repository. Use when producing ROOT candidate tuples and their provenance, not for Delphes generation or BDT cuts.
+description: Run and validate the Lambda-b to Lambda gamma Stage 1 (v5: candidate building, truth/ancestry, event-jet flavour tagging) on a forced decay or inclusive Z-flavour EDM4hep sample with FCCAnalyses. Use when producing candidate tuples and their provenance, or when changing the Stage 1 builder.
 ---
 
-# Stage 1 v3 reconstruction
+# Stage 1 v5 reconstruction
 
-Read `docs/agents/DECAY_STUDY_WORKFLOW.md`, `howto/stage1.md`, and
-`studies/reconstruction/README.md`. Confirm the Stage 0 input and its card,
-decay, seeds, event count, and validation before a new full run.
+Nominal entry: `analysis/studies/analysis_preselection_v5.py` (wraps
+`lb2lambda_gamma_reco_v5.py`), config `config/lb_reco_v5_training.json`
+(Λ window ±12.5 MeV, 4.5–6.5 GeV, 3D vertexing, same hemisphere,
+E(Λb) ≥ 10.5 GeV gate, then truth and Weaver flavour tagging). Run it through
+`scripts/fccstudy.py <study> stage1 ...` → `scripts/stage1_v5_job.sh` (skill
+`fcc-decay-study`). FCCAnalyses usage and batch details: skill
+`fccanalysis-batch`. Variables: `docs/STAGE1_V5_FLAVTAG_VARIABLES.md`,
+`studies/reconstruction/STAGE1_OBSERVABLES.md`. History v1–v4:
+`docs/agents/V5_NOMINAL_CHAIN.md`.
 
-Use the current one-photon builder and the named v3 selection and observable
-configs for a baseline comparison. Eta and pi0 feed-down inputs use the same
-one-photon reconstruction as gamma. Keep a distinct trial path for at most
-1,000 input events; a full run uses the PI-requested size. New Stage 1 run
-directories and ROOT basenames both include `v3`. Record the exact command,
-input and output, repository and FCCAnalyses revisions, config hashes, event
-limit, and any local edits.
+## Contracts
 
-Validate ROOT counters and candidate-vector lengths with
-`verify_stage1_v3_outputs.py`, then flatten to one row
-per candidate with `source_id`, `event_entry`, `candidate_slot`, and
-`candidates_in_event`. Count input events, candidate-bearing output events,
-candidate rows, direct truth matches, and wrong combinations separately.
-Truth and ancestry are evaluation labels attached after reco candidate
-building. For Condor, catalog all present chunks, reject invalid or changed
-records, and freeze a new catalog for each downstream comparison. A partial
-catalog contributes only its own processed-event denominator.
+- Candidates are built from reconstructed objects only (tracks, fitted PV/SV,
+  photons, thrust). Truth/ancestry is attached afterwards as labels; never cut
+  on it before measuring efficiency or background.
+- The same one-photon builder runs on γ, η and π⁰ modes (partial reco).
+- Output `events` tree: one entry per selected event, vector candidate
+  branches; `eventsProcessed` parameter = denominator. Downstream tables keep
+  one row per candidate with source file, `event_entry`/`stage1_entry`,
+  `candidate_slot`, `candidates_in_event`.
+- `event_entry` is `rdfentry_`: with `--ncpus > 1` (all Condor jobs) it is
+  **not** the entry of the input EDM4hep file. Every new production sets
+  `stage1.input_entry: true` in the study YAML (PI 2026-12-06). This adds
+  `input_entry` (exact input entry, MT-safe) and `input_file_hash`
+  (`analysis/studies/input_entry.py`). Read truth back from the input with
+  `input_entry`. For older outputs use `studies/mva/entry_map.py`
+  (`docs/EVENT_ENTRY_MT_REVIEW_2026-12-06.md`). `event_entry` itself is
+  unchanged: it seeds the photon smearing and labels the BDT split.
 
-Compare a changed Stage 1 scenario to the unchanged baseline on the same
-input events and present the difference to the PI before promoting it.
+## Running
 
-## v4 photon-pointing extension
+- Development: ≤1,000 input events (`max_events` in the study YAML),
+  distinct study name. ~3 events/s/job for inclusive Z→qq̄ with 4 threads.
+- Production: `files_per_chunk` sized to the JobFlavour (v5 used 1,200
+  chunks per Z flavour, ~3.7 files each, `workday`); submit with
+  `stage1 submit`, then `stage1 status`; resubmit `--state failed`. Do not call
+  a campaign complete while jobs are missing; the denominator is the sum of
+  `eventsProcessed` over the valid outputs actually used.
 
-For the PI-requested v4 reprocessing, use the opt-in v4 entry points and
-`howto/stage1_v4_photon_pointing.md`. This is a tuple-schema extension of the
-v3 selection. Keep v3 outputs and use distinct v4 campaigns. Attach true
-photon momentum/vertex and geometric projections after candidate building;
-keep stochastic detector hypotheses offline. Validate unchanged common
-branches on the same bounded input and retain the fields through Stage 2
-and frozen BDT scoring. Do not infer Zss rejection from the signal pilot.
+## Changing the builder
+
+Add a new named version (module + config + output names containing the
+version), run old and new on the same ≤1,000 events, compare candidate
+multiplicity, masses, cutflow by charge and truth categories, and write a PI
+note before promoting. Keep the frozen v5 outputs untouched. If the BDT
+features change, Stage 2 needs a new model (see
+`studies/reconstruction/STAGE2_V5_BDT_PRODUCTION.md`).
+
+Planned extension: an object "re-definer" step before the combiners to build
+photons from truth under alternative calorimeter resolution/granularity
+hypotheses; it must be a named scenario with its own outputs.

@@ -1,0 +1,31 @@
+# Detector/chain tests for separate neutral semileptonic controls, not a yield run.
+# Inclusive pi0 and eta decay; do not multiply a second daughter BF after
+# counting their modes in the sample. Normalize the parent decay per lepton
+# species, with its own validated decay denominator, not forced 0.5 fractions.
+study: bplus_lnugamma_neutral_controls_pilot
+output_root: ${PWD}/outputs/studies/bplus_lnugamma_neutral_controls_pilot
+task_root: ${PWD}/work/condor_tasks/bplus_lnugamma_neutral_controls_pilot
+batch:
+  accounting_group: group_u_FCC.local_gen
+generation:
+  signal_pdg: 521
+  signal_alias: Bu_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+samples:
+  bplus2pi0lnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2Pi0LNuForLNuGamma.dec
+    events_per_chunk: 500
+    chunks: 1
+    seed_base: 95311
+  bplus2etalnu:
+    type: forced
+    role: background
+    decay_file: evtgen/Bplus2EtaLNuForLNuGamma.dec
+    events_per_chunk: 500
+    chunks: 1
+    seed_base: 95312

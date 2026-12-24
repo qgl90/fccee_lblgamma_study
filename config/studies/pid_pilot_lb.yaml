@@ -1,0 +1,22 @@
+# 1k-event check of the perfect-charged-PID flag (truth_pid.h): per-candidate pid_ok, no Stage-1 selection on it.
+study: pid_pilot_lb
+output_root: ${PWD}/outputs/studies/pid_pilot_lb
+task_root: ${PWD}/work/condor_tasks/pid_pilot_lb
+
+stage1:
+  module: analysis/studies/analysis_preselection_v5.py
+  reco_config: config/lb_reco_v5_calo_designs_pid.json
+  ncpus: 4
+
+samples:
+  signal_physics:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006/chunks/Lb2LambdaGammaPhysics_nev1000000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root
+    files_per_chunk: 1
+    max_events: 1000

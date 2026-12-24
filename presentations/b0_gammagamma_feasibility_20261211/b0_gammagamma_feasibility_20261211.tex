@@ -1,0 +1,587 @@
+% Author: Renato Quagliani (rquaglia@cern.ch)
+% B0/Bs -> gamma gamma feasibility review; frozen data snapshot: 2026-12-11.
+% All numerical results come from the frozen JSON files listed in README.md.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Boadilla}
+\usecolortheme{default}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{17365D}
+\definecolor{orange}{HTML}{D97931}
+\definecolor{darkred}{HTML}{A4243B}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{bg=navy!5}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\graphicspath{{figures/}}
+\newcommand{\Bz}{B^{0}}
+\newcommand{\Bs}{B_{s}^{0}}
+\newcommand{\ggam}{\gamma\gamma}
+\newcommand{\piz}{\pi^{0}}
+\newcommand{\Zqq}{Z\to q\bar q}
+\newcommand{\Zbb}{Z\to b\bar b}
+\newcommand{\Zcc}{Z\to c\bar c}
+\newcommand{\Zss}{Z\to s\bar s}
+\newcommand{\Zud}{Z\to u\bar u+d\bar d}
+\newcommand{\veto}{\texttt{pi0\_0p2\_eta\_1p0}}
+\newcommand{\tinyref}[1]{\vfill\par{\tiny\color{gray}#1}}
+\newcommand{\warn}[1]{{\color{darkred}\textbf{#1}}}
+
+\title[$\Bz\to\gamma\gamma$ feasibility]{
+  \texorpdfstring{$\Bz/\Bs\to\gamma\gamma$ at FCC-ee}{B0/Bs to gamma gamma at FCC-ee}: \\
+  calorimeter feasibility with measured $Z\to q\bar q$ backgrounds}
+\subtitle{Frozen 100k v3 signal and full-background expected-Asimov reach}
+\author{Renato Quagliani}
+\institute{FCC-ee radiative-$b$ review}
+\date{11 December 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \vspace{-0.45cm}
+  \begin{center}\small
+    Question: which calorimeter designs make the SM $\Bz\to\ggam$ yield
+    experimentally reachable at Tera-$Z$?\\
+    \warn{Expected Asimov discovery significance, not an observation claim.}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Headline answer and decision requested}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{block}{Frozen full-background result}
+\begin{itemize}
+\item Only the idealised \textbf{best} design crosses the $5\sigma$ benchmark:
+  \textbf{$Z=5.89$} with the named $\piz/\eta$ veto scenario.
+\item Nearest realistic variant in this model: IDEA crystal, $Z=4.73$.
+\item Without the veto, \textbf{no design reaches $5\sigma$}; best gives 3.13.
+\item The vetoed best-design 95\% CL upper limit is
+  $\mathcal B(\Bz\to\ggam)<4.49\times10^{-9}$ (expected).
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{block}{Why}
+Fine energy and angular resolution separates the $\Bz$ and $\Bs$ peaks,
+reduces the high-mass background under the $\Bz$, and resolves the soft partner
+of fake $\piz/\eta\to\ggam$ photons. The veto then removes many more fake
+background events than signal events.
+\end{block}
+\begin{alertblock}{This is not yet a measurement proposal}
+Tight-cut MC statistics, factorised light-flavour vetoes, nominal fake mass
+shapes, shared signal-production/training events and absent systematics remain.
+\end{alertblock}
+\end{column}
+\end{columns}
+\tinyref{Frozen source: docs/data/gg\_sm\_reach\_20261210.json. Selected BDT working points and all component yields are in the slides that follow.}
+\end{frame}
+
+\begin{frame}{Analysis chain: each stage answers a different question}
+\small
+\begin{enumerate}
+\item \textbf{Generation}: forced 100k $\Bs\to\ggam$, $\Bz\to\ggam$ and
+  $\Bz\to\piz\piz$ (both $\piz\to\ggam$); central inclusive $Z\to q\bar q$ samples.
+\item \textbf{Detector response}: nominal Delphes Photon collection; per-design
+  truth-level ECAL emulation for signal and feed-down.
+\item \textbf{Candidate construction}: two photons in the same original-thrust
+  hemisphere, $4.0<m(\ggam)<6.5$ GeV. No MC identity used here.
+\item \textbf{Truth labelling}: only after candidate building, for efficiency and
+  composition; never as an observable selection.
+\item \textbf{BDT}: one nominal-IDEA XGBoost for every design; score is an
+  offline selection, not a per-design retraining.
+\item \textbf{Veto scenario}: named $\piz/\eta$ partner-cluster veto, applied as
+  measured scale factors in the frozen fit.
+\item \textbf{Interpretation}: binned Poisson Asimov fit over 4.6--6.0 GeV;
+  per-design BDT optimum and expected reach.
+\end{enumerate}
+\begin{block}{Separation of effects}
+The BDT rejects event topology. The calorimeter emulation changes cluster
+merging, mass shapes and the resolved veto partner. Neither is a substitute
+for the other.
+\end{block}
+\tinyref{Configs: config/b2gammagamma\_reco\_v5\_mva.json and config/bd2gammagamma\_reco\_v5\_mva\_calo\_v3.json; analysis/studies/calo\_emulation.h.}
+\end{frame}
+
+\begin{frame}{Samples: generated decays, processed events, rows and yields are different}
+\scriptsize
+\begin{tabular}{p{0.22\textwidth}p{0.22\textwidth}p{0.47\textwidth}}
+\toprule
+Sample & Frozen input & Role and denominator \\
+\midrule
+$\Bz\to\ggam$ & 100 files; 100,000 generated decays & Signal shape and efficiency. Numerator: distinct (file, event entry) pairs passing BDT and fit range; denominator: 100,000 generated decays. \\
+$\Bs\to\ggam$ & 100 files; 100,000 generated decays & Same. Same production feeds BDT training: not an independent signal test. \\
+$\Bz\to\piz\piz$ & 100 files; 100,000 generated decays & Peaking fake shape and yield; $\piz\to\ggam$ forced. Fixed in the fit, not scaled by the veto. \\
+$\Zbb$ & 4,698 files: 43,959,184 slice + 394,779,453 soft & Slice = files 0--439, test split only, weight $\times4$; soft = remaining files with stored BDT $>0.05$, weight $\times1$. \\
+$\Zcc$, $\Zss$, $\Zud$ & 500 central files per flavour & 49,963,005 / 49,863,503 / 49,824,226 processed input events; stored BDT $>0.05$; separate weight per flavour. \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\begin{block}{Collected analysis rows}
+1,330,816 rows in the frozen Parquet: 90,849 $\Bz\to\ggam$, 90,276
+$\Bs\to\ggam$, 33,476 $\Bz\to\piz\piz$, 211,231 Zbb, 226,349 Zcc,
+303,342 Zss and 508,221 Zud rows \emph{before} the analysis mass/BDT requirements.
+Candidate rows $\neq$ candidate-bearing events $\neq$ generated decays $\neq$ physical expected yield.
+\end{block}
+\tinyref{Frozen collection: docs/data/gg\_sm\_reach\_20261210.json, inputs.meta; config/studies/sig\_v5\_calo\_v3\_gg.yaml, zbb\_v5\_mva\_gg.yaml, zbb\_v5\_bdt\_gg.yaml, zqq\_v5\_gg.yaml.}
+\end{frame}
+
+\begin{frame}{Candidate construction and truth labels}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Observable candidate definition}
+\begin{itemize}
+\item Delphes \texttt{Photon} collection; perfect photon ID, no photon
+  misidentification yet.
+\item Same original-thrust hemisphere; sign-invariant pair rule.
+\item Storage window $4.0<m(\ggam)<6.5$ GeV; fit uses 4.6--6.0 GeV.
+\item No tracking/decay-vertex handle for $\Bz\to\ggam$.
+\item No truth field, $\piz$ mass, $\eta$ mass, opening angle or veto in the
+  candidate selection.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Labels attached after construction}
+\begin{itemize}
+\item $\Bz$/$\Bs$ twins: truth parent $|{\rm PDG}|=511$/$531$.
+\item ``Truth matched'' is an evaluation category, not an upstream cut.
+\item Efficiency uses distinct events, avoiding double counting of multiple
+  candidate rows in one event.
+\item Both self-conjugate final states are included.
+\end{itemize}
+\end{block}
+\begin{block}{Per-design candidates}
+The same nominal candidate is re-expressed by \texttt{gg\_mass\_calo\_<design>};
+the per-design efficiency normalises the $\Bz$ and $\Bs$ yields.
+\end{block}
+\end{column}
+\end{columns}
+\tinyref{Candidate configs as above; analysis/studies/b2gammagamma\_candidate\_builder.h and b2gammagamma\_candidate\_truth.h.}
+\end{frame}
+
+\begin{frame}{Physical production scale: branching fractions and Tera-$Z$ counts}
+\footnotesize
+\begin{align*}
+N_Z&=6\times10^{12},\qquad
+{\cal B}(Z\to b\bar b)=0.15,\quad {\cal B}(Z\to c\bar c)=0.1203,\\
+{\cal B}(Z\to s\bar s)&=0.156,\qquad
+{\cal B}(Z\to u\bar u+d\bar d)=0.272 .
+\end{align*}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Signal yields before reconstruction}
+With repository conventions $f_d=0.4$, $f_s=0.1$ and two $b$ hadrons per
+$Z\to b\bar b$:
+\begin{align*}
+N(\Bz)&=2N_Z(0.15)(0.4)=7.2\times10^{11},\\
+N(\Bs)&=2N_Z(0.15)(0.1)=1.8\times10^{11}.
+\end{align*}
+Assumed decay rates:
+\begin{gather*}
+{\cal B}(\Bz\to\ggam)=1.352\times10^{-8},\\
+{\cal B}(\Bs\to\ggam)=2.964\times10^{-7}.
+\end{gather*}
+Thus 9,734 $\Bz$ and 53,352 $\Bs$ decays at Tera-$Z$ before selection.
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Peaking $\piz\piz$ feed-down}
+\[
+{\cal B}(\Bz\to\piz\piz)=1.46\times10^{-6},\quad
+{\cal B}(\piz\to\ggam)=0.98823.
+\]
+The fit uses the product for both pions:
+\[
+{\cal B}_{\rm eff}=1.425833858\times10^{-6}.
+\]
+Expected yield is $N(\Bz)\,{\cal B}_{\rm eff}\,\epsilon_{\piz\piz}$, where
+$\epsilon_{\piz\piz}$ is distinct accepted event pairs divided by 100,000
+generated decays. This component is \textbf{fixed} in the profile fit.
+\end{block}
+\end{column}
+\end{columns}
+\tinyref{config/radiative\_bf\_reference.json and frozen reach inputs. $f_d,f_s$ are repository conventions, not a new PDG evaluation. $\Zud$ combines $u\bar u+d\bar d$ under the equal-down-type assumption; $\Zss$ is the corresponding convention, not a strange-only measurement.}
+\end{frame}
+
+\begin{frame}{MC weights: from raw candidates to physical background events}
+\small
+Zbb cannot be normalised by its raw 438,738,637 processed events because the
+training slice is only its test split:
+\[
+N_{\rm eff}^{bb}=N_{\rm soft}+\tfrac14N_{\rm slice}
+=394{,}779{,}453+\tfrac14(43{,}959{,}184)
+=405{,}769{,}249 .
+\]
+Each surviving Zbb candidate therefore has weight
+\[
+w_{bb}=\frac{N_Z\,{\cal B}(Z\to b\bar b)}{N_{\rm eff}^{bb}}
+=\frac{9.0\times10^{11}}{405{,}769{,}249}=2218.009 .
+\]
+\scriptsize
+\begin{tabular}{lrrrl}
+\toprule
+Component & processed input events & effective normalisation events & weight/candidate & storage \\
+\midrule
+Zbb slice & 43,959,184 & $0.25\times$ slice & $4w_{bb}=8872.038$ & unfiltered; test split \\
+Zbb soft & 394,779,453 & as processed & $w_{bb}=2218.009$ & BDT $>0.05$ \\
+Zcc & 49,963,005 & 49,963,005 & 14,446.689 & BDT $>0.05$ \\
+Zss & 49,863,503 & 49,863,503 & 18,771.244 & BDT $>0.05$ \\
+Zud & 49,824,226 & 49,824,226 & 32,755.150 & BDT $>0.05$ \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+\begin{block}{Bookkeeping consequence}
+Expected flavour yield at a cut = raw surviving candidate rows in the fit range
+$\times$ the corresponding per-candidate weight. The fit then lets the total
+$Z\to q\bar q$ normalisation float while retaining the weighted flavour
+composition and one exponential slope per flavour at that cut.
+\end{block}
+\tinyref{Frozen reach inputs and studies/calo\_designs/gg\_sm\_reach.py: zbb\_effective\_events, zbb\_weight\_per\_candidate, zqq\_weight\_per\_candidate. The slice corresponds to the 25\% test fraction.}
+\end{frame}
+
+\begin{frame}{BDT: what it sees, and what it cannot know}
+\small
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{block}{25 nominal-IDEA inputs}
+\begin{itemize}
+\item Two photon energies, pseudorapidities and thrust angles.
+\item Photon isolation energies/multiplicities; candidate $\eta$.
+\item $Z$ energy/momentum balance and same/opposite-hemisphere multiplicities.
+\item \textbf{Ten} Weaver scores: five for the associated jet and five for the
+  highest-scoring other jet (normally the opposite jet).
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{block}{Deliberate exclusions and limitations}
+\begin{itemize}
+\item No $m(\ggam)$ or a set that rebuilds it; no opening-angle input.
+\item No $\piz/\eta$ mass, merged-cluster flag or veto variable.
+\item No dedicated $\piz\to\ggam$ versus prompt-$\gamma$ classifier.
+\item \textbf{No explicit b-jet requirement or rectangular b-tag veto}; resolved
+  fake partners can be rejected indirectly by isolation.
+\item Same BDT and nominal fake-$Z$ mass shape for every design.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{-0.15cm}
+\small
+XGBoost: 800 trees, depth 4, learning rate 0.05, 0.8 row/column sampling.
+Signal = truth-matched 100k; background = \textbf{Zbb only} (nonmatched
+candidates, files 0--439). Ten Weaver scores are inputs, not a b-tag:
+Zcc/Zss/Zud remain in the measured background. Event hash 50/25/25\%;
+test AUC 0.99994; $>0.05$ keeps 99.96\% of signal and 0.66\% of Zbb.
+RBDT closure maximum difference $6.0\times10^{-8}$.
+\tinyref{config/mode\_bdt\_features.json; docs/data/mode\_bdt\_gg\_20261205.json; studies/mva/train\_mode\_bdt.py. Signal production is shared with the reach: not independent.}
+\end{frame}
+
+\begin{frame}{Calorimeter emulation: mass peaks and $\piz/\eta$ topology}
+\small
+\begin{enumerate}
+\item Collect all MC photons linked to the reconstructed neutral, plus daughters
+  of its same $\piz$ (111) or $\eta$ (221) parent.
+\item Seed with the most energetic linked photon. Merge a sibling in the same
+  $\eta$--$\phi$ tower (IDEA towers/GRAiNITA) or within the design's ECAL-face
+  distance (crystal/CLD/ALLEGRO/best).
+\item Sum true cluster energy and smear once:
+  \[
+  \sigma_E^2=s^2E+c^2E^2+n^2 .
+  \]
+  Direction: energy-weighted true direction plus angular noise; IDEA towers use
+  the Delphes-like uniform position in the 0.02 tower.
+\item Require cluster energy $>2$ GeV. Keep the resolved sibling as the partner
+  cluster seen by the offline $\piz/\eta$ veto.
+\end{enumerate}
+\begin{block}{Scope}
+This is deterministic truth-level emulation of the candidate's own parent
+photons. It has no unrelated-photon overlaps, shower shapes, leakage or dead
+regions, and is not a regenerated Delphes sample. The same-tower rule closes on
+Delphes IDEA for 99.7\% of forced-$\Lambda\pi^0$ pions in the 1k validation.
+\end{block}
+\tinyref{analysis/studies/calo\_emulation.h; config/calo\_designs\_v3.json; docs/CALO\_EMULATION\_REVIEW\_2026-12-05.md.}
+\end{frame}
+
+\begin{frame}{v3 100k mass resolution, twin separation and $\piz\piz$ fakes}
+\centering
+\includegraphics[width=0.96\textwidth,height=0.68\textheight,keepaspectratio]{gg_feas_mass_and_fakes.png}
+\par\scriptsize
+Widths use IQR/1.35; separation is $\Delta\mu/\bar\sigma$. Fake diagnostic:
+fraction of 100,000 generated $\Bz\to\piz\piz$ decays with at least one candidate
+in the stated $\pm100$ MeV window, before the BDT. This denominator is not the
+fit-yield denominator.
+\tinyref{Frozen source: presentations/calo\_designs\_v3\_20261206/signal\_designs\_summary.json, separation\_gammagamma, modes/bd2gammagamma and bd2pi0pi0\_fake\_rate\_per\_generated. Crystal: 38.5 MeV and 2.27$\bar\sigma$; best: 25.7 MeV and 3.37$\bar\sigma$.}
+\end{frame}
+
+\begin{frame}{$\Bz\to\piz\piz$ and other backgrounds: distinct treatments}
+\scriptsize
+\begin{tabular}{p{0.20\textwidth}p{0.34\textwidth}p{0.36\textwidth}}
+\toprule
+Component & Frozen treatment & Important limitation \\
+\midrule
+$\Bz\to\piz\piz$ & v3 100k candidate KDE per design; both $\piz\to\ggam$ forced; PDG-rate $\times{\cal B}(\piz\to\ggam)^2$ normalisation; fixed yield in the fit. & Mostly merged/partially reconstructed $\piz$ topology. The veto does \textbf{not} scale this yield. \\
+Inclusive $\Zbb$ & Measured central candidates; one weighted exponential in the fit range; per-candidate physical weight and actual-cut slope. & Fake shape is nominal Delphes for every design; tight-cut raw counts are small. \\
+$\Zcc$, $\Zss$, $\Zud$ & Measured 500-file samples, separate physical weights and actual-cut exponential slopes; total $Z$ normalisation free. & Light-flavour veto efficiencies are not measured: assumed equal to Zbb. \\
+Other radiative $B$ fakes & Included only insofar as they occur in the inclusive $Z\to q\bar q$ collections. & No separate exhaustive physics-cocktail decomposition in this fit. \\
+Photon mis-ID & Not enabled: perfect Delphes photon ID. & A real detector/particle-ID scenario remains open. \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+\begin{block}{Fit range and shapes}
+70 outer Poisson bins of 20 MeV over 4.6--6.0 GeV. Signal template:
+binned DSCB likelihood (internal 5 MeV fit bins, 1 MeV integration grid).
+$\piz\piz$: KDE. Each $Z$ flavour:
+weighted exponential $e^{-km}$, normalised before the Asimov fit.
+\end{block}
+\tinyref{studies/calo\_designs/gg\_sm\_reach.py and docs/GG\_SM\_REACH\_REVIEW\_2026-12-10.md. Forced $\piz\piz$ counts are not an inclusive $Z\to b\bar b$ yield.}
+\end{frame}
+
+\begin{frame}{Asimov model: expected significance, precision and upper limit}
+\small
+At each design $d$ and BDT cut $c$, the expected bin content is
+\[
+\mu_i(d,c)=N_{\Bz}S_i^{\Bz}+N_{\Bs}S_i^{\Bs}
++N_Z^{qq}B_i^{Z}(c)+N_{\piz\piz}^{\rm fixed}P_i^{\piz\piz}(d).
+\]
+\begin{itemize}
+\item Free in the profile: $N_{\Bz}$, $N_{\Bs}$ and total $N_Z^{qq}$.
+  $\piz\piz$ is fixed. The expected flavour fractions and slopes are evaluated
+  at the \emph{actual} BDT cut.
+\item Asimov data are generated at the expected yields. For each signal, the
+  profile-likelihood ratio gives expected $Z=\sqrt{2\Delta{\rm NLL}}$, with the
+  other free components profiled.
+\item Fisher matrix gives $\sigma_N/N$ for $\Bz$, $\Bs$ and background.
+\item The $\Bz$ upper limit is the expected 95\% CL bound when the $\Bz$
+  component is set to zero (1.96$\sigma$, three-event floor).
+\item The BDT cut is selected per design on $Z(\Bz)$ \textbf{with} the named
+  veto scenario; all recorded selected profile fits converged.
+\end{itemize}
+\begin{alertblock}{Meaning of the 5$\sigma$ line}
+It is an expected-Asimov benchmark under this model, not a standalone proof of
+an experimentally feasible measurement. MC-shape and systematic uncertainties
+are not included.
+\end{alertblock}
+\tinyref{Frozen implementation: studies/calo\_designs/gg\_sm\_reach.py, asimov(), fit(), dscb\_template(), expo\_template().}
+\end{frame}
+
+\begin{frame}{BDT optimisation: the optimum is interior, not the scan edge}
+\centering
+\includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{gg_feas_significance_scan.png}
+\par\scriptsize
+Each scan point uses a new Asimov fit with the measured background composition
+and per-flavour slopes at that cut. Stars mark the per-design selected points.
+For best: $Z=3.13$ at 0.9999 without veto, 5.89 with veto; 5.88 at 0.99995 and
+4.45 at 0.99998 with veto. The last point is MC-limited and is not a working point.
+\tinyref{Frozen reach JSON. Scan: 0.4, 0.7, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999, 0.9995, 0.9998, 0.9999, 0.99995, 0.99998.}
+\end{frame}
+
+\begin{frame}{Expected backgrounds at the two working-point families}
+\centering
+\includegraphics[width=0.88\textwidth,height=0.68\textheight,keepaspectratio]{gg_feas_zflavour.png}
+\par\scriptsize
+At 0.9999, expected Zbb/Zcc/Zss/Zud = 0.475/1.242/1.633/25.254 million from
+199/86/87/771 raw rows. At 0.99995, 0.237/0.477/0.732/11.497 million from
+104/33/39/351 rows. $\Zud$ dominates; light flavours are the physics background,
+not a small correction to Zbb.
+\tinyref{Frozen reach JSON, designs/best/cuts/<cut>/info/zbb. Same fake-Z composition at every design because the fake mass shape is nominal Delphes. Slopes are in the convention $e^{-km}$.}
+\end{frame}
+
+\begin{frame}{Named veto scenario: measured scale factors, not a re-fit}
+\centering
+\includegraphics[width=0.94\textwidth,height=0.67\textheight,keepaspectratio]{gg_feas_veto_factors.png}
+\par\scriptsize
+Veto partner thresholds: $E_{\piz}>0.2$ GeV and $E_\eta>1.0$ GeV in the
+resolved partner-cluster mass windows. Only $N_{\Bz}$, $N_{\Bs}$ and
+$N_Z^{qq}$ are multiplied. $N_{\piz\piz}$ remains exactly unchanged.
+For best, the factors are 0.9811 ($\Bz$), 0.9853 ($\Bs$) and 0.2714 (Zbb);
+$Z(\Bz)$ rises 3.13$\to$5.89.
+\tinyref{docs/data/gg\_pi0\_veto\_designs\_angular\_20261206.json. Signal and Zbb measured; Zcc/Zss/Zud assumed equal to Zbb. Factors measured at BDT $>0.4$ and factorised to the tighter selected cuts. PI endorsement pending.}
+\end{frame}
+
+\begin{frame}{Expected component yields at the selected points}
+\centering
+\includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{gg_feas_component_yields.png}
+\par\scriptsize
+Physical expected candidates in 4.6--6.0 GeV, log scale. For nominal IDEA:
+$\Bz$ 4,411$\to$3,886, $\Bs$ 23,992$\to$21,692, $Z\to q\bar q$
+28.604M$\to$6.974M and $\piz\piz$ 21,702 unchanged. For best: 4,411$\to$4,327,
+23,995$\to$23,641, 28.604M$\to$7.763M and 8,706 unchanged.
+\tinyref{Frozen reach JSON. Expected yields, not raw MC counts. The physical Z background yield is subsequently floated as one total normalisation in the fit.}
+\end{frame}
+
+\begin{frame}{Per-design result: only idealised best crosses 5$\sigma$}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Design & BDT cut & $\sigma_{\Bz}$ [MeV] & $Z(\Bz)$ no veto & $Z(\Bz)$ veto & expected UL with veto & $\sigma(\Bs)/\Bs$ veto \\
+\midrule
+Delphes IDEA (nominal) & 0.9999 & 139.1 & 0.553 & 0.983 & $2.69\times10^{-8}$ & 18.5\% \\
+IDEA towers (emulated) & 0.9999 & 139.1 & 0.556 & 0.989 & $2.68\times10^{-8}$ & 18.4\% \\
+IDEA crystal & 0.99995 & 36.0 & 2.527 & \textbf{4.733} & $5.59\times10^{-9}$ & 4.0\% \\
+CLD & 0.99995 & 149.4 & 0.518 & 1.009 & $2.62\times10^{-8}$ & 17.9\% \\
+ALLEGRO & 0.99995 & 77.3 & 1.233 & 2.347 & $1.13\times10^{-8}$ & 7.8\% \\
+GRAiNITA & 0.9999 & 59.0 & 1.687 & 3.228 & $8.20\times10^{-9}$ & 5.6\% \\
+\textbf{best} & 0.9999 & 25.0 & 3.135 & \textbf{5.892} & $\mathbf{4.49\times10^{-9}}$ & 3.2\% \\
+\bottomrule
+\end{tabular}
+\vspace{0.2cm}
+\begin{itemize}
+\item $\sigma_{\Bz}$ is the DSCB Gaussian-core width from the frozen fit, not
+  the IQR width in the v3 summary plot.
+\item Best $\Bs$ significance: 16.8 without veto, 31.6 with veto.
+  $\Bz$ upper limit improves $8.45\times10^{-9}\to4.49\times10^{-9}$.
+\item Without the veto no design reaches $5\sigma$. The light flavours change
+  the conclusion: the obsolete Zbb-only collection gives 24.9/43.1 for best at
+  its own best cut (0.9998), versus 3.14/5.89 for the full background.
+\end{itemize}
+\tinyref{docs/data/gg\_sm\_reach\_20261210.json and gg\_sm\_reach\_comparison\_20261210.json. All selected profile fits converged; no systematics.}
+\end{frame}
+
+\begin{frame}{Why the ranking follows the calorimeter}
+\scriptsize
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{block}{Signal-side handles}
+\begin{itemize}
+\item Energy resolution sets the core width and informative bin count.
+\item Angular resolution separates $\Bz$ (5279 MeV) from $\Bs$ (5367 MeV),
+  87 MeV apart.
+\item Crystal: 2.27$\bar\sigma$; best: 3.37; nominal IDEA: 0.71.
+  Better separation also reduces the $\Bs$ tail under the $\Bz$ peak.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{block}{Background-side handles}
+\begin{itemize}
+\item Merging/resolution turn $\piz\to\ggam$ fakes into a candidate plus a
+  resolved partner, instead of one merged cluster.
+\item The veto rejects that fake while retaining most prompt-photon signal.
+\item CLD's 15\% stochastic term and broad peak leave it below nominal:
+  granularity alone is not enough.
+\item Zbb rejection at a partner cutoff is nearly design independent; the
+  signal cost is design dependent.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.05cm}
+\begin{block}{Selection versus detector}
+The nominal BDT is not retrained and has no explicit $\piz$ classifier.
+Design dependence enters through signal/$\piz\piz$ shapes and measured
+signal/Zbb veto factors; the fake-$Z$ mass shape stays nominal.
+\end{block}
+\tinyref{docs/GG\_PI0\_VETO\_COST\_REVIEW\_2026-12-06.md; presentations/calo\_designs\_v3\_20261206/signal\_designs\_summary.json; frozen reach.}
+\end{frame}
+
+\begin{frame}{What would have to change for the other designs?}
+\small
+\begin{itemize}
+\item \textbf{IDEA crystal} is closest: $Z=4.73$ with the veto. This model says
+  it is near the benchmark, not that it reaches it. A direct light-flavour veto
+  measurement and more tight-cut MC are prerequisites before interpreting the
+  remaining gap.
+\item \textbf{GRAiNITA/ALLEGRO} need both better effective background rejection
+  and sharper peaks in this simplified fit; the veto alone does not close the
+  gap (3.23 and 2.35).
+\item \textbf{Nominal/tower IDEA and CLD} remain near $1\sigma$ at their selected
+  points; improving only the BDT cut cannot solve the broad mass response and
+  fake topology.
+\item \textbf{No design reaches 5$\sigma$ without the veto}: a detector-only
+  interpretation is incomplete. The veto scenario is part of the result.
+\end{itemize}
+\begin{alertblock}{Not yet justified}
+Proposing a much larger Zbb cluster-prototype production without a defined
+cluster builder, resource estimate and acceptance criteria. The existing 1k
+prototype has only 11 surviving candidates and cannot establish the reduction.
+\end{alertblock}
+\tinyref{Frozen reach; docs/data/gg\_cluster\_builder\_proto\_20261206.json and docs/GG\_SM\_REACH\_REVIEW\_2026-12-10.md.}
+\end{frame}
+
+\begin{frame}{Limitations that must travel with every quoted number}
+\small
+\begin{enumerate}
+\item \textbf{Tight-cut MC statistics.} At 0.9999 only 199/86/87/771
+  Zbb/Zcc/Zss/Zud rows remain; at 0.99995, 104/33/39/351. Exponential slopes
+  and expected reach have unquantified MC-shape uncertainty. 0.99998 is not a
+  working point.
+\item \textbf{Factorisation.} Signal and Zbb veto factors are measured at BDT
+  $>0.4$; the tighter-cut and light-flavour factorisation is assumed. $\piz\piz$
+  is not veto-scaled.
+\item \textbf{Shape transfer.} Nominal Delphes BDT inputs and fake-$Z$ mass shape
+  for every design. Per-design background regeneration/reweighting is not a
+  substitute for response changes that enter reconstruction upstream.
+\item \textbf{Tagging scope.} No explicit b-jet requirement or rectangular
+  b-tag veto; the BDT was trained on Zbb only. Light flavours are retained,
+  not estimated from a b-tag efficiency.
+\item \textbf{Signal reuse.} The 100k signal production also trains the BDT;
+  no independent signal sample.
+\item \textbf{Model scope.} No systematics, no fit-model uncertainty, no
+  data-driven background normalisation, no photon-misID scenario and no
+  exhaustive non-$Z$ background cocktail.
+\item \textbf{Emulation.} Truth-level own-parent ECAL model, not full detector
+  simulation; exploratory design cards and angular assumptions remain.
+\end{enumerate}
+\tinyref{docs/GG\_SM\_REACH\_REVIEW\_2026-12-10.md. Expected Asimov significance is always labelled as such.}
+\end{frame}
+
+\begin{frame}{Decisions and next steps for the PI}
+\begin{enumerate}
+\item \textbf{Veto endorsement}: accept \veto{} as a named scenario with
+  Zcc/Zss/Zud = Zbb by factorisation, or require direct light-flavour veto
+  measurement before quoting the 5.89/4.73 numbers.
+\item \textbf{Working points}: accept the 0.9999/0.99995 family with the
+  MC-statistics caveat, or require larger tight-cut background production.
+\item \textbf{Cluster builder}: define the builder, resource envelope and
+  acceptance criteria before considering a 20k--100k offline Zbb study.
+\item \textbf{Validation}: independent signal production; per-design fake-shape
+  strategy; photon-misID and non-$Z$ backgrounds; systematic/fit-model studies.
+\item \textbf{Other open programme items}: $\pi\to\mu$ misID for $\mu\mu\gamma$,
+  permanent EOS BDT-model location, and 10k upstream IDEA/ALFA samples or
+  private Zbb production.
+\end{enumerate}
+\begin{block}{Proposed reference statement}
+``In the current full-background expected-Asimov model, the idealised best ECAL
+is the only studied design above $5\sigma$ for $\Bz\to\ggam$, and only with the
+named $\piz/\eta$ veto scenario. IDEA crystal is closest at $4.73\sigma$.
+Experimental feasibility is not yet established.''
+\end{block}
+\tinyref{Decision list carried from docs/GG\_SM\_REACH\_REVIEW\_2026-12-10.md and docs/summary/summary.json.}
+\end{frame}
+
+\begin{frame}{Reproduction and frozen provenance}
+\scriptsize
+This deck is presentation-only. It does not rerun generation, reconstruction,
+BDT training, veto measurement or the frozen reach fit.
+\begin{block}{Presentation figures}
+\texttt{myenv/bin/python studies/calo\_designs/gg\_b0\_feasibility.py}
+\end{block}
+\begin{block}{Deck}
+\texttt{bash presentations/b0\_gammagamma\_feasibility\_20261211/build.sh}
+\end{block}
+\begin{block}{Frozen physics inputs}
+\begin{itemize}
+\item \texttt{docs/data/gg\_sm\_reach\_20261210.json}
+\item \texttt{presentations/calo\_designs\_v3\_20261206/signal\_designs\_summary.json}
+\item \texttt{docs/data/gg\_pi0\_veto\_designs\_angular\_20261206.json}
+\item \texttt{config/radiative\_bf\_reference.json} (physical normalisation context)
+\end{itemize}
+\end{block}
+Full SHA-256 hashes, source paths, exact accounting and the PI review checklist
+are in the adjacent \texttt{README.md}. The v1/v2/v3 frozen plots and reach files
+are not modified.
+\tinyref{Analysis review: docs/GG\_B0\_FEASIBILITY\_REVIEW\_2026-12-11.md. Website: bgammagamma.html, same frozen snapshot.}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,22 @@
+# 1k-event validation of the MVA training features (analysis/studies/mva_features.py) on signal and central Zbb.
+study: mva_pilot_gg
+output_root: ${PWD}/outputs/studies/mva_pilot_gg
+task_root: ${PWD}/work/condor_tasks/mva_pilot_gg
+
+stage1:
+  module: analysis/studies/analysis_preselection_b2gammagamma.py
+  reco_config: config/b2gammagamma_reco_v5_mva.json
+  ncpus: 4
+
+samples:
+  bs2gammagamma:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/studies/bs2gammagamma_v5_designs_100k/stage0/bs2gammagamma_phsp/chunks/bs2gammagamma_phsp_nev100000_chunk0_IDEA_edm4hep.root
+    max_events: 1000
+  zbb:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root
+    files_per_chunk: 1
+    max_events: 1000

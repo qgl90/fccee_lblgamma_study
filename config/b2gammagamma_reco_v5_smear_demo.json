@@ -1,0 +1,13 @@
+{
+  "gammagamma_mass_min_gev": 4.0,
+  "gammagamma_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 531,
+  "smearing_scenarios": [
+    {"name": "refcard",  "stochastic": 0.03, "constant": 0.005, "electronics": 0.002, "angular": -1.0},
+    {"name": "stoch015", "stochastic": 0.015, "constant": 0.005, "electronics": 0.002, "angular": -1.0},
+    {"name": "stoch060", "stochastic": 0.06, "constant": 0.005, "electronics": 0.002, "angular": -1.0},
+    {"name": "ang010",   "stochastic": -1.0, "constant": -1.0, "electronics": -1.0, "angular": 0.010}
+  ],
+  "comment": "Same smearing demo grid for Bs -> gamma gamma; angular resolution matters most here."
+}

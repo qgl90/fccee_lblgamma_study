@@ -1,0 +1,3712 @@
+{
+  "script_sha256": "ffc7d372313ac5a81231cd931240f51349b1d02d29271c75a802ecf8fc26e374",
+  "scope": "Pre-reconstruction MCParticle census of the full exact 440-file archive slice, both charges. Topologies are generator records, not physical branching fractions or generator channel tags.",
+  "branches": [
+    "Particle/Particle.PDG",
+    "Particle/Particle.daughters_begin",
+    "Particle/Particle.daughters_end",
+    "Particle#1/Particle#1.index"
+  ],
+  "input_events": 43959184,
+  "bd_terminal": 37848791,
+  "bs_terminal": 8416411,
+  "listed_b_hadrons": 88250828,
+  "signed_counts": {
+    "511": {
+      "terminal": 18920915,
+      "gamma_in_direct_daughters": 6706,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 262,
+      "direct_Kstar_gamma": 1888,
+      "direct_visible_Kstar_gamma": 1264,
+      "extra_daughters_visible_Kstar_gamma": 388
+    },
+    "-511": {
+      "terminal": 18927876,
+      "gamma_in_direct_daughters": 6683,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 307,
+      "direct_Kstar_gamma": 1797,
+      "direct_visible_Kstar_gamma": 1194,
+      "extra_daughters_visible_Kstar_gamma": 395
+    },
+    "521": {
+      "terminal": 18926092,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "-521": {
+      "terminal": 18916797,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "531": {
+      "terminal": 4207308,
+      "gamma_in_direct_daughters": 173,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 170,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "-531": {
+      "terminal": 4209103,
+      "gamma_in_direct_daughters": 205,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 202,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "541": {
+      "terminal": 16487,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "-541": {
+      "terminal": 16437,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "5122": {
+      "terminal": 1614958,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "-5122": {
+      "terminal": 1614667,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "5132": {
+      "terminal": 217320,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "-5132": {
+      "terminal": 217198,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "5232": {
+      "terminal": 217591,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "-5232": {
+      "terminal": 217438,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "5332": {
+      "terminal": 5311,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    },
+    "-5332": {
+      "terminal": 5330,
+      "gamma_in_direct_daughters": 0,
+      "direct_partons_gamma": 0,
+      "direct_phi_gamma": 0,
+      "direct_charged_Kpi_gamma": 0,
+      "direct_Kstar_gamma": 0,
+      "direct_visible_Kstar_gamma": 0,
+      "extra_daughters_visible_Kstar_gamma": 0
+    }
+  },
+  "direct_visible_sign_pairs": {
+    "511->313": 1035,
+    "-511->-313": 972,
+    "511->-313": 229,
+    "-511->313": 222
+  },
+  "events_with_bd_direct_visible": 2458,
+  "events_with_bs_direct_visible": 0,
+  "archived_truth_any": 427,
+  "archived_truth_winners": 426,
+  "archived_truth_any_joined_on_file_and_raw_entry": 427,
+  "archived_truth_winners_joined_on_file_and_raw_entry": 426,
+  "archived_truth_winners_without_direct_visible_chain": [],
+  "split_caveat": "Full input exposure. The archived 25% test labels are hashed on MT Stage-1 output event_entry, not physical input entry. Join only stored survivors; no test assignment for unselected generated events.",
+  "files": [
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000083138.root",
+      "events": 100000,
+      "direct_visible": [
+        16,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000101935.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000116655.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000248631.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000273908.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000317536.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000419887.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000428140.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000515278.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000540892.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000558648.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000566711.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000574190.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000612509.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000625361.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000625485.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000682925.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000728160.root",
+      "events": 100000,
+      "direct_visible": [
+        12,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000763907.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000855872.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000981821.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_000985204.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001005289.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001005497.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001030826.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001065447.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001066892.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001098620.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001226426.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001295608.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001307969.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001378749.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001428256.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001558746.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001639960.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001653827.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001702905.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001738080.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001751688.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001751709.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001774157.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001776084.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001780009.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001793890.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001866138.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001925806.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001967103.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001988813.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_001989789.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002074710.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002080747.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002113938.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002113952.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002119014.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002144622.root",
+      "events": 100000,
+      "direct_visible": [
+        0,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002150683.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002218231.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002238253.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002278295.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002284932.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002447960.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002505296.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002517680.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002582876.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002596155.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002638051.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002662642.root",
+      "events": 100000,
+      "direct_visible": [
+        12,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002711100.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002767055.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002807123.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002825982.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002862562.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002883463.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_002956463.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003137095.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003144791.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003172029.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003188269.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003201597.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003202343.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003206605.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003233157.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003409176.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003444752.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003529191.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003561064.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003566262.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003697289.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003763809.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003819565.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003836520.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003857158.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_003953051.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004053646.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004125621.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004172677.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004181930.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004209166.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004245948.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004249565.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004305882.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004306217.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004307739.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004309252.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004363864.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004389637.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004529740.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004570499.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004571149.root",
+      "events": 100000,
+      "direct_visible": [
+        12,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004612996.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004661653.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004706737.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004742194.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004832151.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_004845984.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005018399.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005127489.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005130767.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005195198.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005200015.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005219221.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005245529.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005263492.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005306471.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005315746.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005325303.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005377397.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005383929.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005486416.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005493586.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005496035.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005526406.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005530410.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005538665.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005541604.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005542998.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005547407.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005591057.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005591936.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005611285.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005706269.root",
+      "events": 100000,
+      "direct_visible": [
+        12,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005730947.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005824828.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005880621.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005932180.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005979227.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005979292.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_005984194.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006049332.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006059317.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006060732.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006199565.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006223711.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006245291.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006271159.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006421445.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006478527.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006551167.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006580002.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006635717.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006703801.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006743096.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006748435.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006836159.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006857305.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006859525.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006864178.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006873996.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006892926.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_006932842.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007010411.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007081204.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007088810.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007164937.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007167496.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007191751.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007228905.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007243668.root",
+      "events": 100000,
+      "direct_visible": [
+        11,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007250122.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007256327.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007297460.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007400771.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007434357.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007453393.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007609510.root",
+      "events": 100000,
+      "direct_visible": [
+        0,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007833118.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007840464.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007936916.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_007962871.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008021981.root",
+      "events": 100000,
+      "direct_visible": [
+        13,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008045513.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008080520.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008086623.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008144377.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008232051.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008264555.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008297957.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008347734.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008451086.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008457825.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008481055.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008541540.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008578797.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008605351.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008618273.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008672500.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008678381.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008775362.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008783165.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008801626.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008878296.root",
+      "events": 100000,
+      "direct_visible": [
+        11,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008889046.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_008997964.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009020989.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009023080.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009166034.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009171485.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009181645.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009273451.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009376233.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009401819.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009455498.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009491104.root",
+      "events": 100000,
+      "direct_visible": [
+        0,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009569073.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009584005.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009594725.root",
+      "events": 100000,
+      "direct_visible": [
+        13,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009666335.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009676736.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009727666.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009797152.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009802489.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009835044.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009856919.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009890232.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009890924.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009895902.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009898195.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009906126.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009919380.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009966822.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009986605.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_009988067.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010047695.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010056682.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010065532.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010066507.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010074866.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010075237.root",
+      "events": 100000,
+      "direct_visible": [
+        11,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010148929.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010184123.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010190456.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010193627.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010233832.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010299532.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010353084.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010384131.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010439878.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010540656.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010555072.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010570371.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010570662.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010595177.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010607365.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010676252.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010681012.root",
+      "events": 100000,
+      "direct_visible": [
+        11,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010719004.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010719446.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010728590.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010737261.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010753090.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010801081.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010834061.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010895966.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010905002.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_010927886.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011007102.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011010522.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011112781.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011326723.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011336053.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011340768.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011365726.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011371146.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011375457.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011378185.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011386618.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011425173.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011483284.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011488386.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011511909.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011585478.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011607278.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011718478.root",
+      "events": 59184,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011779265.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011781757.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011823714.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_011832939.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012150420.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012214043.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012221964.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012290295.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012335252.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012377585.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012386149.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012448884.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012476409.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012487024.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012501524.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012504802.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012530878.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012538932.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012623872.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012638054.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012640163.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012642481.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012653238.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012681263.root",
+      "events": 100000,
+      "direct_visible": [
+        11,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012828710.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012869886.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012892299.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012896921.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012898111.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012909811.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012921141.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012988405.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_012994703.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013015202.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013034007.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013077432.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013090904.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013135644.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013184202.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013188630.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013192628.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013275805.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013279202.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013284214.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013348965.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013403010.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013473892.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013531866.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013554490.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013580485.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013682321.root",
+      "events": 100000,
+      "direct_visible": [
+        12,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013723985.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013725427.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013739611.root",
+      "events": 100000,
+      "direct_visible": [
+        12,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013741873.root",
+      "events": 100000,
+      "direct_visible": [
+        11,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013893740.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013906569.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013922210.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_013926224.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014042494.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014047520.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014187208.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014188089.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014218888.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014261686.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014269202.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014293637.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014301524.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014309653.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014389304.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014393214.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014432654.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014441831.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014483634.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014561919.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014594004.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014665188.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014669920.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014682832.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014687370.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014715879.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014739493.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014762565.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014881425.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014889726.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014934100.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014945929.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_014991305.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015032147.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015047178.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015076675.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015108441.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015147002.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015259820.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015293535.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015331603.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015333035.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015341661.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015362794.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015374880.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015405119.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015500927.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015508412.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015520753.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015528052.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015548227.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015615976.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015747757.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015759315.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015805971.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015822887.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015838209.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015842912.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015862948.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015946643.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015960706.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015966213.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_015992739.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016059493.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016082055.root",
+      "events": 100000,
+      "direct_visible": [
+        8,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016125750.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016156901.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016182716.root",
+      "events": 100000,
+      "direct_visible": [
+        9,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016184710.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016220815.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016243465.root",
+      "events": 100000,
+      "direct_visible": [
+        5,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016260235.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016287408.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016290473.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016433138.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016435412.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016465454.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016491310.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016510230.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016569092.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016613096.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016701005.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016742157.root",
+      "events": 100000,
+      "direct_visible": [
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016764636.root",
+      "events": 100000,
+      "direct_visible": [
+        7,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016792701.root",
+      "events": 100000,
+      "direct_visible": [
+        12,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016794048.root",
+      "events": 100000,
+      "direct_visible": [
+        14,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016841545.root",
+      "events": 100000,
+      "direct_visible": [
+        6,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016861904.root",
+      "events": 100000,
+      "direct_visible": [
+        4,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016880732.root",
+      "events": 100000,
+      "direct_visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_016987181.root",
+      "events": 100000,
+      "direct_visible": [
+        10,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_017077248.root",
+      "events": 100000,
+      "direct_visible": [
+        3,
+        0
+      ]
+    },
+    {
+      "input": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zbb_ecm91/events_017090521.root",
+      "events": 100000,
+      "direct_visible": [
+        11,
+        0
+      ]
+    }
+  ]
+}

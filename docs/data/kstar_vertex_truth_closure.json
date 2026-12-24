@@ -1,0 +1,75 @@
+{
+  "scope": "Generator-level kinematic closure, no reconstructed PV/SV, track errors or ECAL. Not an efficiency or detector resolution.",
+  "bd": {
+    "input": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_v5_calo_100k/stage0/bd2kstgamma/chunks/bd2kstgamma_nev100000_chunk0_IDEA_edm4hep.root",
+    "events_read": 1000,
+    "matched_decays": 1000,
+    "decays_with_generator_parent_copies": 204,
+    "degenerate_zero_flight_or_angle": 0,
+    "quantile_levels": [
+      0.01,
+      0.05,
+      0.5,
+      0.95,
+      0.99
+    ],
+    "sin_theta_bgamma": [
+      0.015249045883781459,
+      0.03538796923595575,
+      0.16483240170189098,
+      0.730486669288436,
+      0.9589886636052978
+    ],
+    "flight_mm": [
+      0.029765820473640646,
+      0.1751611935375766,
+      1.9631623751995173,
+      8.77544585303263,
+      13.702421980176569
+    ],
+    "fractional_energy_residual": [
+      -2.6093989533549355e-06,
+      -6.856083076886111e-07,
+      -1.3306377559638676e-08,
+      6.069992960968626e-07,
+      1.5700480773518198e-06
+    ],
+    "abs_fractional_energy_residual_max": 2.3286655674063495e-05
+  },
+  "bs": {
+    "input": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bkstgamma_v5_calo_100k/stage0/bs2kstgamma/chunks/bs2kstgamma_nev100000_chunk0_IDEA_edm4hep.root",
+    "events_read": 1000,
+    "matched_decays": 1000,
+    "decays_with_generator_parent_copies": 488,
+    "degenerate_zero_flight_or_angle": 0,
+    "quantile_levels": [
+      0.01,
+      0.05,
+      0.5,
+      0.95,
+      0.99
+    ],
+    "sin_theta_bgamma": [
+      0.020568081839031537,
+      0.043892407410188086,
+      0.17659291360824966,
+      0.7627224889716564,
+      0.9920866965922441
+    ],
+    "flight_mm": [
+      0.04691229766128583,
+      0.1498898248691832,
+      1.7137125671731277,
+      8.415005380955883,
+      13.458175186187393
+    ],
+    "fractional_energy_residual": [
+      -1.3915406469135104e-06,
+      -6.46784898612086e-07,
+      1.34311755114985e-08,
+      6.071804645362177e-07,
+      1.9678280861334946e-06
+    ],
+    "abs_fractional_energy_residual_max": 1.5090495586693666e-05
+  }
+}

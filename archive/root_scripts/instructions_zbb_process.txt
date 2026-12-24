@@ -1,0 +1,23 @@
+To regenerate the job-card folders and batch lists, run:
+
+```bash
+env -u PYTHONPATH -u PYTHONHOME myenv/bin/python \
+  studies/reconstruction/split_input_file_list.py \
+  --input-list config/zbb_winter2023_full_file_list.txt \
+  --output-dir condor/zbb_winter2023_full/batches \
+  --n-shards 600 \
+  --job-spec-dir condor/zbb_winter2023_full/job_cards \
+  --queue-list condor/zbb_winter2023_full/jobs.txt \
+  --output-root /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/zbb_full_condor \
+  --ncpus 4 --event-limit all \
+  --reco-config config/lb_reco_preselection_15mev_45_65.json
+```
+
+Then validate and submit all 600 jobs:
+
+```bash
+scripts/submit_zbb_full_condor.sh --dry-run
+scripts/submit_zbb_full_condor.sh
+```
+
+The submitter is scripts/submit\_zbb\_full\_condor.sh, and the queue template is scripts/condor\_zbb\_full\_eos\_600.sub. The exact prepare, submit, monitor, and merge procedure is in tutorial/README.md.

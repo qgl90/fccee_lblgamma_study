@@ -1,0 +1,366 @@
+{
+  "study": "lbgamma_v5_flb0084_20261223",
+  "selection": {
+    "name": "lambda3_arm_narrow",
+    "scenario": "lambda3_arm_narrow",
+    "bdt_cut": 0.9968377223398316,
+    "mass_window": [
+      5.4,
+      5.9
+    ],
+    "floor_events": 3
+  },
+  "created": "2026-12-23T19:23:28+01:00",
+  "repo_revision": "ee472010860e6dbf058b9f1c7620082dd4437aac+dirty",
+  "model_dir": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/model",
+  "samples": {
+    "signal_physics": {
+      "role": "signal",
+      "truth": "matched",
+      "partition": "test",
+      "partition_fraction": 0.34888204923125266,
+      "expected": 275707.4685043537,
+      "raw_candidates": 140222,
+      "raw_events": 140222,
+      "stat_rel_uncertainty": 0.0026704959360483852,
+      "weight_per_candidate": 1.9662211957064784,
+      "numerator": 685979.28,
+      "normalisation_factors": [
+        [
+          "N_Z",
+          "6.0e12"
+        ],
+        [
+          "B_Zbb",
+          0.15
+        ],
+        [
+          "two_b_hadrons",
+          2
+        ],
+        [
+          "f_Lb",
+          0.084
+        ],
+        [
+          "B_Lb_Lgamma",
+          7.1e-06
+        ],
+        [
+          "B_L_ppi",
+          0.639
+        ]
+      ],
+      "stage2_dir": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/signal_physics",
+      "inputs": {
+        "sample": "signal",
+        "files": 100,
+        "events_processed": 1000000,
+        "stage1_events": 560132,
+        "stage2_events": 556382,
+        "stage1_candidates": 594048,
+        "stage2_candidates_pass": 576557,
+        "score_cuts": [
+          0.4
+        ],
+        "split_fraction": {
+          "0": 0.3003613433976277,
+          "1": 0.3507566073711197,
+          "2": 0.34888204923125266
+        }
+      },
+      "efficiency_per_generated_event": 0.40191807033057003
+    },
+    "signal_phsp": {
+      "role": "acceptance",
+      "truth": "matched",
+      "partition": "all",
+      "partition_fraction": 1.0,
+      "expected": 269938.3345142399,
+      "raw_candidates": 393508,
+      "raw_events": 393508,
+      "stat_rel_uncertainty": 0.0015941280991677255,
+      "weight_per_candidate": 0.6859792800000001,
+      "numerator": 685979.28,
+      "normalisation_factors": [
+        [
+          "N_Z",
+          "6.0e12"
+        ],
+        [
+          "B_Zbb",
+          0.15
+        ],
+        [
+          "two_b_hadrons",
+          2
+        ],
+        [
+          "f_Lb",
+          0.084
+        ],
+        [
+          "B_Lb_Lgamma",
+          7.1e-06
+        ],
+        [
+          "B_L_ppi",
+          0.639
+        ]
+      ],
+      "stage2_dir": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/signal_phsp",
+      "inputs": {
+        "sample": "phsp",
+        "files": 100,
+        "events_processed": 1000000,
+        "stage1_events": 556881,
+        "stage2_events": 553127,
+        "stage1_candidates": 590859,
+        "stage2_candidates_pass": 573551,
+        "score_cuts": [
+          0.4
+        ]
+      },
+      "efficiency_per_generated_event": 0.393508
+    },
+    "lambda_eta": {
+      "role": "feeddown",
+      "truth": "all",
+      "partition": "all",
+      "partition_fraction": 1.0,
+      "expected": 19074.506844427775,
+      "raw_candidates": 53934,
+      "raw_events": 53893,
+      "stat_rel_uncertainty": 0.0043059470457371745,
+      "weight_per_candidate": 0.353663864064,
+      "numerator": 353663.864064,
+      "normalisation_factors": [
+        [
+          "N_Z",
+          "6.0e12"
+        ],
+        [
+          "B_Zbb",
+          0.15
+        ],
+        [
+          "two_b_hadrons",
+          2
+        ],
+        [
+          "f_Lb",
+          0.084
+        ],
+        [
+          "B_Lb_Leta",
+          9.3e-06
+        ],
+        [
+          "B_eta_gg",
+          0.3936
+        ],
+        [
+          "B_L_ppi",
+          0.639
+        ]
+      ],
+      "stage2_dir": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/lambda_eta",
+      "inputs": {
+        "sample": "lambda_eta",
+        "files": 100,
+        "events_processed": 1000000,
+        "stage1_events": 406381,
+        "stage2_events": 397202,
+        "stage1_candidates": 432401,
+        "stage2_candidates_pass": 410215,
+        "score_cuts": [
+          0.4
+        ]
+      }
+    },
+    "lambda_pi0": {
+      "role": "feeddown",
+      "truth": "all",
+      "partition": "all",
+      "partition_fraction": 1.0,
+      "expected": 150.63603905109483,
+      "raw_candidates": 99853,
+      "raw_events": 99783,
+      "stat_rel_uncertainty": 0.003164604499903897,
+      "weight_per_candidate": 0.0015085780001712,
+      "numerator": 1508.5780001712,
+      "normalisation_factors": [
+        [
+          "N_Z",
+          "6.0e12"
+        ],
+        [
+          "B_Zbb",
+          0.15
+        ],
+        [
+          "two_b_hadrons",
+          2
+        ],
+        [
+          "f_Lb",
+          0.084
+        ],
+        [
+          "B_Lb_Lpi0",
+          1.58e-08
+        ],
+        [
+          "B_pi0_gg",
+          0.98823
+        ],
+        [
+          "B_L_ppi",
+          0.639
+        ]
+      ],
+      "stage2_dir": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/lambda_pi0",
+      "inputs": {
+        "sample": "lambda_pi0",
+        "files": 100,
+        "events_processed": 1000000,
+        "stage1_events": 433280,
+        "stage2_events": 422202,
+        "stage1_candidates": 460331,
+        "stage2_candidates_pass": 434698,
+        "score_cuts": [
+          0.4
+        ]
+      }
+    },
+    "zbb": {
+      "role": "background",
+      "truth": "unmatched",
+      "partition": "test",
+      "partition_fraction": 0.3499306854577385,
+      "expected": 91001.5399940792,
+      "raw_candidates": 15,
+      "raw_events": 15,
+      "stat_rel_uncertainty": 0.2581988897471611,
+      "weight_per_candidate": 6066.769332938615,
+      "numerator": 900000000000.0,
+      "normalisation_factors": [
+        [
+          "N_Z",
+          "6.0e12"
+        ],
+        [
+          "B_Zbb",
+          0.15
+        ]
+      ],
+      "stage2_dir": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/zbb",
+      "inputs": {
+        "sample": "zbb",
+        "files": 1163,
+        "events_processed": 423938637,
+        "stage1_events": 1276067,
+        "stage2_events": 17923,
+        "stage1_candidates": 1490455,
+        "stage2_candidates_pass": 18531,
+        "score_cuts": [
+          0.4
+        ],
+        "split_fraction": {
+          "0": 0.29981654568294613,
+          "1": 0.3502527688593154,
+          "2": 0.3499306854577385
+        }
+      }
+    },
+    "zcc": {
+      "role": "background",
+      "truth": "unmatched",
+      "partition": "test",
+      "partition_fraction": 0.350495395026325,
+      "expected": 12361.50359289982,
+      "raw_candidates": 3,
+      "raw_events": 3,
+      "stat_rel_uncertainty": 0.5773502691896258,
+      "weight_per_candidate": 4120.5011976332735,
+      "numerator": 721800000000.0,
+      "normalisation_factors": [
+        [
+          "N_Z",
+          "6.0e12"
+        ],
+        [
+          "B_Zcc",
+          0.1203
+        ]
+      ],
+      "stage2_dir": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/zcc",
+      "inputs": {
+        "sample": "zcc",
+        "files": 1200,
+        "events_processed": 499786495,
+        "stage1_events": 1977210,
+        "stage2_events": 9099,
+        "stage1_candidates": 2273103,
+        "stage2_candidates_pass": 9237,
+        "score_cuts": [
+          0.4
+        ],
+        "split_fraction": {
+          "0": 0.29968642683377084,
+          "1": 0.34981817813990423,
+          "2": 0.350495395026325
+        }
+      }
+    },
+    "zss": {
+      "role": "background",
+      "truth": "unmatched",
+      "partition": "test",
+      "partition_fraction": 0.35057565879252484,
+      "expected": 5341.472072074374,
+      "raw_candidates": 1,
+      "raw_events": 1,
+      "stat_rel_uncertainty": 1.0,
+      "weight_per_candidate": 5341.472072074374,
+      "numerator": 936000000000.0,
+      "normalisation_factors": [
+        [
+          "N_Z",
+          "6.0e12"
+        ],
+        [
+          "B_Zss",
+          0.156
+        ]
+      ],
+      "stage2_dir": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage2_v5_bdt0p4_20261007/zss",
+      "inputs": {
+        "sample": "zss",
+        "files": 1200,
+        "events_processed": 499842440,
+        "stage1_events": 2289985,
+        "stage2_events": 6869,
+        "stage1_candidates": 2664534,
+        "stage2_candidates_pass": 6983,
+        "score_cuts": [
+          0.4
+        ],
+        "split_fraction": {
+          "0": 0.29981419092264794,
+          "1": 0.34961015028482717,
+          "2": 0.35057565879252484
+        }
+      },
+      "expected_floor": 16024.416216223122,
+      "note": "fewer than 3 raw candidates: use expected_floor as conservative estimate"
+    }
+  },
+  "summary": {
+    "S": 275707.4685043537,
+    "B_conservative": 119387.45980320215,
+    "feeddown": 19225.14288347887,
+    "fom_conservative": 438.6294661311076,
+    "fom_with_feeddown": 428.33202296301266
+  }
+}

@@ -1,0 +1,281 @@
+{
+ "schema_version": 1,
+ "name": "gg_mva_pilot_validation_20261212",
+ "status": "pilot_score_and_feature_closure_not_a_final_selection",
+ "study": "b2gammagamma_v5_mva_pilot",
+ "model": "/tmp/rquaglia@cern.ch/fcc_bdt_20261205/gg",
+ "features": [
+  "gg_photon1_energy",
+  "gg_photon2_energy",
+  "gg_mva_gamma2_eta",
+  "gg_photon1_thrust_cos",
+  "gg_photon2_thrust_cos",
+  "gg_mva_iso_g2_all_e",
+  "gg_mva_iso_g2_all_n",
+  "gg_mva_b_eta",
+  "gg_mva_gamma1_eta",
+  "gg_mva_iso_g1_all_e",
+  "gg_mva_iso_g1_all_n",
+  "gg_mva_delta_e",
+  "gg_mva_delta_p",
+  "gg_mva_n_same_hemi",
+  "gg_mva_n_opp_hemi",
+  "gg_ft_B_associated",
+  "gg_ft_B_other",
+  "gg_ft_C_associated",
+  "gg_ft_C_other",
+  "gg_ft_S_associated",
+  "gg_ft_S_other",
+  "gg_ft_Q_associated",
+  "gg_ft_Q_other",
+  "gg_ft_G_associated",
+  "gg_ft_G_other"
+ ],
+ "cuts": [
+  0.4,
+  0.9,
+  0.99,
+  0.999,
+  0.9999
+ ],
+ "samples": {
+  "bd2gammagamma": {
+   "label": "B0 signal",
+   "audit": {
+    "file": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_mva_pilot/stage1/bd2gammagamma/chunk_0.root",
+    "events": 866,
+    "candidates": 951,
+    "nonfinite_features": 0,
+    "missing_features": [],
+    "has_input_entry": true,
+    "has_event_entry": true
+   },
+   "candidates": 951,
+   "score": {
+    "median": 0.9998947381973267,
+    "q90": 0.9999830722808838,
+    "q99": 0.9999945163726807,
+    "max": 0.9999967813491821,
+    "counts_above": {
+     "0.4": 904,
+     "0.9": 873,
+     "0.99": 833,
+     "0.999": 764,
+     "0.9999": 467
+    }
+   },
+   "truth_matched": 848
+  },
+  "bs2gammagamma": {
+   "label": "Bs signal",
+   "audit": {
+    "file": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_mva_pilot/stage1/bs2gammagamma/chunk_0.root",
+    "events": 860,
+    "candidates": 954,
+    "nonfinite_features": 0,
+    "missing_features": [],
+    "has_input_entry": true,
+    "has_event_entry": true
+   },
+   "candidates": 954,
+   "score": {
+    "median": 0.9998724460601807,
+    "q90": 0.9999816417694092,
+    "q99": 0.9999940395355225,
+    "max": 0.9999978542327881,
+    "counts_above": {
+     "0.4": 899,
+     "0.9": 870,
+     "0.99": 831,
+     "0.999": 737,
+     "0.9999": 433
+    }
+   },
+   "truth_matched": 839
+  },
+  "bd2pi0pi0": {
+   "label": "B0 -> pi0 pi0",
+   "audit": {
+    "file": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_mva_pilot/stage1/bd2pi0pi0/chunk_0.root",
+    "events": 485,
+    "candidates": 562,
+    "nonfinite_features": 0,
+    "missing_features": [],
+    "has_input_entry": true,
+    "has_event_entry": true
+   },
+   "candidates": 562,
+   "score": {
+    "median": 0.9927912950515747,
+    "q90": 0.9997516870498657,
+    "q99": 0.9999576807022095,
+    "max": 0.999983549118042,
+    "counts_above": {
+     "0.4": 456,
+     "0.9": 406,
+     "0.99": 305,
+     "0.999": 129,
+     "0.9999": 25
+    }
+   },
+   "truth_matched": 0
+  },
+  "bs2pi0pi0": {
+   "label": "Bs -> pi0 pi0",
+   "audit": {
+    "file": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_mva_pilot/stage1/bs2pi0pi0/chunk_0.root",
+    "events": 493,
+    "candidates": 568,
+    "nonfinite_features": 0,
+    "missing_features": [],
+    "has_input_entry": true,
+    "has_event_entry": true
+   },
+   "candidates": 568,
+   "score": {
+    "median": 0.9897629022598267,
+    "q90": 0.9996405243873596,
+    "q99": 0.9999478459358215,
+    "max": 0.9999963045120239,
+    "counts_above": {
+     "0.4": 455,
+     "0.9": 401,
+     "0.99": 281,
+     "0.999": 121,
+     "0.9999": 20
+    }
+   },
+   "truth_matched": 0
+  },
+  "bd2pi0eta": {
+   "label": "B0 -> pi0 eta",
+   "audit": {
+    "file": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_mva_pilot/stage1/bd2pi0eta/chunk_0.root",
+    "events": 430,
+    "candidates": 494,
+    "nonfinite_features": 0,
+    "missing_features": [],
+    "has_input_entry": true,
+    "has_event_entry": true
+   },
+   "candidates": 494,
+   "score": {
+    "median": 0.9957288503646851,
+    "q90": 0.9997897744178772,
+    "q99": 0.9999773502349854,
+    "max": 0.9999898672103882,
+    "counts_above": {
+     "0.4": 396,
+     "0.9": 370,
+     "0.99": 285,
+     "0.999": 159,
+     "0.9999": 27
+    }
+   },
+   "truth_matched": 0
+  },
+  "bs2pi0eta": {
+   "label": "Bs -> pi0 eta",
+   "audit": {
+    "file": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_mva_pilot/stage1/bs2pi0eta/chunk_0.root",
+    "events": 455,
+    "candidates": 547,
+    "nonfinite_features": 0,
+    "missing_features": [],
+    "has_input_entry": true,
+    "has_event_entry": true
+   },
+   "candidates": 547,
+   "score": {
+    "median": 0.9924027919769287,
+    "q90": 0.999754011631012,
+    "q99": 0.9999600648880005,
+    "max": 0.9999852180480957,
+    "counts_above": {
+     "0.4": 430,
+     "0.9": 389,
+     "0.99": 292,
+     "0.999": 137,
+     "0.9999": 21
+    }
+   },
+   "truth_matched": 0
+  },
+  "bd2etaeta": {
+   "label": "B0 -> eta eta",
+   "audit": {
+    "file": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_mva_pilot/stage1/bd2etaeta/chunk_0.root",
+    "events": 377,
+    "candidates": 455,
+    "nonfinite_features": 0,
+    "missing_features": [],
+    "has_input_entry": true,
+    "has_event_entry": true
+   },
+   "candidates": 455,
+   "score": {
+    "median": 0.9959164261817932,
+    "q90": 0.9998225569725037,
+    "q99": 0.9999663829803467,
+    "max": 0.9999926090240479,
+    "counts_above": {
+     "0.4": 361,
+     "0.9": 330,
+     "0.99": 275,
+     "0.999": 155,
+     "0.9999": 23
+    }
+   },
+   "truth_matched": 0
+  },
+  "bs2etaeta": {
+   "label": "Bs -> eta eta",
+   "audit": {
+    "file": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/outputs/studies/b2gammagamma_v5_mva_pilot/stage1/bs2etaeta/chunk_0.root",
+    "events": 386,
+    "candidates": 478,
+    "nonfinite_features": 0,
+    "missing_features": [],
+    "has_input_entry": true,
+    "has_event_entry": true
+   },
+   "candidates": 478,
+   "score": {
+    "median": 0.9938857555389404,
+    "q90": 0.9997837543487549,
+    "q99": 0.9999761581420898,
+    "max": 0.999991774559021,
+    "counts_above": {
+     "0.4": 359,
+     "0.9": 324,
+     "0.99": 261,
+     "0.999": 138,
+     "0.9999": 24
+    }
+   },
+   "truth_matched": 0
+  }
+ },
+ "bs_signal_closure": {
+  "pilot_candidates": 954,
+  "frozen_key_candidates": 954,
+  "matched_to_keys": 954,
+  "matched_to_frozen_score": 907,
+  "missing_from_frozen_cache": 47,
+  "max_abs_score_difference": 0.0,
+  "mean_abs_score_difference": 0.0,
+  "cut_discordances": {
+   "0.4": 0,
+   "0.9": 0,
+   "0.99": 0,
+   "0.999": 0,
+   "0.9999": 0
+  }
+ },
+ "limitations": [
+  "1k events per forced mode; the Bs signal reuses the frozen external Stage-0 chunk 0.",
+  "Only the Bs signal has an exact frozen-score target; B0 and feed-down distributions are not a closure.",
+  "No pi0/eta veto, fit, or physical normalisation is applied here.",
+  "The frozen model was trained on Zbb and signal candidates; feed-down scores are extrapolations."
+ ]
+}

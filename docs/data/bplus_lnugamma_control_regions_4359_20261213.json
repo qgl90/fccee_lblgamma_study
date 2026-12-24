@@ -1,0 +1,70 @@
+{
+  "mass_band_gev": [
+    4.8,
+    5.6
+  ],
+  "score_min": 0.9869818091392517,
+  "processed": 435900000,
+  "job_coverage": [
+    4359,
+    4382
+  ],
+  "weight": 2064.6937370956643,
+  "channels": {
+    "e": {
+      "pass": {
+        "signal": 60158.32739426194,
+        "background_total": 10234686.854783207,
+        "background_by_component": {
+          "same_B_neutral": 8640743.289745355,
+          "fragmentation": 1247075.0172057813,
+          "other_central": 346868.5478320716
+        },
+        "signal_fraction": 0.005843538812842819
+      },
+      "neutral_tag": {
+        "signal": 0.0,
+        "background_total": 538885.0653819684,
+        "background_by_component": {
+          "same_B_neutral": 479008.94700619415,
+          "fragmentation": 51617.34342739161,
+          "other_central": 8258.774948382657
+        },
+        "signal_fraction": 0.0
+      }
+    },
+    "mu": {
+      "pass": {
+        "signal": 85018.81942104774,
+        "background_total": 10335856.847900895,
+        "background_by_component": {
+          "same_B_neutral": 8832759.807295252,
+          "fragmentation": 1290433.5856847903,
+          "other_central": 212663.45492085343
+        },
+        "signal_fraction": 0.008158510103680825
+      },
+      "neutral_tag": {
+        "signal": 0.0,
+        "background_total": 532690.9841706814,
+        "background_by_component": {
+          "same_B_neutral": 472814.86579490715,
+          "fragmentation": 55746.73090158294,
+          "other_central": 4129.387474191329
+        },
+        "signal_fraction": 0.0
+      }
+    }
+  },
+  "transfer_neutral_tag_over_pass": {
+    "e": {
+      "signal": 0.0,
+      "background": 0.052652814202138395
+    },
+    "mu": {
+      "signal": 0.0,
+      "background": 0.051538154214942074
+    }
+  },
+  "note": "Expected Asimov yields in the tight corrected-mass and BDT band. No observed data. The neutral-tag region is the mixed control sample; component fractions are truth-level labels."
+}

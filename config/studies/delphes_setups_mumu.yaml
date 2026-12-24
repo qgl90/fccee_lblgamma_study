@@ -1,0 +1,78 @@
+# Detector-setup comparison for Bs -> mu mu gamma (PI request 2026-12-05): where do we expect
+# differences between the original setup and the new Delphes / updated IDEA / ALFA? 1k events each,
+# seed 75101 (= chunk 0 of bs2mumugamma_v5_q2scan_100k, which is setup 0 here).
+#   setup 0  original      key4hep 2023-04-08, Delphes 3.5.1pre05, cards/card_IDEA.tcl (2 T)
+#            -> existing Stage 0 chunk 0 / Stage 1 bmumugamma_v5_calo_100k/stage1/bs2mumugamma/chunk_0.root
+#   setup 1  s1_new_ourcard  Delphes PR #226 (0f85523), cards/card_IDEA.tcl          (code change only)
+#   setup 2  s2_new_ourb3t   Delphes PR #226, config/delphes/card_IDEA_B3T.tcl        (field only, 3 T)
+#   setup 3  s3_new_idea     Delphes PR #226, upstream IDEA card at 0f85523           (updated IDEA)
+#   setup 4  s4_new_alfa     Delphes PR #226, ALFA card at 0f85523 (3 T)
+# The new-Delphes stack (/localdisk2/rquaglia/fcc_stacks/setup_delphes_pr226.sh: 2023-04-08 stack +
+# Delphes PR #226 + k4SimDelphes v00-03-01 rebuilt against it, local patches in
+# delphes_pr226_local_patches.diff) is on local disk: run with `local` only.
+# Cards for the new Delphes: $::NAME Tcl globals via scripts/delphes_card_tclns.py (*_tclns.tcl;
+# the PR ALFA card itself still uses $NAME and fails to parse on the PR Delphes).
+# Stage 1: field-aware FCCAnalyses copy (FCCANA_BZ), same reco config as the 2 T reference.
+# Same seed does not give identical events across cards (signal conjugate/EvtGen share the Delphes
+# random stream): comparisons are statistical (docs/FIELD_B3T_REVIEW_2026-12-05.md).
+study: delphes_setups_mumu
+output_root: ${PWD}/outputs/studies/delphes_setups_mumu
+task_root: ${PWD}/work/condor_tasks/delphes_setups_mumu
+
+generation:
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  setup: /localdisk2/rquaglia/fcc_stacks/setup_delphes_pr226.sh
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2mumugamma.py
+  reco_config: config/bs_reco_v5_calo_designs.json
+  fccanalyses_dir: /localdisk2/rquaglia/fcc_stacks/FCCAnalyses_bz
+  ncpus: 4
+
+samples:
+  s1_new_ourcard:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bs2MuMuGammaPHSP.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    delphes_card: config/delphes/card_IDEA_tclns.tcl
+    field_bz: 2.0
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 75101
+  s2_new_ourb3t:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bs2MuMuGammaPHSP.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    delphes_card: config/delphes/card_IDEA_B3T_tclns.tcl
+    field_bz: 3.0
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 75101
+  s3_new_idea:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bs2MuMuGammaPHSP.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    delphes_card: config/delphes/card_IDEA_pr226_0f85523.tcl
+    field_bz: 2.0
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 75101
+  s4_new_alfa:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bs2MuMuGammaPHSP.dec
+    signal_pdg: 531
+    signal_alias: Bs0_SIGNAL
+    delphes_card: config/delphes/card_ALFA_pr226_0f85523_tclns.tcl
+    field_bz: 3.0
+    events_per_chunk: 1000
+    chunks: 1
+    seed_base: 75101

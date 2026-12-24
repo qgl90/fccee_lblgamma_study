@@ -1,6 +1,6 @@
 # Stage 2: offline selections, veto studies, and BDT datasets
 
-The latest [three-flavour score reoptimization](v3_three_flavour_score_reoptimization.md)
+The latest [three-flavour score reoptimization](archive/v3/v3_three_flavour_score_reoptimization.md)
 scans the unchanged 1,091-chunk Zbb-trained BDT against physically weighted
 Zbb+Zcc+Zss in the peak, with Armenteros and photon-veto alternatives. Its
 validation-derived score remains a proposal and has a separate PHSP angular
@@ -11,25 +11,25 @@ Armenteros+reconstructed Λ-IP-significance≥5 alternative selects 0.981096.
 The interim 0.991889 S/√B point is a superseded diagnostic.
 
 For the frozen **v3** Physics versus available Zbb candidate reference and
-normalized plots, see [`v3_reference_plots.md`](v3_reference_plots.md).
+normalized plots, see [`v3_reference_plots.md`](archive/v3/v3_reference_plots.md).
 The earlier **1,028-chunk v3 XGBoost scan** and its PI decision evidence are
-in [the Stage 2 review](../docs/STAGE2_V3_BDT_REVIEW_2026-10-03.md); the
+in [the Stage 2 review](../docs/archive/v3/STAGE2_V3_BDT_REVIEW_2026-10-03.md); the
 frozen catalog, model, summaries, scan rows and plots are copied into
 `docs/data/stage2_v3_bdt_1028/` and `docs/figures/stage2_v3_bdt_1028/`.
 The separate fixed-score K⁰S ancestry and Armenteros study is in
-[the PI review](../docs/STAGE2_V3_ARMENTEROS_REVIEW_2026-10-03.md) and
-[its v3 how-to](v3_post_bdt_armenteros.md).
+[the PI review](../docs/archive/v3/STAGE2_V3_ARMENTEROS_REVIEW_2026-10-03.md) and
+[its v3 how-to](archive/v3/v3_post_bdt_armenteros.md).
 The 100k v3 PHSP angular acceptance through this frozen score, including the
-fit response and figures, is in [its PI review](../docs/STAGE2_V3_PHSP_ANGLE_REVIEW_2026-10-04.md)
-and [reproduction guide](v3_phsp_angle_acceptance.md).
+fit response and figures, is in [its PI review](../docs/archive/v3/STAGE2_V3_PHSP_ANGLE_REVIEW_2026-10-04.md)
+and [reproduction guide](archive/v3/v3_phsp_angle_acceptance.md).
 The proposed post-BDT Armenteros veto has a separate [PHSP angular-response
-review](../docs/STAGE2_V3_PHSP_ARMENTEROS_ANGLE_REVIEW_2026-10-04.md)
-and [reproduction guide](v3_phsp_armenteros_acceptance.md).
-The refreshed [1,091-chunk signal-peak scan](../docs/STAGE2_V3_BDT_PEAK_REVIEW_2026-10-04.md)
+review](../docs/archive/v3/STAGE2_V3_PHSP_ARMENTEROS_ANGLE_REVIEW_2026-10-04.md)
+and [reproduction guide](archive/v3/v3_phsp_armenteros_acceptance.md).
+The refreshed [1,091-chunk signal-peak scan](../docs/archive/v3/STAGE2_V3_BDT_PEAK_REVIEW_2026-10-04.md)
 uses the same offline scenario with a newly trained model. Its proposed score
-is a separate snapshot. Its matching [100k PHSP angular response](../docs/STAGE2_V3_PHSP_ANGLE_BDT1091_REVIEW_2026-10-04.md)
-and [100k Λη/Λπ⁰ physics-background study](../docs/STAGE2_V3_PSEUDOSCALAR_BACKGROUNDS_2026-10-04.md)
-have separate figure lists and [reproduction steps](v3_pseudoscalar_backgrounds_100k.md).
+is a separate snapshot. Its matching [100k PHSP angular response](../docs/archive/v3/STAGE2_V3_PHSP_ANGLE_BDT1091_REVIEW_2026-10-04.md)
+and [100k Λη/Λπ⁰ physics-background study](../docs/archive/v3/STAGE2_V3_PSEUDOSCALAR_BACKGROUNDS_2026-10-04.md)
+have separate figure lists and [reproduction steps](archive/v3/v3_pseudoscalar_backgrounds_100k.md).
 The earlier PHSP response belongs to the older 1,028-chunk score.
 The historical v2 workflow starts below the v3 recipe.
 
@@ -43,7 +43,7 @@ The candidate photon is paired with other raw type-22 photons on the fitted
 Λ⁰ hemisphere, and the nearest π⁰/η mass distances and minimum pair mass
 become optional BDT inputs. Empty partner lists are retained; their distance
 columns are `+inf` in the candidate table and treated as missing by XGBoost.
-The [selection review](../docs/STAGE1_V3_MASS_ENERGY_NO_VETO_REVIEW_2026-10-02.md)
+The [selection review](../docs/archive/v3/STAGE1_V3_MASS_ENERGY_NO_VETO_REVIEW_2026-10-02.md)
 records the 191-chunk comparison and event/candidate denominators.
 
 Use the exact v3 Physics Stage 1 ROOT tuple and a frozen catalog of valid v3
@@ -150,7 +150,7 @@ the shared `PREP` directory receives later catalog chunks. The additional
 combinations and nonmatched Zbb scores, then show mass and helicity-angle
 shapes at fixed illustrative scores of 0.5 and 0.9. Those fixed numbers are
 diagnostics, not a working-point optimization. The proposed feature list is explained in the
-[v3 feature review](../docs/STAGE2_V3_FEATURE_PROPOSAL_2026-10-02.md).
+[v3 feature review](../docs/archive/v3/STAGE2_V3_FEATURE_PROPOSAL_2026-10-02.md).
 Train/validation/test splitting keeps Physics events together and whole Zbb
 chunks together. Truth matching labels signal and background for training;
 neither truth nor `lb_mass` or `cos_theta_p` is a model feature.
@@ -607,7 +607,7 @@ candidate rows.
 
 The commands in this section concern an older π⁰-veto scenario. For the
 current no-photon-veto v3 model, use
-[the 1,028-chunk Armenteros recipe](v3_post_bdt_armenteros.md).
+[the 1,028-chunk Armenteros recipe](archive/v3/v3_post_bdt_armenteros.md).
 
 After training, [`evaluate_post_bdt_veto.py`](../studies/reconstruction/evaluate_post_bdt_veto.py)
 holds the model and score cut fixed and compares π⁰ only, π⁰+η, and
@@ -687,30 +687,30 @@ training/output directory.
 ## Current v3 light-flavour and veto extension
 
 For the frozen 1,091-chunk score, use
-[`v3_zcc_zss_full_processing.md`](v3_zcc_zss_full_processing.md) to reproduce
+[`v3_zcc_zss_full_processing.md`](archive/v3/v3_zcc_zss_full_processing.md) to reproduce
 the full 1,200-chunk Zcc and Zss preparation and scoring. Then use
-[`v3_post_bdt_veto_sequence.md`](v3_post_bdt_veto_sequence.md) to make the
+[`v3_post_bdt_veto_sequence.md`](archive/v3/v3_post_bdt_veto_sequence.md) to make the
 physically weighted, linear mass and cos θp plots for the BDT, Armenteros,
-π⁰ veto and η veto stages. The [PI review](../docs/STAGE2_V3_ZCC_ZSS_AND_VETO_REVIEW_2026-10-04.md)
+π⁰ veto and η veto stages. The [PI review](../docs/archive/v3/STAGE2_V3_ZCC_ZSS_AND_VETO_REVIEW_2026-10-04.md)
 lists the frozen counts, branching assumptions, figures and limitations.
 For the full Zss post-BDT truth composition and paired K⁰S rejection check,
-use [`v3_zss_ancestry_armenteros.md`](v3_zss_ancestry_armenteros.md).
+use [`v3_zss_ancestry_armenteros.md`](archive/v3/v3_zss_ancestry_armenteros.md).
 For the paired reconstructed Λ displacement scan on the same scored rows,
-use [`v3_displacement_zss.md`](v3_displacement_zss.md); its
-[review](../docs/STAGE2_V3_DISPLACEMENT_ZSS_2026-10-04.md) records the
+use [`v3_displacement_zss.md`](archive/v3/v3_displacement_zss.md); its
+[review](../docs/archive/v3/STAGE2_V3_DISPLACEMENT_ZSS_2026-10-04.md) records the
 conditional signal and background losses and frozen figures.
 For the three-flavour feature distributions that precede a mixed-background
 BDT training decision, use
-[`v3_flavour_feature_comparison.md`](v3_flavour_feature_comparison.md)
-and its [PI review](../docs/STAGE2_V3_FLAVOUR_FEATURES_2026-10-04.md).
+[`v3_flavour_feature_comparison.md`](archive/v3/v3_flavour_feature_comparison.md)
+and its [PI review](../docs/archive/v3/STAGE2_V3_FLAVOUR_FEATURES_2026-10-04.md).
 
 ## Photon pointing input audit
 
-The completed [200-event calorimeter geometry audit](v3_photon_pointing_geometry.md)
+The completed [200-event calorimeter geometry audit](archive/v3/v3_photon_pointing_geometry.md)
 provides a 2,250 mm barrel radius and endcaps at ±2,500 mm for the proposed
 offline pointing approximation, without rerunning Stage 1.
 
-The [2026-10-05 field audit](../docs/STAGE2_V3_PHOTON_POINTING_INPUT_AUDIT_2026-10-05.md)
+The [2026-10-05 field audit](../docs/archive/v3/STAGE2_V3_PHOTON_POINTING_INPUT_AUDIT_2026-10-05.md)
 records which photon vectors survive each stage. Inspect schemas without
 loading the full EOS sample:
 

@@ -92,9 +92,9 @@ using C. These values describe this small, unweighted pilot sample; they are
 not performance estimates for the inclusive production mixture.
 
 The normalized distributions are in
-[otherjet_bcs_scores.png](/tmp/rquaglia/fccee_lblgamma_study/flavour_tagging_v5_zflavour_trial/results/otherjet_bcs_scores.png),
+otherjet_bcs_scores.png (was `/tmp/rquaglia/fccee_lblgamma_study/flavour_tagging_v5_zflavour_trial/results/otherjet_bcs_scores.png`, not kept),
 and full counts and AUC values are in
-[summary.json](/tmp/rquaglia/fccee_lblgamma_study/flavour_tagging_v5_zflavour_trial/results/summary.json).
+summary.json (was `/tmp/rquaglia/fccee_lblgamma_study/flavour_tagging_v5_zflavour_trial/results/summary.json`, not kept).
 
 ## Simple signal-versus-Zss check
 

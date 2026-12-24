@@ -1,0 +1,32 @@
+# Four independent 1M-event forced-decay samples for the v5 processing study.
+campaign:
+  name: lbgamma_v5_forced_modes_1m_20261006
+  total_events_per_sample: 1000000
+  chunks_per_sample: 100
+  events_per_chunk: 10000
+  samples:
+    - name: Lb2LambdaGamma
+      model: PHSP gamma
+      decay_file: evtgen/Lb2LambdaGamma.dec
+      seed_base: 72701
+    - name: Lb2LambdaGammaPhysics
+      model: HELAMP Physics gamma
+      decay_file: evtgen/Lb2LambdaGamma_trpol.dec
+      seed_base: 72601
+    - name: Lb2LambdaEtaPhysics
+      model: HELAMP Physics eta background
+      decay_file: evtgen/Lb2LambdaEtaPhysics.dec
+      seed_base: 72801
+    - name: Lb2LambdaPi0Physics
+      model: HELAMP Physics pi0 background
+      decay_file: evtgen/Lb2LambdaPi0.dec
+      seed_base: 72901
+  stage0_output_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage0_v5_forced_modes_1m_20261006
+  stage1_output_dir: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage1_v5_forced_modes_1m_20261006
+  stage1_analysis: analysis/studies/analysis_stage1_v5_physics_processlist.py
+  stage1_reconstruction: analysis/studies/lb2lambda_gamma_reco_v5.py
+  stage1_config: config/lb_reco_v5_training.json
+  condor:
+    queue: longlunch
+    accounting_group: group_u_FCC.local_gen
+    ncpus: 1

@@ -1,0 +1,45 @@
+{
+  "gammagamma_mass_min_gev": 4.0,
+  "gammagamma_mass_max_gev": 6.5,
+  "require_same_hemisphere": true,
+  "truth_parent_pdg_abs": 531,
+  "comment": "Bs -> gamma gamma v1 reco defaults: diphoton candidates from the Delphes Photon collection (perfect photon-ID, no misID yet), broad 4.0-6.5 GeV storage window, sign-invariant photon-pair same-hemisphere rule. No tracking/vertex handles exist for this channel; flight/vertex info deferred to photon-pointing extensions. Tighten in named scenarios, never in place.",
+  "smearing_scenarios": [
+    {
+      "name": "idea",
+      "stochastic": 0.03,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.0075
+    },
+    {
+      "name": "cld",
+      "stochastic": 0.17,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.002
+    },
+    {
+      "name": "allegro",
+      "stochastic": 0.1,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.002
+    },
+    {
+      "name": "grainita",
+      "stochastic": 0.11,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.003
+    },
+    {
+      "name": "best",
+      "stochastic": 0.015,
+      "constant": 0.005,
+      "electronics": 0.002,
+      "angular": 0.002
+    }
+  ],
+  "smearing_notes": "Design set: idea(=card terms), CLD-style SiW, ALLEGRO LAr, ALFA/GRAiNITA (indicative, firm vs ALFA group), best-case. angular=IDEA tower-snap equiv. Threshold axis NOT here (needs card-side or truth-injection work)."
+}

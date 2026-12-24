@@ -1,0 +1,60 @@
+# B+ -> l+ nu gamma (l = e, mu) three-body PHSP pilot: Stage 0 only.
+#
+# New research lane, separate from the B0/Bs -> gamma gamma programme.
+# Scenario: forced B+/B- -> l+/- nu gamma through aliased signal particles only,
+# plain three-body PHSP, established IDEA card and the stock generation stack of
+# scripts/produce_chunk.sh. The forced 1.0 fraction is not a physical branching
+# fraction and the PHSP photon spectrum is not the physical one (form factors
+# are a separate model scenario); see the .dec headers.
+#
+# Revision v2 (2026-12-13). v1 (outputs/studies/bplus_lnugamma_phsp_pilot,
+# seeds 95301/95302) was kept on disk as evidence but rejected as a physics
+# sample: the first generator audit found QED final-state radiation added to
+# the signal decay even though the decay line requests none (this stack
+# radiates every decay by default). The decay files now carry the global
+# line-1 directive that restores the standard semantics, so the generated
+# final state is exactly l + nu + gamma. v2 uses new seeds and new output and
+# task roots; the events are the same three-body PHSP model.
+#
+# Bounded pilot (<= 1000 events): 500 e + 500 mu, one chunk per sample, seed
+# block 95401-95499 (grep seed_base in config/ before extending).
+# Generation validation: studies/bplus_lnugamma/signal_kinematics.py.
+#
+#   env -u PYTHONPATH -u PYTHONHOME myenv/bin/python scripts/fccstudy.py \
+#       config/studies/bplus_lnugamma_phsp_pilot.yaml plan
+#   env -u PYTHONPATH -u PYTHONHOME myenv/bin/python scripts/fccstudy.py \
+#       config/studies/bplus_lnugamma_phsp_pilot.yaml stage0 local -j 2
+#
+# Stage 1/2 (a charged-lepton + photon builder with neutrino reconstruction) do
+# not exist for this mode yet; this YAML deliberately stops at Stage 0.
+study: bplus_lnugamma_phsp_pilot
+output_root: ${PWD}/outputs/studies/bplus_lnugamma_phsp_pilot_v2
+task_root: ${PWD}/work/condor_tasks/bplus_lnugamma_phsp_pilot_v2
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+generation:
+  signal_pdg: 521
+  signal_alias: Bu_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+samples:
+  bplus2enugamma_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bplus2eNuGammaPHSP.dec
+    events_per_chunk: 500
+    chunks: 1
+    seed_base: 95401
+  bplus2munugamma_phsp:
+    type: forced
+    role: signal
+    decay_file: evtgen/Bplus2muNuGammaPHSP.dec
+    events_per_chunk: 500
+    chunks: 1
+    seed_base: 95402

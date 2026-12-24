@@ -1,0 +1,158 @@
+{
+ "version": "v4",
+ "date": "2026-12-23",
+ "status": "STANDARD for whole-event emulation since PI decision 2026-12-23 (docs/CALO_V4_REVIEW.md). v1-v3 are frozen.",
+ "notes": "Whole-event designs for analysis/emulation. Same resolution, angle and merging numbers as v3. New and explicit, in `defaults`: the 99% photon efficiency and ECalMinSignificance 2 of the reference card, which v3 left out, and photon directions measured from the detector origin to the ECAL impact point, as Delphes does, instead of along the true flight direction. Any unknown key is an error.",
+ "defaults": {
+  "direction_reference": "impact",
+  "efficiency": 0.99,
+  "ecal_min_significance": 2.0,
+  "eta_max": 3.0,
+  "threshold_gev": 2.0,
+  "geometry_r_mm": 2250.0,
+  "geometry_z_mm": 2500.0,
+  "truth_pool": "all",
+  "seed": "content"
+ },
+ "soft_photon_thresholds_gev": [
+  0.2,
+  0.5,
+  1.0,
+  2.0
+ ],
+ "sources": {
+  "upstream_idea_card": "config/delphes/card_IDEA_pr226_0f85523.tcl",
+  "alfa_card": "config/delphes/card_ALFA_pr226_0f85523.tcl",
+  "cld_note": "https://arxiv.org/abs/1911.12230",
+  "fcc_fsr_vol1": "https://arxiv.org/abs/2505.00272"
+ },
+ "designs": [
+  {
+   "name": "idea_delphes",
+   "stochastic": 0.03,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": -1.0,
+   "merge_mode": "tower",
+   "merge_size": 0.02,
+   "note": "REFERENCE: our IDEA card (central winter2023 samples; PI 2026-12-06). 0.02 eta-phi towers, direction uniform in the tower as Delphes (closure). Unchanged from v1."
+  },
+  {
+   "name": "idea_crystal",
+   "stochastic": 0.03,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.0,
+   "angular_a": 0.78,
+   "angular_b": 0.68,
+   "angular_c": 0.07,
+   "merge_mode": "distance",
+   "merge_size": 10.0,
+   "note": "IDEA crystal ECAL. Energy terms: IDEA card ECalResolutionFormula (3%/sqrt(E) + 0.5% + 2 MeV; same in the upstream card). Angle: upstream IDEA card PhotonThetaResolutionFormula, barrel (Delphes PR #226 head 0f85523, config/delphes/card_IDEA_pr226_0f85523.tcl). 1x1 cm2 crystals -> 10 mm merge (indicative). v1 used a constant 7.5 mrad (superseded tower value)."
+  },
+  {
+   "name": "cld",
+   "stochastic": 0.15,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.0,
+   "angular_a": 2.0,
+   "angular_b": 1.0,
+   "angular_c": 0.3,
+   "merge_mode": "distance",
+   "merge_size": 5.0,
+   "note": "CLD Si-W ECAL. Stochastic 15%/sqrt(E) from the CLD note (arXiv:1911.12230); constant and noise as v1 (not sourced). 5x5 mm2 pixels -> 5 mm merge. Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in cld_ang0p8 / cld_ang4."
+  },
+  {
+   "name": "cld_ang0p8",
+   "stochastic": 0.15,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.0,
+   "angular_a": 0.8,
+   "angular_b": 0.6,
+   "angular_c": 0.1,
+   "merge_mode": "distance",
+   "merge_size": 5.0,
+   "note": "CLD, angular-term band (optimistic)."
+  },
+  {
+   "name": "cld_ang4",
+   "stochastic": 0.15,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.0,
+   "angular_a": 4.0,
+   "angular_b": 2.0,
+   "angular_c": 0.5,
+   "merge_mode": "distance",
+   "merge_size": 5.0,
+   "note": "CLD, angular-term band (pessimistic)."
+  },
+  {
+   "name": "allegro",
+   "stochastic": 0.075,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.0,
+   "angular_a": 2.0,
+   "angular_b": 1.0,
+   "angular_c": 0.3,
+   "merge_mode": "distance",
+   "merge_size": 5.0,
+   "note": "ALLEGRO noble-liquid (LAr) ECAL. Stochastic ~7.5%/sqrt(E) from the FCC Feasibility Study Report Vol. 1 (arXiv:2505.00272; LKr < 5%); constant and noise as v1 (not sourced). 5 mm effective merge (fine theta strips; indicative, v1). Angle: NO published photon angular resolution found; a = 2 mrad/sqrt(E) is an ASSUMPTION, band in allegro_ang0p8 / allegro_ang4."
+  },
+  {
+   "name": "allegro_ang0p8",
+   "stochastic": 0.075,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.0,
+   "angular_a": 0.8,
+   "angular_b": 0.6,
+   "angular_c": 0.1,
+   "merge_mode": "distance",
+   "merge_size": 5.0,
+   "note": "ALLEGRO, angular-term band (optimistic)."
+  },
+  {
+   "name": "allegro_ang4",
+   "stochastic": 0.075,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.0,
+   "angular_a": 4.0,
+   "angular_b": 2.0,
+   "angular_c": 0.5,
+   "merge_mode": "distance",
+   "merge_size": 5.0,
+   "note": "ALLEGRO, angular-term band (pessimistic)."
+  },
+  {
+   "name": "grainita",
+   "stochastic": 0.017,
+   "constant": 0.015,
+   "electronics": 0.0,
+   "angular": 0.0,
+   "angular_a": 0.8,
+   "angular_b": 0.52,
+   "angular_c": 0.15,
+   "merge_mode": "tower",
+   "merge_size": 0.01,
+   "note": "GRAiNITA ECAL as in the ALFA card (Delphes PR #226 head 0f85523, config/delphes/card_ALFA_pr226_0f85523.tcl): ECalResolutionFormula 1.7%/sqrt(E) + 1.5%, 0.01 eta-phi towers, PhotonThetaResolutionFormula (barrel). Same as the v2 alfa_card row. The card's 0.2 GeV photon threshold is not applied here (see threshold_axis)."
+  },
+  {
+   "name": "best",
+   "stochastic": 0.015,
+   "constant": 0.005,
+   "electronics": 0.002,
+   "angular": 0.0,
+   "angular_a": 0.8,
+   "angular_b": 0.6,
+   "angular_c": 0.1,
+   "merge_mode": "distance",
+   "merge_size": 5.0,
+   "note": "Best case (idealised): 1.5%/sqrt(E), 5 mm cells, angle 0.8 mrad/sqrt(E) (card-like)."
+  }
+ ]
+}

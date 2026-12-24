@@ -29,7 +29,7 @@ _BRANCHES = ("flavtag_v5_pv_x", "flavtag_v5_pv_y", "flavtag_v5_pv_z")
 _CANDIDATE_BRANCHES = []
 
 
-def attach(df):
+def attach(df, particles="ReconstructedParticles"):
     """Add event-level reconstructed-jet scores after candidate selection."""
     global _clusterer, _tagger, _CANDIDATE_BRANCHES
 
@@ -43,7 +43,7 @@ def attach(df):
     # diagnostic event jets; the first iteration does not remove candidate
     # daughters before reclustering.
     _clusterer = ExclusiveJetClusteringHelper(
-        collections["PFParticles"], NJETS, TAG)
+        particles, NJETS, TAG)
     df = _clusterer.define(df)
 
     # The upstream example uses the MC primary vertex for track-IP features.
@@ -62,7 +62,7 @@ def attach(df):
                     "flavtag_v5_primary_vertex_data.position.z"))
 
     _tagger = JetFlavourHelper(
-        collections, _clusterer.jets, _clusterer.constituents, TAG)
+        dict(collections, PFParticles=particles), _clusterer.jets, _clusterer.constituents, TAG)
     _tagger.definition[f"pv{_tagger.tag}"] = "flavtag_v5_primary_vertex"
     df = _tagger.define(df)
     df = _tagger.inference(str(PREPROCESSING), str(MODEL), df)

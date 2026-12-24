@@ -1,0 +1,23 @@
+// FCC-ee v5 scenario lambda3_arm_broad, BDT score > 0.99684; signal mass model gaussian; derived by derive_fit_inputs.py
+// nData (S+B, 4700-6500 MeV) = 816466; S = 278970; B = 537496
+[Initial parameter values]
+
+alphaG = 1.0000 C L(-2. - 2.)
+fSig = 0.34168 C L(0. - 1.)
+
+CombSlopenCombBkg = -0.00158214 C L(-0.1 - 0)
+
+c1P = -0.58001 C L(-2 - 2)
+c2P = +0.55210 C L(-2 - 2)
+c3P = +0.23728 C L(-2 - 2)
+c4P = -0.11264 C L(-2 - 2)
+aP1 = -0.6855 C L(-100 - 100)
+aP2 = +1.4050 C L(-100 - 100)
+aP3 = +0.7015 C L(-100 - 100)
+aP4 = -0.7417 C L(-100 - 100)
+alphaLCB = 10.0000 C L(0.1 - 10)
+alphaRCB = 10.0000 C L(0.1 - 10)
+massBCB = 5618.17 C L(4500 - 6500) // [MeV/c^2]
+nL = 100.0000 C L(0.1 - 100)
+nR = 100.0000 C L(0.1 - 100)
+sigmaCB = 95.033 C L(2 - 300) // [MeV/c^2]

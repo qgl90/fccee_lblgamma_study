@@ -1,0 +1,21 @@
+# Submit one v5 reconstruction job per 10k Stage-0 input chunk, all in one
+# Condor queue/cluster. The worker uses the same analysis wrapper as Z v5.
+REPO_DIR = /afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study
+STAGE1_OUTPUT_EOS = /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/lblgamma/outputs/stage1_v5_forced_modes_1m_20261006
+
+universe = vanilla
+initialdir = $(REPO_DIR)
+executable = /usr/bin/bash
+arguments = $(REPO_DIR)/scripts/condor_stage1_v5_worker.sh $(sample) $(chunk) $(input_url) $(output_dir) $(output_url)
+request_cpus = 4
+request_memory = 6 GB
+request_disk = 5 GB
+should_transfer_files = NO
+getenv = True
+environment = "LB_STAGE1_OUTPUT_EOS=$(STAGE1_OUTPUT_EOS)"
++JobFlavour = "workday"
++AccountingGroup = "group_u_FCC.local_gen"
+output = $(REPO_DIR)/outputs/logs/condor/stage1_v5_$(sample)_chunk$(chunk).out
+error = $(REPO_DIR)/outputs/logs/condor/stage1_v5_$(sample)_chunk$(chunk).err
+log = $(REPO_DIR)/outputs/logs/condor/stage1_v5.log
+queue sample, chunk, input_url, output_dir, output_url from work/condor/lbgamma_v5_stage1.queue

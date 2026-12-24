@@ -1,0 +1,2238 @@
+{
+ "schema_version": 1,
+ "name": "gg_btag_reach_20261212",
+ "status": "tag_efficiency_scaled_frozen_templates_not_a_new_selection",
+ "threshold": 0.5,
+ "scenario": "pi0_0p2_eta_1p0",
+ "tag_input": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/docs/data/gg_flavour_tag_background_20261212.json",
+ "frozen_input": "/afs/cern.ch/work/r/rquaglia/fcc_ee/fccee_lblgamma_study/docs/data/gg_sm_reach_20261210.json",
+ "ratio_convention": "sigma_log_R = first-order ln(Bs/B0) strength error; r_lambda=0.5*sigma_log_R; total adds 9.18% f_d/f_s in quadrature",
+ "points": {
+  "nominal:0.9999": {
+   "design": "nominal",
+   "cut": 0.9999,
+   "scenario": "pi0_0p2_eta_1p0",
+   "threshold": 0.5,
+   "tag_efficiency": {
+    "background": {
+     "zbb": 0.9579439252336448,
+     "zcc": 0.02325581395348837,
+     "zss": 0.0,
+     "zud": 0.0
+    },
+    "background_used_conservative": {
+     "zbb": 0.9579439252336448,
+     "zcc": 0.02325581395348837,
+     "zss": 0.034482758620689655,
+     "zud": 0.0038910505836575876
+    },
+    "signal": {
+     "bd2gammagamma": 0.9430406285172026,
+     "bs2gammagamma": 0.9406035268740688
+    },
+    "pi0pi0": 0.9526963103122044
+   },
+   "yields_after_veto": {
+    "frozen": {
+     "B0": 3885.9715984890036,
+     "Bs": 21691.684404407075,
+     "Z_total": 6973826.433393903,
+     "pi0pi0": 21702.33198636391
+    },
+    "tagged": {
+     "B0": 3664.6290986390677,
+     "Bs": 20403.274854624528,
+     "Z_total": 155586.20978114492,
+     "pi0pi0": 20675.73160857943
+    }
+   },
+   "frozen": {
+    "name": "frozen",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 0.9829413484163769,
+    "Z_Bs": 5.414689061280983,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 0.48308684721330264,
+      "fitted_mu_Bs": 1.1560043376763456,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 14.659428815177964,
+      "fitted_mu_B0": 5.733719101545506,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 3953.7373630610987,
+     "Bs": 4007.9856096918757,
+     "Z_total": 3381.8398538805436
+    },
+    "rel_precision": {
+     "B0": 1.0174385640385135,
+     "Bs": 0.18477060310160043
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       1.0351812315927524,
+       -0.16146555603509713
+      ],
+      [
+       -0.16146555603509713,
+       0.03414017577052915
+      ]
+     ],
+     "sigma": [
+      1.0174385640385135,
+      0.18477060310160043
+     ],
+     "correlation": -0.8588925217491375,
+     "sigma_log_Bs_over_B0": 1.1799375065796815,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       15632039.136065332,
+       -13610459.632887552
+      ],
+      [
+       -13610459.632887552,
+       16063948.647497153
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 1.3755769385800702e-08,
+     "Bs": 5.4766006759314365e-08
+    },
+    "information": {
+     "min_eigenvalue": 0.08906519243739275,
+     "max_eigenvalue": 2.4275377428851517,
+     "condition": 27.25574016573937,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 7744.397011076389,
+      "unfloored_events": 7744.397011076389,
+      "floor_applied": false,
+      "bf": 2.6944161823124312e-08,
+      "sigma_events": 3951.2229648348925,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.0004849331835417918,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.14940587722101037,
+      "corr_mu_Bs": -0.18058552031179304,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 167.13868613138675,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 86.00000000000001,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 86.99999999999991,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 771.0000000000003,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 1.1799375065796815,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 1.1835031725489695,
+    "r_lambda_stat": 0.5899687532898408,
+    "r_lambda_total": 0.5917515862744848
+   },
+   "tagged": {
+    "name": "btag",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 5.214739104343354,
+    "Z_Bs": 30.833716917882445,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 13.596751963183863,
+      "fitted_mu_Bs": 1.1498387133627415,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 4,
+      "objective": 475.3590494860551,
+      "fitted_mu_B0": 6.188774331583908,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 704.2491610070902,
+     "Bs": 675.160250148776,
+     "Z_total": 519.8274586806007
+    },
+    "rel_precision": {
+     "B0": 0.19217474457882436,
+     "Bs": 0.03309077856174381
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.03693113245393638,
+       -0.00550248853771235
+      ],
+      [
+       -0.00550248853771235,
+       0.0010949996258223637
+      ]
+     ],
+     "sigma": [
+      0.19217474457882436,
+      0.03309077856174381
+     ],
+     "correlation": -0.8652783723282047,
+     "sigma_log_Bs_over_B0": 0.2214296934812119,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       495966.8807791904,
+       -411423.46011545183
+      ],
+      [
+       -411423.46011545183,
+       455841.3633809576
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 2.598202546705705e-09,
+     "Bs": 9.808106765700865e-09
+    },
+    "information": {
+     "min_eigenvalue": 0.098280044298869,
+     "max_eigenvalue": 2.3131321462208767,
+     "condition": 23.536132515230218,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 1355.6136294768326,
+      "unfloored_events": 1355.6136294768326,
+      "floor_applied": false,
+      "bf": 5.0012963869476456e-09,
+      "sigma_events": 691.6396068759349,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.0033410895437802532,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.17277422174140541,
+      "corr_mu_Bs": -0.10379010611448976,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 167.13868613138675,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 86.00000000000001,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 86.99999999999991,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 771.0000000000003,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.2214296934812119,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.23970471241755648,
+    "r_lambda_stat": 0.11071484674060594,
+    "r_lambda_total": 0.11985235620877824
+   }
+  },
+  "idea_delphes:0.9999": {
+   "design": "idea_delphes",
+   "cut": 0.9999,
+   "scenario": "pi0_0p2_eta_1p0",
+   "threshold": 0.5,
+   "tag_efficiency": {
+    "background": {
+     "zbb": 0.9579439252336448,
+     "zcc": 0.02325581395348837,
+     "zss": 0.0,
+     "zud": 0.0
+    },
+    "background_used_conservative": {
+     "zbb": 0.9579439252336448,
+     "zcc": 0.02325581395348837,
+     "zss": 0.034482758620689655,
+     "zud": 0.0038910505836575876
+    },
+    "signal": {
+     "bd2gammagamma": 0.943030570577199,
+     "bs2gammagamma": 0.9406035268740688
+    },
+    "pi0pi0": 0.9492284718765555
+   },
+   "yields_after_veto": {
+    "frozen": {
+     "B0": 3885.2855310737386,
+     "Bs": 21691.684404407075,
+     "Z_total": 6973826.433393903,
+     "pi0pi0": 20624.401589690206
+    },
+    "tagged": {
+     "B0": 3663.9430312238032,
+     "Bs": 20403.274854624528,
+     "Z_total": 155586.20978114492,
+     "pi0pi0": 19577.269204350036
+    }
+   },
+   "frozen": {
+    "name": "frozen",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 0.9886870444128382,
+    "Z_Bs": 5.44096474830212,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 0.4887510358948967,
+      "fitted_mu_Bs": 1.1556374328408676,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 14.802048696133173,
+      "fitted_mu_B0": 5.713111452683743,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 3930.058940363755,
+     "Bs": 3988.6614723389034,
+     "Z_total": 3388.199537215257
+    },
+    "rel_precision": {
+     "B0": 1.0115238401224125,
+     "Bs": 0.18387974847764849
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       1.0231804791359917,
+       -0.15921811799062516
+      ],
+      [
+       -0.15921811799062516,
+       0.03381176190020327
+      ]
+     ],
+     "sigma": [
+      1.0115238401224125,
+      0.18387974847764849
+     ],
+     "correlation": -0.8560171430673907,
+     "sigma_log_Bs_over_B0": 1.1727866289387192,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       15445363.274733078,
+       -13418646.254756596
+      ],
+      [
+       -13418646.254756596,
+       15909420.340920746
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 1.3675802318455016e-08,
+     "Bs": 5.4501957448775006e-08
+    },
+    "information": {
+     "min_eigenvalue": 0.09059557283486876,
+     "max_eigenvalue": 2.428431079030032,
+     "condition": 26.805184878696068,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 7698.068546549027,
+      "unfloored_events": 7698.068546549027,
+      "floor_applied": false,
+      "bf": 2.678770605582232e-08,
+      "sigma_events": 3927.585993137259,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.0004858451195349411,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.15043416167529133,
+      "corr_mu_Bs": -0.18391787860598524,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 167.13868613138675,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 86.00000000000001,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 86.99999999999991,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 771.0000000000003,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 1.1727866289387192,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 1.1763739698826412,
+    "r_lambda_stat": 0.5863933144693596,
+    "r_lambda_total": 0.5881869849413206
+   },
+   "tagged": {
+    "name": "btag",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 5.267085989296501,
+    "Z_Bs": 31.184939933039995,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 13.871097409321752,
+      "fitted_mu_Bs": 1.1493509866596894,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 4,
+      "objective": 486.25023931365627,
+      "fitted_mu_B0": 6.179136035389628,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 697.0814025197275,
+     "Bs": 667.9068287684164,
+     "Z_total": 519.8250784455984
+    },
+    "rel_precision": {
+     "B0": 0.19025443260969413,
+     "Bs": 0.03273527575976516
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.036196749127636645,
+       -0.005375039581835596
+      ],
+      [
+       -0.005375039581835596,
+       0.0010715982790678686
+      ]
+     ],
+     "sigma": [
+      0.19025443260969413,
+      0.03273527575976516
+     ],
+     "correlation": -0.8630399092616016,
+     "sigma_log_Bs_over_B0": 0.2191310716680218,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       485922.4817388703,
+       -401818.8063548694
+      ],
+      [
+       -401818.8063548694,
+       446099.53191548266
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 2.5722399288830647e-09,
+     "Bs": 9.702735735194394e-09
+    },
+    "information": {
+     "min_eigenvalue": 0.09959811322337163,
+     "max_eigenvalue": 2.314784354594643,
+     "condition": 23.241247044541975,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 1341.8683662885462,
+      "unfloored_events": 1341.8683662885462,
+      "floor_applied": false,
+      "bf": 4.951512662073643e-09,
+      "sigma_events": 684.6267174941562,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.003341074245284291,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.17451494232604556,
+      "corr_mu_Bs": -0.10561656110556963,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 167.13868613138675,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 86.00000000000001,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 86.99999999999991,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 771.0000000000003,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.2191310716680218,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.23758296776152896,
+    "r_lambda_stat": 0.1095655358340109,
+    "r_lambda_total": 0.11879148388076448
+   }
+  },
+  "idea_crystal:0.99995": {
+   "design": "idea_crystal",
+   "cut": 0.99995,
+   "scenario": "pi0_0p2_eta_1p0",
+   "threshold": 0.5,
+   "tag_efficiency": {
+    "background": {
+     "zbb": 0.9345794392523366,
+     "zcc": 0.0,
+     "zss": 0.0,
+     "zud": 0.0
+    },
+    "background_used_conservative": {
+     "zbb": 0.9345794392523366,
+     "zcc": 0.09090909090909091,
+     "zss": 0.07692307692307693,
+     "zud": 0.008547008547008548
+    },
+    "signal": {
+     "bd2gammagamma": 0.943793057763646,
+     "bs2gammagamma": 0.9404853556485355
+    },
+    "pi0pi0": 0.953416149068323
+   },
+   "yields_after_veto": {
+    "frozen": {
+     "B0": 2854.56717441424,
+     "Bs": 15593.241263615495,
+     "Z_total": 3449705.1381652877,
+     "pi0pi0": 3305.6532164660257
+    },
+    "tagged": {
+     "B0": 2694.120682132147,
+     "Bs": 14665.215055524839,
+     "Z_total": 111866.4973953569,
+     "pi0pi0": 3151.6631597983537
+    }
+   },
+   "frozen": {
+    "name": "frozen",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 4.7330667747662964,
+    "Z_Bs": 25.45413045489891,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 11.200960547198315,
+      "fitted_mu_Bs": 1.0323251042230859,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 323.9563786075061,
+      "fitted_mu_B0": 1.9269288440370222,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 604.8758708634551,
+     "Bs": 621.9975484323534,
+     "Z_total": 2014.7203105344695
+    },
+    "rel_precision": {
+     "B0": 0.21189757812848675,
+     "Bs": 0.03988891968751179
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.04490058361671814,
+       -0.0014460938144441034
+      ],
+      [
+       -0.0014460938144441032,
+       0.0015911259138367661
+      ]
+     ],
+     "sigma": [
+      0.21189757812848675,
+      0.03988891968751179
+     ],
+     "correlation": -0.17108746877540176,
+     "sigma_log_Bs_over_B0": 0.22222487970396818,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       365874.8191528232,
+       -64368.462293732155
+      ],
+      [
+       -64368.46229373215,
+       386880.95025585784
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 2.864855256297141e-09,
+     "Bs": 1.1823075795378494e-08
+    },
+    "information": {
+     "min_eigenvalue": 0.6805771557346947,
+     "max_eigenvalue": 1.5653559585939354,
+     "condition": 2.3000418768157256,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 1179.8237009885024,
+      "unfloored_events": 1179.8237009885024,
+      "floor_applied": false,
+      "bf": 5.587963240219687e-09,
+      "sigma_events": 601.9508678512767,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.000584026816789838,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.2450573661401038,
+      "corr_mu_Bs": -0.245134324630748,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 96.21008403361338,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 33.0,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 39.00000000000006,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 351.00000000000017,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.22222487970396818,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.24043946672591654,
+    "r_lambda_stat": 0.11111243985198409,
+    "r_lambda_total": 0.12021973336295827
+   },
+   "tagged": {
+    "name": "btag",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 21.86101739745865,
+    "Z_Bs": 109.48264358532343,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 4,
+      "objective": 238.95204082599489,
+      "fitted_mu_Bs": 1.0493361655214868,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 6,
+      "objective": 5993.22462321548,
+      "fitted_mu_B0": 2.197063729028838,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 131.59058081730902,
+     "Bs": 170.38262266606634,
+     "Z_total": 368.64845389542893
+    },
+    "rel_precision": {
+     "B0": 0.04884361034382738,
+     "Bs": 0.011618146888468434
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.002385698271419641,
+       -0.00010754417134786253
+      ],
+      [
+       -0.00010754417134786255,
+       0.00013498133712202873
+      ]
+     ],
+     "sigma": [
+      0.04884361034382738,
+      0.011618146888468434
+     ],
+     "correlation": -0.18951441824797374,
+     "sigma_log_Bs_over_B0": 0.05230456912390537,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       17316.080959836734,
+       -4249.055066552298
+      ],
+      [
+       -4249.055066552298,
+       29030.238106567136
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 6.603656118485462e-10,
+     "Bs": 3.4436187377420433e-09
+    },
+    "information": {
+     "min_eigenvalue": 0.7444542514831499,
+     "max_eigenvalue": 1.4671284703612493,
+     "condition": 1.9707436251970367,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 230.90393804054517,
+      "unfloored_events": 230.90393804054517,
+      "floor_applied": false,
+      "bf": 1.1587533041903445e-09,
+      "sigma_events": 117.80813165333937,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.003295432166637629,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.213194210683309,
+      "corr_mu_Bs": -0.16528955279713256,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 96.21008403361338,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 33.0,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 39.00000000000006,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 351.00000000000017,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.05230456912390537,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.10565513688996572,
+    "r_lambda_stat": 0.026152284561952684,
+    "r_lambda_total": 0.05282756844498286
+   }
+  },
+  "cld:0.99995": {
+   "design": "cld",
+   "cut": 0.99995,
+   "scenario": "pi0_0p2_eta_1p0",
+   "threshold": 0.5,
+   "tag_efficiency": {
+    "background": {
+     "zbb": 0.9345794392523366,
+     "zcc": 0.0,
+     "zss": 0.0,
+     "zud": 0.0
+    },
+    "background_used_conservative": {
+     "zbb": 0.9345794392523366,
+     "zcc": 0.09090909090909091,
+     "zss": 0.07692307692307693,
+     "zud": 0.008547008547008548
+    },
+    "signal": {
+     "bd2gammagamma": 0.9437725721480401,
+     "bs2gammagamma": 0.9404694144038571
+    },
+    "pi0pi0": 0.9483282674772037
+   },
+   "yields_after_veto": {
+    "frozen": {
+     "B0": 2569.974703329602,
+     "Bs": 14478.254227992426,
+     "Z_total": 2579363.6953046187,
+     "pi0pi0": 3377.5152429109394
+    },
+    "tagged": {
+     "B0": 2425.471636116775,
+     "Bs": 13616.355275390206,
+     "Z_total": 83643.20153343119,
+     "pi0pi0": 3202.9931786875777
+    }
+   },
+   "frozen": {
+    "name": "frozen",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 1.0087734418408312,
+    "Z_Bs": 5.583919218148577,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 0.5088119284816984,
+      "fitted_mu_Bs": 1.1568129714483262,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 15.590076917404511,
+      "fitted_mu_B0": 5.804512463450092,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 2547.940866564031,
+     "Bs": 2594.6469982891977,
+     "Z_total": 2079.1527567432013
+    },
+    "rel_precision": {
+     "B0": 0.9914264382692075,
+     "Bs": 0.17920993494316995
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.9829263824991668,
+       -0.15409698914953152
+      ],
+      [
+       -0.15409698914953152,
+       0.0321162007823352
+      ]
+     ],
+     "sigma": [
+      0.9914264382692075,
+      0.17920993494316995
+     ],
+     "correlation": -0.8673044507716826,
+     "sigma_log_Bs_over_B0": 1.1503201995881691,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       6492002.659507064,
+       -5733755.900342321
+      ],
+      [
+       -5733755.900342321,
+       6732193.045731144
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 1.3404085445399685e-08,
+     "Bs": 5.311782471715557e-08
+    },
+    "information": {
+     "min_eigenvalue": 0.08199213151499228,
+     "max_eigenvalue": 2.4462457875872206,
+     "condition": 29.83512859572292,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 4988.686102717259,
+      "unfloored_events": 4988.686102717259,
+      "floor_applied": false,
+      "bf": 2.6244241245392205e-08,
+      "sigma_events": 2545.248011590438,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.0008060719628963084,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.14212643753658097,
+      "corr_mu_Bs": -0.18295169253807617,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 96.21008403361338,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 33.0,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 39.00000000000006,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 351.00000000000017,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 1.1503201995881691,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 1.1539773834787947,
+    "r_lambda_stat": 0.5751600997940846,
+    "r_lambda_total": 0.5769886917393974
+   },
+   "tagged": {
+    "name": "btag",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 4.515724766095847,
+    "Z_Bs": 25.745465404890137,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 10.195885081565697,
+      "fitted_mu_Bs": 1.1553194983912323,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 4,
+      "objective": 331.41449445719746,
+      "fitted_mu_B0": 6.024970712685031,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 538.4492798842135,
+     "Bs": 538.1651525648987,
+     "Z_total": 384.5202152837738
+    },
+    "rel_precision": {
+     "B0": 0.22199776400860363,
+     "Bs": 0.039523436461559015
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.049283007224819673,
+       -0.007611070124032466
+      ],
+      [
+       -0.007611070124032466,
+       0.0015621020297308926
+      ]
+     ],
+     "sigma": [
+      0.22199776400860363,
+      0.039523436461559015
+     ],
+     "correlation": -0.8674459521054396,
+     "sigma_log_Bs_over_B0": 0.2570355024167197,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       289927.6270078281,
+       -251363.83749962185
+      ],
+      [
+       -251363.83749962185,
+       289621.7314352007
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 3.001409769396321e-09,
+     "Bs": 1.1714746567206092e-08
+    },
+    "information": {
+     "min_eigenvalue": 0.09120942804825005,
+     "max_eigenvalue": 2.365520237475384,
+     "condition": 25.935040796703788,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 1033.0834154936383,
+      "unfloored_events": 1033.0834154936383,
+      "floor_applied": false,
+      "bf": 5.75858631760208e-09,
+      "sigma_events": 527.0833752518563,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.004597148462292226,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.16239122230852454,
+      "corr_mu_Bs": -0.13190011905647725,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 96.21008403361338,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 33.0,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 39.00000000000006,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 351.00000000000017,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.2570355024167197,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.2729367866422837,
+    "r_lambda_stat": 0.12851775120835984,
+    "r_lambda_total": 0.13646839332114186
+   }
+  },
+  "best:0.9999": {
+   "design": "best",
+   "cut": 0.9999,
+   "scenario": "pi0_0p2_eta_1p0",
+   "threshold": 0.5,
+   "tag_efficiency": {
+    "background": {
+     "zbb": 0.9579439252336448,
+     "zcc": 0.02325581395348837,
+     "zss": 0.0,
+     "zud": 0.0
+    },
+    "background_used_conservative": {
+     "zbb": 0.9579439252336448,
+     "zcc": 0.02325581395348837,
+     "zss": 0.034482758620689655,
+     "zud": 0.0038910505836575876
+    },
+    "signal": {
+     "bd2gammagamma": 0.9430381143651652,
+     "bs2gammagamma": 0.9406101302975052
+    },
+    "pi0pi0": 0.9481132075471698
+   },
+   "yields_after_veto": {
+    "frozen": {
+     "B0": 4327.287498839175,
+     "Bs": 23640.694219282654,
+     "Z_total": 7762927.015018033,
+     "pi0pi0": 8705.571203612391
+    },
+    "tagged": {
+     "B0": 4080.7970432212473,
+     "Bs": 22236.67646992293,
+     "Z_total": 173191.05983062432,
+     "pi0pi0": 8253.86703738722
+    }
+   },
+   "frozen": {
+    "name": "frozen",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 5.89241594486929,
+    "Z_Bs": 31.59959253948112,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 17.360282833674923,
+      "fitted_mu_Bs": 0.9986915083387554,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 499.2671243306154,
+      "fitted_mu_B0": 0.9551649975967369,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 736.5549815991967,
+     "Bs": 759.6897466132524,
+     "Z_total": 2978.6406298321926
+    },
+    "rel_precision": {
+     "B0": 0.17021170462946655,
+     "Bs": 0.03213483240240921
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.028972024392868764,
+       3.6022531646464084e-05
+      ],
+      [
+       3.602253164646391e-05,
+       0.0010326474535309292
+      ]
+     ],
+     "sigma": [
+      0.17021170462946655,
+      0.03213483240240921
+     ],
+     "correlation": 0.006585803540928838,
+     "sigma_log_Bs_over_B0": 0.1730104817145677,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       542513.240918593,
+       3685.1078893717317
+      ],
+      [
+       3685.1078893717136,
+       577128.5111093078
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 2.301262246590388e-09,
+     "Bs": 9.52476432407409e-09
+    },
+    "information": {
+     "min_eigenvalue": 0.6699657768794804,
+     "max_eigenvalue": 1.3878757236563366,
+     "condition": 2.071562117875165,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 1436.8588526003887,
+      "unfloored_events": 1436.8588526003887,
+      "floor_applied": false,
+      "bf": 4.4892630065297265e-09,
+      "sigma_events": 733.091251326729,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.0003837007128827775,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.24709643888568086,
+      "corr_mu_Bs": -0.24648124141002992,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 167.13868613138675,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 86.00000000000001,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 86.99999999999991,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 771.0000000000003,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.1730104817145677,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.19585675067024563,
+    "r_lambda_stat": 0.08650524085728385,
+    "r_lambda_total": 0.09792837533512282
+   },
+   "tagged": {
+    "name": "btag",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 35.04786620561224,
+    "Z_Bs": 165.0250109779129,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 614.1764627832481,
+      "fitted_mu_Bs": 1.0087036541792234,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 4,
+      "objective": 13616.627124130138,
+      "fitted_mu_B0": 1.0477472653004694,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 129.11236664597496,
+     "Bs": 187.08760520989904,
+     "Z_total": 454.1164926493052
+    },
+    "rel_precision": {
+     "B0": 0.03163900710535163,
+     "Bs": 0.008413469767523557
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.0010010267706124906,
+       -9.195622218501053e-06
+      ],
+      [
+       -9.195622218501074e-06,
+       7.078647352903289e-05
+      ]
+     ],
+     "sigma": [
+      0.03163900710535163,
+      0.008413469767523557
+     ],
+     "correlation": -0.034544836095385195,
+     "sigma_log_Bs_over_B0": 0.03301824478343035,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       16670.003220924664,
+       -834.4416904053921
+      ],
+      [
+       -834.4416904053941,
+       35001.772023175035
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 4.2775937606435396e-10,
+     "Bs": 2.493752439093982e-09
+    },
+    "information": {
+     "min_eigenvalue": 0.7662902847533191,
+     "max_eigenvalue": 1.2969139806241545,
+     "condition": 1.69245781452345,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 213.44980431037007,
+      "unfloored_events": 213.44980431037007,
+      "floor_applied": false,
+      "bf": 7.071759079687567e-10,
+      "sigma_events": 108.90296138284188,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.0026220550477035445,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.2032773001105762,
+      "corr_mu_Bs": -0.14637203262352078,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 167.13868613138675,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 86.00000000000001,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 86.99999999999991,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 771.0000000000003,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.03301824478343035,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.09755739074298024,
+    "r_lambda_stat": 0.016509122391715175,
+    "r_lambda_total": 0.04877869537149012
+   }
+  },
+  "allegro:0.99995": {
+   "design": "allegro",
+   "cut": 0.99995,
+   "scenario": "pi0_0p2_eta_1p0",
+   "threshold": 0.5,
+   "tag_efficiency": {
+    "background": {
+     "zbb": 0.9345794392523366,
+     "zcc": 0.0,
+     "zss": 0.0,
+     "zud": 0.0
+    },
+    "background_used_conservative": {
+     "zbb": 0.9345794392523366,
+     "zcc": 0.09090909090909091,
+     "zss": 0.07692307692307693,
+     "zud": 0.008547008547008548
+    },
+    "signal": {
+     "bd2gammagamma": 0.9437949193521677,
+     "bs2gammagamma": 0.9404833634598647
+    },
+    "pi0pi0": 0.954954954954955
+   },
+   "yields_after_veto": {
+    "frozen": {
+     "B0": 2689.2930878380284,
+     "Bs": 14960.571374539162,
+     "Z_total": 2948432.6248321473,
+     "pi0pi0": 3418.5792580223183
+    },
+    "tagged": {
+     "B0": 2538.141152950434,
+     "Bs": 14070.168485607963,
+     "Z_total": 95611.31091963121,
+     "pi0pi0": 3264.5892013546463
+    }
+   },
+   "frozen": {
+    "name": "frozen",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 2.3474068199019626,
+    "Z_Bs": 12.823838261979617,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 2.755159389061123,
+      "fitted_mu_Bs": 1.1218753779588702,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 82.2254138847062,
+      "fitted_mu_B0": 4.636246995549035,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 1146.4961157410457,
+     "Bs": 1171.2968567273067,
+     "Z_total": 1959.9355599274006
+    },
+    "rel_precision": {
+     "B0": 0.4263187679044439,
+     "Bs": 0.07829225417958922
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.18174769186756312,
+       -0.022118425134421832
+      ],
+      [
+       -0.02211842513442183,
+       0.0061296770645214065
+      ]
+     ],
+     "sigma": [
+      0.4263187679044439,
+      0.07829225417958922
+     ],
+     "correlation": -0.6626755570454641,
+     "sigma_log_Bs_over_B0": 0.48178233591626024,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       1314453.3434093054,
+       -889898.5873353144
+      ],
+      [
+       -889898.5873353143,
+       1371936.3265792688
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 5.7638297420680814e-09,
+     "Bs": 2.3205824138830245e-08
+    },
+    "information": {
+     "min_eigenvalue": 0.2711147612546196,
+     "max_eigenvalue": 2.0891559083897033,
+     "condition": 7.705799192643944,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 2242.356018266669,
+      "unfloored_events": 2242.356018266669,
+      "floor_applied": false,
+      "bf": 1.1273093849111651e-08,
+      "sigma_events": 1144.0591929931984,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.0006647381199889371,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.18749187953446175,
+      "corr_mu_Bs": -0.20382583560625359,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 96.21008403361338,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 33.0,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 39.00000000000006,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 351.00000000000017,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.48178233591626024,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.4904502616993167,
+    "r_lambda_stat": 0.24089116795813012,
+    "r_lambda_total": 0.24522513084965836
+   },
+   "tagged": {
+    "name": "btag",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 10.181103807446869,
+    "Z_Bs": 56.39217543057786,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 4,
+      "objective": 51.827437369004556,
+      "fitted_mu_Bs": 1.128903925131204,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 5,
+      "objective": 1590.0387248965346,
+      "fitted_mu_B0": 4.967660791718442,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 253.1970835231802,
+     "Bs": 269.55548465872033,
+     "Z_total": 361.2268174734514
+    },
+    "rel_precision": {
+     "B0": 0.09975689619501818,
+     "Bs": 0.019157942915498286
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.009951438338463634,
+       -0.0012451623504513174
+      ],
+      [
+       -0.0012451623504513174,
+       0.000367026776753491
+      ]
+     ],
+     "sigma": [
+      0.09975689619501818,
+      0.019157942915498286
+     ],
+     "correlation": -0.6515296395779425,
+     "sigma_log_Bs_over_B0": 0.11317592418937766,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       64108.7631046443,
+       -44467.32958080003
+      ],
+      [
+       -44467.32958080003,
+       72660.15930959761
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 1.3487132365566458e-09,
+     "Bs": 5.6784142801536915e-09
+    },
+    "information": {
+     "min_eigenvalue": 0.30101788792632195,
+     "max_eigenvalue": 1.977204522311874,
+     "condition": 6.5683954396617805,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 475.9553432200314,
+      "unfloored_events": 475.9553432200314,
+      "floor_applied": false,
+      "bf": 2.5352869886115784e-09,
+      "sigma_events": 242.83435878573033,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.00377807619198732,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.18057757282616832,
+      "corr_mu_Bs": -0.15343148256703504,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 96.21008403361338,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 33.0,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 39.00000000000006,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 351.00000000000017,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.11317592418937766,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.1457258721576912,
+    "r_lambda_stat": 0.05658796209468883,
+    "r_lambda_total": 0.0728629360788456
+   }
+  },
+  "grainita:0.9999": {
+   "design": "grainita",
+   "cut": 0.9999,
+   "scenario": "pi0_0p2_eta_1p0",
+   "threshold": 0.5,
+   "tag_efficiency": {
+    "background": {
+     "zbb": 0.9579439252336448,
+     "zcc": 0.02325581395348837,
+     "zss": 0.0,
+     "zud": 0.0
+    },
+    "background_used_conservative": {
+     "zbb": 0.9579439252336448,
+     "zcc": 0.02325581395348837,
+     "zss": 0.034482758620689655,
+     "zud": 0.0038910505836575876
+    },
+    "signal": {
+     "bd2gammagamma": 0.9430368572059148,
+     "bs2gammagamma": 0.940631045293843
+    },
+    "pi0pi0": 0.9452954048140044
+   },
+   "yields_after_veto": {
+    "frozen": {
+     "B0": 4034.4934201267038,
+     "Bs": 22522.4900496849,
+     "Z_total": 6466139.871099135,
+     "pi0pi0": 9383.127452950148
+    },
+    "tagged": {
+     "B0": 3804.675995334229,
+     "Bs": 21185.353358055287,
+     "Z_total": 144259.71223511678,
+     "pi0pi0": 8869.827264057909
+    }
+   },
+   "frozen": {
+    "name": "frozen",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 3.228255088005391,
+    "Z_Bs": 17.84522565408078,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 5.210815456616347,
+      "fitted_mu_Bs": 1.0933182215889699,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "objective": 159.22603932253145,
+      "fitted_mu_B0": 3.84997155016313,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 1250.937100716561,
+     "Bs": 1268.6800737363285,
+     "Z_total": 2828.0099770016213
+    },
+    "rel_precision": {
+     "B0": 0.310060513291722,
+     "Bs": 0.05632947648939367
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.09613752190272612,
+       -0.008955219486346972
+      ],
+      [
+       -0.00895521948634697,
+       0.003173009921569154
+      ]
+     ],
+     "sigma": [
+      0.310060513291722,
+      0.05632947648939367
+     ],
+     "correlation": -0.5127362914651677,
+     "sigma_log_Bs_over_B0": 0.34237548217854213,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       1564843.629949155,
+       -813732.4775172552
+      ],
+      [
+       -813732.4775172551,
+       1609549.1294956158
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 4.192018139704082e-09,
+     "Bs": 1.6696056831456283e-08
+    },
+    "information": {
+     "min_eigenvalue": 0.4150265819113395,
+     "max_eigenvalue": 1.9105606503872758,
+     "condition": 4.6034657384799065,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 2446.7939915960483,
+      "unfloored_events": 2446.7939915960483,
+      "floor_applied": false,
+      "bf": 8.199456863989549e-09,
+      "sigma_events": 1248.3642814265552,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.00043735675898661343,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.211004075258491,
+      "corr_mu_Bs": -0.21594879059924751,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 167.13868613138675,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 86.00000000000001,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 86.99999999999991,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 771.0000000000003,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.34237548217854213,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.35446891372444667,
+    "r_lambda_stat": 0.17118774108927107,
+    "r_lambda_total": 0.17723445686222333
+   },
+   "tagged": {
+    "name": "btag",
+    "groups": [],
+    "z_total": "free",
+    "n_parameters": 3,
+    "free_parameters": [
+     "mu_B0",
+     "mu_Bs",
+     "ln_Z_total"
+    ],
+    "asimov_objective_at_nominal": 0.0,
+    "Z_B0": 16.930025472257622,
+    "Z_Bs": 95.81762581041785,
+    "profile_converged": {
+     "B0": true,
+     "Bs": true
+    },
+    "null_fits": {
+     "B0": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 4,
+      "objective": 143.31288124564594,
+      "fitted_mu_Bs": 1.1053814656603058,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     },
+     "Bs": {
+      "converged": true,
+      "status": "converged",
+      "iterations": 6,
+      "objective": 4590.508707972626,
+      "fitted_mu_B0": 4.398364138583058,
+      "nuisances_beyond_2_prior_sigma": [],
+      "max_abs_pull": 0.0,
+      "prior_tail_limited": false
+     }
+    },
+    "sigma_N": {
+     "B0": 231.34375161987413,
+     "Bs": 254.75012274763873,
+     "Z_total": 433.5264228534497
+    },
+    "rel_precision": {
+     "B0": 0.06080511242049964,
+     "Bs": 0.012024822925635807
+    },
+    "signal_strength_covariance": {
+     "parameters": [
+      "mu_B0",
+      "mu_Bs"
+     ],
+     "matrix": [
+      [
+       0.003697261696469599,
+       -0.00036917959561242887
+      ],
+      [
+       -0.0003691795956124288,
+       0.0001445963663928965
+      ]
+     ],
+     "sigma": [
+      0.06080511242049964,
+      0.012024822925635807
+     ],
+     "correlation": -0.5049157339717859,
+     "sigma_log_Bs_over_B0": 0.0676773023552753,
+     "note": "relative to the SM-normalised Asimov point (mu = 1): relative covariance of the BF/BF_SM strengths; sigma_log_Bs_over_B0 is the first-order error of ln(mu_Bs/mu_B0)",
+     "matrix_events": [
+      [
+       53519.93141355801,
+       -29757.13260098249
+      ],
+      [
+       -29757.132600982488,
+       64897.625039937004
+      ]
+     ],
+     "production_group_included": false
+    },
+    "bf_precision_abs": {
+     "B0": 8.22085119925155e-10,
+     "Bs": 3.564157515158453e-09
+    },
+    "information": {
+     "min_eigenvalue": 0.45221140589447767,
+     "max_eigenvalue": 1.7684454285354385,
+     "condition": 3.9106608225359545,
+     "n_singular": 0
+    },
+    "expected_ul_B0": {
+     "fisher": {
+      "events": 426.8850617931076,
+      "unfloored_events": 426.8850617931076,
+      "floor_applied": false,
+      "bf": 1.5169454751260119e-09,
+      "sigma_events": 217.7985009148508,
+      "convention": "max(1.96 sigma(B0|B0=0 Asimov, expected information), 3 events); Asimov expectation, not an observed limit"
+     }
+    },
+    "nuisance_diagnostics": [
+     {
+      "name": "ln_Z_total",
+      "group": "z_total",
+      "prior_sigma": null,
+      "posterior_sigma": 0.003005180144417396,
+      "constraint_ratio": null,
+      "corr_mu_B0": -0.19194224981480634,
+      "corr_mu_Bs": -0.13815011266493912,
+      "data_constrained": true
+     }
+    ],
+    "dropped_parameters": [],
+    "finite_mc": {
+     "zbb": {
+      "n_eff": 167.13868613138675,
+      "applied": false
+     },
+     "zcc": {
+      "n_eff": 86.00000000000001,
+      "applied": false
+     },
+     "zss": {
+      "n_eff": 86.99999999999991,
+      "applied": false
+     },
+     "zud": {
+      "n_eff": 771.0000000000003,
+      "applied": false
+     }
+    },
+    "sigma_log_ratio": 0.0676773023552753,
+    "sqrt_ratio_fragmentation_only": 0.0918,
+    "sqrt_ratio_total": 0.11405024004397077,
+    "r_lambda_stat": 0.03383865117763765,
+    "r_lambda_total": 0.057025120021985384
+   }
+  }
+ },
+ "limitations": [
+  "Signal and Z-flavour shapes remain the frozen templates; only yields are scaled.",
+  "The tag is measured at the same BDT cut but without the pi0/eta veto; veto factors are then applied.",
+  "This is an Asimov Fisher projection, not a regenerated Delphes selection or a frozen result.",
+  "The fragmentation 9.18% term is external and is reported separately from the statistical term.",
+  "No Z-flavour correlation, response or peaking-background nuisance is included in this projection."
+ ]
+}

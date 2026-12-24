@@ -1,0 +1,49 @@
+{
+  "scenario": "best_bdt0p9999_pre_veto_explicit_btag_pilot",
+  "status": "diagnostic_not_frozen_selection",
+  "reference": "docs/data/gg_sm_reach_20261210.json",
+  "input_cache": "/tmp/rquaglia@cern.ch/gg_sm_reach/cands_with_zqq.parquet",
+  "stage1_root": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies",
+  "stage1_campaign_by_cache_kind": {
+    "signal": "sig_v5_calo_v3_gg",
+    "zbb_soft": "zbb_v5_bdt_gg",
+    "zbb_slice": "zbb_v5_mva_gg",
+    "zqq": "zqq_v5_gg"
+  },
+  "baseline_requirements": {
+    "score_gt": 0.9999,
+    "strict_mass_range_gev": [4.6, 6.0],
+    "signal_mass_column": "mass_best",
+    "background_mass_column": "mass_nominal",
+    "signal_evaluation_label": "truth == 1",
+    "pi0_eta_veto_applied": false
+  },
+  "sampling": {
+    "algorithm": "all selected zud up to cap; otherwise sort by file,event,score,mass_nominal and pandas.DataFrame.sample without replacement independently by sample",
+    "random_state": 20261211,
+    "unique_stage1_event_rows": 995,
+    "signal_size": 64,
+    "z_size": 32,
+    "zud_max": 771,
+    "event_join": "cache event is tree-row ordinal; require exactly one matching Stage 1 candidate by mass, signal truth/design mass when applicable, and BDT score where stored"
+  },
+  "thresholds_gt": [0.1, 0.5, 0.8],
+  "columns": ["gg_ft_B_other", "gg_ft_B_associated"],
+  "counts": {
+    "bd2gammagamma": {"entering": 64, "files": 40, "gg_ft_B_other": [61, 58, 55], "gg_ft_B_associated": [9, 1, 1]},
+    "bs2gammagamma": {"entering": 64, "files": 45, "gg_ft_B_other": [64, 62, 61], "gg_ft_B_associated": [9, 1, 0]},
+    "zbb": {"entering": 32, "files": 32, "gg_ft_B_other": [32, 30, 29], "gg_ft_B_associated": [3, 1, 0]},
+    "zcc": {"entering": 32, "files": 32, "gg_ft_B_other": [3, 0, 0], "gg_ft_B_associated": [4, 0, 0]},
+    "zss": {"entering": 32, "files": 31, "gg_ft_B_other": [0, 0, 0], "gg_ft_B_associated": [2, 0, 0]},
+    "zud": {"entering": 771, "files": 393, "gg_ft_B_other": [3, 0, 0], "gg_ft_B_associated": [11, 1, 0]}
+  },
+  "zud_gg_ft_B_other_gt_0p5": {
+    "one_sided_95_upper_conditional_survival": 0.0038779764233021,
+    "interval": "Clopper-Pearson for 0/771 survivors"
+  },
+  "limitations": [
+    "Conditional on the best BDT and mass selection, not the generated-event efficiency.",
+    "Signal spot samples may include BDT training events; other Z-flavour spot samples do not constrain rare leakage.",
+    "No direct joint veto/tag measurement or updated reach fit."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "name": "b0_bs_gammagamma_sm_mixing_20261211",
+  "status": "proposed_not_frozen",
+  "input_file": "config/gg_b0_bs_theory_20261211.json",
+  "current_mixing": {
+    "B0": {
+      "y": 0.0025,
+      "sigma_y": 0.005
+    },
+    "Bs": {
+      "y": 0.05931818181818181,
+      "sigma_y": 0.0026795538936361927
+    }
+  },
+  "branching_fractions": {
+    "B0": {
+      "polarization_weighted_A_DeltaGamma": 0.19373999999999997,
+      "reference_y": 0.0023,
+      "tagged_reference": {
+        "value": 1.352e-08,
+        "error_up": 1.242e-08,
+        "error_down": 7.45e-09
+      },
+      "production_time": {
+        "value": 1.35199284792e-08,
+        "error_up": 1.2419934298199999e-08,
+        "error_down": 7.4499605895e-09
+      },
+      "tagged_current": {
+        "value": 1.352001297928112e-08,
+        "error_up": 1.242001192327452e-08,
+        "error_down": 7.4500071520447e-09
+      },
+      "untagged_current": {
+        "value": 1.3526561397567636e-08,
+        "error_up": 1.2426027556049559e-08,
+        "error_down": 7.453615563008794e-09
+      },
+      "tagged_current_mixing_error": 3.3800243699725924e-13,
+      "untagged_current_mixing_error": 1.3435002721507237e-11,
+      "ratios_to_tagged_reference": {
+        "production_time": 0.99999471,
+        "tagged_current": 1.000000960006,
+        "untagged_current": 1.000485310470979
+      }
+    },
+    "Bs": {
+      "polarization_weighted_A_DeltaGamma": 0.2779014993,
+      "reference_y": 0.0645,
+      "tagged_reference": {
+        "value": 2.964e-07,
+        "error_up": 1.8e-07,
+        "error_down": 1.614e-07
+      },
+      "production_time": {
+        "value": 2.951669019e-07,
+        "error_up": 1.79251155e-07,
+        "error_down": 1.6072853565e-07
+      },
+      "tagged_current": {
+        "value": 2.962091572720314e-07,
+        "error_up": 1.7988410360649682e-07,
+        "error_down": 1.6129607956715882e-07
+      },
+      "untagged_current": {
+        "value": 3.0109205020069205e-07,
+        "error_up": 1.8284942319880083e-07,
+        "error_down": 1.6395498280159143e-07
+      },
+      "tagged_current_mixing_error": 9.449517357668412e-11,
+      "untagged_current_mixing_error": 3.166256443783738e-10,
+      "ratios_to_tagged_reference": {
+        "production_time": 0.99583975,
+        "tagged_current": 0.9993561311472046,
+        "untagged_current": 1.015830128882227
+      }
+    }
+  },
+  "production_scenarios": {
+    "frozen_20261210": {
+      "B_Zbb": 0.15,
+      "B_Zcc": 0.1203,
+      "B_Zss": 0.156,
+      "B_Zud": 0.272,
+      "f_d": 0.4,
+      "f_s": 0.1,
+      "status": "Repository conventions used by the frozen reach; retained for exact closure",
+      "N_B0": 720000000000.0,
+      "N_Bs": 180000000000.0,
+      "expected_decays": {
+        "B0": {
+          "tagged_reference": 9734.4,
+          "production_time": 9734.348505024,
+          "tagged_current": 9734.409345082406,
+          "untagged_current": 9739.124206248698
+        },
+        "Bs": {
+          "tagged_reference": 53352.0,
+          "production_time": 53130.04234199999,
+          "tagged_current": 53317.648308965654,
+          "untagged_current": 54196.569036124565
+        }
+      }
+    },
+    "sourced_2026": {
+      "B_Zbb": 0.1512,
+      "B_Zcc": 0.1203,
+      "B_Zss": 0.156,
+      "B_Zud": 0.272,
+      "f_d": 0.408,
+      "f_s": 0.1,
+      "status": "PDG 2026 Z values and HFLAV Z-decay fragmentation fractions; new named scenario, not a frozen-yield update",
+      "N_B0": 740275200000.0,
+      "N_Bs": 181440000000.0,
+      "expected_decays": {
+        "B0": {
+          "tagged_reference": 10008.520704,
+          "production_time": 10008.467758925475,
+          "tagged_current": 10008.530312239927,
+          "untagged_current": 10013.377943896661
+        },
+        "Bs": {
+          "tagged_reference": 53778.816,
+          "production_time": 53555.082680736,
+          "tagged_current": 53744.18949543738,
+          "untagged_current": 54630.141588413564
+        }
+      }
+    }
+  },
+  "frozen_closure": {
+    "N_B0": 720000000000.0,
+    "N_Bs": 180000000000.0,
+    "N_B0_expected": 720000000000.0,
+    "N_Bs_expected": 180000000000.0,
+    "B0_tagged_reference": 1.352e-08,
+    "Bs_tagged_reference": 2.964e-07,
+    "B0_tagged_reference_expected": 1.352e-08,
+    "Bs_tagged_reference_expected": 2.964e-07,
+    "passes": true
+  }
+}
