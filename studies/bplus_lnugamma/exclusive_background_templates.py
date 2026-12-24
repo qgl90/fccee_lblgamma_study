@@ -53,21 +53,23 @@ def main():
             raise SystemExit(f'no candidate tables for {name}')
         best = {}
         for path in chunks:
-            rows = [r for r in csv.DictReader(open(path)) if float(r['pass_all'] or 0) == 1]
+            # As charged_mass_templates.top_candidates: rank after hemisphere and B proxy only, one candidate per event.
+            rows = [r for r in csv.DictReader(open(path)) if float(r['pass_same_hemi'] or 0) and float(r['pass_b_proxy'] or 0)]
             if not rows:
                 continue
             x = np.asarray([[float(r[k]) if r[k] else np.nan for k in features] for r in rows], np.float32)
+            x[~np.isfinite(x)] = np.nan
             scores = model.predict_proba(x)[:, 1]
             for r, score in zip(rows, scores):
                 region = 'pass' if float(r['pass_neutral_veto_500'] or 0) == 1 else 'neutral_tag'
-                key = (r['input_file'], r['event_entry'], region)
+                key = (r['input_file'], r['event_entry'])
                 if key not in best or score > best[key][0]:
-                    best[key] = (float(score), r['lepton_flavour'], float(r['m_corr']))
+                    best[key] = (float(score), r['lepton_flavour'], float(r['m_corr']), region)
         mass_bins = np.asarray([x if x != 'inf' else np.inf for x in mass_edges], float)
         score_bins = np.asarray(score_edges, float)
         shape = {fl: {reg: np.zeros((len(mass_edges) - 1, len(score_edges) - 1), dtype=np.int64)
                       for reg in ('pass', 'neutral_tag')} for fl in ('11.0', '13.0')}
-        for (src, entry, region), (score, fl, m) in best.items():
+        for score, fl, m, region in best.values():
             if fl not in shape or not np.isfinite(m):
                 continue
             mi = np.searchsorted(mass_bins, m, side='right') - 1

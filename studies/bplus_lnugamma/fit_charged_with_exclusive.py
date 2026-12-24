@@ -111,6 +111,7 @@ def main():
     p.add_argument('--signal', type=Path, default=Path('outputs/studies/bplus_lnugamma/corrected_mass500_v4/first_pass_fit_signal_v2.json'))
     p.add_argument('--central', type=Path, default=Path('outputs/studies/bplus_lnugamma/corrected_mass500_v4/final_fit_4360_20261213/central.json'))
     p.add_argument('--exclusive', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_templates_20261213.json'))
+    p.add_argument('--exclusive-summary', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_20261213.json'))
     p.add_argument('--out', type=Path, default=Path('docs/data/bplus_lnugamma_combined_fit_20261213.json'))
     a = p.parse_args()
     s, c, e, sig, counts, cent_y, ex, mass_edges, score_edges, weight = load(a.signal, a.central, a.exclusive)
@@ -122,14 +123,14 @@ def main():
         bins_native=[len(mass_edges) - 1, len(score_edges) - 1],
         zbb_weight=weight, central_processed=c['processed'], central_top_candidates=c['top_candidates'],
         exclusive_constraints=dict(zip(('pi0_e', 'eta_e', 'D0_e', 'pi0_mu', 'eta_mu', 'D0_mu'), sigma)),
-        note='Asimov Fisher fit, native 14x9 bins. Zbb uses full central counts; pi0/eta use 50k forced shapes and Gaussian normalisation constraints. D0 uses its measured 100k shape with a 50% normalisation constraint; D*0 (zero tight events) is not inserted with an invented shape.',
+        note='Asimov Fisher fit, native 14x9 bins. Zbb uses full central counts; pi0/eta use 50k forced shapes and Gaussian normalisation constraints. D0 uses its measured 100k shape with a 50% normalisation constraint; D*0 (at most one tight event) is not in the fit.',
         no_exclusive=dict(fixed_mc=fisher(sig, cent_y, ex, counts, False, False, sigma),
                           finite_zbb_mc=fisher(sig, cent_y, ex, counts, False, True, sigma)),
         with_exclusive=dict(fixed_mc=fisher(sig, cent_y, ex, counts, True, False, sigma),
                             finite_zbb_mc=fisher(sig, cent_y, ex, counts, True, True, sigma)),
         numerical_injection=numerical_injection(sig, cent_y, ex, counts, sigma),
         exclusive_yields={k: dict(tight_counts=v['tight_counts'], expected=v['expected_yield'], upper95=v['upper95'])
-                          for k, v in json.loads(Path('docs/data/bplus_lnugamma_exclusive_highstat_20261213.json').read_text())['samples'].items()},
+                          for k, v in json.loads(a.exclusive_summary.read_text())['samples'].items()},
     )
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(out, indent=2) + '\n')

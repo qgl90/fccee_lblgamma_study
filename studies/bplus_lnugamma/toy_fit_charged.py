@@ -16,7 +16,6 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-from iminuit import Minuit
 
 from fit_charged_with_exclusive import (BACKGROUND, FLAVOURS, REGIONS, load,
                                         deviance)
@@ -40,31 +39,31 @@ def make_design(sig, cent_y, ex, counts):
     return mask, design, n
 
 
-def fit_data(design, data, sigma, start=None, scale=1.0):
-    """MINUIT fit; MINUIT errors are divided by sqrt(scale) for scaled deviance."""
+def fit_data(design, data, sigma, centre=1.):
+    """Exact fit: the likelihood is convex and smooth, so Newton steps with analytic derivatives reach the minimum.
+
+    MINUIT on the scaled likelihood (used until 2026-12-24) stopped early, because its tolerance was scaled too.
+    Errors are from the inverse second-derivative matrix of -ln L.
+    """
     n0 = 8
-    sigma = np.asarray(sigma, float)
-    start = np.ones(design.shape[1]) if start is None else np.asarray(start)
-    def nll(*a):
-        theta = np.asarray(a)
+    pull = np.r_[np.zeros(n0), 1. / np.asarray(sigma, float) ** 2]
+    centre = np.r_[np.ones(n0), np.broadcast_to(centre, len(sigma))]
+    theta = np.ones(design.shape[1])
+    for _ in range(50):
         prediction = design @ theta
         if np.any(prediction <= 0):
-            return 1e100
-        return (deviance(prediction / scale, data / scale)
-                + 0.5 * np.dot((theta[n0:] - 1.) ** 2, 1. / sigma ** 2) / scale)
-    m = Minuit(nll, *start)
-    m.errordef = 1
-    for name in m.parameters:
-        m.limits[name] = (1e-6, None)
-    m.migrad(ncall=20000)
-    if not m.valid:
-        m.simplex(ncall=20000)
-        m.migrad(ncall=20000)
-    if not m.valid:
-        raise RuntimeError(f'MINUIT fit invalid: {m.fmin}')
-    fitted = np.asarray(m.values, float)
-    errors = np.asarray(m.errors, float) / np.sqrt(scale)
-    return fitted, errors, float(m.fval)
+            raise RuntimeError('fit left the region of positive expected counts')
+        gradient = design.T @ (1. - data / prediction) + pull * (theta - centre)
+        hessian = (design.T * (data / prediction ** 2)) @ design + np.diag(pull)
+        step = np.linalg.solve(hessian, gradient)
+        theta = theta - step
+        if np.max(np.abs(step)) < 1e-10:
+            break
+    else:
+        raise RuntimeError('fit did not converge')
+    nll = deviance(design @ theta, data) + .5 * np.dot(pull, (theta - centre) ** 2)
+    return theta, np.sqrt(np.diag(np.linalg.inv(hessian))), nll
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -87,8 +86,7 @@ def main():
     expected = design @ truth
     rng = np.random.default_rng(a.seed)
     data = rng.poisson(expected).astype(float)
-    scale = max(float(expected.max()), 1.0) / 1e5
-    fitted, errors, nll = fit_data(design, data, sigma, scale=scale)
+    fitted, errors, nll = fit_data(design, data, sigma)
     expected_sig = np.array([sig[ch].sum() for ch in range(2)])
     expected_bkg = np.array([(cent_y[ch].sum() + ex[ch].sum()) for ch in range(2)])
     fitted_sig = expected_sig * fitted[:2]
@@ -96,7 +94,9 @@ def main():
     pulls = []
     for _ in range(a.toys):
         d = rng.poisson(expected).astype(float)
-        x, err, _ = fit_data(design, d, sigma, scale=scale)
+        # the external measurements behind the constraints fluctuate as well
+        centre = rng.normal(1., sigma)
+        x, err, _ = fit_data(design, d, sigma, centre=centre)
         pulls.append((x[:2] - 1.) / err[:2])
     pulls = np.asarray(pulls)
     # Mass projection at the frozen tight BDT threshold.
@@ -156,7 +156,7 @@ def main():
         ),
         toy_counts=data.astype(int).tolist(),
         note=('Poisson toy from the frozen expected yields; all 14 parameters fitted. '
-              'The pull uses the MINUIT Hessian error of the same fit; this is a closure '
+              'The constraint centres fluctuate in the toys; errors are from the second derivatives of -ln L. This is a closure '
               'illustration, not an observed result.'),
     )
     a.out.parent.mkdir(parents=True, exist_ok=True)
