@@ -110,9 +110,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--signal', type=Path, default=Path('outputs/studies/bplus_lnugamma/corrected_mass500_v4/first_pass_fit_signal_v2.json'))
     p.add_argument('--central', type=Path, default=Path('outputs/studies/bplus_lnugamma/corrected_mass500_v4/final_fit_4360_20261213/central.json'))
-    p.add_argument('--exclusive', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_templates_20261213.json'))
-    p.add_argument('--exclusive-summary', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_20261213.json'))
-    p.add_argument('--out', type=Path, default=Path('docs/data/bplus_lnugamma_combined_fit_20261213.json'))
+    p.add_argument('--exclusive', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_templates_20261224.json'))
+    p.add_argument('--exclusive-summary', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_20261224.json'))
+    p.add_argument('--out', type=Path, default=Path('docs/data/bplus_lnugamma_combined_fit_20261224.json'))
     a = p.parse_args()
     s, c, e, sig, counts, cent_y, ex, mass_edges, score_edges, weight = load(a.signal, a.central, a.exclusive)
     # Conservative normalisation constraints on the high-stat pi0/eta yields.

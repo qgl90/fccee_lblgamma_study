@@ -20,9 +20,9 @@ def upper95(n):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--templates', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_templates_20261213.json'))
-    p.add_argument('--out', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_20261213.json'))
-    p.add_argument('--figure', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_scores_20261213.png'))
+    p.add_argument('--templates', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_templates_20261224.json'))
+    p.add_argument('--out', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_20261224.json'))
+    p.add_argument('--figure', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_scores_20261224.png'))
     a = p.parse_args()
     d = json.loads(a.templates.read_text())
     me = np.asarray([x if x != 'inf' else np.inf for x in d['mass_edges_gev']], float)

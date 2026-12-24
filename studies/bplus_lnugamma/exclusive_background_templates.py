@@ -31,7 +31,7 @@ def main():
     p.add_argument('--n-z', type=float, default=6.0e12)
     p.add_argument('--b-zbb', type=float, default=0.15)
     p.add_argument('--f-u', type=float, default=0.4)
-    p.add_argument('--out', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_templates_20261213.json'))
+    p.add_argument('--out', type=Path, default=Path('docs/data/bplus_lnugamma_exclusive_highstat_templates_20261224.json'))
     a = p.parse_args()
     sig = json.loads(a.signal_input.read_text())
     st = sig['signal_templates']

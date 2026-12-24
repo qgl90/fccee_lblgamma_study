@@ -8,7 +8,9 @@ The review of the branch listed 16 possible problems. Which are real, and do the
 
 ## Answer
 
-All 16 are real and fixed. Λb→Λγ, φγ, K*γ and μμγ numbers do not change. Two results do:
+All 16 are real. 15 are fixed; the photon order in γγ is fixed in a new configuration that is not in use yet, because its BDT
+must be retrained. Λb→Λγ, φγ, K*γ and μμγ numbers do not change. B⁺→ℓνγ changes. The γγ reach is redone, but its shift is
+within the statistics of the simulated background:
 
 | Result | Before | Now | Cause |
 |---|---|---|---|
@@ -21,11 +23,13 @@ All 16 are real and fixed. Λb→Λγ, φγ, K*γ and μμγ numbers do not chan
 
 **γγ reach used BDT training events** (`studies/calo_designs/gg_sm_reach.py`). The all-flavour BDT was trained on half of
 the Z→cc̄/ss̄/ud events, and the same events were used for the background. Now only the other half is used, with twice the
-weight. Same candidates, cuts, veto and model otherwise. All 11 designs change by less than 1.5%. The best cut for CLD moves
-from 0.9999 to 0.9998. `docs/data/gg_sm_reach_20261224.json`; the π⁰π⁰ tables were redone with it
+weight. Same candidates, cuts, veto and model otherwise. All 11 designs change by less than 1.5%.
+**This is not evidence of a training bias.** Very few light-flavour events survive the cut: 8 before and 3 now for the reference
+(next to 807 Z→bb̄), 3 and 2 for the crystal and best designs. Up or down is chance; the method is now right. The best cut for
+CLD moves from 0.9999 to 0.9998 for the same reason. `docs/data/gg_sm_reach_20261224.json`; the π⁰π⁰ tables were redone with it
 (`gg_pi0pi0_{rejection,requirement}_20261224.json`). `--zqq-split all` reproduces the earlier numbers.
 Not redone: the studies of 12–18 December built on `gg_sm_reach_20261212.json` (b tagging, flavour ratio, systematics).
-The same correction applies there; it is expected to be of similar size.
+The same problem applies there; the effect is expected to be of similar size.
 
 **B⁺→ℓνγ exclusive backgrounds** (`studies/bplus_lnugamma/exclusive_background_templates.py`). The central Z→bb̄ sample picks
 one candidate per event after the hemisphere and b-tag requirements only. The exclusive samples were cut harder before
@@ -90,7 +94,7 @@ Chunks whose log has no file checksums (made before the checksums were introduce
 
 ## Limitations
 
-The B⁺→ℓνγ numbers with exact background shapes are a best case: 1 to 5 simulated events carry the D⁰ and D*⁰ shapes in the
+The γγ signal events are still not separated from those used in the BDT training. The B⁺→ℓνγ numbers with exact background shapes are a best case: 1 to 5 simulated events carry the D⁰ and D*⁰ shapes in the
 tight region. The γγ background still uses the photon response of the reference detector in every design.
 
 ## Proposed next step

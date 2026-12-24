@@ -72,7 +72,7 @@ def main():
     p.add_argument('--central', type=Path,
                    default=Path('outputs/studies/bplus_lnugamma/corrected_mass500_v4/final_fit_4360_20261213/central.json'))
     p.add_argument('--exclusive', type=Path,
-                   default=Path('docs/data/bplus_lnugamma_exclusive_highstat_templates_20261213.json'))
+                   default=Path('docs/data/bplus_lnugamma_exclusive_highstat_templates_20261224.json'))
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--figure', type=Path, required=True)
     p.add_argument('--toys', type=int, default=100)

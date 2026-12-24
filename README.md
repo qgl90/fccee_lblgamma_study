@@ -28,9 +28,11 @@ No decay yet has signal, background, BDT and vetoes all evaluated in the emulate
 ## Setting up a fresh clone
 
 ```bash
-bash scripts/fetch_local_inputs.sh     # input files that are not stored in git
 bash scripts/build_fccanalyses.sh 8    # clones and builds FCCAnalyses at the pinned commit
+bash scripts/bootstrap_analysis_env.sh # Python environment for plots, fits and BDTs (needs CVMFS)
 ```
+
+The simulated samples are on CERN EOS and need a CERN account. Cards and decay tables are in git.
 
 The pinned commit is not on GitHub; it is stored in [`tools/fccanalyses/`](tools/fccanalyses/README.md).
 

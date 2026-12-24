@@ -454,7 +454,7 @@ def _gg(D, S):
                      "above 1" if km > 1 else f"{km:.3f}" + (" <b>(not met)</b>" if km < p["kappa"] else ""), f"{1e9 * bf['1.0']:.1f}", f"{1e9 * bf['inf']:.1f}"])
     return (f"<p>Corrections and one new requirement for {B0GG}.</p>"
             + _ul([f"<b>Background weight corrected.</b> Part of the {ZBB} sample was counted too often, which made the published reach conservative. This correction raises the significances by 2&ndash;3%.",
-                   "<b>Training events removed (24 December).</b> Half of the light-flavour background events had also trained the BDT. Without them the significances move by about 1% or less, up for the reference and down for the other designs.",
+                   "<b>Training events removed (24 December).</b> Half of the light-flavour background events had also trained the BDT. Without them the significances move by about 1%. That is chance: only 8 light-flavour events passed the cut for the reference before, and 3 do now.",
                    "<b>How much B<sup>0</sup>&rarr;&pi;<sup>0</sup>&pi;<sup>0</sup> can be tolerated.</b> This decay is 105 times more frequent than the signal. The table compares the &pi;<sup>0</sup>&pi;<sup>0</sup> efficiency relative to &gamma;&gamma; today "
                    "with the largest value that still gives 5&sigma;. <b>Only CLD misses it.</b>",
                    "<b>The target itself is uncertain</b> by +92% &minus;55%. At its lower edge, 6.1&times;10<sup>&minus;9</sup>, the reference and CLD miss 5&sigma; even without any &pi;<sup>0</sup>&pi;<sup>0</sup>; the other four designs reach it."])
@@ -503,7 +503,7 @@ def _problems():
     done, part, todo = tag("done", "fixed"), tag("run", "partly"), tag("todo", "open")
     rows = [(f"{FLB} = 0.10 was above the measured fraction of all b baryons", done, "0.084 used; yields and fit redone"),
             (f"&gamma;&gamma;: {ZBB} background counted too high", done, "new outputs; the frozen files are unchanged"),
-            ("&gamma;&gamma;: light-flavour events used both to train the BDT and to estimate the background", done, "training half removed; about 1% effect"),
+            ("&gamma;&gamma;: light-flavour events used both to train the BDT and to estimate the background", done, "training half removed; the change of about 1% is within the statistics of the few surviving events"),
             ("B<sup>+</sup>&rarr;&ell;&nu;&gamma;: exclusive backgrounds selected harder than the central sample", done, "rate errors 3.2% (e) and 2.3% (&mu;) instead of 2.7% and 2.2%, for exactly known background shapes"),
             ("&gamma;&gamma;: the first photon is not always the more energetic one", part, "ordered in a new configuration; the BDT must be retrained to use it"),
             ("Very few simulated background events survive", todo, f"15 {ZBB}, 3 Z&rarr;cc&#772; and 1 Z&rarr;ss&#772; for {LB}. This limits every background estimate"),
