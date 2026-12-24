@@ -20,7 +20,7 @@ Every task page has the same blocks: Question, Inputs, Method, Results, Assumpti
 limitations, Reproduce, Status, so material can be lifted into slides.
 
 Numbers come only from frozen files in the repository (listed in each Reproduce block);
-the 2026-11-29 sections are taken verbatim from index.html.bak_20261205 in the site folder.
+the 2026-11-29 sections are taken verbatim from index_20261129_original.html next to this file.
 Usage: build_site.py [--site DIR] [--dry-run]
 """
 import argparse
@@ -45,13 +45,13 @@ import review_page  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = Path("/eos/user/r/rquaglia/www/workshare/bmumugamma_fccee")
-ORIGINAL = "index.html.bak_20261205"      # the 2026-11-29 page (omp session), kept verbatim
+ORIGINAL = "index_20261129_original.html"  # the 2026-11-29 page (omp session), kept verbatim
 DECK = REPO / "presentations/calo_designs_20261205"
 DECK_V3 = REPO / "presentations/calo_designs_v3_20261206"
 TALK = REPO / "presentations/v5_sensitivity_talk_20261007"
 STRAT = REPO / "presentations/v5_analysis_strategy_20261007"
 FIT = REPO / "rootfit_mh/studies/fccee_v5_shapes/out_score0p99684_dscb_bkgangle0p9_alpha0p82"
-UPDATED = "2026-12-23"
+UPDATED = "2026-12-24"
 LR_CACHE, REF_CACHE = {}, {}
 PAGE_NOTES = {}      # {page: dated note at its top}, filled in main() from review_page.notes()
 
@@ -149,7 +149,7 @@ def sci(x, d=1):
 
 # ---------------------------------------------------------------- original sections
 def original_sections(site):
-    s = (site / ORIGINAL).read_text()
+    s = (Path(__file__).resolve().parent / ORIGINAL).read_text()
     parts = re.split(r"(?=<h2>)", s.split("<body>", 1)[1].rsplit("</body>", 1)[0])
     out = {}
     for p in parts:
@@ -973,6 +973,7 @@ This replaces the 2026-11-30 partial estimate (1,198 chunks) quoted in the log; 
 
 def status_page(orig):
     new = f"""<ul class="upd">
+<li><b>2026-12-24</b>: Code review of the whole chain: 16 problems fixed. B<sup>+</sup>&rarr;&ell;&nu;&gamma; rate errors are now <a href="bplus_lnugamma.html#combined-fit">3.2% and 2.3%</a> (were 2.7% and 2.2%), and the B<sup>0</sup>&rarr;&gamma;&gamma; significances move by <a href="{review_page.FILENAME}#gg">about 1%</a>. All other results are unchanged.</li>
 <li><b>2026-12-23</b>: <a href="{review_page.FILENAME}">Full review</a> published. All decay chains run on the whole-event emulation with design table v4; f(&Lambda;<sub>b</sub>) = 0.084 and new &alpha;<sub>&gamma;</sub> toys; &gamma;&gamma; background weight corrected; <a href="{review_page.FILENAME}#phigamma">B<sub>s</sub>&rarr;&phi;&gamma;</a> selection and projection added.</li>
 <li><b>2026-12-17</b>: <a href="detector_setups.html#container-emulation">Truth-based whole-event ECAL container emulation and twin-peak closure</a> added. The emulator rebuilds the complete photon collection, selected-photon indices and electron indices per design as scenario-suffixed containers; it preserves non-photon objects and truth. On 1k B<sub>s</sub>/B<sup>0</sup>&rarr;&gamma;&gamma; IDEA twins, card vs rebuilt photon counts and candidate mass close statistically (KS p = 0.90 B<sub>s</sub>, 0.50 B<sup>0</sup>; energy/angle residual p = 0.19/0.46 and 0.058/0.46). Wired for B<sup>0</sup>/B<sub>s</sub>&rarr;&gamma;&gamma;; other decay builders still use the candidate-level path. Not a new Delphes sample. <a href="detector_setups.html#fixed-card-samples">Fixed-card Stage-0 sample inventory</a> added: five central Z samples and the high-stat reference-card forced samples, plus the 1k new-card closure pilots. Photon pointing is now rebuilt for the PR226 designs and exposed per B&rarr;&gamma;&gamma; candidate (<code>gg_mass_pointing</code>, per-photon pointing/resolution and impact-parameter diagnostics); the official k4SimDelphes Cluster mapping is documented, while old card pilots return <code>-999</code>.</li>
 <li><b>2026-12-16</b>: <a href="variant_choices.html#neutral-veto-power">Z&rarr;b&#772;b &pi;<sup>0</sup>/&eta; rates and mass-window veto power per detector scenario</a> added. The first 1,000 central events give 10.19 &pi;<sup>0</sup>&rarr;&gamma;&gamma; and 0.432 &eta;&rarr;&gamma;&gamma; per Z&rarr;b&#772;b event (9.17&times;10<sup>12</sup> and 3.89&times;10<sup>11</sup> at Tera-Z); 20.9% / 44.0% have a leading truth photon &gt;2 GeV. Pair reconstruction is 54% / 84%. For vetoable pairs at W=&plusmn;10 MeV, conditional mass-window efficiency is 49.9% (reference 0.02 tower), 57.1% (CLD), 77.6% (ALLEGRO), 99.0% (crystal), 99.6% (GRAiNITA); &plusmn;50 MeV recovers 96.4% even for the reference. Truth-level; random-coincidence signal loss and shower shape not modelled.</li>

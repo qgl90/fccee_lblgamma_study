@@ -192,16 +192,13 @@ def _recipes(recipes):
                        f"(<code>{_esc(s.get('decay_file'))}</code>). {_esc(s.get('normalisation', ''))}</li>"
                        for s in phi.get("signals", []))
     blockers = "".join(f"<li>{_esc(x)}</li>" for x in phi.get("blockers", []))
-    required = "".join(f"<li>{_esc(x)}</li>" for x in phi.get("required_before_stage1", []))
     pilot = phi.get("existing_pilot", {})
     out += (f"<h3>B<sub>s</sub>&rarr;&phi;&gamma; (K<sup>+</sup>K<sup>&minus;</sup>)</h3>"
             f"<p><b>Status:</b> <code>{_esc(phi.get('status'))}</code></p>"
             f"<p><b>Signals:</b></p><ul>{phi_sigs}</ul>"
-            f"<div class='warn'><b>Superseded on 23 December: the selection now exists</b> (<code>config/bs2phigamma_reco_v6.json</code>, 1,000-event samples; <a href='review_2026_12.html#phigamma'>results</a>). Registry entry of 16 December, kept for the record: the decay file exists and Stage 0 can be produced for any "
-            f"named scenario, but no dedicated &phi;&rarr;K<sup>+</sup>K<sup>&minus;</sup> candidate builder or reco config exists. "
-            f"The only existing sample is the 1k pilot <code>{_esc(pilot.get('sample'))}</code> in "
-            f"<code>{_esc(pilot.get('study_config'))}</code>, used as {_esc(pilot.get('role'))}."
-            f"<ul>{blockers}</ul><b>Required before a &phi;&gamma; signal run:</b><ul>{required}</ul></div>")
+            f"<p>The selection exists since 23 December 2026 (<code>config/bs2phigamma_reco_v7.json</code>, whole-event emulation with table v4) and has run on 1,000-event samples: "
+            f"<a href='review_2026_12.html#phigamma'>results</a>. Still open:</p><ul>{blockers}</ul>"
+            f"<p>The older 1,000-event sample in <code>{_esc(pilot.get('study_config'))}</code> has another role: {_esc(pilot.get('role'))}.</p>")
     launch = ("<pre># Stage 0: choose one named detector scenario in the study YAML\n"
               "generation:\n  detector_scenario: pr226_idea_upstream_2t\n\n"
               "# Stage 1 calorimeter emulation: point the reco config at the canonical table\n"

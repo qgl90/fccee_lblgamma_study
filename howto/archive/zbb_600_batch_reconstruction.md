@@ -11,7 +11,7 @@ The ordered source manifest is tracked at
 [`config/zbb_winter2023_full_file_list.txt`](../../config/zbb_winter2023_full_file_list.txt).
 It contains 4,398 EOS ROOT paths. The generator writes 600 batch lists, one
 job card per batch, a Condor queue file, and a provenance manifest under
-[`condor/zbb_winter2023_full/`](../../condor/zbb_winter2023_full). Each batch has 7
+`condor/zbb_winter2023_full/` (not in git). Each batch has 7
 or 8 files. To regenerate those files from the repository root:
 
 ```bash

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B<sub>q</sub>&rarr;&mu;&mu;&gamma; at FCC-ee &mdash; reconstruction study</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+         max-width: 1020px; margin: 1.5em auto; padding: 0 1em; color: #1b1b1b; line-height: 1.5; }
+  h1 { font-size: 1.5em; border-bottom: 3px solid #0053a1; padding-bottom: .3em; }
+  h2 { font-size: 1.2em; color: #0053a1; margin-top: 1.6em; border-bottom: 1px solid #ccc; padding-bottom: .2em;}
+  h3 { font-size: 1.05em; margin-bottom: .2em; }
+  table { border-collapse: collapse; margin: .6em 0; font-size: .93em; }
+  th, td { border: 1px solid #bbb; padding: .25em .6em; text-align: right; }
+  th { background: #eef3f8; text-align: center; }
+  td:first-child, th:first-child { text-align: left; }
+  img { max-width: 620px; border: 1px solid #ddd; padding: 4px; background: #fff; }
+  .warn { background: #fff4e5; border-left: 4px solid #e8912d; padding: .5em .8em; margin: .8em 0; }
+  .note { background: #eef6ee; border-left: 4px solid #3a9d4e; padding: .5em .8em; margin: .8em 0; }
+  code, pre { font-family: "SF Mono", Consolas, monospace; font-size: .9em; }
+  pre { background: #f6f6f6; padding: .6em; overflow-x: auto; border: 1px solid #ddd; }
+  .upd { font-size: .9em; color: #444; }
+</style>
+</head>
+<body>
+<h1>Radiative leptonic B decays at FCC-ee:
+    B<sub>s</sub><sup>0</sup>&rarr;&mu;<sup>+</sup>&mu;<sup>&minus;</sup>&gamma; and
+    B<sup>0</sup>&rarr;&mu;<sup>+</sup>&mu;<sup>&minus;</sup>&gamma;</h1>
+<p class="upd">Working page, branch <code>rquaglia/bs2mumugamma-v5</code> of
+<code>fccee_lblgamma_study</code>. Last updated: <b>2026-11-29</b> (both B<sub>s</sub> and B<sup>0</sup> 100k q&sup2; scans complete).</p>
+
+<h2>1. Motivation and question</h2>
+<p>Can FCC-ee Tera-Z (N<sub>Z</sub> = 6&times;10<sup>12</sup>) observe the SM-rate
+B<sub>q</sub>&rarr;&mu;&mu;&gamma; decays and measure them resolved in q<sup>2</sup> = m(&mu;&mu;)<sup>2</sup>?
+LHCb sets limits of 4.2&ndash;7.7&times;10<sup>&minus;8</sup> per dimuon-mass interval
+(<a href="https://arxiv.org/abs/2404.03375">JHEP 07 (2024) 101</a>) and
+&lt;2.0&times;10<sup>&minus;9</sup> for m&mu;&mu;&gt;4.9 GeV (2021); SM predictions are
+&asymp;3&times;10<sup>&minus;10</sup> (B<sub>s</sub>) and &asymp;5&times;10<sup>&minus;12</sup> (B<sup>0</sup>).
+Below: reconstruction, efficiencies, expected yield and the calorimetry dependence.</p>
+
+<h2>2. Samples</h2>
+<table>
+<tr><th>Sample</th><th>Decay file</th><th>Model</th><th>Chunks</th><th>Generated</th><th>Seeds</th></tr>
+<tr><td>B<sub>s</sub>&rarr;&mu;&mu;&gamma; (pilot)</td><td><code>evtgen/Bs2MuMuGammaPHSP.dec</code></td><td>PHSP</td><td>1</td><td>1,000</td><td>74101</td></tr>
+<tr><td>B<sub>s</sub>&rarr;&mu;&mu;&gamma; (q&sup2; scan)</td><td><code>evtgen/Bs2MuMuGammaPHSP.dec</code></td><td>PHSP</td><td>100</td><td>100,000</td><td>75101+</td></tr>
+<tr><td>B<sup>0</sup>&rarr;&mu;&mu;&gamma; (pilot)</td><td><code>evtgen/Bd2MuMuGammaPHSP.dec</code></td><td>PHSP</td><td>1</td><td>1,000</td><td>76101</td></tr>
+<tr><td>B<sup>0</sup>&rarr;&mu;&mu;&gamma; (q&sup2; scan)</td><td><code>evtgen/Bd2MuMuGammaPHSP.dec</code></td><td>PHSP</td><td>100</td><td>100,000</td><td>77101+</td></tr>
+</table>
+<p class="warn"><b>Decay model:</b> uniform phase space only. All efficiencies per q&sup2; bin are model-independent,
+but per-region yield projections assume a q&sup2; spectrum; quoted SM splits per LHCb interval are order-of-magnitude.
+A physics model (EvtGen <code>BTOSLLBALL</code>-type) is the named next scenario.</p>
+
+<h2>3. Reconstruction (Stage 1, blind of truth)</h2>
+<p>Identical code for both modes
+(<code>analysis/studies/bs_candidate_builder.h</code>, truth labels after candidate building):</p>
+<ul>
+<li><b>Muons</b>: perfect ID from the Delphes Muon collection (<code>Muon#0.index</code>); a tunable &pi;&rarr;&mu; mis-ID scenario would inject indices upstream.</li>
+<li>Opposite-sign muon pairs &rarr; common-vertex fit (<code>VertexFitterSimple</code>), &chi;&sup2; &le; 25;</li>
+<li>Dimuon 3D flight significance from the fitted PV &ge; 3 (B<sub>q</sub> is displaced);</li>
+<li>Dimuon &times; selected photons (<code>Photon#0.index</code>) &rarr; B<sub>q</sub> candidate in 4.5&ndash;6.5 GeV;</li>
+<li>Sign-invariant same-hemisphere cut: dimuon and photon in the <em>same hemisphere as each other</em> (the thrust axis sign is arbitrary &mdash; requiring cos(candidate, thrust) &gt; 0 would kill 50% of true signal; measured both here and on frozen &Lambda;<sub>b</sub> v5 tuples).</li>
+<li>Truth labels (matched &mu;<sup>+</sup>, &mu;<sup>&minus;</sup>, &gamma; sharing the same B<sub>q</sub> parent) attached only after building, by <code>truth_parent_pdg_abs</code> (531 / 511).</li>
+</ul>
+
+<h2>4. Observed mass peaks</h2>
+<p><img src="plots/peak_bs_100k.png" alt="Bs mass peak 100k">
+<img src="plots/peak_bd_100k.png" alt="B0 mass peak 100k"></p>
+<table>
+<tr><th></th><th>B<sub>s</sub> (100k)</th><th>B<sup>0</sup> (100k)</th></tr>
+<tr><td>Candidates</td><td>63,076</td><td>64,456</td></tr>
+<tr><td>Truth-matched</td><td>59,284 (94.0% pure)</td><td>59,264 (91.9% pure)</td></tr>
+<tr><td>Peak median</td><td>5.362 GeV</td><td>5.275 GeV</td></tr>
+<tr><td>Core RMS</td><td>~106 MeV</td><td>~101 MeV</td></tr>
+<tr><td>Wrong-combination floor</td><td>flat ~150/bin &lt;5.1, ~45/bin &gt;5.7</td><td>similar shape</td></tr>
+</table>
+<p><b>Peak resolution vs q&sup2;</b> (B<sub>s</sub>, matched): RMS 106&ndash;123 MeV for m&mu;&mu;&lt;2 GeV (hard photon,
+ECAL-resolution dominated), 95&ndash;104 MeV at 3&ndash;4.5 GeV, 57 MeV at 4.5&ndash;5.0, and 20 MeV at m&mu;&mu;&gt;5 GeV
+(soft photon, dimuon-dominated). The cleanest q&sup2; region also has the best mass resolution.
+The B<sub>s</sub>&ndash;B<sup>0</sup> mass separation is 87 MeV &lt; 1 resolution width: they cannot be separated by an
+unconstrained mass fit alone.</p>
+
+<h2>5. Signal efficiency</h2>
+<p><img src="plots/eff_vs_q2.png" alt="Bs efficiency vs m(mumu)">
+<img src="plots/eff_vs_q2_bd.png" alt="B0 efficiency vs m(mumu)"></p>
+<p>Global (identical for both modes within statistics): 62.5% of generated decays have all three daughters reconstructed;
+<b>59.2% &plusmn; 0.16%</b> yield a selected, truth-matched candidate (offline selection 0.79&ndash;0.97, rising with
+q&sup2;). Per-bin total efficiency: 0.50&ndash;0.65 over most of the spectrum, falling to 0.22 (B<sub>s</sub>) / 0.14
+(B<sup>0</sup>) above m&mu;&mu;=5 GeV where E<sub>&gamma;</sub> = (m<sub>B</sub><sup>2</sup>&minus;m<sub>&mu;&mu;</sub><sup>2</sup>)/2m<sub>B</sub>
+drops below the 2 GeV Delphes photon threshold. The B<sup>0</sup> endpoint is sharper (m<sub>B<sup>0</sup></sub> lower),
+hence the slightly worse edge efficiency.</p>
+
+<h2>6. The low-energy photon cut (removed) &mdash; the dominant calorimeter knob</h2>
+<p><img src="plots/threshold_scan.png" alt="Bs threshold scan">
+<img src="plots/threshold_scan_bd.png" alt="B0 threshold scan"></p>
+<p>12.1% of all generated decays have E<sub>&gamma;</sub> &lt; 2 GeV and are deleted by the current
+<code>card_IDEA.tcl</code> PhotonEfficiency. They sit entirely at high q&sup2;.
+Signal fraction of generated vs a lowered threshold (assumed 0.95 photon-ID efficiency,
+from the Stage-0 + Stage-1 truth join):</p>
+<table>
+<tr><th>q&sup2; region</th><th>2.0 GeV (IDEA)</th><th>1.5</th><th>1.0</th><th>0.75</th><th>0.5</th></tr>
+<tr><td>Total</td><td>0.625</td><td>0.616</td><td>0.641</td><td>0.654</td><td>0.666</td></tr>
+<tr><td>[0.21, 1.70]</td><td>0.575</td><td>0.558</td><td>0.572</td><td>0.578</td><td>0.585</td></tr>
+<tr><td>[1.70, 2.88]</td><td>0.637</td><td>0.620</td><td>0.637</td><td>0.645</td><td>0.653</td></tr>
+<tr><td>[3.92, m<sub>Bs</sub>]</td><td>0.586</td><td>0.600</td><td>0.652</td><td>0.680</td><td>0.706</td></tr>
+<tr><td><b>m&mu;&mu; &gt; 4.9</b></td><td><b>0.311</b></td><td>0.376</td><td>0.496</td><td>0.560</td><td><b>0.627</b></td></tr>
+</table>
+<p>Same for the B<sup>0</sup> mode (identical physics, sharper endpoint):</p>
+<table>
+<tr><th>q&sup2; region</th><th>2.0 GeV (IDEA)</th><th>1.5</th><th>1.0</th><th>0.75</th><th>0.5</th></tr>
+<tr><td>Total</td><td>0.622</td><td>0.614</td><td>0.639</td><td>0.651</td><td>0.663</td></tr>
+<tr><td>[0.21, 1.70]</td><td>0.572</td><td>0.556</td><td>0.569</td><td>0.575</td><td>0.581</td></tr>
+<tr><td>[1.70, 2.88]</td><td>0.634</td><td>0.617</td><td>0.632</td><td>0.640</td><td>0.649</td></tr>
+<tr><td>[3.92, m<sub>B0</sub>]</td><td>0.580</td><td>0.599</td><td>0.652</td><td>0.678</td><td>0.705</td></tr>
+<tr><td><b>m&mu;&mu; &gt; 4.9</b></td><td><b>0.251</b></td><td>0.334</td><td>0.453</td><td>0.521</td><td><b>0.595</b></td></tr>
+</table>
+<p><b>In the cleanest q&sup2; region the signal yield doubles going 2 &rarr; 0.5 GeV (60% of the gain already at 1 GeV)</b>;
+below q&sup2; &asymp; 4 the threshold is irrelevant (losses there are muon-driven).
+Asymmetry to keep honest: the <em>signal</em> side of a lower threshold is fully quantified here; the <em>background</em>
+side (soft-photon combinatorics in Z&rarr;b&#772;b) cannot be derived from the 2 GeV-cut central samples &mdash; it needs a
+private re-Delphes production with a modified card.</p>
+
+<h2>7. Expected yields and LHCb comparison (branching reach, background-free counting)</h2>
+<p>N(B<sub>s</sub> produced) = 6&times;10<sup>12</sup> &times; 0.15 &times; 2 &times; f<sub>s</sub>=0.10 = 1.8&times;10<sup>11</sup>;
+N(B<sup>0</sup>): f<sub>d</sub> = 0.40 &rarr; 7.2&times;10<sup>11</sup>.</p>
+<table>
+<tr><th></th><th>B<sub>s</sub> FCC-ee reach (10 events)</th><th>LHCb today</th><th>LHCb 300 fb<sup>&minus;1</sup> proj. (&radic;L)</th></tr>
+<tr><td>Interval I &lt;1.70 GeV</td><td>~1&times;10<sup>&minus;10</sup></td><td>4.2&times;10<sup>&minus;8</sup></td><td>5.6&times;10<sup>&minus;9</sup></td></tr>
+<tr><td>Interval II [1.70,2.88]</td><td>~1&times;10<sup>&minus;10</sup></td><td>7.7&times;10<sup>&minus;8</sup></td><td>1.0&times;10<sup>&minus;8</sup></td></tr>
+<tr><td>Interval III [3.92,m<sub>Bs</sub>]</td><td>~2&times;10<sup>&minus;10</sup></td><td>4.2&times;10<sup>&minus;8</sup></td><td>5.6&times;10<sup>&minus;9</sup></td></tr>
+<tr><td>High m&mu;&mu;&gt;4.9</td><td>~1&times;10<sup>&minus;10</sup> at 1 GeV threshold</td><td>2.0&times;10<sup>&minus;9</sup></td><td>3.5&times;10<sup>&minus;10</sup></td></tr>
+<tr><td>Total at SM (&asymp;3&times;10<sup>&minus;10</sup>)</td><td><b>~30 observed events</b> (&asymp;20% stat)</td><td colspan="2">limit-setting only; U2 touches SM (&asymp;1&sigma;)</td></tr>
+<tr><td>B<sup>0</sup> (&asymp;5&times;10<sup>&minus;12</sup> SM)</td><td>~2 events; reach &asymp;2&times;10<sup>&minus;11</sup></td><td colspan="2">no published projection</td></tr>
+</table>
+<h3>Expected observed peaks at SM rate (measured samples scaled by N<sub>Z</sub>B(Zbb)2f&times;B<sub>SM</sub>)</h3>
+<p><img src="plots/expectation_1d.png" alt="Integrated expectation overlay">
+<img src="plots/expectation_q2regions.png" alt="Per-region expectation overlays"></p>
+<p>Matched-candidate mass shapes from the 100k samples, scaled to SM branching fractions
+(B<sub>s</sub>: 3&times;10<sup>&minus;10</sup> &rarr; <b>32.0 expected events</b>;
+B<sup>0</sup>: 5&times;10<sup>&minus;12</sup> &rarr; <b>2.13</b>).
+Per LHCb interval (PHSP q&sup2; fractions): I: 5.3&nbsp;B<sub>s</sub> events, II: 10.1, III: 6.5;
+~10 further events sit in the 2.88&ndash;3.92 GeV charmonium gap which LHCb vetoes and a real
+analysis would too. An SM form-factor q&sup2; spectrum (concentrated high) moves events toward
+interval III at roughly constant total; the PHSP-normalized view is the conservative, model-free one.
+The B<sup>0</sup> peak sits at 5.28 GeV on the B<sub>s</sub> left slope &mdash; overlaid at true SM
+rates it is sub-dominant everywhere; it becomes visible only for enhanced b&rarr;d rates.</p>
+<p class="warn">Background-free counting estimates. First measured background point (10k central
+Z&rarr;b&#772;b events, loose selection): <b>1 fake candidate</b> &asymp; 10<sup>&minus;4</sup> per Z&rarr;b&#772;b
+event in 4.5&ndash;6.5 GeV. At Tera-Z scale that is 10<sup>7</sup>&ndash;10<sup>8</sup> fakes vs ~30 SM signal,
+so the study now needs an additional ~10<sup>5</sup>&ndash;10<sup>6</sup> rejection from a per-candidate BDT
+(vertex significance, isolation, q&sup2;, kinematics) with tolerable signal inefficiency &mdash; the open item.
+Timing: 8.5 events/s/job &rarr; full central processing is Condor-scale.</p>
+
+<h2>7b. Third mode: B<sub>s</sub><sup>0</sup>&rarr;&gamma;&gamma; (pure calorimetry)</h2>
+<p>Experimental status today: upper limits only (Belle &Upsilon;(5S) combined search,
+<a href="https://arxiv.org/abs/1411.7771">arXiv:1411.7771</a>; B<sup>0</sup>&rarr;&gamma;&gamma; Belle/Belle&nbsp;II
+&sim;10<sup>&minus;7</sup>&ndash;10<sup>&minus;8</sup>); SM &asymp; 3&times;10<sup>&minus;10</sup> &mdash; several orders of
+magnitude of open space, and the channel whose sensitivity is decided entirely by ECAL resolution, granularity
+(merged &pi;<sup>0</sup>), and photon threshold: the same knobs as the other two modes, with nothing else in the way.</p>
+<table>
+<tr><th></th><th>B<sub>s</sub>&rarr;&gamma;&gamma; (100k)</th></tr>
+<tr><td>Chains / candidates</td><td>100,000 generated; 94,231 candidates, 84,369 matched (89.5% pure)</td></tr>
+<tr><td>Matched efficiency</td><td><b>84.4%</b> of generated (no muons to lose; photons are intrinsically &gtrsim;2.7 GeV so the 2 GeV floor barely bites)</td></tr>
+<tr><td>Peak</td><td>median = mean 5.363 GeV, RMS 139 MeV; 58% within &plusmn;100 MeV; 0.9% below 5.0, 0.0% below 4.5</td></tr>
+<tr><td>Ancestry diagnostics</td><td>per-photon parent PDG in tuples: &pi;<sup>0</sup>(111), &eta;(221), &omega;(223) tagged &mdash; the merged-&pi;<sup>0</sup> background machinery is live</td></tr>
+</table>
+<p><img src="plots/peak_gg_100k.png" alt="Bs->gg mass peak 100k"></p>
+<p><b>Smearing demo (same 1k events, nominal vs truth-rebuild scenarios)</b>:</p>
+<table>
+<tr><th>scenario</th><th>terms</th><th>mumu&gamma; RMS [MeV]</th><th>&gamma;&gamma; RMS [MeV]</th><th>&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; RMS [MeV]</th></tr>
+<tr><td>nominal reco</td><td>Delphes card</td><td>92.4</td><td>135.1</td><td>88.6</td></tr>
+<tr><td>refcard (truth rebuild)</td><td>3%, 0.5%, 2 MeV</td><td>67.5</td><td>41.2</td><td>30.2</td></tr>
+<tr><td>stoch015</td><td>1.5%, 0.5%, 2 MeV</td><td>64.9</td><td>26.6</td><td>22.9</td></tr>
+<tr><td>stoch060</td><td>6.0%, 0.5%, 2 MeV</td><td>76.9</td><td>75.0</td><td>49.8</td></tr>
+<tr><td>ang010</td><td>10 mrad only</td><td>119.3</td><td>210.1</td><td>125.4</td></tr>
+</table>
+<p class="warn">Note biases read from the table: (1) response is monotonic in both axes, angular term is co-dominant
+for &gamma;&gamma; (opening-angle enters the mass quadratically with energy); (2) the truth-rebuild refcard is
+narrower than nominal reco because it drops the reco tails (cluster merging, tower-center snap). Comparisons
+between scenarios are therefore made <em>inside</em> the truth-rebuild matrix; the nominal Delphes width is a
+separate reference, not a member of it.</p>
+<p>Differences to flag for a real study: no vertex/flight handles (no tracks); background will be dominated by
+&pi;<sup>0</sup>&rarr;&gamma;&gamma; (merged <em>and</em> resolved) and needs isolation + pointing, both deferred
+to named scenarios. Reconstruction: <code>b2gammagamma_*</code> files, twin-PDG config pattern ready for
+B<sup>0</sup>&rarr;&gamma;&gamma;.</p>
+
+<h2>7c. Calorimeter scenario parameterisation &amp; emulation process</h2>
+
+<h3>Perturbed observables and formulas</h3>
+<p>For every candidate photon with a <em>unique</em> Monte-Carlo match
+(reco&harr;MC one-to-one, generator status 1), the truth photon is perturbed and the candidate mass
+recomputed from it; candidate tracks/vertices are <em>not</em> modified (they carry no calorimeter response here).</p>
+<pre>Energy:  E' = E_mc * (1 + g1 * sigma(E_mc))
+         sigma(E)^2 = stochastic^2 * E  +  constant^2 * E^2  +  electronics^2     [GeV]
+
+Angle:   n' = n_mc + g2 * sigma_ang * u1 + g3 * sigma_ang * u2
+         u1, u2 = fixed orthonormal axes perpendicular to n_mc; n' renormalised to |n'|=1
+         p'_photon = E' * n'
+
+Mass:    m' = m( vertex daughters (reco) , p'_photon )          [mumu gamma]
+         m' = m( p'_gamma1 , p'_gamma2 )                        [gamma gamma]</pre>
+<p>Seeding: deterministic per (<code>event_entry</code>, photon index, scenario tag) &mdash; reruns reproduce
+bit-for-bit; independent scenarios are statistically independent. A term set to -1 is disabled. Candidates whose
+photon lacks a unique MC match receive <code>-999</code> (truth rebuild impossible; degrade-only is a separate,
+explicitly flagged approach).</p>
+
+<h3>Scenario set (design anchors)</h3>
+<table>
+<tr><th>scenario</th><th>concept / technology</th><th>stochastic (&radic;E)</th><th>constant</th><th>electronics</th><th>angular &sigma;</th><th>notes</th></tr>
+<tr><td><code>idea</code></td><td>IDEA homogeneous crystal (baseline card)</td><td>0.03</td><td>0.005</td><td>2 MeV</td><td>~7.5 mrad (26 mrad pitch/&radic;12)</td><td>truth-rebuild of card terms</td></tr>
+<tr><td><code>cld</code></td><td>CLD/ILD Si-W sampling, R<sub>M</sub>&asymp;1 cm</td><td>0.17</td><td>0.005</td><td>2 MeV</td><td>2 mrad</td><td>fine-pad granularity, worse energy</td></tr>
+<tr><td><code>allegro</code></td><td>ALLEGRO noble liquid (LAr), R<sub>M</sub>&asymp;4 cm</td><td>0.10</td><td>0.005</td><td>2 MeV</td><td>2 mrad</td><td>fine strips, high R<sub>M</sub></td></tr>
+<tr><td><code>grainita</code></td><td>ALFA GRAiNITA grain-level crystals w/ SiPM</td><td>0.10&ndash;0.12</td><td>0.005</td><td>2 MeV</td><td>1&ndash;5 mrad</td><td><b>indicative</b> targets, to firm vs ALFA group</td></tr>
+<tr><td><code>best</code></td><td>best-case target</td><td>0.015</td><td>0.005</td><td>2 MeV</td><td>2 mrad</td><td>upper bound of achievable</td></tr>
+</table>
+<p>Orthogonal axes evaluated separately: <b>photon threshold</b> {2, 1, 0.5} GeV (2 GeV = card; lower via truth
+photons on the signal side or regenerated cards), and <b>tower granularity</b> (card-side benchmark
+<code>config/delphes/card_IDEA_gran040.tcl</code>; not emulatable by truth smearing &mdash; merged clusters are a
+real reconstruction effect).</p>
+
+<h3>Implementation &amp; source</h3>
+<pre>analysis/studies/photon_smearing.h        # FCCAnalyses::PhotonSmearing (all 3 modes)
+analysis/studies/bs2mumu_gamma_reco.py    # bs_mass_smear_&lt;name&gt; branches
+analysis/studies/b2gammagamma_reco.py     # gg_mass_smear_&lt;name&gt; branches
+analysis/studies/lb2lambda_gamma_reco*.py # lb_mass_smear_&lt;name&gt; branches (direct photon and eta-&gt;gg)
+reco config key:  smearing_scenarios:
+  - {name: idea,     stochastic: 0.030, constant: 0.005, electronics: 0.002, angular: 0.0075}
+  - {name: grainita, stochastic: 0.110, constant: 0.005, electronics: 0.002, angular: 0.003}
+  - ...  # all computed in the SAME run; nominal candidates untouched</pre>
+<p>Convention (stochastic / constant / electronics + independent angular noise, two orthonormal axes) matches the
+Clermont LPC combiner (LeafSmearing) and the card
+<code>cards/card_IDEA.tcl</code> ECalResolutionFormula decomposition, so scenario labels are comparable across
+the studies. Methodology and the (energy &times; angular) presentation matrix follow
+<a href="https://indico.cern.ch/event/1705549/contributions/7281567/attachments/3357290/6022696/Desy_Talk_2026_Weber.pdf">W. Weber, DESY FCC-ee week 2026</a>.</p>
+
+<h3>Design matrix &mdash; <b>measured</b> peak resolution (SM-era runs, paired 100k samples per channel)</h3>
+<p><img src="plots/design_matrix_rms.png" alt="design matrix rms"></p>
+<table>
+<tr><th>design (s<sub>stoch</sub>, &sigma;<sub>ang</sub>)</th><th>B<sub>s</sub>&mu;&mu;&gamma; &sigma;<sub>m</sub></th><th>B<sup>0</sup>&mu;&mu;&gamma; &sigma;<sub>m</sub></th><th>B<sub>s</sub>&gamma;&gamma; &sigma;<sub>m</sub></th><th>B<sub>s</sub>&gamma;&gamma; core&plusmn;100 MeV</th></tr>
+<tr><td>nominal Delphes (reference, not a member)</td><td>106 MeV</td><td>100</td><td>138</td><td>58.2%</td></tr>
+<tr><td><b>idea</b> (0.03, 7.5 mrad)</td><td>113.9</td><td>108.0</td><td>160.4</td><td>49.9%</td></tr>
+<tr><td><b>cld</b> (0.17, 2)</td><td>137.1</td><td>132.6</td><td>205.1</td><td>39.6%</td></tr>
+<tr><td><b>allegro</b> (0.10, 2)</td><td>104.7</td><td>98.7</td><td>126.1</td><td>59.1%</td></tr>
+<tr><td><b>grainita</b> (0.11, 3)</td><td>111.2</td><td>105.6</td><td>144.8</td><td>52.3%</td></tr>
+<tr><td><b>best</b> (0.015, 2)</td><td>83.3</td><td>75.5</td><td><b>48.9</b></td><td>95.7%</td></tr>
+</table>
+<p>Matched-efficiency fractions stay design-independent (89&ndash;94% candidate validity); resolution and core/tail
+fractions are what move. Predictions from the slope fit were within &sim;5 MeV of these measurements on every cell of
+the &gamma;&gamma; row (160/210/129/148/50 predicted vs 160/205/126/145/49) &mdash; the truth-rebuild frame is
+trustworthy for projections into cells not yet run.</p>
+<h3>Expected behaviour per scenario (measured-slope extrapolation, indicative &plusmn;20%)</h3>
+<p>Fit of <code>&sigma;&sup2; = &sigma;&amp;&sup2;&#8320; + a&middot;s&sup2;_stoch + (&alpha;&middot;&sigma;_ang)&sup2;</code>
+to the three-channel demo row above; extrapolated into the design set. Self-consistency vs the nominal Delphes
+widths is &asymp;10&ndash;15%, enough for design ordering, not for quoted physics numbers (matrix run will measure them).</p>
+<table>
+<tr><th>scenario (s<sub>stoch</sub>, &sigma;<sub>ang</sub>)</th>
+<th>&mu;&mu;&gamma; &sigma;<sub>m</sub> [MeV]</th><th>&gamma;&gamma; &sigma;<sub>m</sub> [MeV]</th>
+<th>&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; &sigma;<sub>m</sub> [MeV]</th><th>expected headline</th></tr>
+<tr><td><b>idea</b> (0.03, ~7.5)</td><td>~100</td><td>~160</td><td>~95</td><td>baseline; angular (tower snap) is the dominant single term for &gamma;&gamma;/&Lambda;<sub>b</sub></td></tr>
+<tr><td><b>cld</b> (0.17, 2)</td><td>~140</td><td>~210</td><td>~130</td><td>Si-W stochastic blowup dominates everywhere; worst row despite fine angular</td></tr>
+<tr><td><b>allegro</b> (0.10, 2)</td><td>~98</td><td>~130</td><td>~82</td><td>energy-driven degradation partly offset by fine angular; middling on all channels</td></tr>
+<tr><td><b>grainita</b> (0.11, 3)</td><td>~105</td><td>~150</td><td>~94</td><td>like allegro but slightly worse energy, slightly better Moli&egrave;re (merging axis, not in this &sigma;)</td></tr>
+<tr><td><b>best</b> (0.015, 2)</td><td>~68</td><td>~50</td><td>~34</td><td>only design row reaching &sigma;&lesssim;50 MeV on &gamma;&gamma;; deterministic ceiling evidence for fine-angular physics</td></tr>
+<tr><td>reference: <b>ang010</b> demo (10)</td><td>119</td><td>210</td><td>125</td><td>measured: at &sim;10 mrad the angular term alone saturates the width of all three modes</td></tr>
+</table>
+<p><b>Channel readings:</b></p>
+<ul>
+<li><b>&mu;&mu;&gamma; is dimuon-dominated</b> (&sigma;&#8320; &asymp; 64): calorimeter resolution buys almost nothing until the
+stochastic term crosses &sim;6% or angular crosses ~5 mrad; its decisive calorimeter axes are the <em>photon
+threshold</em> (yield, high-q&sup2;) and granularity (neighbour separation) &mdash; not the energy formula.</li>
+<li><b>&gamma;&gamma; is angular-driven at IDEA-style angular scales</b>: a ~7&ndash;10 mrad direction noise
+contributes &asymp;150&ndash;210 MeV vs &asymp;40&ndash;130 from any realistic stochastic choice. Fine-angular designs
+(best/grainita class) are what unlock &sigma;&lesssim;50 MeV and the cleanest B<sub>s</sub>&ndash;B<sup>0</sup> separation
+prospects with a soft constraint, precisely while finer Moli&egrave;re reduces merged-&pi;<sup>0</sup> feed-through.</li>
+<li><b>&Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; sits in between</b>: hard photon (&asymp;10&ndash;40 GeV) keeps the energy
+formula benign (19&ndash;50 MeV across stochastic points), but the same angular sensitivity as &gamma;&gamma; shows at
+~7&ndash;10 mrad; channel decision rides on threshold + pointing/granularity rather than on the &radic;E term.</li>
+<li><b>Yield, not only width</b>: these &sigma; values are resolution effects. Rate/average-sensitivity axes are the
+threshold table (section 6, 0.31&rarr;0.63 high-q&sup2; doubling) and, to be measured, Moli&egrave;re-radius driven
+&pi;<sup>0</sup> merging (card-side <code>gran040</code> benchmark) and the BDT-irradiated background floor.</li>
+</ul>
+<h3>Emulatable or not: verdict per knob (naive physics)</h3>
+<table>
+<tr><th>knob</th><th>naive physics expectation</th><th>emulatable here?</th></tr>
+<tr><td>stochastic &darr;/&uarr;</td><td>peak width scales with the photon-energy contribution (&gamma;&gamma; strong, &mu;&mu;&gamma; weak, &Lambda;<sub>b</sub> modest)</td><td><b>yes, faithful</b> (validated, monotonic)</td></tr>
+<tr><td>angular noise</td><td>quadratic-additive width, co-dominant for &gamma;&gamma;/&Lambda;<sub>b</sub></td><td><b>yes</b> for Gaussian isotropic direction noise; <i>caveat</i>: real cell-snap is uniform-in-cell, same variance but different shape &asymp;&gt;1.5&sigma;</td></tr>
+<tr><td>granularity / R<sub>M</sub> / &pi;<sup>0</sup> merging</td><td>non-Gaussian topology changes; purity moves</td><td><b>no</b> (structural, <i>verified</i>): <code>CalorimeterHits</code> exists but has all-0
+energy/cellID in both forced and central winter2023 files. Its <i>positions</i> are populated (per-photon
+calorimeter anchors) and truth-validated: median hit&ndash;truth-photon &Delta;R = 8 mrad, 85% within one tower
+&mdash; measures the IDEA tower-snap angular floor used in our scenarios. No cell-energy/topology: merging,
+reclustering, threshold-background remain re-Delphes/fullsim only.</td></tr>
+<tr><td>photon threshold &darr;</td><td>high-q&sup2; yield &times;2; soft combinatorics up</td><td><b>signal: yes</b> via truth photons, needs candidate-rebuild rerun (tuple smearing misses the missing events); <b>background: no</b> without private re-Delphes</td></tr>
+<tr><td>photon ID efficiency</td><td>flat candidate scaling</td><td><b>yes</b> (thinning, downward only)</td></tr>
+<tr><td>brem/material tails, leakage, dead regions</td><td>non-Gaussian left tails</td><td><b>no</b> &mdash; Gaussian kernels only; needs test-beam/fullsim response functions</td></tr>
+<tr><td>&pi;<sup>0</sup> resolved/merged topology</td><td>the actual &gamma;&gamma; background power</td><td><b>partially</b>: resolved-pair physics yes; merged-label usable only truth-level</td></tr>
+</table>
+<h3>What this emulates / what it does not</h3>
+<ul>
+<li><b>Yes</b>: any energy-resolution curve of the quoted form, better <em>or</em> worse than the IDEA card;
+any isotropic angular resolution; both per (barrel/endcap) extension available;
+statistical-level comparisons inside one consistent matrix. Sub-2 GeV threshold scenarios on the signal side
+(truth photons exist independently of the Delphes floor).</li>
+<li><b>No</b>: cluster merging/splitting and granularity-topology effects (only granularity-<em>equivalent</em>
+angular smearing; rigorous check = regenerated cards, <code>config/delphes/</code>); non-Gaussian tails
+(leakage, cracks, dead channels &mdash; would need detector-specific response functions); background-side threshold
+scenarios (central Z&rarr;qq cannot be re-Delphes'd; private production only). Nominal Delphes output is shown as a
+<em>reference</em>, not as a matrix point (it carries cluster/tower tails the truth rebuild drops).</li>
+</ul>
+
+<h2>8. Status / updates</h2>
+<ul class="upd">
+<li><b>2026-11-29</b>: B<sub>s</sub> chain built and validated (1k smoke), hemisphere bug found &amp; fixed
+(sign-invariant rule), 100k q&sup2; scan complete, threshold scan, first peak plots.</li>
+<li><b>2026-11-29</b>: B<sup>0</sup> twin: 1k smoke validated (598/644 matched, PDG &plusmn;511 only), 100k q&sup2;
+scan complete (64,456 candidates, 91.9% pure); per-q&sup2; efficiency and threshold tables posted.</li>
+<li><b>2026-11-29</b>: SM-scaled expectation overlays (integrated + per LHCb q&sup2; interval) posted;
+SM yields: B<sub>s</sub> 32.0, B<sup>0</sup> 2.13 observed events (PHSP shapes).</li>
+<li><b>2026-11-29</b>: central Z&rarr;b&#772;b pilot: 1 fake / 10k events (loose selection) &rarr; next-level
+BDT rejection study is the open item; timing measured (8.5 ev/s/job).</li>
+<li><b>2026-11-29</b>: Condor path validated end-to-end (2&times;2k probe, cluster 13646855): outputs staged to
+<code>/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bsmumugamma/outputs/</code>; 1 fake at 5.57 GeV, consistent with
+the local pilot. Calorimeter scenario cards versioned under <code>config/delphes/</code> (threshold 1.0/0.5 GeV,
+ECAL stochastic &times;0.5/&times;2, granularity &times;2).</li>
+<li><b>2026-11-29</b>: full Z&rarr;b&#772;b background campaign submitted (cluster 13646894, 2199 jobs, all 4,398
+central files at 2/chunk, workday, stage-out to EOS).</li>
+<li><b>2026-11-29</b>: B<sub>s</sub>&rarr;&gamma;&gamma; 100k production complete: 84.4% matched efficiency,
+peak posted (section 7b).</li>
+<li><b>2026-11-29</b>: photon-smearing methodology aligned with the LPC Clermont combiner (thread w/ Mike Yeresko
+&amp; Tommaso Pajero): per-photon truth rebuild with configurable stochastic/constant/electronics energy terms +
+angular noise (<code>noise_phi/theta</code>); convention matches our card decomposition. Consequence: sub-2 GeV
+threshold scenarios become offline-emulatable on the signal side via truth photons. Deliverable format adopted:
+(energy &times; angular) design matrix with &pi;<sup>0</sup>/peak benchmarks. Talk:
+<a href="https://indico.cern.ch/event/1705549/contributions/7281567/attachments/3357290/6022696/Desy_Talk_2026_Weber.pdf">W. Weber, DESY 2026</a>.</li>
+<li><b>2026-11-29</b>: plug-and-play photon smearing implemented (<code>analysis/studies/photon_smearing.h</code>,
+Clermont-style truth rebuild, deterministic per-scenario seeding): N scenarios emulated in <em>one</em> run via
+<code>smearing_scenarios</code> config lists. Demo validated on both smoke chains (see below).</li>
+<li><b>2026-11-30</b>: <b>design matrix measured</b> (5 designs &times; 3 channels, paired 100k samples):
+peak &sigma;<sub>m</sub> [MeV] &mdash; B<sub>s</sub>&mu;&mu;&gamma;: idea 114 / cld 137 / allegro 105 / grainita 111 / best 83;
+B<sup>0</sup>&mu;&mu;&gamma;: 108 / 133 / 99 / 106 / 76; B<sub>s</sub>&gamma;&gamma;: 160 / 205 / 126 / 145 / <b>49</b>
+(nominal Delphes references 106/100/138). The earlier slope-extrapolation predicted these values within a few MeV
+(gg: 160/210/129/148/50 predicted vs 160/205/126/145/49 measured) &mdash; the matrix frame is validated end-to-end.
+Figure: <code>plots/design_matrix_rms.png</code>, table in section 7c.</li>
+<li><b>2026-11-29</b>: smearing extended to the v5 &Lambda;<sub>b</sub>&rarr;&Lambda;&gamma; chain for coherence
+(all three analyses now share identical scenario machinery); validated on the smoke chain (table below added the
+&Lambda;<sub>b</sub> column). Five-design config set committed
+(<code>config/{bs,b2gammagamma,lb}_reco_v5_designs.json</code>).</li>
+<li><b>2026-11-30</b>: incremental background spectrum from the full Z&rarr;b&#772;b campaign (1,198/2,199 chunks,
+~231M events): 47,011 fake candidates, rate &asymp;2&times;10<sup>&minus;4</sup>/event, smoothly falling spectrum
+(3.6k&rarr;2.0k per 100 MeV from 4.5&rarr;6.2 GeV); ~4.2k fakes within &plusmn;100 MeV of the peak at full scale.
+Confirmed scale of the rejection problem (&asymp;10<sup>5</sup> needed vs SM signal): quantified BDT study is next.
+Design-matrix production running (all three modes, five designs).</li>
+<li><b>2026-11-29</b>: calorimeter design scenario set defined for the smearing matrix: IDEA (0.03, ~7.5 mrad tower-snap equivalent; 26 mrad pitch),
+CLD-style SiW (0.17, 2 mrad), ALLEGRO LAr (0.10, 2 mrad), ALFA <b>GRAiNITA</b> grain-level crystal
+(0.10&ndash;0.12, 1&ndash;5 mrad, indicative targets from the ALFA/GRAiNITA groups), plus a best-case point;
+&times; photon threshold {2, 1, 0.5} GeV and the card-side granularity benchmark.</li>
+<li>Next: physics-model decay file (<code>BTOSLLBALL</code>-type); Z&rarr;b&#772;b background campaign at scale;
+per-bin acceptance for angular (cos&theta;<sub>&mu;</sub>) studies.</li>
+</ul>
+<p class="upd">Update policy: this page is refreshed at every milestone; figures regenerate with
+<code>tools/bmumugamma_page/make_page_figures.py</code> against frozen study outputs (procedure:
+<code>tools/bmumugamma_page/README.md</code>). Full methodology, configs, and review note: repo branch
+<code>rquaglia/bs2mumugamma-v5</code>, <code>docs/BS2MUMUGAMMA_V5_PILOT_2026-11-29.md</code>.</p>
+</body>
+</html>
