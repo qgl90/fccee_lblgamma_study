@@ -11,6 +11,7 @@
 #define B2GAMGAM_STUDIES_B2GAMGAM_CANDIDATE_BUILDER_H
 
 #include <cmath>
+#include <utility>
 #include <vector>
 
 #include "ROOT/RVec.hxx"
@@ -44,8 +45,9 @@ struct Result {
   float thrust_y = -999.f, thrust_z = -999.f;
 
   // One slot per accepted diphoton candidate. Indices refer to the
-  // original ReconstructedParticles collection and are ordered by
-  // descending photon energy.
+  // original ReconstructedParticles collection. photon1 is the more energetic
+  // one only with Config::order_by_energy; otherwise the input order is kept,
+  // and the Delphes photon list is not sorted by energy.
   std::vector<int> gg_photon1_index, gg_photon2_index;
   std::vector<float> gg_mass, gg_pt, gg_energy;
   std::vector<float> gg_px, gg_py, gg_pz;
@@ -67,6 +69,9 @@ struct Config {
   double gammagamma_mass_min_gev = 4.0;
   double gammagamma_mass_max_gev = 6.5;
   bool require_same_hemisphere = true;
+  // Off reproduces every result before 2026-12-24, including the inputs the
+  // frozen BDTs were trained on.
+  bool order_by_energy = false;
 };
 
 inline Result build(
@@ -94,12 +99,14 @@ inline Result build(
   };
 
   for (size_t a = 0; a < selected_photons.size(); ++a) {
-    const int i = selected_photons[a];
-    if (i < 0 || static_cast<size_t>(i) >= particles.size()) continue;
-    const auto& g1 = particles[i];
+    const int first = selected_photons[a];
+    if (first < 0 || static_cast<size_t>(first) >= particles.size()) continue;
     for (size_t b = a + 1; b < selected_photons.size(); ++b) {
-      const int j = selected_photons[b];
+      int i = first, j = selected_photons[b];
       if (j < 0 || static_cast<size_t>(j) >= particles.size()) continue;
+      if (config.order_by_energy && particles[j].energy > particles[i].energy)
+        std::swap(i, j);
+      const auto& g1 = particles[i];
       const auto& g2 = particles[j];
       ++out.n_pairs;
       const double px = g1.momentum.x + g2.momentum.x;

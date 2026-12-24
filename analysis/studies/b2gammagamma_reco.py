@@ -40,6 +40,7 @@ includePaths = includePaths + mva_features.includes(CONFIG)
 GG_MASS_MIN = float(CONFIG["gammagamma_mass_min_gev"])
 GG_MASS_MAX = float(CONFIG["gammagamma_mass_max_gev"])
 REQUIRE_SAME_HEMISPHERE = bool(CONFIG["require_same_hemisphere"])
+ORDER_BY_ENERGY = bool(CONFIG.get("order_photons_by_energy", False))
 TRUTH_PARENT_PDG = int(os.environ.get(
     "GG_TRUTH_PARENT_PDG", CONFIG.get("truth_parent_pdg_abs", 531)))
 # Plug-and-play photon smearing scenarios (truth rebuild; empty by default).
@@ -138,7 +139,8 @@ if not (GG_MASS_MIN < GG_MASS_MAX and
 def cpp_config():
     return ("FCCAnalyses::B2GammaGammaBuilder::Config{" +
             f"{GG_MASS_MIN!r}, {GG_MASS_MAX!r}, "
-            f"{'true' if REQUIRE_SAME_HEMISPHERE else 'false'}" + "}")
+            f"{'true' if REQUIRE_SAME_HEMISPHERE else 'false'}, "
+            f"{'true' if ORDER_BY_ENERGY else 'false'}" + "}")
 
 
 CPP_CONFIG = cpp_config()

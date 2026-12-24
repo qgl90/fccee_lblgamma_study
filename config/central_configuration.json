@@ -16,6 +16,7 @@
    "sha256": "e6d0fb6aa3972f47b6bad543f2bfcdd32965eea146998ceab515cf6ec74b39a1",
    "reco_configs": [
     "config/b2gammagamma_reco_v6_calo.json",
+    "config/b2gammagamma_reco_v7_calo.json",
     "config/bkstgamma_reco_v6.json",
     "config/bs2phigamma_reco_v6.json",
     "config/bs2phigamma_reco_v7.json",
@@ -679,7 +680,7 @@
     ]
    },
    "phigamma": {
-    "status": "stage0_recipe_ready_stage1_blocked",
+    "status": "stage1_ready_1k_signal_pilot_done",
     "signals": [
      {
       "sample": "bs2phigamma",
@@ -703,23 +704,26 @@
      "role": "K*gamma misidentified background under the K pi hypothesis only; not a Bs -> phi gamma candidate chain"
     },
     "emulation": {
-     "design_table": "config/calo_designs_v3.json",
-     "status": "blocked_no_phi_candidate_builder_or_reco_config",
-     "module": null,
-     "reco_configs": {},
+     "design_table": "config/calo_designs_v4.json",
+     "status": "whole_event_emulation_1k_pilot_done",
+     "module": "analysis/studies/analysis_preselection_bs2phigamma.py",
+     "reco_configs": {
+      "bs2phigamma": "config/bs2phigamma_reco_v7.json"
+     },
      "stage1_configs": []
     },
     "blockers": [
-     "No dedicated K+ K- photon candidate builder or Stage-1 selection exists for Bs -> phi gamma.",
-     "No phi-mass-window, vertex, flight-significance or K/pi PID reco config exists.",
-     "The existing Bs2PhiGamma.dec pilot is reconstructed under the K pi hypothesis as a K*gamma background; it must not be relabelled as a phi signal study."
+     "No phi gamma signal sample above 1,000 events and no Z->bb pass with this selection yet; both wait for a PI decision."
     ],
-    "required_before_stage1": [
-     "Add a Bs -> phi(K+K-)gamma candidate builder or a validated mode option in the common builder.",
-     "Add config/bs2phigamma_reco_v5_mva_calo_v3.json pointing at config/calo_designs_v3.json.",
-     "Add a Stage-1 study YAML with the phi mass window, vertex/flight cuts, perfect-PID flag and MVA features.",
-     "Validate truth-matched phi signal closure and the K*gamma/Bs cross-feed on the pilot before any production."
-    ]
+    "existing_signal_pilot": {
+     "study_config": "config/studies/bs2phigamma_v6_pilot.yaml",
+     "events": 1000,
+     "notes": [
+      "docs/BS2PHIGAMMA_CHAIN_2026-12-23.md",
+      "docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md"
+     ]
+    },
+    "updated": "2026-12-24"
    }
   }
  },

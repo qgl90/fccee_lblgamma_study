@@ -174,6 +174,7 @@ def check_calo_production_recipes(cfg, errors):
         errors.append("missing calo_production_recipes registry")
         return
     canonical = cfg.get("calorimeter_designs", {}).get("canonical")
+    whole_event = cfg.get("calorimeter_designs", {}).get("whole_event", {}).get("table")
     common = recipes.get("common", {})
     table_rel = common.get("emulated_design_table")
     if table_rel != canonical:
@@ -231,8 +232,9 @@ def check_calo_production_recipes(cfg, errors):
                 if name not in simulated:
                     errors.append(f"calo_production_recipes.modes.{mode}: missing production scenario {name!r}")
         emulation = recipe.get("emulation", {})
-        if emulation.get("design_table") != canonical:
-            errors.append(f"calo_production_recipes.modes.{mode}: emulation.design_table must be {canonical!r}")
+        table = emulation.get("design_table")
+        if table not in (canonical, whole_event):
+            errors.append(f"calo_production_recipes.modes.{mode}: emulation.design_table must be {canonical!r} or {whole_event!r}")
         reco_configs = emulation.get("reco_configs", {})
         if not isinstance(reco_configs, dict):
             errors.append(f"calo_production_recipes.modes.{mode}: emulation.reco_configs must be an object")
@@ -244,8 +246,10 @@ def check_calo_production_recipes(cfg, errors):
             path = ROOT / rel
             if not path.is_file():
                 errors.append(f"calo_production_recipes.modes.{mode}.{label}: missing reco config {rel}")
-            elif load_json(path).get("calo_designs") != canonical:
+            elif table == canonical and load_json(path).get("calo_designs") != canonical:
                 errors.append(f"calo_production_recipes.modes.{mode}.{label}: calo_designs != {canonical}")
+            elif table == whole_event and "calo_designs" in load_json(path):
+                errors.append(f"calo_production_recipes.modes.{mode}.{label}: per-candidate table in a whole-event config")
         for rel in emulation.get("stage1_configs", []):
             if not (ROOT / rel).is_file():
                 errors.append(f"calo_production_recipes.modes.{mode}: missing Stage-1 config {rel}")

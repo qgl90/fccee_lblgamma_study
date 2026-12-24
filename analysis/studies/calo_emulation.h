@@ -234,7 +234,8 @@ inline bool merged(const edm4hep::MCParticleData& seed,
     return e1 == e2 && p1 == p2;
   }
   double x1, y1, z1, x2, y2, z2;
-  impact(seed, x1, y1, z1); impact(other, x2, y2, z2);
+  impact(seed, d.geometry_r, d.geometry_z, x1, y1, z1);
+  impact(other, d.geometry_r, d.geometry_z, x2, y2, z2);
   return std::sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2) +
                    (z1 - z2) * (z1 - z2)) < d.merge_size;
 }

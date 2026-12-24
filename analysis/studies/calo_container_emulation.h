@@ -225,7 +225,7 @@ inline EmulatedEvent rebuild(
                    static_cast<long>(std::floor(phi / merge_size))}] =
             static_cast<int>(clusters.size());
       } else {
-        CaloEmulation::impact(p, c.impact_x, c.impact_y, c.impact_z);
+        CaloEmulation::impact(p, geometry_r, geometry_z, c.impact_x, c.impact_y, c.impact_z);
         c.has_impact = true;
       }
       clusters.push_back(c);
@@ -248,7 +248,7 @@ inline EmulatedEvent rebuild(
       clusters.push_back(c);
     } else {
       double x, y, z;
-      CaloEmulation::impact(p, x, y, z);
+      CaloEmulation::impact(p, geometry_r, geometry_z, x, y, z);
       int best = -1;
       double best_d2 = std::numeric_limits<double>::infinity();
       for (size_t ic = 0; ic < clusters.size(); ++ic) {
