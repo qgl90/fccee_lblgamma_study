@@ -1,0 +1,161 @@
+{
+ "generated": 1000,
+ "models": "/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bdt_models/bs2phigamma_vs_zbb/v1_20261224_recov7_refIDEA",
+ "cut": "90% signal in the reference detector",
+ "designs": {
+  "allegro": {
+   "selected": 808,
+   "width_mev": 55.281639099121094,
+   "noDL": {
+    "kept_fraction": 0.8935643564356436,
+    "common_events": 792,
+    "gained": 7,
+    "lost": 3
+   },
+   "noDLshape": {
+    "kept_fraction": 0.8935643564356436,
+    "common_events": 792,
+    "gained": 2,
+    "lost": 2
+   },
+   "DL": {
+    "kept_fraction": 0.8910891089108911,
+    "common_events": 792,
+    "gained": 7,
+    "lost": 11
+   }
+  },
+  "best": {
+   "selected": 810,
+   "width_mev": 18.03302764892578,
+   "noDL": {
+    "kept_fraction": 0.8864197530864197,
+    "common_events": 795,
+    "gained": 3,
+    "lost": 3
+   },
+   "noDLshape": {
+    "kept_fraction": 0.891358024691358,
+    "common_events": 795,
+    "gained": 3,
+    "lost": 3
+   },
+   "DL": {
+    "kept_fraction": 0.8950617283950617,
+    "common_events": 795,
+    "gained": 10,
+    "lost": 10
+   }
+  },
+  "cld": {
+   "selected": 806,
+   "width_mev": 104.38990783691406,
+   "noDL": {
+    "kept_fraction": 0.8883374689826302,
+    "common_events": 788,
+    "gained": 9,
+    "lost": 8
+   },
+   "noDLshape": {
+    "kept_fraction": 0.8895781637717122,
+    "common_events": 788,
+    "gained": 4,
+    "lost": 5
+   },
+   "DL": {
+    "kept_fraction": 0.892059553349876,
+    "common_events": 788,
+    "gained": 13,
+    "lost": 12
+   }
+  },
+  "delphes": {
+   "selected": 801,
+   "width_mev": 94.4528579711914,
+   "noDL": {
+    "kept_fraction": 0.8901373283395755,
+    "common_events": 801,
+    "gained": 0,
+    "lost": 0
+   },
+   "noDLshape": {
+    "kept_fraction": 0.8938826466916354,
+    "common_events": 801,
+    "gained": 0,
+    "lost": 0
+   },
+   "DL": {
+    "kept_fraction": 0.8963795255930087,
+    "common_events": 801,
+    "gained": 0,
+    "lost": 0
+   }
+  },
+  "grainita": {
+   "selected": 805,
+   "width_mev": 42.448997497558594,
+   "noDL": {
+    "kept_fraction": 0.8869565217391304,
+    "common_events": 790,
+    "gained": 4,
+    "lost": 3
+   },
+   "noDLshape": {
+    "kept_fraction": 0.8857142857142857,
+    "common_events": 790,
+    "gained": 1,
+    "lost": 5
+   },
+   "DL": {
+    "kept_fraction": 0.8968944099378882,
+    "common_events": 790,
+    "gained": 11,
+    "lost": 9
+   }
+  },
+  "idea_crystal": {
+   "selected": 805,
+   "width_mev": 24.812698364257812,
+   "noDL": {
+    "kept_fraction": 0.8919254658385093,
+    "common_events": 791,
+    "gained": 10,
+    "lost": 5
+   },
+   "noDLshape": {
+    "kept_fraction": 0.8857142857142857,
+    "common_events": 791,
+    "gained": 1,
+    "lost": 5
+   },
+   "DL": {
+    "kept_fraction": 0.8919254658385093,
+    "common_events": 791,
+    "gained": 9,
+    "lost": 11
+   }
+  },
+  "idea_delphes": {
+   "selected": 800,
+   "width_mev": 90.97647857666016,
+   "noDL": {
+    "kept_fraction": 0.89,
+    "common_events": 790,
+    "gained": 4,
+    "lost": 3
+   },
+   "noDLshape": {
+    "kept_fraction": 0.88875,
+    "common_events": 790,
+    "gained": 0,
+    "lost": 3
+   },
+   "DL": {
+    "kept_fraction": 0.895,
+    "common_events": 790,
+    "gained": 6,
+    "lost": 7
+   }
+  }
+ }
+}

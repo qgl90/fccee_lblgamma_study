@@ -1,5 +1,7 @@
 # Bs→φγ: BDT on its own Z→bb̄ background, with and without decay length
 
+> **Update:** the full sample (44 times more background) is in [BS2PHIGAMMA_BDT_FULL_ZBB_2026-12-24.md](BS2PHIGAMMA_BDT_FULL_ZBB_2026-12-24.md). At 90% signal σ(S) grows by 1.51 and 1.33 instead of 1.43 and 1.30.
+
 2026-12-24. For the PI. Replaces the stand-in background numbers of [23 December](BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md).
 
 ## Question
@@ -88,7 +90,7 @@ The central sample has about 2.4 times the expected B⁰→K*⁰γ rate (open qu
 ## Models and full sample
 
 - Models, inputs, cuts and test scores: `/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/bdt_models/bs2phigamma_vs_zbb/v1_20261224_recov7_refIDEA/` (PI choice of place; a new training gets a new version folder).
-- Rest of the Z→bb̄ sample, preselection only: `config/studies/bs2phigamma_v7_zbb_full_20261224.yaml`, central files 100–4397. Finished: with files 0–99, 438,738,637 events processed, 2,910,824 kept (0.66%), 4,695,492 candidates, 6.9 GB. 1,574 kept events have a true φγ decay (about 1,176 expected) and must be removed from the background. Counts: `docs/data/bs2phigamma_v7_zbb_full_counts_20261224.json`. The BDTs are not applied to it yet.
+- Rest of the Z→bb̄ sample, preselection only: `config/studies/bs2phigamma_v7_zbb_full_20261224.yaml`, central files 100–4397. Finished: with files 0–99, 438,738,637 events processed, 2,910,824 kept (0.66%), 4,695,492 candidates, 6.9 GB. 1,574 kept events have a true φγ decay (about 1,176 expected) and must be removed from the background. Counts: `docs/data/bs2phigamma_v7_zbb_full_counts_20261224.json`. Results: see the update at the top.
 
 ## Reproduce
 

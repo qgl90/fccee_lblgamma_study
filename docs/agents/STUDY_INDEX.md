@@ -41,6 +41,8 @@ term and the design-aware veto remain open.
   `config/bs2phigamma_reco_v7.json`, `studies/phigamma/bdt_group_study.py`, `docs/data/bs2phigamma_{bdt_groups,preselection_timing}_20261223.json` (stand-in background, superseded by the next line).
 - Bs→φγ BDT on 10M Z→bb̄ events and 100k signal decays, with and without decay length: `docs/BS2PHIGAMMA_BDT_2026-12-24.md`,
   `config/studies/bs2phigamma_v7_100k_20261224.yaml`, `studies/phigamma/train_phigamma_bdt.py`, `studies/phigamma/bdt_survivors.py`, `docs/data/bs2phigamma_bdt_20261224.json`.
+- Bs→φγ BDT on the full Z→bb̄ sample, φ window, kaon ID, signal efficiency per design: `docs/BS2PHIGAMMA_BDT_FULL_ZBB_2026-12-24.md`,
+  `studies/phigamma/{apply_phigamma_bdt,full_zbb_background,bdt_design_dependence}.py`.
 - Standard detector table: `config/calo_designs_v4.json`. All four chains run on it with `config/*_reco_v6.json` and
   `config/b2gammagamma_reco_v6_calo.json` (`analysis/emulation/README.md`).
 - f(Λb) = 0.084 yields: `config/studies/lbgamma_v5_flb0084.yaml`, `docs/data/lbgamma_v5_flb0084_yields_20261223.json`.
