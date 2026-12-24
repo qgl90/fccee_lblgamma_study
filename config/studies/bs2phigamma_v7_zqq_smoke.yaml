@@ -1,0 +1,38 @@
+# Test of bs2phigamma_v7_zqq_20261225.yaml: 1,000 events of one file per flavour, run locally.
+study: bs2phigamma_v7_zqq_smoke
+output_root: ${PWD}/outputs/studies/bs2phigamma_v7_zqq_smoke
+task_root: ${PWD}/work/condor_tasks/bs2phigamma_v7_zqq_smoke
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2phigamma.py
+  reco_config: config/bs2phigamma_reco_v7.json
+  input_entry: true
+  ncpus: 4
+  flavour: longlunch
+
+samples:
+  zcc:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zcc_ecm91/events_*.root
+    files_per_chunk: 1
+    max_chunks: 1
+    max_events: 1000
+  zss:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zss_ecm91/events_*.root
+    files_per_chunk: 1
+    max_chunks: 1
+    max_events: 1000
+  zud:
+    type: central
+    role: background
+    input_glob: /eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_Zud_ecm91/events_*.root
+    files_per_chunk: 1
+    max_chunks: 1
+    max_events: 1000
