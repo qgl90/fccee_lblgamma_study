@@ -1,5 +1,7 @@
 # Bs→φγ: rejecting the Z→bb̄ background
 
+> **Update, 2026-12-24:** measured on the right background in [BS2PHIGAMMA_BDT_2026-12-24.md](BS2PHIGAMMA_BDT_2026-12-24.md). The BDT numbers below use the stand-in and are superseded.
+
 2026-12-23. For the PI. A 10⁻³ preselection is reached; the larger training sample needs approval.
 
 ## Question

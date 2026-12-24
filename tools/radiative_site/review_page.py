@@ -22,6 +22,8 @@ SOURCES = {
     "gg_old": "docs/data/gg_sm_reach_20261212.json",
     "v4": "docs/data/calo_v4_review_20261223.json",
     "bdt": "docs/data/bs2phigamma_bdt_groups_20261223.json",
+    "bdt2": "docs/data/bs2phigamma_bdt_20261224.json",
+    "surv": "docs/data/bs2phigamma_bdt_survivors_20261224.json",
     "timing": "docs/data/bs2phigamma_preselection_timing_20261223.json",
     "tag": "docs/data/light_flavour_tagging_20261223.json",
     "plots": "docs/data/review_plot_data_20261223.json",
@@ -32,7 +34,7 @@ SOURCES = {
 NOTES = ["docs/PROJECT_REVIEW_2026-12-23.md", "docs/CALO_V4_REVIEW.md", "docs/WHOLE_EVENT_CHAINS_2026-12-23.md",
          "docs/NEW_PHYSICS_REVIEW_2026-12-23.md", "docs/LB_ALPHA_GAMMA_TOYS_2026-12-23.md",
          "docs/PHIGAMMA_DECAY_TIME_2026-12-23.md", "docs/BS2PHIGAMMA_CHAIN_2026-12-23.md",
-         "docs/BS2PHIGAMMA_CP_PROJECTION_2026-12-23.md", "docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md",
+         "docs/BS2PHIGAMMA_CP_PROJECTION_2026-12-23.md", "docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md", "docs/BS2PHIGAMMA_BDT_2026-12-24.md",
          "docs/CODE_REVIEW_FIXES_2026-12-24.md"]
 # widest to narrowest mass peak; "delphes" is the reference detector itself
 DESIGNS = {"cld": "CLD", "delphes": "reference", "idea_delphes": "reference, emulated", "allegro": "ALLEGRO",
@@ -208,7 +210,7 @@ def _short(D, S):
                    f"<b>The calorimeter matters, by different amounts.</b> From CLD to the best case, the error falls by {100 * (1 - S['a']['best'] / S['a']['cld']):.0f}% for {AG} "
                    f"and {100 * (1 - S['s']['best'] / S['s']['cld']):.0f}% for S, while the {B0GG} significance rises by a factor {S['z']['best'] / S['z']['cld']:.0f}.",
                    f"<b>Two published inputs were corrected.</b> The &Lambda;<sub>b</sub> fraction is now 0.084 instead of 0.10, and the {ZBB} background of &gamma;&gamma; is no longer counted too high.",
-                   f"<b>The {PHI} errors are too optimistic today.</b> They contain no background. A first estimate with a stand-in background sample makes them 2 to 4 times larger, depending on the variables used "
+                   f"<b>The {PHI} errors are too optimistic today.</b> They contain no background. With the Z&rarr;bb&#772; background and a BDT they become about 1.3 to 1.4 times larger for the reference "
                    "(<a href='#rejection'>details</a>).",
                    "<b>Only some results can choose a calorimeter.</b> The &gamma;&gamma; reach and the separation of B<sub>s</sub> from B<sup>0</sup> depend on it strongly; "
                    f"{AG} and S much less, once their other errors are counted (<a href='#decide'>how to decide</a>)."]))
@@ -267,6 +269,31 @@ def _setups(D, S):
                    "<b>Better decay time,</b> because the time is calculated from the B momentum, which includes the photon."]) + "</div></div>")
 
 
+def _rejection_real(D):
+    """BDT trained on phi gamma candidates of 10M Z->bb events (2026-12-24)."""
+    b, res = D["bdt2"], D["bdt2"]["results"]
+    at = lambda k, e: next(q for q in res[k] if q["signal_eff"] == e)  # noqa: E731
+    sets = [("without decay length", C2, "without"), ("without, plus event shape", rf.C3, "without + shape"), ("with decay length", C1, "with")]
+    eff = rf.curves("Background kept against signal kept", [(n, c, [(100 * q["signal_eff"], 1e6 * q["per_zbb_event"]) for q in res[k]]) for n, c, k in sets], "signal kept (%)", (70, 80, 90, 100), (68, 100),
+                    (1, 10, 100, 1000), (1, 2000), "Events kept per million Z&rarr;bb&#772;, 10 million events. Signal kept is relative to the new preselection.", log=True, target=(1000, "your target: 1 in 1,000"),
+                    yf=lambda x: f"{x:,.0f}", tip="{y:,.1f} per million at {x}% signal")
+    tb = ["0\u20130.5", "0.5\u20131", "1\u20132", "2\u20134", "above 4"]
+    tim = rf.curves("Signal kept against decay time", [(n, c, [(i, 100 * y) for i, y in enumerate(at(k, .85)["eff_vs_time"])]) for n, c, k in sets[1:]], "true decay time (ps)", range(5), (-.4, 4.4),
+                    (75, 80, 85, 90, 95), (74, 96), "Both cuts keep 85% of the signal overall, 81,252 simulated decays. The vertical axis starts at 74%.", yf=lambda x: f"{x}%", xf=lambda i: tb[int(i)], tip="{y:.1f}% kept, {x} ps")
+    rows = [[n, f"{100 * e:.0f}%", f"{at(k, e)['zbb_events']}", f"{1e6 * at(k, e)['per_zbb_event']:.1f}", f"{at(k, e)['zbb_events_in_peak']}", f"{at(k, e)['error_growth']:.1f}&times;"]
+            for n, _, k in sets for e in (.95, .9, .85)]
+    sv = D["surv"]["sets"]["without + shape @ 0.85"]
+    return ("<h3>Update 24 December: measured on the right background</h3>"
+            f"<p>The new selection ran on 10 million {ZBB} events and 100,000 {PHI} decays. It keeps {100 * D['bdt2']['counts']['signal'] / 1e5:.0f}% of the signal and 0.67% of {ZBB}. BDTs trained on these events pass the target by a wide margin.</p>"
+            f'<div class="viz">{eff}{tim}</div>'
+            + _table(["BDT", "Signal kept", "Events left, of 10 million", "Left per million", "In the peak", "Error on S grows by"], rows)
+            + _ul(["<b>The decay length is not needed.</b> With event-shape variables, the BDT without it is almost as good for the final error, and it does not change the decay-time shape. The difference between 1.3 and 1.4 is within the simulation statistics.",
+                   f"<b>What is left is mostly real physics.</b> Of {sv['peak_candidates']} candidates left in the peak (without decay length, plus event shape, 85% signal), {sv['peak_origin']['K*0->K pi + photon from b hadron']} are a true K<sup>*0</sup> with a photon from a b hadron. Only {sv['peak_within_10MeV_of_phi']} lie within 10 MeV of the &phi; mass. A &phi; mass window and kaon identification are the next tools.",
+                   f"<b>Check:</b> at 95% signal the BDT without decay length, plus event shape, keeps {at('without + shape', .95)['central_true_kept']} of the {at('without + shape', .95)['central_true']} real {PHI} decays found in the central sample, so it did not learn a difference between productions.",
+                   "<b>Proposal:</b> process all 440 million events with the preselection only (about 7 GB), and choose the BDT later."])
+            + "<h3>First study, 23 December, with a stand-in background (superseded)</h3>")
+
+
 def _rejection(D, S):
     b, tm, v = D["bdt"], D["timing"], D["plots"]["variables"]
     res = b["results"]
@@ -294,7 +321,7 @@ def _rejection(D, S):
     rate = [[n, f"{100 * q['phi_eff']:.0f}%", f"{1e6 * q['per_zbb_event']:,.0f}", f"{q['expected_signal'] / 1e6:.1f} million", f"{q['expected_background_in_peak'] / 1e6:.0f} million", f"{q['error_factor']:.1f}&times;"]
             for n, q in (("no decay length", N), ("no decay length", at("no lifetime", .85)), ("all variables", A), ("all variables", A9), ("all variables", at("all", .8)))]
     v6h, v7h = full["v6_cpu_hours"], full["v7_cpu_hours"]
-    return (f"<p><b>Question.</b> Can simple cuts and a BDT reduce {ZBB} by a factor 1,000 and keep most of the signal, so that the whole sample can be processed without filling the disk?</p>"
+    return (_rejection_real(D) + f"<p><b>Question.</b> Can simple cuts and a BDT reduce {ZBB} by a factor 1,000 and keep most of the signal, so that the whole sample can be processed without filling the disk?</p>"
             f"<p><b>Answer: yes.</b> With 95% of the selected signal kept, about {1e6 * N['per_zbb_event']:.0f} in a million events remain without using the decay length, and about {1e6 * A['per_zbb_event']:.0f} with it. "
             "But 1 in 1,000 is only a <b>storage</b> target. The measurement itself needs far more.</p>"
             f'<div class="viz">{fun}</div>'
@@ -322,7 +349,7 @@ def _rejection(D, S):
                    "<b>Lighter quarks:</b> your assumption holds in the same stand-in. Requiring the other side to look like a b quark (score above 0.9) keeps "
                    f"{100 * D['tag']['signal']['kept']['0.9']:.0f}% of the signal, {100 * D['tag']['zbb']['kept']['0.9']:.0f}% of Z&rarr;bb&#772; and {100 * D['tag']['zcc']['kept']['0.9']:.1f}% of charm candidates; light quarks are similar. "
                    "This was tested after a loose BDT cut.",
-                   "Angles to the thrust axis, energy in cones around the B, energy on each side, other displaced tracks and the &phi; decay angle are now stored too. They are not in these BDTs yet: that needs a larger sample."]))
+                   "Angles to the thrust axis, energy in cones around the B, energy on each side, other displaced tracks and the &phi; decay angle are now stored too. They are not in these BDTs; see the update above."]))
 
 
 def _trust(D, S):
@@ -330,7 +357,7 @@ def _trust(D, S):
     tot = {d: (x * x + .004 ** 2) ** .5 for d, x in a.items()}
     f = _bars(f"Error on {AG}", [("statistical only", C1, a), ("with the &Lambda; decay parameter", C2, tot)], "{:.4f}")
     rows = [(f"{AG}", "Statistical error, background from 19 simulated events, same model generates and fits", f"The &Lambda; decay parameter adds 0.004. The gain from CLD to the best case shrinks from {100 * (1 - a['best'] / a['cld']):.0f}% to {100 * (1 - tot['best'] / tot['cld']):.0f}%", "a statistical error, not a total error. The background yield alone is uncertain by about 25%"),
-            ("S and C in &phi;&gamma;", "No background, full selection efficiency", "Background makes the error 2 to 4 times larger. Theory is uncertain by about 0.03 on S, ten times more than our error", "a lower limit on the error, not an estimate"),
+            ("S and C in &phi;&gamma;", "No background, full selection efficiency", "Z&rarr;bb&#772; background and the BDT make the error about 1.4 times larger (reference). Theory is uncertain by about 0.03 on S, ten times more than our error", "a lower limit on the error, not an estimate"),
             (f"{ADG}", "No background", "Set by the B<sub>s</sub> lifetime inputs, not by our detector", "says that a lifetime measurement is needed"),
             (f"{B0GG}", "Background shape and BDT of the reference detector for every design; assumed Standard Model rate", "The predicted rate is uncertain by +92% &minus;55%, and the significance scales with it", "the gap between coarse and fine designs is large enough to believe; values like 40&sigma; are not"),
             ("Mass widths", "1,000 events per design, assumed resolutions", "5% statistical; no dead areas, no overlap with other showers", "good for comparing designs; full simulation needed for absolute values")]
@@ -346,7 +373,7 @@ def _trust(D, S):
 def _decide():
     rows = [(B0GG + " and B<sub>s</sub>&rarr;&gamma;&gamma;", "observe B<sup>0</sup> even at the low end of the prediction (6&times;10<sup>&minus;9</sup>)", "<b>yes</b>: the reference and CLD miss it, the four others reach it", "<b>main argument</b>"),
             ("B<sub>s</sub> against B<sup>0</sup> in K<sup>*0</sup>&gamma;", "separate two peaks 87 MeV apart", "<b>yes</b>: needs a width well below 87 MeV", "<b>main argument</b>, once the per-design fit exists"),
-            (f"S, C in {PHI}", "0.01, total error", "not known: within reach of all without background, but a 4 times larger error would just miss it for CLD", "check, after the background is included"),
+            (f"S, C in {PHI}", "0.01, total error", "not known: within reach of all without background, and with the background for the reference; other designs not measured", "check per design"),
             (AG, "0.004 statistical", "weakly, once the &Lambda; decay parameter is counted", "cross-check only"),
             ("&mu;&mu;&gamma;", "first observation in each q&sup2; range", "through the lowest photon energy that can be used, not studied with background yet", "open")]
     return ("<p>So far, decisions were proposed by ranking designs with whatever number was available. That can favour a design for a gain nobody needs. A better order:</p>"
@@ -438,7 +465,7 @@ def _phi(D, S):
               "A lifetime measurement on the same data is therefore essential.</p>"
             + "<h3>Read these errors as best cases</h3>"
             + _ul(["<b>No background is included.</b> Before any BDT, "
-                   f"{zb['events']} of 1,000 {ZBB} events have a candidate in the B peak. A BDT is needed, and its efficiency is not counted. A <a href='#rejection'>first estimate</a> makes the error 2 to 4 times larger.",
+                   f"{zb['events']} of 1,000 {ZBB} events have a candidate in the B peak. A BDT is needed, and its efficiency is not counted. With <a href='#rejection'>a BDT</a>, the error grows by about 1.4.",
                    "With CEPC's efficiency and published errors as a guide, &sigma;(S) could be up to 1.9 times larger.",
                    f"With CEPC's own inputs our calculation gives {ck['ours_no_background']['S']:.4f} on S; CEPC publishes {ck['published']['S']:.3f} with 7% background. The gap is not fully understood.",
                    "<b>Theory limits S first:</b> a cautious estimate of the charm-loop effect is about 0.03, more than ten times our error.",
@@ -475,7 +502,7 @@ def _others():
 
 def _status():
     rows = [(LB, "yes", "yes", "yes, optimised", "all Z flavours, few events", f"fit for {AG}, redone with {FLB} = 0.084"),
-            (PHI, "<b>new</b>", "loose storage cuts", "none", "1,000 events; BDT tested on a stand-in", f"<b>new</b>: S, C and {ADG}, no background"),
+            (PHI, "<b>new</b>", "loose storage cuts", "none", "10 million events; BDT trained on them", f"<b>new</b>: S, C and {ADG}, no background"),
             ("B<sup>0</sup>, B<sub>s</sub>&rarr;&gamma;&gamma;", "yes", "proposed, not in use", "yes, all flavours", "all Z flavours", "significance and limits, corrected"),
             ("B<sup>0</sup>, B<sub>s</sub>&rarr;K<sup>*0</sup>&gamma;", "yes", "none defined", "yes", f"{ZBB} only", "projections, no per-design fit"),
             ("B<sub>s</sub>, B<sup>0</sup>&rarr;&mu;&mu;&gamma;", "yes", "none defined", "trained, no cut chosen", f"{ZBB} only", "none"),

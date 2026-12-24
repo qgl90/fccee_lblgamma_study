@@ -1,0 +1,271 @@
+{
+ "mass_bins": [
+  4.5,
+  4.75,
+  5.0,
+  5.25,
+  5.5,
+  5.75,
+  6.0,
+  6.25,
+  6.5
+ ],
+ "before": [
+  15648,
+  15639,
+  15486,
+  15715,
+  14762,
+  12498,
+  9710,
+  7580
+ ],
+ "sets": {
+  "without @ 0.95": {
+   "mass_hist": [
+    182,
+    117,
+    97,
+    97,
+    96,
+    102,
+    81,
+    67
+   ],
+   "peak_origin": {
+    "other pair + photon from other": 33,
+    "other pair + photon from pi0": 19,
+    "K pi + photon from other": 18,
+    "phi->KK + photon from other": 14,
+    "other pair + not a photon": 10,
+    "other pair + photon from b hadron": 9,
+    "K*0->K pi + photon from b hadron": 7,
+    "phi->KK + photon from pi0": 7,
+    "KK, not from one phi + photon from other": 6,
+    "other pair + photon from eta": 6,
+    "KK, not from one phi + photon from eta": 5,
+    "KK, not from one phi + photon from pi0": 5,
+    "phi->KK + photon from eta": 4,
+    "K pi + photon from eta": 3,
+    "K pi + photon from pi0": 3,
+    "phi->KK + photon from b hadron": 1,
+    "K pi + not a photon": 1,
+    "K*0->K pi + not a photon": 1,
+    "K pi + photon from b hadron": 1
+   },
+   "peak_within_10MeV_of_phi": 63,
+   "peak_candidates": 153
+  },
+  "without @ 0.85": {
+   "mass_hist": [
+    37,
+    26,
+    18,
+    16,
+    18,
+    11,
+    8,
+    9
+   ],
+   "peak_origin": {
+    "K*0->K pi + photon from b hadron": 6,
+    "other pair + photon from b hadron": 4,
+    "K pi + photon from other": 3,
+    "KK, not from one phi + photon from eta": 2,
+    "other pair + photon from other": 2,
+    "phi->KK + photon from pi0": 2,
+    "phi->KK + photon from other": 2,
+    "phi->KK + photon from eta": 1,
+    "KK, not from one phi + photon from other": 1,
+    "other pair + photon from eta": 1,
+    "K pi + photon from b hadron": 1
+   },
+   "peak_within_10MeV_of_phi": 10,
+   "peak_candidates": 25
+  },
+  "without + shape @ 0.95": {
+   "mass_hist": [
+    41,
+    43,
+    27,
+    26,
+    25,
+    22,
+    21,
+    24
+   ],
+   "peak_origin": {
+    "K*0->K pi + photon from b hadron": 8,
+    "other pair + photon from b hadron": 5,
+    "other pair + not a photon": 4,
+    "other pair + photon from pi0": 4,
+    "other pair + photon from other": 4,
+    "K pi + photon from other": 4,
+    "phi->KK + photon from eta": 2,
+    "other pair + photon from eta": 2,
+    "phi->KK + photon from b hadron": 1,
+    "KK, not from one phi + photon from eta": 1,
+    "phi->KK + photon from pi0": 1,
+    "K pi + photon from pi0": 1,
+    "K pi + photon from b hadron": 1,
+    "phi->KK + photon from other": 1
+   },
+   "peak_within_10MeV_of_phi": 15,
+   "peak_candidates": 39
+  },
+  "without + shape @ 0.85": {
+   "mass_hist": [
+    19,
+    15,
+    7,
+    11,
+    5,
+    2,
+    3,
+    0
+   ],
+   "peak_origin": {
+    "K*0->K pi + photon from b hadron": 7,
+    "other pair + photon from b hadron": 3,
+    "phi->KK + photon from eta": 2,
+    "phi->KK + photon from pi0": 1,
+    "other pair + photon from eta": 1
+   },
+   "peak_within_10MeV_of_phi": 5,
+   "peak_candidates": 14
+  },
+  "with @ 0.95": {
+   "mass_hist": [
+    37,
+    19,
+    14,
+    13,
+    2,
+    2,
+    4,
+    1
+   ],
+   "peak_origin": {
+    "K*0->K pi + photon from b hadron": 7,
+    "KK, not from one phi + photon from eta": 2,
+    "other pair + photon from b hadron": 2,
+    "other pair + not a photon": 1,
+    "phi->KK + photon from eta": 1,
+    "phi->KK + photon from pi0": 1,
+    "K*0->K pi + photon from other": 1,
+    "other pair + photon from eta": 1,
+    "other pair + photon from pi0": 1
+   },
+   "peak_within_10MeV_of_phi": 5,
+   "peak_candidates": 17
+  },
+  "with @ 0.85": {
+   "mass_hist": [
+    13,
+    8,
+    7,
+    9,
+    1,
+    0,
+    1,
+    0
+   ],
+   "peak_origin": {
+    "K*0->K pi + photon from b hadron": 7,
+    "other pair + photon from b hadron": 2,
+    "phi->KK + photon from eta": 1,
+    "KK, not from one phi + photon from eta": 1,
+    "phi->KK + photon from pi0": 1
+   },
+   "peak_within_10MeV_of_phi": 3,
+   "peak_candidates": 12
+  },
+  "with + shape @ 0.95": {
+   "mass_hist": [
+    22,
+    15,
+    12,
+    12,
+    2,
+    3,
+    1,
+    1
+   ],
+   "peak_origin": {
+    "K*0->K pi + photon from b hadron": 7,
+    "phi->KK + photon from eta": 2,
+    "other pair + photon from b hadron": 2,
+    "KK, not from one phi + photon from eta": 1,
+    "phi->KK + photon from pi0": 1,
+    "K*0->K pi + photon from other": 1,
+    "other pair + photon from eta": 1,
+    "other pair + photon from pi0": 1
+   },
+   "peak_within_10MeV_of_phi": 5,
+   "peak_candidates": 16
+  },
+  "with + shape @ 0.85": {
+   "mass_hist": [
+    5,
+    9,
+    7,
+    9,
+    1,
+    0,
+    1,
+    1
+   ],
+   "peak_origin": {
+    "K*0->K pi + photon from b hadron": 7,
+    "other pair + photon from b hadron": 2,
+    "phi->KK + photon from eta": 1,
+    "KK, not from one phi + photon from eta": 1,
+    "phi->KK + photon from pi0": 1
+   },
+   "peak_within_10MeV_of_phi": 3,
+   "peak_candidates": 12
+  },
+  "with + jet flavour @ 0.95": {
+   "mass_hist": [
+    26,
+    14,
+    10,
+    10,
+    3,
+    1,
+    2,
+    1
+   ],
+   "peak_origin": {
+    "K*0->K pi + photon from b hadron": 7,
+    "phi->KK + photon from eta": 2,
+    "other pair + photon from b hadron": 2,
+    "KK, not from one phi + photon from eta": 1,
+    "phi->KK + photon from pi0": 1
+   },
+   "peak_within_10MeV_of_phi": 4,
+   "peak_candidates": 13
+  },
+  "with + jet flavour @ 0.85": {
+   "mass_hist": [
+    4,
+    4,
+    7,
+    8,
+    1,
+    1,
+    0,
+    0
+   ],
+   "peak_origin": {
+    "K*0->K pi + photon from b hadron": 6,
+    "other pair + photon from b hadron": 2,
+    "phi->KK + photon from eta": 1,
+    "KK, not from one phi + photon from eta": 1,
+    "phi->KK + photon from pi0": 1
+   },
+   "peak_within_10MeV_of_phi": 3,
+   "peak_candidates": 11
+  }
+ }
+}
