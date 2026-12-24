@@ -9,8 +9,8 @@ How much Z→bb̄ does a BDT reject on real φγ candidates, and is the decay le
 ## Answer
 
 - **The 10⁻³ goal is passed with a wide margin.** At 95% signal, 8×10⁻⁵ of Z→bb̄ events remain without decay length and 9×10⁻⁶ with it.
-- **The decay length is not worth its price.** With event-shape variables added, the BDT without decay length makes σ(S) grow by 1.4, against 1.3 with it. The BDT with decay length loses early decays; the one without does not.
-- **What is left under the peak is mostly real radiative B decays**, such as B⁰→K*⁰γ. A tighter BDT does not remove them.
+- **Leaving out the decay length costs about 10% on σ(S)** if event-shape variables are added: it grows by 1.43 instead of 1.30 at 90% signal. In return the efficiency does not depend on the decay time. With decay length, early decays are lost.
+- **At 90% signal, more than half of what is left under the peak has a photon from a b hadron**, mainly B⁰→K*⁰γ (11 of 19 candidates). A tighter BDT does not remove these.
 
 ## Samples
 
@@ -35,11 +35,12 @@ Signal kept is relative to the preselection; multiply by 0.813 for generated dec
 | | 90% | 103 | 1.0×10⁻⁵ | 19 | **1.4** |
 | | 85% | 62 | 6.2×10⁻⁶ | 14 | 1.4 |
 | with decay length | 95% | 91 | 9.1×10⁻⁶ | 17 | 1.3 |
+| | 90% | 52 | 5.2×10⁻⁶ | 12 | 1.3 |
 | | 85% | 39 | 3.9×10⁻⁶ | 12 | 1.4 |
 | with, plus event shape | 95% | 68 | 6.8×10⁻⁶ | 16 | 1.3 |
 | with, plus jet flavour | 95% | 66 | 6.6×10⁻⁶ | 13 | 1.3 |
 
-With 12 to 19 events in the peak, the background is uncertain by 23 to 29%. The differences between 1.3 and 1.4 are not significant.
+With 12 to 19 events in the peak, each background is uncertain by 23 to 29%. The two BDTs are tested on the same events, so their difference is better known: at 90% signal, all 12 events left by the BDT with decay length are also left by the one without (plus event shape), which leaves 7 more.
 
 Growth is √((1+B/S)·S₀/S) for 6×10¹² Z, with S₀ the signal before the BDT. It uses no mass shape and assumes that the background does not oscillate.
 
@@ -56,15 +57,21 @@ At 85% overall, the BDT with decay length keeps 77% below 0.5 ps and 87 to 90% a
 
 ## What remains in the peak
 
-BDT without decay length plus event shape, 85% signal, 14 candidates: 7 are a true K*⁰→Kπ with a photon from a b hadron, 3 others also have a photon from a b hadron, 4 have a photon from a π⁰ or η. Only 5 of the 14 lie within 10 MeV of the φ mass.
+BDT without decay length plus event shape:
 
-The central sample has about 2.4 times the expected B⁰→K*⁰γ rate (open question), so this part is probably overestimated.
+| Signal kept | Candidates in the peak | K*⁰→Kπ with a photon from a b hadron | other pair with a photon from a b hadron | the rest | within 10 MeV of the φ mass |
+|---|---|---|---|---|---|
+| 95% | 39 | 8 | 7 | 24 | 15 |
+| 90% | 19 | 7 | 4 | 8 | 5 |
+| 85% | 14 | 7 | 3 | 4 | 5 |
+
+The central sample has about 2.4 times the expected B⁰→K*⁰γ rate (open question), so this part is probably overestimated. True φγ decays show a smaller excess in the same direction: 41 events pass the preselection, about 27 are expected.
 
 ## Checks
 
 - **Different productions:** the signal is our own simulation, the background is central. The BDT without decay length plus event shape keeps 40 of the 41 true central φγ events at 95% and 35 (85%) at 85%, as expected.
 - **Training against test:** area under the curve 0.9996 against 0.9990. There is some overtraining; the numbers above are from the test side.
-- **Mass:** the masses are not training variables. The surviving background falls smoothly with mass, with no peak at the Bs beyond what the origins above explain, within small counts.
+- **Mass:** the masses are not training variables. At 95% signal the surviving background shows no bump at the Bs mass that the cut would have created. The K*⁰γ part does peak near the B mass, so a mass fit alone will not remove it.
 
 ## Limits
 

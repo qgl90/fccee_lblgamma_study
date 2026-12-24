@@ -38,7 +38,7 @@
     "Statistical reach at 6e12 Z without background, 23.6% tagging power: σ(S) ≈ σ(C) ≈ 0.0023 (reference), 0.0021 (best) to 0.0028 (CLD); 0.0046 with the vertex-only time. Up to 1.9 times worse with CEPC-like efficiency and background",
     "σ(A_ΔΓ) is the same in all designs and set by the Bs lifetime inputs: 0.063 with today's Γs and ΔΓs, 0.023 with CEPC-era errors",
     "BDT on 10M Z→bb events and 100k signal decays (2026-12-24): at 95% signal it leaves 2.2e-5 of Z→bb events without decay length (event shape included, 220 events) and 0.9e-5 with it (91 events). With decay length, only 90% of decays below 0.5 ps are kept, against 96–98% above; without it the efficiency is flat",
-    "Once this background is counted, σ(S) grows by about 1.4 without decay length and 1.3 with it (12–19 simulated events in the peak). Most of the rest is real B→K*γ-like decays, to be removed by the φ window and kaon identification",
+    "Once this background is counted, σ(S) grows by 1.43 without decay length and 1.30 with it, at 90% signal (19 and 12 simulated events in the peak). 11 of the 19 have a photon from a b hadron, mainly B0→K*0γ, to be reduced by the φ window and kaon identification",
     "New fast preselection (B energy above 15 GeV): 98% of the signal, about 1–5 ms per event instead of 130, full Z→bb sample in 150–550 CPU hours and about 7 GB; it keeps 0.67% of Z→bb",
     "Reference tracker in every design; tagging power assumed; needs a full-simulation check of the two close kaon tracks"
    ],

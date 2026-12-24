@@ -282,13 +282,13 @@ def _rejection_real(D):
                     (75, 80, 85, 90, 95), (74, 96), "Both cuts keep 85% of the signal overall, 81,252 simulated decays. The vertical axis starts at 74%.", yf=lambda x: f"{x}%", xf=lambda i: tb[int(i)], tip="{y:.1f}% kept, {x} ps")
     rows = [[n, f"{100 * e:.0f}%", f"{at(k, e)['zbb_events']}", f"{1e6 * at(k, e)['per_zbb_event']:.1f}", f"{at(k, e)['zbb_events_in_peak']}", f"{at(k, e)['error_growth']:.1f}&times;"]
             for n, _, k in sets for e in (.95, .9, .85)]
-    sv = D["surv"]["sets"]["without + shape @ 0.85"]
+    sv = D["surv"]["sets"]["without + shape @ 0.9"]
     return ("<h3>Update 24 December: measured on the right background</h3>"
             f"<p>The new selection ran on 10 million {ZBB} events and 100,000 {PHI} decays. It keeps {100 * D['bdt2']['counts']['signal'] / 1e5:.0f}% of the signal and 0.67% of {ZBB}. BDTs trained on these events pass the target by a wide margin.</p>"
             f'<div class="viz">{eff}{tim}</div>'
             + _table(["BDT", "Signal kept", "Events left, of 10 million", "Left per million", "In the peak", "Error on S grows by"], rows)
-            + _ul(["<b>The decay length is not needed.</b> With event-shape variables, the BDT without it is almost as good for the final error, and it does not change the decay-time shape. The difference between 1.3 and 1.4 is within the simulation statistics.",
-                   f"<b>What is left is mostly real physics.</b> Of {sv['peak_candidates']} candidates left in the peak (without decay length, plus event shape, 85% signal), {sv['peak_origin']['K*0->K pi + photon from b hadron']} are a true K<sup>*0</sup> with a photon from a b hadron. Only {sv['peak_within_10MeV_of_phi']} lie within 10 MeV of the &phi; mass. A &phi; mass window and kaon identification are the next tools.",
+            + _ul(["<b>Leaving out the decay length costs about 10% on the error of S</b> (1.43 against 1.30 at 90% signal, with event-shape variables). In return, the decay-time shape is not changed. Both BDTs see the same events: at 90% signal, the one without decay length leaves the same 12 events in the peak and 7 more.",
+                   f"<b>Much of what is left is real physics.</b> Of {sv['peak_candidates']} candidates left in the peak (without decay length, plus event shape, 90% signal), {sv['peak_origin']['K*0->K pi + photon from b hadron']} are a true K<sup>*0</sup> with a photon from a b hadron. Only {sv['peak_within_10MeV_of_phi']} lie within 10 MeV of the &phi; mass. A &phi; mass window and kaon identification are the next tools.",
                    f"<b>Check:</b> at 95% signal the BDT without decay length, plus event shape, keeps {at('without + shape', .95)['central_true_kept']} of the {at('without + shape', .95)['central_true']} real {PHI} decays found in the central sample, so it did not learn a difference between productions.",
                    "<b>Proposal:</b> process all 440 million events with the preselection only (about 7 GB), and choose the BDT later."])
             + "<h3>First study, 23 December, with a stand-in background (superseded)</h3>")
@@ -325,15 +325,15 @@ def _rejection(D, S):
             f"<p><b>Answer: yes.</b> With 95% of the selected signal kept, about {1e6 * N['per_zbb_event']:.0f} in a million events remain without using the decay length, and about {1e6 * A['per_zbb_event']:.0f} with it. "
             "But 1 in 1,000 is only a <b>storage</b> target. The measurement itself needs far more.</p>"
             f'<div class="viz">{fun}</div>'
-            "<h3>What separates signal from background</h3>"
+            "<h3>What separates signal from background (stand-in)</h3>"
             f'<div class="viz">{figs}</div>'
             "<p>The candidate's momentum is the strongest simple variable. The number of other particles on its side and the energy balance come next. "
             "The agreement between momentum and flight direction is very strong too, but it needs a decay length.</p>"
-            "<h3>The choice to make: use the decay length or not</h3>"
+            "<h3>With or without decay length (stand-in)</h3>"
             f'<div class="viz">{eff}{tim}</div>'
             "<p>In background, the pair and the photon rarely come from one decay, so decay-length variables reject it well. But they also remove real B<sub>s</sub> that decay early, which changes the very decay-time shape we want to fit. "
-            "<b>Proposal:</b> store events with the BDT that ignores the decay length, and add the other variables later, with the time dependence measured.</p>"
-            "<h3>Why 1 in 1,000 is not enough for the measurement</h3>"
+            "The update above confirms this on the right background.</p>"
+            "<h3>Why 1 in 1,000 is not enough for the measurement (stand-in)</h3>"
             + _table(["BDT", "Signal kept", "Left per million", "Signal, 6&times;10<sup>12</sup> Z", "Background in the peak", "Error on S grows by"], rate)
             + "<p class='upd'>Reference mass resolution, peak &plusmn;2.5 widths, no use of the mass shape. The growth factor assumes the background does not oscillate, and includes the lost signal. "
               f"At 80% signal only {at('all', .8)['peak_events_pass']} simulated events remain, so this row is uncertain by about 30%.</p>"
@@ -341,9 +341,9 @@ def _rejection(D, S):
             "<h3>Cost</h3>"
             + _table(["Selection", "Time per event", f"All {full['events'] / 1e6:.0f} million events", "Disk", "Signal kept"],
                      [["used so far", f"{sum(tm['v6']['ms_per_event']) / 3:.0f} ms", f"{v6h:,.0f} CPU hours", f"{full['v6_disk_gb']} GB", "100% (reference)"],
-                      ["<b>new, energy above 15 GeV</b>", f"{min(tm['v7']['ms_per_event']):.0f}&ndash;5 ms", f"<b>{v7h[0]:.0f}&ndash;{v7h[1]:.0f} CPU hours</b>", f"<b>{full['v7_disk_gb']:.0f} GB</b>", f"{100 * tm['signal']['v7_matched'] / tm['signal']['v6_matched']:.0f}%"]])
+                      ["<b>new, energy above 15 GeV</b>", f"{min(tm['v7']['ms_per_event']):.0f}&ndash;5 ms", f"<b>{v7h[0]:.0f}&ndash;{v7h[1]:.0f} CPU hours</b>", "<b>7 GB</b>", f"{100 * tm['signal']['v7_matched'] / tm['signal']['v6_matched']:.0f}%"]])
             + "<p>The new selection first checks whether a pair and a photon near the cuts exist, and only then runs the slow steps. On the same 1,000 signal and 1,000 background events it gives exactly the candidates of the old one above 15 GeV. "
-              "<b>So the disk problem is solved by the energy cut alone, before any BDT.</b> The disk estimate rests on six events and is uncertain by about 40%.</p>"
+              "<b>So the disk problem is solved by the energy cut alone, before any BDT.</b> The disk size is scaled from the 157 MB of the first 10 million events.</p>"
             "<h3>Limits</h3>"
             + _ul([f"<b>The BDT background is a stand-in:</b> {ZBB} candidates of the B<sup>0</sup>&rarr;K<sup>*0</sup>&gamma; selection, which has the same topology but another mass window and a flight cut. The &phi;&gamma; sample has only 104 candidates. All {len(D['bdt']['sets'])} BDTs were trained on K<sup>*0</sup>&gamma; signal and tested on &phi;&gamma; signal.",
                    "<b>Lighter quarks:</b> your assumption holds in the same stand-in. Requiring the other side to look like a b quark (score above 0.9) keeps "
