@@ -35,6 +35,8 @@ term and the design-aware veto remain open.
 - Bs→φγ decay-time resolution, 1k pilot: `docs/PHIGAMMA_DECAY_TIME_2026-12-23.md`, `studies/phigamma/`.
 - Bs→φγ Stage 1 chain (candidates, truth, decay times, six emulated designs): `docs/BS2PHIGAMMA_CHAIN_2026-12-23.md`,
   `config/bs2phigamma_reco_v6.json`, `analysis/studies/bs2phigamma_reco.py`, `docs/data/bs2phigamma_chain_20261223.json`.
+- Bs→φγ b-hadron origin of the selected background (prepared, not run): `docs/BS2PHIGAMMA_BACKGROUND_ANCESTRY_RUN_2026-12-25.md`,
+  `studies/phigamma/background_ancestry.py`.
 - Bs→φγ projection of S, C, A_ΔΓ per design, no background: `docs/BS2PHIGAMMA_CP_PROJECTION_2026-12-23.md`,
   `studies/phigamma/cp_projection.py`, `docs/data/bs2phigamma_cp_projection_20261223.json`.
 - Bs→φγ background rejection: fast preselection, BDT variable groups, cost of the full Z→bb̄ pass: `docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md`,
