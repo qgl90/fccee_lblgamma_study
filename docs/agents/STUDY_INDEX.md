@@ -37,6 +37,8 @@ term and the design-aware veto remain open.
   `config/bs2phigamma_reco_v6.json`, `analysis/studies/bs2phigamma_reco.py`, `docs/data/bs2phigamma_chain_20261223.json`.
 - Bs→φγ b-hadron origin of the selected background (prepared, not run): `docs/BS2PHIGAMMA_BACKGROUND_ANCESTRY_RUN_2026-12-25.md`,
   `studies/phigamma/background_ancestry.py`.
+- Bs→φη and φπ⁰ under Bs→φγ with a π⁰/η veto, three designs (prepared, not run): `docs/BS2PHIGAMMA_NEUTRAL_VETO_RUN_2026-12-25.md`,
+  `config/studies/bs2phigamma_neutral_veto_20261225.yaml`, `studies/phigamma/neutral_veto.py`.
 - Bs→φγ projection of S, C, A_ΔΓ per design, no background: `docs/BS2PHIGAMMA_CP_PROJECTION_2026-12-23.md`,
   `studies/phigamma/cp_projection.py`, `docs/data/bs2phigamma_cp_projection_20261223.json`.
 - Bs→φγ background rejection: fast preselection, BDT variable groups, cost of the full Z→bb̄ pass: `docs/BS2PHIGAMMA_BDT_WORKFLOW_2026-12-23.md`,

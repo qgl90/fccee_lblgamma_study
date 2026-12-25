@@ -1,0 +1,50 @@
+# Bs -> phi eta and phi pi0 under the Bs -> phi gamma peak, with a pi0/eta veto, for three calorimeters
+# (docs/BS2PHIGAMMA_NEUTRAL_VETO_RUN_2026-12-25.md). Prepared, not run.
+# phi eta and phi pi0 are generated here; the phi gamma signal re-reads the first 10 files of bs2phigamma_v7_100k_20261224.
+# All photons above 0.2 GeV are stored by the reco config, so the veto is applied offline.
+study: bs2phigamma_neutral_veto_20261225
+output_root: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bs2phigamma_neutral_veto_20261225
+task_root: ${PWD}/work/condor_tasks/bs2phigamma_neutral_veto_20261225
+
+batch:
+  accounting_group: group_u_FCC.local_gen
+  max_retries: 1
+
+generation:
+  signal_pdg: 531
+  signal_alias: Bs0_SIGNAL
+  pythia_card: cards/p8_ee_Zbb_ecm91_EVTGEN.cmd
+  delphes_card: cards/card_IDEA.tcl
+  edm4hep_card: cards/edm4hep_IDEA.tcl
+  flavour: longlunch
+
+stage1:
+  module: analysis/studies/analysis_preselection_bs2phigamma.py
+  reco_config: config/bs2phigamma_reco_v7_lowmass.json
+  calo_design: [idea_delphes, idea_crystal, cld]
+  calo_design_table: config/calo_designs_v4.json
+  input_entry: true
+  ncpus: 1            # 1,000 events per job: the start-up dominates
+  flavour: longlunch
+
+samples:
+  bs2phieta:
+    type: forced
+    role: background
+    decay_file: evtgen/Bs2PhiEta.dec
+    events_per_chunk: 1000
+    chunks: 20
+    seed_base: 98101
+  bs2phipi0:
+    type: forced
+    role: background
+    decay_file: evtgen/Bs2PhiPi0.dec
+    events_per_chunk: 1000
+    chunks: 10
+    seed_base: 98201
+  bs2phigamma:
+    type: edm4hep
+    role: signal
+    input_glob: /eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bs2phigamma_v7_100k_20261224/stage0/bs2phigamma/chunks/*_IDEA_edm4hep.root
+    files_per_chunk: 1
+    max_chunks: 10

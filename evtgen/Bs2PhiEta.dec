@@ -1,0 +1,24 @@
+# FCC-ee Bs0 -> phi eta forced decay file: background to Bs -> phi gamma when one photon of the eta is taken, or both
+# are merged into one cluster. Its final state is shared by Bs and anti-Bs, so it can carry an oscillating asymmetry.
+# phi -> K+ K- and eta -> gamma gamma forced (normalise with B(Bs -> phi eta) x B(phi -> K+ K-) x B(eta -> gamma gamma)).
+# SVS (the only amplitude for spin 0 -> vector + spin 0), VSS for the phi. Both charge conjugates.
+Alias Bs0_SIGNAL B_s0
+Alias aBs0_SIGNAL anti-B_s0
+ChargeConj Bs0_SIGNAL aBs0_SIGNAL
+Alias MyPhi phi
+ChargeConj MyPhi MyPhi
+Alias eta_GG eta
+ChargeConj eta_GG eta_GG
+
+Decay Bs0_SIGNAL
+  1.000 MyPhi eta_GG SVS;
+Enddecay
+CDecay aBs0_SIGNAL
+Decay MyPhi
+  1.000 K+ K- VSS;
+Enddecay
+Decay eta_GG
+  1.000 gamma gamma PHSP;
+Enddecay
+
+End

@@ -16,6 +16,8 @@ It stops if an input file is not identified, or if the stored parent does not ma
 
 ## Run (lxplus, in the uproot environment)
 
+Together with the φη and φπ⁰ study: [one list of commands](BS2PHIGAMMA_NEUTRAL_VETO_RUN_2026-12-25.md#run-lxplus-from-the-repository).
+
 ```
 D=/eos/lhcb/lbdt3/user/rquaglia/fcc_ee/calo_designs/studies/bs2phigamma_v7_zbb_full_20261224/bdt_v1_candidates
 python studies/phigamma/background_ancestry.py --zbb $D/zbb_part?.npz --max 20 --out /tmp/test.json      # test first
