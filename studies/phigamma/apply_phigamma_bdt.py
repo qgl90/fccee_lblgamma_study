@@ -39,7 +39,7 @@ def one(args):
     path, folder, keep = args
     ms = models(folder)
     feats = sorted({f for v in ms.values() for f in v[0]})
-    other = ["bp_mass", "bp_phi_mass", "bp_truth_matched", "bp_pid_ok", "bp_t_true"]
+    other = ["bp_mass", "bp_phi_mass", "bp_truth_matched", "bp_pid_ok", "bp_t_true", "bp_ft_B_other"]
     legs = ["bp_kplus_index", "bp_kminus_index", "bp_photon_index"]
     with uproot.open(path) as r:
         a = r["events"].arrays(feats + other + legs + ["reco_mc_pdg", "reco_mc_parent_pdg", "reco_mc_parent_index", "input_entry", "input_file_hash"])

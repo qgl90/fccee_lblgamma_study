@@ -44,6 +44,8 @@ term and the design-aware veto remain open.
 - Bs→φγ BDT on the full Z→bb̄ sample, φ window, kaon ID, signal efficiency per design: `docs/BS2PHIGAMMA_BDT_FULL_ZBB_2026-12-24.md`,
   `studies/phigamma/{apply_phigamma_bdt,full_zbb_background,bdt_design_dependence}.py`.
 - Bs→φγ background per emulated design, 10M Z→bb̄ each: `docs/BS2PHIGAMMA_DESIGN_BACKGROUND_2026-12-25.md`, `studies/phigamma/design_background.py`.
+- Bs→φγ background from Z→cc̄, ss̄, uū/dd̄, prepared and not launched: `docs/BS2PHIGAMMA_LIGHT_FLAVOUR_RUN_2026-12-25.md`,
+  `config/studies/bs2phigamma_v7_zqq_{20261225,smoke}.yaml`, `studies/phigamma/light_flavour_background.py`.
 - Standard detector table: `config/calo_designs_v4.json`. All four chains run on it with `config/*_reco_v6.json` and
   `config/b2gammagamma_reco_v6_calo.json` (`analysis/emulation/README.md`).
 - f(Λb) = 0.084 yields: `config/studies/lbgamma_v5_flb0084.yaml`, `docs/data/lbgamma_v5_flb0084_yields_20261223.json`.
